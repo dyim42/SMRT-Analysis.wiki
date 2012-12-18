@@ -1,6 +1,10 @@
 # SMRT Analysis Installs and Upgrades
 ## SMRT Analysis Install
 ### Issue: The configure_smrtanalysis.sh script fails - Joey
+Make sure that all required libraries are installed.  See installation documentation for specifics for your OS.
+Make sure the system user executing the script is either the smrtanalysis user, or is superuser.
+The user which SMRT Analysis will be running under will need to be created, as well as a MySQL user with elevated privileges for creating the smrtportal schema.
+
 ### Issue: I cannot create a mysql database - Joey
 ### Issue: Environment variables are not set correctly 
 All environment variables used by SMRT Analysis are specified in `/opt/smrtanalysis/analysis/etc/smrtpipe.rc`.  A common error occurs when the **TMP** and **SHARED_DIR** variables are set to directories that do not exist on your file system.  To correct the error, create the directories in the local file system, and give the directories write permissions.
