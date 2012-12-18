@@ -2,7 +2,23 @@
 ## SMRT Analysis Install
 ### Issue: The configure_smrtanalysis.sh script fails - Joey
 ### Issue: I cannot create a mysql database - Joey
-### Issue: Environment variables are not set correctly - Jane
+### Issue: Environment variables are not set correctly 
+All environment variables used by SMRT Analysis are specified in /opt/smrtanalysis/analysis/etc/smrtpipe.rc.  A common error occurs when the TMP and SHARED_DIR are set to directories that do not exist on your file system.  To correct the error, create the directories in the local file system, and give the directories write permissions.
+
+```
+sudo mkdir /scratch/  
+sudo chmod +x /scratch/  
+
+sudo mkdir /opt/smrtanalysis/common/userdata/shared_dir/  
+sudo chmod +x opt/smrtanalysis/common/userdata/shared_dir/  
+```
+
+Then assign those directories to the environment variables by editing smrtpipe.rc:
+```
+TMP=/scratch/
+SHARED_DIR=/opt/smrtanalysis/common/userdata/shared_dir/
+```
+
 ### Issue: I cannot create softlinks to services - Joey
 ## SMRT Analysis Upgrade
 ### Issue:  I do not have the correct permissions to upgrade - Joey, Jane
