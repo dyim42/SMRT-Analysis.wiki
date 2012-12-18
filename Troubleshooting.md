@@ -1,4 +1,3 @@
-
 # SMRT Analysis Installs and Upgrades
 ## SMRT Analysis Install
 ### Issue: The configure_smrtanalysis.sh script fails - Joey
@@ -12,7 +11,7 @@
 
 ***
 
-# SMRT Protal
+# SMRT Portal
 ##Administration
 ### Issue: I cannot see the SMRT Portal page - Jane, Joey
 ### Issue: I cannot log into SMRT Portal - Joey
