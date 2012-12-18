@@ -3,19 +3,19 @@
 ### Issue: The configure_smrtanalysis.sh script fails - Joey
 Make sure that all required libraries are installed.  See installation documentation for specifics for your OS.
 
-Ubuntu 10.04 +
+**Ubuntu 10.04 +**
 
 ```
 apt-get install mysql-server libssl0.9.8 libgfortran3 liblapack3gf libxml-parser-perl
 ```
 
-CentOS 5.6 +
+**CentOS 5.6 +**
 
 ```
 yum install mysql-server perl-XML-Parser.x86_64 libgfortran openssl openssl098e
 ```
 
-CentOS 6 +
+**CentOS 6 +**
 ```
 yum install mysql-server perl-XML-Parser.x86_64 libgfortran compat-libgfortran-41 openssl openssl098e
 ```
