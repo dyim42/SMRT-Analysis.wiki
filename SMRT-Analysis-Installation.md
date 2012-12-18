@@ -1,1 +1,0 @@
-#REDIRECT [[SMRT® Analysis Installation]]
