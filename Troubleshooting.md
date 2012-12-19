@@ -132,7 +132,7 @@ user@server1$ ps -ef | grep tomcat
 >ref000001|ref000001
 or
 >ref000001
-``` 
+```
 
 ### Issue: (only happened when users are not following the manual) jobs got submitted as root
 ```
