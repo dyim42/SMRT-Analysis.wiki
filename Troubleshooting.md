@@ -119,4 +119,4 @@ You should go back to change /etc/init.d/tomcatd and change from
 ```sh $CATALINA_HOME/bin/startup.sh```
 to
 ```su -c "sh $CATALINA_HOME/bin/startup.sh" smrtanalysis```
-(Don't forget to qdel the jobs as well.)
+(Don't forget to use root to do ```/etc/init.d/tomcatd stop```, ```qdel the jobs``` and ```/etc/init.d/tomcatd start``` as well.)
