@@ -104,3 +104,19 @@ If you **DO NOT** have sudo and, you **ARE NOT** the same user who installed the
 #SMRT View
 ### Issue:  SMRT View does not launch - jane/joey
 ### Issue: SMRT View is slow - joey
+
+
+***
+#Staging, TBD - mj
+### Issue: (only happened when users are not following the manual) jobs got submitted as root
+```
+smrtanalysis@server$ qstat -u \*
+job-ID  prior   name       user         state submit/start at     queue                          slots ja-task-ID
+-----------------------------------------------------------------------------------------------------------------        
+4298052 0.47166 S52657     root         qw    12/09/2012 22:12:57                                    1
+```
+You should go back to change /etc/init.d/tomcatd and change from
+```sh $CATALINA_HOME/bin/startup.sh```
+to
+```su -c "sh $CATALINA_HOME/bin/startup.sh" smrtanalysis```
+(Don't forget to qdel the jobs as well.)
