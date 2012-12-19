@@ -119,13 +119,21 @@ user@server1$ ps -ef | grep tomcat
 
 
 #SMRT View
-### Issue:  SMRT View does not launch - jane/joey
+### Issue: SMRT View does not launch - jane/joey
 ### Issue: SMRT View is slow - joey
 
 
 ***
 #Staging, TBD - mj
-### Issue: View Data delays about 5 seconds before users can click/see anything.
+### Issue: Details of Job page delays about 7 seconds before a user can click/see anything.
+### Issue: reference upgrades:
+1. an old reference entry with headers only contain refNNNNNN| patterns, e.g.:
+```
+>ref000001|ref000001
+or
+>ref000001
+``` 
+
 ### Issue: (only happened when users are not following the manual) jobs got submitted as root
 ```
 smrtanalysis@server$ qstat -u \*
