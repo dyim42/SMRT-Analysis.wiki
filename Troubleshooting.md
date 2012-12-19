@@ -125,6 +125,7 @@ user@server1$ ps -ef | grep tomcat
 
 ***
 #Staging, TBD - mj
+### Issue: View Data delays about 5 seconds before users can click/see anything.
 ### Issue: (only happened when users are not following the manual) jobs got submitted as root
 ```
 smrtanalysis@server$ qstat -u \*
