@@ -1,6 +1,6 @@
 # Troubleshooting
 
-This page provides general strategies to troubleshoot common SMRT Analysis issues, and offers solutions to previously encountered problems.
+This page provides general strategies for troubleshooting common SMRT Analysis issues and offers solutions to previously encountered problems.
 
 
 ## SMRT Analysis Installs and Upgrades
