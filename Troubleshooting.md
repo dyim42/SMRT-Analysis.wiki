@@ -169,9 +169,9 @@ Make sure the directory is in this file structure, and execute `ls -l` to make s
 
 #SMRT View
 ### Issue: SMRT View does not launch 
-SMRT View is a client-server application.  When you cannot use SMRT View, it can be due to something wrong with the SMRT Analysis server, something wrong on the client (your laptop), or the something wrong with the network connecting the two.  
+SMRT View is a client-server application.  Underlying problems can generally be traced to issues with the server, client (your laptop), or the network connecting the two.  
 
-First check the client.  Your laptop will need Java 6 to execute the .jnlp file.  Check your java version by running `jave -version` on a terminal or command-line prompt.  SMRT View has problems with Java 7 in Macs, but works in Java 6.  If you are running Java 7, please follow the instructions on [this apple support page](http://support.apple.com/kb/HT5559) to revert Java Webstart back to 6.
+First check the client.  Your laptop needs Java 6 to execute the .jnlp file.  Check your java version by running `jave -version` on a terminal or command-line prompt.  SMRT View has problems with Java 7 in Macs, but works in Java 6.  If you are running Java 7, please follow the instructions on [this apple support page](http://support.apple.com/kb/HT5559) to revert Java Webstart back to 6.
   
 Second, check the network.  Open your .jnlp file in a text editor (e.g. notepad) and check to make sure the hostname is defined correctly.  The first line of your jnlp file should look like this:
 
