@@ -16,8 +16,8 @@
 ## SMRT Portal
 
 ###Administration
-  * [[Issue: I cannot see the SMRT Portal page ]]
-  * [[Issue: I cannot log into SMRT Portal ]] - Joey
+  * [[Issue: Cannot see the SMRT Portal page ]]
+  * [[Issue: Cannot log into SMRT Portal ]] - Joey
 
 ###Creating/Running Jobs
    * [[ Issue: SMRT Portal Job fails immediately ]]
