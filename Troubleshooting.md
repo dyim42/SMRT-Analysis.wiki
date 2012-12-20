@@ -16,8 +16,8 @@
 ## SMRT Portal
 
 ###Administration
-  * [[Issue: Cannot see the SMRT Portal page ]]
-  * [[Issue: Cannot log into SMRT Portal ]] - Joey
+  * [[ Issue:  Cannot see the Smrt Portal page ]]
+  * [[ Issue: Cannot log into SMRT Portal ]] - Joey
 
 ###Creating/Running Jobs
    * [[ Issue: SMRT Portal Job fails immediately ]]
@@ -27,7 +27,7 @@
 
 ### Import and Manage Data
    * [[ Issue: Cannot import new SMRT cells ]]
-   * [[Issue: Reference upgrades fail]] - mj
+   * [[ Issue: Reference upgrades fail]] - mj
 
 
 ##SMRT View
