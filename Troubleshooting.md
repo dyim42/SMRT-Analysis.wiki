@@ -1,6 +1,6 @@
 # SMRT Analysis Installs and Upgrades
 ## SMRT Analysis Install
-### Issue: The configure_smrtanalysis.sh script fails - Joey
+### Issue: The configure_smrtanalysis.sh script fails
 Make sure that all required libraries are installed.
 
 **Ubuntu 10.04 +**
@@ -92,7 +92,7 @@ If you **DO NOT** have sudo and, you **ARE NOT** the same user who installed the
 
 **Cause 2:  Networking issues**  The client computer/laptop cannot see the server.  SMRT Portal is a client-server application.  This means that the client computer (your laptop) must know that the server computer (server1) exists somewhere in its network.  Some institutions require vpn to login to their network.  You must ask your network administrator for what "hostname" to assign to SMRT Portal such that client computers can recognize it.
 
-**Cause 3:  Tomcat is not on**  Tomcat is the webserver that hosts SMRT Portal.  It must be turned on for SMRT Portal to function.  When it is off, the ps command will below returns only a single line.  When it is on, the ps command will return an additional line detailing the path to the tomcatd process.
+**Cause 3:  Tomcat is not on**  Tomcat is the webserver that hosts SMRT Portal.  It must be turned on for SMRT Portal to function.  When it is off, the ps command will below returns only a single line.  When it is on, the ps command below will return an additional line detailing the path to the tomcatd process.
 
 ```
 user@server1$ ps -ef | grep tomcat
@@ -108,18 +108,84 @@ user@server1$ ps -ef | grep tomcat
 ### Issue: I cannot log into SMRT Portal - Joey
 
 ##Creating/Running Jobs
-### Issue:  I cannot launch a job -Jane
-### Issue:  The job is very slow - Joey,Jane
+### Issue:  My SMRT Portal Job fails immediately
+When a SMRT Portal job fails, you can generally troubleshoot the errors by looking at the smrtpipe.log file.  Sometimes a job fails immediately and the smrtpipe.log file is never created.  Then this happens, you can look for errors written to  `$SEYMOUR_HOME/common/log/smrtportal/smrtportal.0.log`. 
+
+### Issue:  The job is very slow
+We recommend that SMRT Analysis be installed on a compute cluster with the following HW specs:
+```
+1 head node:
+• Minimum 16 GB RAM. Larger references such as human may require 32 GB RAM.
+• Minimum 250 GB of disk space
+
+3 compute nodes:
+• 8 cores per node, with 2 GB RAM per core
+• Minimum 250 GB of disk space per node
+```
+
+If SMRT Analysis is only running on a single-server, the software makes no attempt to load-balance or queue any jobs on the single server. All jobs are submitted and executed, which simultaneously slows down all other processes running on the server.  You must advise your users to submit SMRT Portal jobs with restraint, preferably one-at-a-time.
+
+If SMRT Analysis is configured for distributed computing, but the jobs are still running slowly, you may want to consider the following edits to the appropriate template file for your job management system (JMS).  These files are `$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/start.tmpl` and `$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/interactive.tmpl`.  
+
+If there are other, perhaps larger jobs, being submitted to the same queue, change the designated queue (-q option) to an exclusive environment and monitor the resource usage. For example, the start.tmpl file for Sun Grid Engine (SGE) looks like this:
+```
+qsub -pe <your_parallel_environment> ${NPROC} -S /bin/bash -V -q <your new_queue> -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
+```
+
+You can also add options to limit the memory usage, for example, using the -M option for the bsub command in LSF:
+```
+bsub -q pacbio -g /pacbio/smrtanalysis -J ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} -M 33000000 -n 4 ${CMD}
+```
+
+If you have a heterogeneous cluster, you can also use the -R option to specify compute nodes that meet certain resource requrements:
+```
+bsub -q pacbio -g /pacbio/smrtanalysis -J ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} -M 33000000 -R 'select[type==LINUX64 && mem>=32000 && tmp>=300000] rusage[mem=32000, tmp=250000] span[hosts=1] -n 4 ${CMD} '
+```
+
+Finally, you can add any arbitrary number of operations to the job submission by adding lines to the tmpl files.  In the following example, additional environment variables are being defined in a profile script, instead of being managed by the parallel environment (-pe) option:
+
+```
+. /path/to/profile
+qsub  ${NPROC} -S /bin/bash -V -q <your new_queue> -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
+```
+
 
 ## Import and Manage Data
-### Issue: I cannot scan for new SMRT Cells - Jane
+### Issue: I cannot import new SMRT Cells
+The assumed file structure needed to import SMRT Cells is a top-level-directory that contains the `metadata.xml` file and an "Analysis_Results" directory that contains the `bas.h5` file.
+
+```
+top-level-directory
+    *.metadata.xml
+    Analysis_Results
+        *.bas.h5
+```
+
+Make sure the directory is in this file structure, and execute `ls -l` to make sure that the smrtanalysis user has read permissions to the files and execute permissions to the directories.
 
 
 ***
 
 
 #SMRT View
-### Issue: SMRT View does not launch - jane/joey
+### Issue: SMRT View does not launch 
+SMRT View is a client-server application.  When you cannot use SMRT View, it can be due to something wrong with the SMRT Analysis server, something wrong on the client (your laptop), or the something wrong with the network connecting the two.  
+
+First check the client.  Your laptop will need Java 6 to execute the .jnlp file.  Check your java version by running `jave -version` on a terminal or command-line prompt.  SMRT View has problems with Java 7 in Macs, but works in Java 6.  If you are running Java 7, please follow the instructions on [this apple support page](http://support.apple.com/kb/HT5559) to revert Java Webstart back to 6.
+  
+Second, check the network.  Open your .jnlp file in a text editor (e.g. notepad) and check to make sure the hostname is defined correctly.  The first line of your jnlp file should look like this:
+
+```
+<jnlp spec="6.0+" version="1.3.3" codebase="http://localhost:8080/smrtview/axis2-web/app/bin" > 
+```
+
+In the above example, the hostname is incorrectly set to localhost, which means that only the server can see and open the jnlp file.  In order for the client to also open the jnlp file and run SMRT View, it must be an externally facing name or ip address.  You can reset the hostname by rerunning `$SEYMOUR_HOME/etc/scripts/postinstall/configure_smrtanalysis.sh` and typing it in when you are prompted.
+
+Finally, to troubleshoot server-side issues, start by looking for errors in the `$SEYMOUR_HOME/common/log/smrtview/` directory.  
+
+Go to the SMRT View homepage in http://<hostname>:8080/smrtview/, and click on the Web Services Validation link to check that all web services are on and all library dependencies are installed.
+
+
 ### Issue: SMRT View is slow - joey
 
 
