@@ -4,3 +4,12 @@
 or
 >ref000001
 ```
+2. users had directory structures inside the repository for previous version, e.g.:
+```
+myrepository/foo/
+myrepository/foo/reference.info.xml
+myrepository/foo/sequence/
+myrepository/foo/sequence/foo.fasta
+myrepository/foo/sequence/foo.fasta.*
+```
+This might confuse the upgrade script.
