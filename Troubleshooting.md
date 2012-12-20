@@ -1,35 +1,32 @@
 # Troubleshooting
 
+This page provides general strategies to troubleshoot common SMRT Analysis issues, and offers solutions to previously encountered problems.
+
+
 ## SMRT Analysis Installs and Upgrades
 
-### SMRT Analysis Install
+* SMRT Analysis Install
    * [[Issue: the configure smrtanalysis.sh script fails]]
    * [[Issue: Cannot create a mysql database ]] - Joey
    * [[Issue: Environment variables are not set correctly ]]
    * [[Issue: Cannot create softlinks to services ]] - Joey
-
-### SMRT Analysis Upgrade
+* SMRT Analysis Upgrade
    * [[Issue:  User does not have the correct permissions to upgrade ]]
-
-
 
 ## SMRT Portal
 
-###Administration
+* Administration
   * [[ Issue:  Cannot see the Smrt Portal page ]]
   * [[ Issue: Cannot log into SMRT Portal ]] - Joey
-
-###Creating/Running Jobs
+* Creating/Running Jobs
    * [[ Issue: SMRT Portal Job fails immediately ]]
    * [[ Issue: The job is very slow ]]
    * [[ Issue: Job Details page delays about 7 seconds before a user can click/see anything.]] - mj
    * [[ Issue: Smrt Portal jobs are being submitted as root]] - mj
-
-### Import and Manage Data
+* Import and Manage Data
    * [[ Issue: Cannot import new SMRT cells ]]
    * [[ Issue: Reference upgrades fail]] - mj
 
-
-##SMRT View
+## SMRT View
   * [[ Issue: SMRT View does not launch ]]
   * [[ Issue: SMRT View is slow ]]
