@@ -1,0 +1,1 @@
+When a SMRT Portal job fails, you can generally troubleshoot the errors by looking at the smrtpipe.log file.  Sometimes a job fails immediately and the smrtpipe.log file is never created.  Then this happens, you can look for errors written to  `$SEYMOUR_HOME/common/log/smrtportal/smrtportal.0.log`. 
