@@ -3,7 +3,7 @@
 ## SMRT Analysis Installs and Upgrades
 
 ### SMRT Analysis Install
-   * [[Issue: The configure_smrtanalysis.sh script fails]]
+   * [[Issue: the configure smrtanalysis.sh script fails]]
    * [[Issue: Cannot create a mysql database ]] - Joey
    * [[Issue: Environment variables are not set correctly ]]
    * [[Issue: Cannot create softlinks to services ]] - Joey
@@ -33,4 +33,3 @@
 ##SMRT View
   * [[ Issue: SMRT View does not launch ]]
   * [[ Issue: SMRT View is slow ]]
-
