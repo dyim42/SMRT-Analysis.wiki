@@ -4,6 +4,7 @@
 or
 >ref000001
 ```
+This should fail the upgrade script.
 2. users had directory structures inside the repository for previous version, e.g.:
 ```
 myrepository/foo/
