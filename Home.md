@@ -4,4 +4,4 @@ Visit the [PacBio&reg; DevNet](http://pacificbiosciences.github.com/DevNet/) web
 
 Top pages:
 * [[Troubleshooting]]
-* [Bioinformatics Training](https://github.com/PacificBiosciences.com/Bioinformatics-Training/wiki)
+* [Bioinformatics Training](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki)
