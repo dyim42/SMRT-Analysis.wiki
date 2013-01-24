@@ -10,7 +10,7 @@ This page provides general strategies for troubleshooting common SMRT Analysis i
    * [[Issue: Cannot create a mysql database ]] - Joey
    * [[Issue: Environment variables are not set correctly ]]
    * [[Issue: Cannot create softlinks to services ]] - Joey
-   * [[ Issue: qsub: command not found" ]]
+   * [[ Issue: qsub: command not found ]]
 * SMRT Analysis Upgrade
    * [[Issue:  User does not have the correct permissions to upgrade ]]
 
