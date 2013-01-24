@@ -24,6 +24,7 @@ This page provides general strategies for troubleshooting common SMRT Analysis i
    * [[ Issue: The job is very slow ]]
    * [[ Issue: Smrt Portal jobs are being submitted as root ]] - mj
    * [[ Issue: a job fails at exactly 12 hour ]] - mj
+   * [[ Issue: SMRT Portal Job stays at "submitted" forever ]] - mj
 * Import and Manage Data
    * [[ Issue: Cannot import new SMRT cells ]]
    * [[ Issue: Reference upgrades fail]] - mj
