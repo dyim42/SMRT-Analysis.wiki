@@ -1,0 +1,1 @@
+If job submitted to the SGE scheduler runs long enough to fail after exactly 12 hours, admins might want to consider revise the setting at $SEYMOUR_HOME/analysis/etc/cluster/SGE/interactive.tmpl, change ``-h_rt=12:0:0`` to ``-h_rt=24:0:0`` or more.
