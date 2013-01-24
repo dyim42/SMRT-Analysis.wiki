@@ -10,7 +10,7 @@ This page provides general strategies for troubleshooting common SMRT Analysis i
    * [[Issue: Cannot create a mysql database ]] - Joey
    * [[Issue: Environment variables are not set correctly ]]
    * [[Issue: Cannot create softlinks to services ]] - Joey
-   * [[ Issue: qsub command not found ]]
+   * [[Issue: qsub command not found ]]
 * SMRT Analysis Upgrade
    * [[Issue:  User does not have the correct permissions to upgrade ]]
 
@@ -22,7 +22,8 @@ This page provides general strategies for troubleshooting common SMRT Analysis i
 * Creating/Running Jobs
    * [[ Issue: SMRT Portal Job fails immediately ]]
    * [[ Issue: The job is very slow ]]
-   * [[ Issue: Smrt Portal jobs are being submitted as root]] - mj
+   * [[ Issue: Smrt Portal jobs are being submitted as root ]] - mj
+   * [[ Issue: a job fails at exactly 12 hour ]] - mj
 * Import and Manage Data
    * [[ Issue: Cannot import new SMRT cells ]]
    * [[ Issue: Reference upgrades fail]] - mj
