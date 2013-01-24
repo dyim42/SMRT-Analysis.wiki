@@ -22,7 +22,6 @@ This page provides general strategies for troubleshooting common SMRT Analysis i
 * Creating/Running Jobs
    * [[ Issue: SMRT Portal Job fails immediately ]]
    * [[ Issue: The job is very slow ]]
-   * [[ Issue: Job Details page delays about 7 seconds before a user can click/see anything.]] - mj
    * [[ Issue: Smrt Portal jobs are being submitted as root]] - mj
 * Import and Manage Data
    * [[ Issue: Cannot import new SMRT cells ]]
