@@ -1,0 +1,1 @@
+If you check the cluster scheduler such as SGE's qstat, it's likely that the job is not running at all. A possibly reason is a faulty protocol has been used and the smrtpipe backend failed before notifying the SMRT portal. None the less, please contact tech support. 
