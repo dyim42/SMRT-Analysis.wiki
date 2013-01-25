@@ -1,4 +1,6 @@
-We recommend that SMRT Analysis be installed on a compute cluster with the following HW specs:
+## Step 1: Check resource requirements
+
+We recommend that SMRT Analysis be installed on a compute cluster with at least the following HW specs:
 ```
 1 head node:
 • Minimum 16 GB RAM. Larger references such as human may require 32 GB RAM.
@@ -9,9 +11,23 @@ We recommend that SMRT Analysis be installed on a compute cluster with the follo
 • Minimum 250 GB of disk space per node
 ```
 
+### You **do not** meet resource requirements and are running on a single server
+
 If SMRT Analysis is only running on a single-server, the software makes no attempt to load-balance or queue any jobs on the single server. All jobs are submitted and executed, which simultaneously slows down all other processes running on the server.  You must advise your users to submit SMRT Portal jobs with restraint, preferably one-at-a-time.
 
-If SMRT Analysis is configured for distributed computing, but the jobs are still running slowly, you may want to consider the following edits to the appropriate template file for your job management system (JMS).  These files are `$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/start.tmpl` and `$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/interactive.tmpl`.  
+### You **do** meet resource requirements and are running on a distributed computing environment
+
+If SMRT Analysis is configured for distributed computing, but the jobs are still running slowly you will need to edits the template file for your job management system (JMS).  These files are `$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/start.tmpl` and `$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/interactive.tmpl`.  
+
+See below for more specific suggestions.
+
+## Step 2:  Diagnose the problem in distributed computing environment
+
+1.  Check which jobs are stuck in the queue.  For example, you can use `qstat` if your Job Management system is SGE. 
+
+2.  The first column of the return will be the job id, and you can find out which node is running that job by executing `qstat -j <job_id>`.
+
+
 
 If there are other, perhaps larger jobs, being submitted to the same queue, change the designated queue (-q option) to an exclusive environment and monitor the resource usage. For example, the start.tmpl file for Sun Grid Engine (SGE) looks like this:
 ```
