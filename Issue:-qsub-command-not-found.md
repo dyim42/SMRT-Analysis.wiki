@@ -9,4 +9,4 @@ source $SGE_ROOT/$SGE_CELL/common/settings.sh" >> ~smrtanalysis/.bashrc
 ```
 Where `<sge_root>` is usually `/usr/share/gridengine` in CentOS, or `/var/lib/gridengine` in Ubuntu, and `<cell_name>` is usually `default` if you installed SGE using yum or apt.
 
-To fix this problem for other users, ask your IT define the same variables in the system profile for all users.
+To fix this problem for other users, ask your IT department to define the same variables in the system profile for all users.
