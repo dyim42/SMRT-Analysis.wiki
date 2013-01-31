@@ -1,0 +1,1 @@
+Check the Java temporary file setting to ensure that Java files are being cached. This keeps SMRT View in memory so that you only need to download it once.
