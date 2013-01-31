@@ -7,9 +7,9 @@ This page provides general strategies for troubleshooting common SMRT Analysis i
 
 * SMRT Analysis Install
    * [[Issue: the configure smrtanalysis.sh script fails]]
-   * [[Issue: Cannot create a mysql database ]] - Joey
+   * [[Issue: Cannot create a mysql database ]]
    * [[Issue: Environment variables are not set correctly ]]
-   * [[Issue: Cannot create softlinks to services ]] - Joey
+   * [[Issue: Cannot create softlinks to services ]]
    * [[Issue: qsub command not found ]]
 * SMRT Analysis Upgrade
    * [[Issue:  User does not have the correct permissions to upgrade ]]
