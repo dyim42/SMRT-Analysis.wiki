@@ -1,6 +1,6 @@
 ## Step 1: Check resource requirements
 
-We recommend that SMRT Analysis be installed on a compute cluster with at least the following HW specs:
+We recommend that SMRT Analysis be installed on a compute cluster with at least the following hardware specs:
 ```
 1 head node:
 • Minimum 16 GB RAM. Larger references such as human may require 32 GB RAM.
