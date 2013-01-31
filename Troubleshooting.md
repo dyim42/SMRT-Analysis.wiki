@@ -32,3 +32,4 @@ This page provides general strategies for troubleshooting common SMRT Analysis i
 ## SMRT View
   * [[ Issue: SMRT View does not launch ]]
   * [[ Issue: SMRT View is slow ]]
+  * [[ Issue: SMRT View is downloaded from the server every time you access it ]]
