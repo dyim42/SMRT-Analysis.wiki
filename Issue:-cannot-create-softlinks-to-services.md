@@ -1,4 +1,4 @@
-When installing or update SMRT Analysis as a non-superuser, sometimes softlinks to tomcat and kodos services are not created or changed from the previous installation.  These softlinks will have to be created manually by a user with write permission to `/etc/init.d/`.
+When installing or updating SMRT Analysis as a non-superuser, sometimes softlinks to tomcat and kodos services are not created or changed from the previous installation.  These softlinks will have to be created manually by a user with write permission to `/etc/init.d/`.
 
 ## Installation
 
