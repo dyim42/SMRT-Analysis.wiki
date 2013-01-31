@@ -1,4 +1,4 @@
-In order to install SMRT Portal, you must know the credentials to log into your mysql server as root.  The configure_smrtanalysis.sh script will prompt you for the username (default root) and the password (default no password).  
+To install SMRT Portal, you **must** know the credentials to log into your mysql server as root.  The configure_smrtanalysis.sh script will prompt you for the username (default root) and the password (default no password).  
 
 You can test different passwords to see if you can log by typing the following:
 
