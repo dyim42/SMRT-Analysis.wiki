@@ -1,6 +1,7 @@
 Welcome to the SMRT&reg; Analysis wiki!
 
 Top pages:
+* [[Official Documentation]]
 * [[Troubleshooting]]
 * [Bioinformatics Training](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki)
 
