@@ -17,11 +17,13 @@ available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com
 * bash
 * Perl (v5.8.8)
 * liblapack.so.3gf
-## Ubuntu: ##
-aptitude install libxml-parser-perl (Perl XML parser)
-aptitude install mysql-server
-aptitude install libssl0.9.8
-aptitude install libgfortran3
-aptitude install liblapack3gf
+
+### Ubuntu:###
+
+* ``aptitude install libxml-parser-perl`` (Perl XML parser)
+* ``aptitude install mysql-server``
+* ``aptitude install libssl0.9.8``
+* ``aptitude install libgfortran3``
+* ``aptitude install liblapack3gf``
 
 
