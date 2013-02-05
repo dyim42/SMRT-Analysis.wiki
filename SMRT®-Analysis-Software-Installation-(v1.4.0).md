@@ -37,3 +37,15 @@ We recommend using Firefox® 15 or Google Chrome® 21 web browsers to run SMRT P
 
 ### Client Java: ###
 To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users with 64 bit OS), and Java 6 for the Mac OS.
+
+## Minimum Hardware Requirements##
+### 1 head node:###
+* Minimum 16 GB RAM. Larger references such as human may require 32 GB RAM.
+* Minimum 250 GB of disk space
+
+### 3 compute nodes:###
+* 8 cores per node, with 2 GB RAM per core
+* Minimum 250 GB of disk space per node
+* To perform de novo assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera Assembler home page for recommendations: 
+* http://wgs-assembler.sourceforge.net/.
+
