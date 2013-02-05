@@ -19,11 +19,14 @@ available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com
 * liblapack.so.3gf
 
 ### Ubuntu:###
-
 * ``aptitude install libxml-parser-perl`` (Perl XML parser)
 * ``aptitude install mysql-server``
 * ``aptitude install libssl0.9.8``
 * ``aptitude install libgfortran3``
 * ``aptitude install liblapack3gf``
-
-
+### CentOS:***
+* ``yum install perl-XML-Parser.x86_64`` (Perl XML parser)
+* ``yum install libgfortran``
+* ``yum install compat-libgfortran-41``
+* ``yum install openssl``
+* ``yum install openssl098e``
