@@ -59,3 +59,8 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 # Installation and Upgrade Summary#
 Following are the steps for installing SMRT Analysis v1.4.0. For further details, click on the individual steps.
+
+| Step | Installation and Upgrade Summary - SMRT Analysis v1.4.0                                       |
+| ---- | ----------------------------------------------------------------------------------------------|
+|  1   | Select an installation directory to assign to the $SEYMOUR_HOME environmental variable. In    |   |      | this summary, we use /opt/smrtanalysis.                                                       |
+| ---- | ----------------------------------------------------------------------------------------------|
