@@ -24,9 +24,16 @@ available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com
 * ``aptitude install libssl0.9.8``
 * ``aptitude install libgfortran3``
 * ``aptitude install liblapack3gf``
-### CentOS:***
+
+### CentOS:###
 * ``yum install perl-XML-Parser.x86_64`` (Perl XML parser)
 * ``yum install libgfortran``
 * ``yum install compat-libgfortran-41``
 * ``yum install openssl``
 * ``yum install openssl098e``
+
+### Client web browser: ###
+We recommend using Firefox® 15 or Google Chrome® 21 web browsers to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
+
+### Client Java: ###
+To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users with 64 bit OS), and Java 6 for the Mac OS.
