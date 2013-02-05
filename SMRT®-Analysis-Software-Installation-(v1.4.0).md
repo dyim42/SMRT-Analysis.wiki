@@ -46,6 +46,13 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 ### 3 compute nodes:###
 * 8 cores per node, with 2 GB RAM per core
 * Minimum 250 GB of disk space per node
-* To perform de novo assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera Assembler home page for recommendations: 
-* http://wgs-assembler.sourceforge.net/.
+* To perform de novo assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
+### Data storage:###
+* 10 TB (Actual storage depends on usage.)
+
+### Network File System Requirement###
+* NFS mounts to the input locations (metadata.xml, bas.h5 files, and so on).
+* NFS mounts to the output locations ``($SEYMOUR_HOME/common/userdata)``.
+* ``$SEYMOUR_HOME`` should be viewable by all compute nodes.
+* Compute nodes must be able to write back to the job directory.
