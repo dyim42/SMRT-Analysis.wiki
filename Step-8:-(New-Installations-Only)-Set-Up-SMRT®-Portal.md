@@ -19,8 +19,8 @@ Services URI field. Then, enter the following into the dialog box and click **OK
 ```
 http://INSTRUMENT_PAP01:8081
 ```
-* INSTRUMENT_PAP01 is the IP address or name (pap01) of the instrument.
-* 8081 is the port for the instrument web service.
+INSTRUMENT_PAP01 is the IP address or name (pap01) of the instrument.
+8081 is the port for the instrument web service.
 
 10. Select the new URI, then click **Test** to check if SMRT Portal can communicate with the instrument service.
 
