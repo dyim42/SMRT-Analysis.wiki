@@ -41,7 +41,7 @@ mapping/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 ```
 7. **New Installations only**: [Set up user data folders](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-7:-%28New-Installations-Only%29-Set-Up-User-Data-Folders) that point to external storage.
 
-8. **New Installations only**: Set up SMRT Portal.
+8. **New Installations only**: [Set up SMRT Portal](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-8:-%28New-Installations-Only%29-Set-Up-SMRT%C2%AE-Portal).
 
 9. Start the SMRT Portal and Automatic Secondary Analysis Services.
 
