@@ -44,8 +44,6 @@ mapping/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 
 8. **New Installations only**: [Set up SMRT Portal](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-8:-%28New-Installations-Only%29-Set-Up-SMRT%C2%AE-Portal).
 
-9. Start the SMRT Portal and Automatic Secondary Analysis Services:
-* **Start Tomcat:** ``sudo /$SEYMOUR_HOME/etc/scripts/tomcatd start``
-* **Start kodos:** ``sudo /etc/init.d/kodosd start``
+9. Start the SMRT Portal and Automatic Secondary Analysis Services.
 
 10. Verify the installation.
