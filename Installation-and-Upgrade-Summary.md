@@ -1,4 +1,4 @@
-Following are the steps for installing SMRT Analysis v1.4.0. For further details, click on the individual steps.
+Following are the steps for installing SMRT Analysis v1.4.0. For further details, click the links.
 
 1. Select an installation directory to assign to the $SEYMOUR_HOME environmental variable. In this summary, we use ``/opt/smrtanalysis``. 
 
