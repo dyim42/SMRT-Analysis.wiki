@@ -4,7 +4,7 @@ Following are the steps for installing SMRT Analysis v1.4.0. For further details
 
 2. Decide on a sudo user who will perform the installation. In this summary, we use ``<thisuser>``, who belongs to ``<thisgroup>``. **Note**: The user installing SMRT Analysis **must** have sudo access.
 
-3. Extract the tarball and softlink the directories:
+3. [Extract the tarball](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-3:-Extract-the-Tarball) and softlink the directories:
 ```
 tar -C /opt -xvvzf <tarball_name>.tgz
 ln -s /opt/smrtanalysis-1.4.0 /opt/smrtanalysis
