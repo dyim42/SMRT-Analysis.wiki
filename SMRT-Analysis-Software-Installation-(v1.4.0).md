@@ -16,13 +16,12 @@ available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com
 * MySQL 5
 * bash
 * Perl (v5.8.8)
-* liblapack.so.3gf
 
 ### Ubuntu:###
 * ``aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8``
 
 ### CentOS 5:###
-* ``yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl098e redhat-lsb``
+* ``yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb``
 
 ### CentOS 6:###
 * ``yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb``
