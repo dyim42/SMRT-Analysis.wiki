@@ -39,7 +39,7 @@ RS_CeleraAssembler_CCS.1.xml to RS_CeleraAssembler_CCS.1.bak
 filtering/CeleraAssemblerSFilter.1.xml to CeleraAssemblerSFilter.1.bak
 mapping/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 ```
-7. **New Installations only**: Set up user data folders that point to external storage.
+7. **New Installations only**: [Set up user data folders](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-7:-%28New-Installations-Only%29-Set-Up-User-Data-Folders)that point to external storage.
 
 8. **New Installations only**: Set up SMRT Portal.
 
