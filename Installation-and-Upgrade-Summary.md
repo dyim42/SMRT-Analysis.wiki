@@ -32,10 +32,17 @@ SEYMOUR_HOME=/opt/smrtanalysis
 /opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
 ```
-**Note:** If you are **not ** using SGE, you will need to deactivate the Celera Assembler protocols so that they do not display in SMRT Portal. To do so, rename the following files, located in common/protocols:
+**Note:** If you are **not** using SGE, you will need to deactivate the Celera Assembler protocols so that they do not display in SMRT Portal. To do so, rename the following files, located in common/protocols:
 ```
 RS_CeleraAssembler.1.xml to RS_CeleraAssembler.1.bak
 RS_CeleraAssembler_CCS.1.xml to RS_CeleraAssembler_CCS.1.bak
 filtering/CeleraAssemblerSFilter.1.xml to CeleraAssemblerSFilter.1.bak
 mapping/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 ```
+7. **New Installations only**: Set up user data folders that point to external storage.
+
+8. **New Installations only**: Set up SMRT Portal.
+
+9. Start the SMRT Portal and Automatic Secondary Analysis Services.
+
+10. Verify the installation.
