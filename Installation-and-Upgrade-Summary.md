@@ -24,3 +24,18 @@ SEYMOUR_HOME=/opt/smrtanalysis
 ```
   /opt/smrtanalysis/etc/scripts/postinstall/upgrade_and_configure_smrtanalysis.sh
 ```
+6. Set up distributed computing by deciding on a job management system (JMS), then edit the following files:
+```
+/opt/smrtanalysis/analysis/etc/cluster/<JMS>/start.tmpl
+/opt/smrtanalysis/analysis/etc/cluster/<JMS>/interactive.tmpl
+/opt/smrtanalysis/analysis/etc/smrtpipe.rc
+/opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml
+/opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
+```
+Note: If you are not using SGE, you will need to deactivate the Celera Assembler protocols so that they do not display in SMRT Portal. To do so, rename the following files, located in common/protocols:
+```
+RS_CeleraAssembler.1.xml to RS_CeleraAssembler.1.bak
+RS_CeleraAssembler_CCS.1.xml to RS_CeleraAssembler_CCS.1.bak
+filtering/CeleraAssemblerSFilter.1.xml to CeleraAssemblerSFilter.1.bak
+mapping/CeleraAssembler.1.xml to CeleraAssembler.1.bak
+```
