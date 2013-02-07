@@ -1,13 +1,15 @@
 Create a test job in SMRT Portal using canned installation data:
 
 1. Open your web browser and clear the browser cache:
-```
-**Google Chrome**: Choose **Tools > Clear browsing data**. Choose **the beginning of time** from the droplist, then check **Empty the cache** and click **Clear browsing data**.
 
-**Internet Explorer**: Choose **Tools > Internet Options > General**, then under Browsing history, click **Delete**. Check **Temporary Internet files**, then click **Delete**.
+### **Google Chrome**: 
+Choose **Tools > Clear browsing data**. Choose **the beginning of time** from the droplist, then check **Empty the cache** and click **Clear browsing data**.
 
-**Firefox**: Choose **Tools > Options > Advanced**, then click the **Network** tab. In the Cached Web Content section, click **Clear Now**.
-```
+### **Internet Explorer**: 
+Choose **Tools > Internet Options > General**, then under Browsing history, click **Delete**. Check **Temporary Internet files**, then click **Delete**.
+
+### **Firefox**: 
+Coose **Tools > Options > Advanced**, then click the **Network** tab. In the Cached Web Content section, click **Clear Now**.
 
 2. Refresh the current page by pressing F5.
 
