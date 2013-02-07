@@ -16,12 +16,12 @@ SEYMOUR_HOME=/opt/smrtanalysis
 ```
 
 5. Run the appropriate script: 
-  Option 1: If you are performing a fresh installation, run the installation script:
+  * **Option 1**: If you are performing a fresh installation, run the installation script:
 ```
   /opt/smrtanalysis/etc/scripts/postinstall/configure_smrtanalysis.sh
 ```
 
-Option 2: If you are upgrading from v1.3.3 to v1.4.0 and want to preserve SMRT Cells, jobs, and users from a previous installation: Run the upgrade script.
+* **Option 2**: If you are upgrading from v1.3.3 to v1.4.0 and want to preserve SMRT Cells, jobs, and users from a previous installation: Run the upgrade script.
 ```
   /opt/smrtanalysis/etc/scripts/postinstall/upgrade_and_configure_smrtanalysis.sh
 ```
