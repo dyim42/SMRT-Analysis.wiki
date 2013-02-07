@@ -32,7 +32,7 @@ SEYMOUR_HOME=/opt/smrtanalysis
 /opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
 ```
-Note: If you are not using SGE, you will need to deactivate the Celera Assembler protocols so that they do not display in SMRT Portal. To do so, rename the following files, located in common/protocols:
+**Note:** If you are **not ** using SGE, you will need to deactivate the Celera Assembler protocols so that they do not display in SMRT Portal. To do so, rename the following files, located in common/protocols:
 ```
 RS_CeleraAssembler.1.xml to RS_CeleraAssembler.1.bak
 RS_CeleraAssembler_CCS.1.xml to RS_CeleraAssembler_CCS.1.bak
