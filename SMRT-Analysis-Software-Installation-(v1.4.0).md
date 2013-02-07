@@ -19,18 +19,13 @@ available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com
 * liblapack.so.3gf
 
 ### Ubuntu:###
-* ``aptitude install libxml-parser-perl`` (Perl XML parser)
-* ``aptitude install mysql-server``
-* ``aptitude install libssl0.9.8``
-* ``aptitude install libgfortran3``
-* ``aptitude install liblapack3gf``
+* ``aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8``
 
-### CentOS:###
-* ``yum install perl-XML-Parser.x86_64`` (Perl XML parser)
-* ``yum install libgfortran``
-* ``yum install compat-libgfortran-41``
-* ``yum install openssl``
-* ``yum install openssl098e``
+### CentOS 5:###
+* ``yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl098e redhat-lsb``
+
+### CentOS 6:###
+* ``yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb``
 
 ### Client web browser: ###
 We recommend using Firefox® 15 or Google Chrome® 21 web browsers to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
