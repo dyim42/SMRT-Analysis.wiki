@@ -16,7 +16,7 @@ SEYMOUR_HOME=/opt/smrtanalysis
 ```
 
 5. Run the appropriate script: 
-  * **Option 1**: If you are performing a fresh installation, run the installation script:
+  * **Option 1**: If you are performing a fresh installation, run the [installation script](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-5:-Run-the-Installation-Script):
 ```
   /opt/smrtanalysis/etc/scripts/postinstall/configure_smrtanalysis.sh
 ```
