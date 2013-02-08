@@ -26,7 +26,6 @@ The central component for setting up distributed computing in SMRT Analysis are 
 To customize a JMS for a particular environment, edit or create ``start.tmpl`` and ``interactive.tmpl``. For example, the installation includes the following sample start.tmpl and interactive.tmpl (respectively) for SGE:
 ```
 qsub -pe smp ${NPROC} -S /bin/bash -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
-
 qsub -S /bin/bash -sync y -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} -pe smp ${NPROC} ${CMD}
 ```
 ### To support a new JMS:
@@ -44,7 +43,6 @@ Sample SGE, LSF and PBS templates are included with the installation in $SEYMOUR
 For this version (v1.4.0), you must still edit both ``interactive.tmpl`` and ``start.tmpl`` as follows:
 
 1. Change secondary to the queue name on your system. (This is the –q option.) 
-
 2. Change smp to the parallel environment on your system. (This is the -pe option.) 
 
 
