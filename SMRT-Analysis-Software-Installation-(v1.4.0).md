@@ -58,3 +58,6 @@ The following are bundled within the application and should **not** depend on wh
 * Java® 1.6
 * Python® 2.5.2
 * Tomcat™ 7.0.23
+
+## Changes from SMRT® Analysis v1.3.3 ##
+See **SMRT Analysis Release Notes (v1.4.0**) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
