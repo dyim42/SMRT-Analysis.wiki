@@ -52,3 +52,9 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * Compute nodes must be able to write back to the job directory.
 
 # [Installation and Upgrade Summary](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Installation-and-Upgrade-Summary)
+
+## Bundled with SMRT® Analysis ##
+The following are bundled within the application and should **not** depend on what is already deployed on the system.
+* Java® 1.6
+* Python® 2.5.2
+* Tomcat™ 7.0.23
