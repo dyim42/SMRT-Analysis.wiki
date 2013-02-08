@@ -29,5 +29,22 @@ qsub -pe smp ${NPROC} -S /bin/bash -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE
 
 qsub -S /bin/bash -sync y -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} -pe smp ${NPROC} ${CMD}
 ```
+### To support a new JMS:
+
+1. Create a new directory in etc/cluster/ under NEW_NAME.
+
+2. In smrtpipe.rc, change the CLUSTER_MANAGER variable to NEW_NAME, as described in “Smrtpipe.rc Configuration”.
+
+3. Once you have a new JMS directory specified, edit the interactive.tmpl and start.tmpl files for your particular setup.
+
+Sample SGE, LSF and PBS templates are included with the installation in $SEYMOUR_HOME/analysis/etc/cluster.
+
+## Specifying the SGE Job Management System:
+
+For this version (v1.4.0), you must still edit both ``interactive.tmpl`` and ``start.tmpl`` as follows:
+
+1. Change secondary to the queue name on your system. (This is the –q option.) 
+
+2. Change smp to the parallel environment on your system. (This is the -pe option.) 
 
 
