@@ -12,13 +12,11 @@ The installation script requires the following input:
 (Default: smrtanalysis:smrtanalysis)
 * The mysql user name and password to install the database. (Default: root:no password)
 
-## Installation Script Notes**
+## Installation Script Notes
 
 The installation script performs the following:
-* Creates the SMRT Portal database. Note: The mysql user performing the install must have permissions to alter or create databases. Otherwise, the installer will reject the user and prompt for another.
+* Creates the SMRT Portal database. **Note**: The mysql user performing the install **must** have permissions to alter or create databases. Otherwise, the installer will **reject** the user and prompt for another.
 * Sets the host and port names for various configuration files.
 * Sets the Tomcat/kodos user. The services will run as the specified user.
 * Sets the user and group permissions and ownership of the application to the Tomcat user.
-* Adds links in ``/etc/init.d`` to the Tomcat and kodos services. (The defaults are: ``/etc/init.d/kodosd`` and ``/etc/init.d/tomcatd``.)
-
-These are soft links to the actual service files within the application. If a file is already present (for example, tomcatd is already installed), the link can be created with a different name. The permissions of the underlying scripts are limited to the user running the services.
+* Adds links in ``/etc/init.d`` to the Tomcat and kodos services. (The defaults are: ``/etc/init.d/kodosd`` and ``/etc/init.d/tomcatd``.) These are soft links to the actual service files within the application. If a file is already present (for example, tomcatd is already installed), the link can be created with a different name. The permissions of the underlying scripts are limited to the user running the services.
