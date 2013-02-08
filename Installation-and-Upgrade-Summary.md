@@ -17,7 +17,7 @@ SEYMOUR_HOME=/opt/smrtanalysis
 ```
 
 5. Run the appropriate script: 
-  * **Option 1**: If you are performing a **fresh(( installation, run the [installation script](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-5:-Run-the-Installation-Script):
+  * **Option 1**: If you are performing a **fresh** installation, run the [installation script](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-5:-Run-the-Installation-Script):
 ```
   /opt/smrtanalysis/etc/scripts/postinstall/configure_smrtanalysis.sh
 ```
@@ -45,4 +45,4 @@ assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 
 9. [Start](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-9:-Start-the-SMRT-Portal-and-Automatic-Secondary-Analysis-Services) the SMRT Portal and Automatic Secondary Analysis Services
 
-10. Verify the installation.
+10. [Verify](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Verify-the-installation) the installation.
