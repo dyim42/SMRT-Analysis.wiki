@@ -13,7 +13,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[Issue: qsub command not found ]]
 * SMRT Analysis Upgrade
    * [[Issue:  User does not have the correct permissions to upgrade ]]
-* SMRT Analysis Logfiles
+* SMRT Analysis [Log Files](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Log-File-Locations)
 
 ## SMRT Portal
 
