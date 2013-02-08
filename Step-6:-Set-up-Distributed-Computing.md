@@ -51,3 +51,6 @@ PBS does not have a –sync option, so the interactive.tmpl file runs a script n
 2. Change the parallel environment to one that exists on your system. (This is the ``-pe`` option.) 
 3. Make sure that interactive.tmpl calls the –PBS option.
 
+## Specifying the LSF Job Management System
+
+Create an interactive.tmpl file by copying the start.tmpl file and adding the –K functionality in the bsub call. Or, you can also edit the sample LSF templates.
