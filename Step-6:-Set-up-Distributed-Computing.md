@@ -73,4 +73,14 @@ if '-PBS' in args:
             self.successCode    = SGE_SUCCESS_CODE
             self.qstatCmd       = "qstat -j"
 ```
+## Configuring SMRT Portal
 
+Running jobs in distributed mode is 88disabled by default88 in SMRT Portal.
+To enable distributed processing, set the ``jobsAreDistributed`` value in ``$SEYMOUR_HOME/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml`` to true: 
+```
+<context-param>
+<param-name>jobsAreDistributed</param-name>
+<param-value>true</param-value>
+</context-param>
+```
+You will need to restart Tomcat.
