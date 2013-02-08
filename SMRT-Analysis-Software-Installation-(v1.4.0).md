@@ -51,4 +51,4 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * ``$SEYMOUR_HOME`` should be viewable by all compute nodes.
 * Compute nodes must be able to write back to the job directory.
 
-[Installation and Upgrade Summary](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Installation-and-Upgrade-Summary)
+# [Installation and Upgrade Summary](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Installation-and-Upgrade-Summary)
