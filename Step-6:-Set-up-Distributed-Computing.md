@@ -31,9 +31,7 @@ qsub -S /bin/bash -sync y -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${ST
 ### To support a new JMS:
 
 1. Create a new directory in etc/cluster/ under NEW_NAME.
-
 2. In smrtpipe.rc, change the CLUSTER_MANAGER variable to NEW_NAME, as described in “Smrtpipe.rc Configuration”.
-
 3. Once you have a new JMS directory specified, edit the interactive.tmpl and start.tmpl files for your particular setup.
 
 Sample SGE, LSF and PBS templates are included with the installation in $SEYMOUR_HOME/analysis/etc/cluster.
@@ -45,4 +43,11 @@ For this version (v1.4.0), you must still edit both ``interactive.tmpl`` and ``s
 1. Change secondary to the queue name on your system. (This is the –q option.) 
 2. Change smp to the parallel environment on your system. (This is the -pe option.) 
 
+## Specifying the PBS Job Management System
+
+PBS does not have a –sync option, so the interactive.tmpl file runs a script named qsw.py to simulate the functionality. You must edit both interactive.tmpl and start.tmpl. 
+
+1. Change the queue name to one that exists on your system. (This is the –q option.) 
+2. Change the parallel environment to one that exists on your system. (This is the -pe option.) 
+Make sure that interactive.tmpl calls the –PBS option.
 
