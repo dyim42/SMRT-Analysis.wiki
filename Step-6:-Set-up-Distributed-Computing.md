@@ -53,11 +53,11 @@ PBS does **not** have a ``–sync`` option, so the interactive.tmpl file runs a 
 
 ## Specifying the LSF Job Management System
 
-Create an interactive.tmpl file by copying the start.tmpl file and adding the –K functionality in the bsub call. Or, you can also edit the sample LSF templates.
+Create an ``interactive.tmpl`` file by copying the ``start.tmpl`` file and adding the ``–K`` functionality in the ``bsub`` call. Or, you can also edit the sample LSF templates.
 
 ## Specifying other Job Management Systems
 
-We have **not** tested the ``–sync`` functionally on other systems. Find the equivalent to the –sync option for your JMS and create an ``interactive.tmpl`` file. If there is no -sync option available, you may need to edit the qsw.py script in ``$SEYMOUR_HOME/analysis/lib/python2.7/pbpy-0.1-py2.7.egg/EGG-INFO/scripts/qsw.py`` to add additional options for wrapping jobs on your system. 
+We have **not** tested the ``–sync`` functionally on other systems. Find the equivalent to the ``–sync`` option for your JMS and create an ``interactive.tmpl`` file. If there is **no** ``-sync`` option available, you may need to edit the ``qsw.py`` script in ``$SEYMOUR_HOME/analysis/lib/python2.7/pbpy-0.1-py2.7.egg/EGG-INFO/scripts/qsw.py`` to add additional options for wrapping jobs on your system. 
 
 The code for PBS and SGE looks like the following: 
 ```
