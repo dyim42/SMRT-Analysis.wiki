@@ -6,10 +6,10 @@
 ## Operating System##
 * SMRT Analysis is **only** supported on English-language Ubuntu 10.0.4 and later and English-language CentOS 5.6 and later.
 * SMRT Analysis **cannot** be installed on the Mac OS or Windows.
-* Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. The errors in the smrtpipe.log file indicate which libraries are needed. Install any missing libraries on your system for an analysis job to complete successfully.
+* Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. The errors in the ``smrtpipe.log`` file indicate which libraries are needed. Install any missing libraries on your system for an analysis job to complete successfully.
 
 ## Running SMRT Analysis in the Cloud ##
-Users who do **not** have access to a server with CentOS 5.6 or later or Ubuntu 10.0.4 or later can use the public Amazon Machine Image (AMI). For details, see the document Running SMRT Analysis on Amazon, 
+Users who do **not** have access to a server with CentOS 5.6 or later or Ubuntu 10.0.4 or later can use the public Amazon Machine Image (AMI). For details, see the document **Running SMRT Analysis on Amazon**, 
 available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com.
 
 ## Software Requirement ##
@@ -18,13 +18,13 @@ available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com
 * Perl (v5.8.8)
 
 ### Ubuntu:###
-* ``aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8``
+* ``- aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8``
 
 ### CentOS 5:###
-* ``yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb``
+* ``- yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb``
 
 ### CentOS 6:###
-* ``yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb``
+* ``- yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb``
 
 ### Client web browser: ###
 We recommend using Firefox® 15 or Google Chrome® 21 web browsers to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
