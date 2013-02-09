@@ -17,6 +17,6 @@ The installation script performs the following:
 * Sets the Tomcat/kodos user. The services will run as the specified user.
 * Sets the user and group permissions and ownership of the application to the Tomcat user.
 * Adds links in ``/etc/init.d`` to the Tomcat and kodos services. (The defaults are: ``/etc/init.d/kodosd`` and ``/etc/init.d/tomcatd``.) These are soft links to the actual service files within the application. If a file is already present (for example, tomcatd is already installed), the link can be created with a different name. The permissions of the underlying scripts are limited to the user running the services.
-* Installs the services. The services will automatically restart if the system restarts. (On CentOS, the installer will run chkconfig to install the services, rather than update-rc.d.)
+* Installs the services. The services will automatically restart if the system restarts. (On CentOS, the installer will run ``chkconfig`` to install the services, rather than ``update-rc.d``.)
 
 **Note**: The installer will attempt to run without sudo access first. If this fails, the installer will prompt the user for a sudo password and retry.
