@@ -1,7 +1,5 @@
 1. Use your web browser to start SMRT Portal: ``http://HOST:PORT/smrtportal``
-
 2. Click **Register** at the top right.
-
 3. Create a user named ``administrator`` (all lowercase). This user is special, as it is the only user that does not require activation on creation.
 
 4. Enter the user name ``administrator``.
