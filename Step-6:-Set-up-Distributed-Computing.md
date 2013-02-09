@@ -19,7 +19,7 @@ This table lists options in the ``$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`` file 
 The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates** (JMTs). JMTs provide a flexible format for specifying how SMRT Analysis communicates with the resident JMS. There are **two** templates which must be modified for your system:
 
 * ``start.tmpl`` is the legacy template used for assembly algorithms.
-* ``interactive.tmpl`` is the new template used for resequencing algorithms. The difference between the two is the additional requirement of a sync option in interactive.tmpl. (kill.tmpl is not used.)
+* ``interactive.tmpl`` is the new template used for resequencing algorithms. The difference between the two is the additional requirement of a sync option in ``interactive.tmpl``. (``kill.tmpl`` is not used.)
 
 **Note**: We are in the process of converting **all** protocols to use only interactive.tmpl.
 
