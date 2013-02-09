@@ -14,6 +14,6 @@ http://INSTRUMENT_PAP01:8081
 ``INSTRUMENT_PAP01`` is the IP address or name (pap01) of the instrument.
 ``8081`` is the port for the instrument web service.
 
-10. Select the new URI, then click **Test** to check if SMRT Portal can communicate with the instrument service.
 
+10. Select the new URI, then click **Test** to check if SMRT Portal can communicate with the instrument service.
 11. (Optional) You can delete the pre-existing instrument entry by clicking **Remove**.
