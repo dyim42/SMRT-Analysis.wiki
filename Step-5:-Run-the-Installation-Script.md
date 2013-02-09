@@ -11,8 +11,6 @@ The installation script requires the following input:
 * The **user/group** to run the services and set permissions for the files. (Default: ``smrtanalysis:smrtanalysis``)
 * The **mysql user name and password** to install the database. (Default: ``root:no password``)
 
-## Installation Script Notes
-
 The installation script performs the following:
 * Creates the SMRT Portal database. **Note**: The mysql user performing the install **must** have permissions to alter or create databases. Otherwise, the installer will **reject** the user and prompt for another.
 * Sets the host and port names for various configuration files.
