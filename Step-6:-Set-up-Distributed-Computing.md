@@ -30,9 +30,9 @@ qsub -S /bin/bash -sync y -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${ST
 ```
 ### To support a new JMS:
 
-1. Create a new directory in etc/cluster/ under NEW_NAME.
-2. In smrtpipe.rc, change the CLUSTER_MANAGER variable to NEW_NAME, as described in “Smrtpipe.rc Configuration”.
-3. Once you have a new JMS directory specified, edit the interactive.tmpl and start.tmpl files for your particular setup.
+1. Create a new directory in ``etc/cluster/`` under ``NEW_NAME``.
+2. In ``smrtpipe.rc``, change the ``CLUSTER_MANAGER`` variable to ``NEW_NAME``, as described in “Smrtpipe.rc Configuration”.
+3. Once you have a new JMS directory specified, edit the ``interactive.tmpl`` and ``start.tmpl`` files for your particular setup.
 
 Sample SGE, LSF and PBS templates are included with the installation in $SEYMOUR_HOME/analysis/etc/cluster.
 
