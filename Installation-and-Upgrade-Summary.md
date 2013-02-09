@@ -25,7 +25,7 @@ SEYMOUR_HOME=/opt/smrtanalysis
 ```
   /opt/smrtanalysis/etc/scripts/postinstall/upgrade_and_configure_smrtanalysis.sh
 ```
-6. Set up distributed computing by deciding on a job management system (JMS), then edit the following files:
+6. Set up **distributed computing** by deciding on a job management system (JMS), then edit the following files:
 ```
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/start.tmpl
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/interactive.tmpl
