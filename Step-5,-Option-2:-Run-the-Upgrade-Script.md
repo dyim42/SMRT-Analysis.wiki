@@ -1,4 +1,4 @@
-If you are upgrading from v1.3.3 to v1.4.0 and want to preserve SMRT Cells, jobs, and users from a previous installation:
+If you are **upgrading** from v1.3.3 to v1.4.0 and want to preserve SMRT Cells, jobs, and users from a previous installation:
 
 Run ``upgrade_and_configure_smrtanalysis.sh`` to update the database schema and the reference repository entries:
 ```
