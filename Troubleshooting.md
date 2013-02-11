@@ -22,6 +22,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
   * [[ Issue: Cannot log into SMRT Portal ]] - Joey
 * Creating/Running Jobs
    * [[ Issue: SMRT Portal Job fails immediately ]]
+* Distributed Computing
    * [[ Issue: The job is very slow ]]
    * [[ Issue: SMRT Portal jobs are being submitted as root ]] - mj
    * [[ Issue: A job fails at exactly 12 hour ]] - mj
