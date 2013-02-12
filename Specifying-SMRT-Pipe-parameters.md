@@ -32,3 +32,15 @@ SMRT Portal protocol templates are located in: ```$SEYMOUR_HOME/common/protocols
 
 SMRT Pipe modules are located in: 
 ``$SEYMOUR_HOME/analysis/lib/pythonx.x/pbpy-0.1-py2.7.egg/pbpy/smrtpipe/modules/``.
+
+You specify parameters by entering a key-value pair in a ``param`` element. 
+* The name of the key is in the name attribute of the ``param`` element.
+* The value of the key is contained in a nested value element. 
+
+For example, to set the parameter named ``reference``, you specify:
+```
+<param name="reference">
+  <value>/share/references/repository/celegans</value>
+</param>
+```
+
