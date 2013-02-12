@@ -19,7 +19,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 
 * Administration
   * [[ Issue: Cannot see the SMRT Portal page ]]
-  * [[ Issue: Cannot log into SMRT Portal ]] - Joey
+  * [[ Issue: You can start SMRT Portal, but cannot log in ]]
 * Creating/Running Jobs
    * [[ Issue: SMRT Portal Job fails immediately ]]
    * [[ smrtpipe.log Error: java.lang.OutOfMemoryError: Java heap space]]
@@ -28,7 +28,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Issue: SMRT Portal jobs are being submitted as root ]] - mj
    * [[ Issue: A job fails at exactly 12 hour ]] - mj
    * [[ Issue: SMRT Portal Job stays at "submitted" forever ]] - mj
-   * [[ Issue: When using the sync option in SGE, you may see errors](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Issue:-When-using-the-sync-option-in-SGE,-you-may-see-errors) ]]
+   * [[ Issue: When using the sync option in SGE, you may see errors]]
 * Import and Manage Data
    * [[ Issue: Cannot import new SMRT cells ]]
    * [[ Issue: Reference upgrades fail]] - mj
