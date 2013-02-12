@@ -16,4 +16,9 @@ where:
 
 * ``/path/to/repository`` is the path to your reference repository.
 * ``GenomeName`` is the name to use for the reference entry that will be created.
-* ``genome.fast``a is the FASTA file containing the reference sequence to upload.
+* ``genome.fasta`` is the FASTA file containing the reference sequence to upload.
+
+For a large genome, we highly recommended that you produce the BLASR suffix array during this upload step. Use the following command:
+```
+referenceUploader -c -p/path/to/repository -nHumanGenome -fhuman.fasta --Saw='sawriter -welter'
+```
