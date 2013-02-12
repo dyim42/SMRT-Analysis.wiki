@@ -23,7 +23,6 @@ P_MotifFinder (Motif Analysis) Module 	31
 P_GMAP Module	 31
 P_Barcode Module 	32
 SMRT® Pipe Example		34
-Resequencing Analysis of Bacteriophage Lambda 	34
-SMRT® Pipe Tools		34
-SMRT® Pipe File Structure		35
-The Reference Repository		37
+* [[SMRT® Pipe Tools]]
+* [[SMRT® Pipe File Structure]]
+* [[The Reference Repository]]
