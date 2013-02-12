@@ -6,7 +6,7 @@
  * [[Specifying SMRT® Pipe Parameters]]
 * [[SMRT® Portal Protocols]]
 * [[SMRT® Pipe Modules and Their Parameters ]]
-Global Parameters 	9
+ * [[Global Parameters]]
 P_Fetch Module 	9
 P_Filter Module	 10
 P_PreAssembler Module 	10
