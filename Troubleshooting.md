@@ -31,7 +31,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 * Import and Manage Data
    * [[ Issue: Cannot import new SMRT cells ]]
    * [[ Issue: Reference upgrades fail]] - mj
-* Issue: SMRT Portal freezes
+* [Issue: SMRT Portal freezes](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Issue:-SMRT-Portal-freezes)
 
 ## SMRT View
   * [[ Issue: SMRT View does not launch ]]
