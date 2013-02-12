@@ -44,3 +44,38 @@ For example, to set the parameter named ``reference``, you specify:
 </param>
 ```
 
+**Note**: To reference a parameter value in other parameters, use the notation ``${variable}`` when specifying a value. For example, to reference a global parameter named home, use it in other parameters as ``${home}``. SMRT Pipe supports arbitrary parameters in the settings XML file, so the use of temporary variables like this can help readability and maintainability.
+
+Following is a complete example of a settings file for running filtering, mapping, and consensus steps against the E coli reference genome:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<smrtpipeSettings>
+ <protocol>
+  <param name="reference">
+   <value>/share/references/repository/ecoli</value>
+  </param>
+ </protocol>
+
+ <module name="P_Filter">
+  <param name="minLength">
+    <value>50</value>
+  </param>
+  <param name="readScore">
+    <value>0.75</value>
+  </param>
+ </module>
+
+ <module name="P_FilterReports" />
+
+ <module name="P_Mapping">
+  <param name="align_opts" hidden="true">
+   <value>--minAccuracy=0.75 --minLength=50 -x </value>
+  </param>
+ </module>
+
+ <module name="P_MappingReports" />
+ <module name="P_Consensus" />
+ <module name="P_ConsensusReports" />
+
+</smrtpipeSettings>
+```
