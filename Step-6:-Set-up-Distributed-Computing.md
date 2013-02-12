@@ -10,9 +10,9 @@ assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
 
 ## Smrtpipe.rc Configuration
-This table lists options in the ``$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`` file that you can set to execute distributed SMRT Pipe runs:
+Following are the options in the ``$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`` file that you can set to execute distributed SMRT Pipe runs.
 
-**IMAGE of Table here**
+**IMAGE of Table here, or a link to the SMRT Pipe section when ready**
 
 ## Configuring Templates 
 
