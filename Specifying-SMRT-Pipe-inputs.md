@@ -22,4 +22,16 @@ Following is the resulting XML file:
 </pacbioAnalysisInputs>
 ```
 
+To run an analysis using these two bas.h5 files as input, enter the following command:
+```
+smrtpipe.py --params=settings.xml xml:my_inputs.xml
+```
+
+The SMRT Pipe input format lets you specify annotations, such as job IDs, job names, and job comments, in a job-management environment. The ``fofnToSmrtpipeInput.py`` application has command-line options for setting these optional attributes.
+
+**Note**: To get help for a script, execute the script with the ``--hel``p option and no additional arguments. For example:
+```
+fofnToSmrtpipeInput.py --help
+```
+
 
