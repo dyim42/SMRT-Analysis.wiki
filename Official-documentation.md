@@ -5,14 +5,14 @@ This page is a work in progress and converts pdf docs to searchable text.
 
 ## Release Documentation
 * [[SMRT Analysis v1.4 Overview]]
-SMRT Analysis Release Notes (v1.4.0).pdf
+* [[SMRT Analysis Release Notes (v1.4.0) ]]
 * [[SMRT Analysis Software Installation (v1.4.0)]]
 
 ## User Documentation
 Software Getting Started Guide.pdf
 SMRT Portal Help
 SMRT View Help
-SMRT Pipe Reference Guide.pdf
+* [[ SMRT Pipe Reference Guide ]]
 
 ## File formats
 * [[base file]]
