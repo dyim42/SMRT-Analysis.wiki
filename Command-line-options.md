@@ -20,4 +20,14 @@ Distributes the computation across a compute cluster. For information on onfigur
 ```
 Displays information about command-line usage and options, and then exits.
 
+```
+--noreports
+```
+Turns off the production of XML/HTML/PNG reports.
+
+```
+--nohtml
+```
+Turns off the conversion of XML reports into HTML. (This conversion **requires** that Java be installed.)
+
 
