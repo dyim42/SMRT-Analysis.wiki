@@ -1,8 +1,8 @@
 The ``--params`` option is the most important SMRT Pipe option, and is required for any sophisticated use. The option specifies an XML file that controls:
 
 * The analysis modules to run.
-* The order of execution.
-* The parameters used by the modules.
+* The **order** of execution.
+* The **parameters** used by the modules.
 
 The general structure of the settings XML file is as follows:
 ```
@@ -28,4 +28,7 @@ The general structure of the settings XML file is as follows:
 * Each ``module`` element defines an analysis module to run. 
 * The order of the ``module`` elements defines the order in which the modules execute.
 
+SMRT Portal protocol templates are located in: ```$SEYMOUR_HOME/common/protocols/```.
 
+SMRT Pipe modules are located in: 
+``$SEYMOUR_HOME/analysis/lib/pythonx.x/pbpy-0.1-py2.7.egg/pbpy/smrtpipe/modules/``.
