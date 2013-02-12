@@ -6,4 +6,7 @@ In a typical installation of the SMRT Analysis Software, the SMRT Portal web app
 
 The latest version of SMRT Pipe is available here.
 
-SMRT Pipe can also be accessed using the Secondary Analysis Web Services API. For details, see Secondary Analysis Web Services API.
+SMRT Pipe can also be accessed using the Secondary Analysis Web Services API. For details, see **Secondary Analysis Web Services API**.
+
+**Note:**
+Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer to the installation directory for SMRT Analysis (also known as ``$SEYMOUR_HOME``). Replace this path with the path appropriate to your installation when using this document.
