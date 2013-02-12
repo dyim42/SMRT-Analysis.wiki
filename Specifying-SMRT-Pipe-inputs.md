@@ -1,0 +1,7 @@
+The input file is an XML file specifying the sequencing data to process. Generally, you specify the inputs as URIs (Universal Resource Identifiers) which are resolved by code internal to SMRT Pipe. In practice, this is most useful to large enterprise users that have a data management scheme and are able to modify the SMRT Pipe code to include their own resolver.
+
+The simpler way to specify inputs is to fully resolve the path to each input file, which is almost always a bas.h5 file. The script ``fofnToSmrtpipeInput.py`` is provided to convert a file of bas.h5 file names (a "file of file names" file) to the input format expected by SMRT Pipe. If ``my_inputs.fofn`` looks like
+```
+/share/data/run_1/m100923_005722_00122_c15301919401091173_s0_p0.bas.h5
+/share/data/run_2/m100820_063008_00118_c04442556811011070_s0_p0.bas.h5
+```
