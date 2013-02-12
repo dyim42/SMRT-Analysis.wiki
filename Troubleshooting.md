@@ -50,3 +50,4 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
   * [[ Issue: Timing problem with jobs ]]
   * [[ Issue: Celera Assembler deadlocks in distributed mode ]]
   * [[ Issue: Customizing a spec file using a setting not exposed in the UI ]]
+  * [[ Issue: Default parameters are set conservatively ]]
