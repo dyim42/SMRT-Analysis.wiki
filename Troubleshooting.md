@@ -8,6 +8,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 * SMRT Analysis Install
    * [[Issue: The configure smrtanalysis.sh script fails]]
    * [[Issue: Cannot create a mysql database ]]
+   * [[Issue: Installation assumes local MySQL instance ]]
    * [[Issue: Environment variables are not set correctly ]]
    * [[Issue: Cannot create softlinks to services ]]
    * [[Issue: qsub command not found ]]
