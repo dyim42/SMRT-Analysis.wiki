@@ -8,26 +8,26 @@ Following are some of the available options for invoking ``smrtpipe.py``:
 ```
 --debug
 ```
-Activates debugging output in the stderr and log outputs. To set this flag as a default, specify ``DEBUG=True`` in the ``smrtpipe.rc`` file.
+* Activates debugging output in the stderr and log outputs. To set this flag as a default, specify ``DEBUG=True`` in the ``smrtpipe.rc`` file.
 
 ```
 --distribute
 ```
-Distributes the computation across a compute cluster. For information on onfiguring SMRT Pipe for a distributed computation environment, see SMRT Analysis Software Installation. (Add link)
+* Distributes the computation across a compute cluster. For information on onfiguring SMRT Pipe for a distributed computation environment, see SMRT Analysis Software Installation. (Add link)
 
 ```
 --help
 ```
-Displays information about command-line usage and options, and then exits.
+* Displays information about command-line usage and options, and then exits.
 
 ```
 --noreports
 ```
-Turns off the production of XML/HTML/PNG reports.
+* Turns off the production of XML/HTML/PNG reports.
 
 ```
 --nohtml
 ```
-Turns off the conversion of XML reports into HTML. (This conversion **requires** that Java be installed.)
+* Turns off the conversion of XML reports into HTML. (This conversion **requires** that Java be installed.)
 
 
