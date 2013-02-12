@@ -29,7 +29,7 @@ smrtpipe.py --params=settings.xml xml:my_inputs.xml
 
 The SMRT Pipe input format lets you specify annotations, such as job IDs, job names, and job comments, in a job-management environment. The ``fofnToSmrtpipeInput.py`` application has command-line options for setting these optional attributes.
 
-**Note**: To get help for a script, execute the script with the ``--hel``p option and no additional arguments. For example:
+**Note**: To get help for a script, execute the script with the ``--help`` option and no additional arguments. For example:
 ```
 fofnToSmrtpipeInput.py --help
 ```
