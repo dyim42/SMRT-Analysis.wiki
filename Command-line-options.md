@@ -30,4 +30,15 @@ Following are some of the available options for invoking ``smrtpipe.py``:
 ```
 * Turns off the conversion of XML reports into HTML. (This conversion **requires** that Java be installed.)
 
+```
+--output=outputDir
+```
+
+* Specifies a root directory to use for all SMRT Pipe outputs for this analysis. SMRT Pipe places outputs in this directory, as well as in data, results, and log subdirectories.
+
+```
+params=params.xml
+```
+* Specifies a settings XML file for running the pipeline analysis. If this option is **not** specified, SMRT Pipe prints a message and then exits.
+
 
