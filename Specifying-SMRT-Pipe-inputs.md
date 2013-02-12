@@ -5,3 +5,21 @@ The simpler way to specify inputs is to fully resolve the path to each input fil
 /share/data/run_1/m100923_005722_00122_c15301919401091173_s0_p0.bas.h5
 /share/data/run_2/m100820_063008_00118_c04442556811011070_s0_p0.bas.h5
 ```
+then it can be converted to a SMRT Pipe input XML file by entering:
+```
+fofnToSmrtpipeInput.py my_inputs.fofn > my_inputs.xml
+```
+Following is the resulting XML file:
+```
+<?xml version="1.0"?>
+<pacbioAnalysisInputs>
+ <dataReferences>
+    <url ref="run:0000000-0000"><location>/share/data/
+    run_1 m100923_005722_00122_c15301919401091173_s0_
+    <url ref="run:0000000-0001"><location>/share/data/
+    run_2/m100820_063008_00118_c04442556811011070_s0_
+ </dataReferences>
+</pacbioAnalysisInputs>
+```
+
+
