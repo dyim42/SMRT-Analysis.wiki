@@ -49,3 +49,4 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
   * [[ Issue: Job fails if a soft link resolves to 2 different paths ]]
   * [[ Issue: Timing problem with jobs ]]
   * [[ Issue: Celera Assembler deadlocks in distributed mode ]]
+  * [[ Issue: Customizing a spec file using a setting not exposed in the UI ]]
