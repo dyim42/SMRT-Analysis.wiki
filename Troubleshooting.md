@@ -43,3 +43,4 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 
 ## Celera Assembler
   * [[ Issue: Stopping Celera Assembler jobs ]]
+  * [[ Issue: Job fails if a soft link resolves to 2 different paths ]]
