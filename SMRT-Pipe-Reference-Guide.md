@@ -23,6 +23,6 @@ P_MotifFinder (Motif Analysis) Module 	31
 P_GMAP Module	 31
 P_Barcode Module 	32
 SMRT® Pipe Example		34
-* [[SMRT® Pipe Tools]]
+* [[SMRT Pipe Tools]]
 * [[SMRT® Pipe File Structure]]
 * [[The Reference Repository]]
