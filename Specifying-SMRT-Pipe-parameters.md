@@ -24,4 +24,8 @@ The general structure of the settings XML file is as follows:
 </smrtpipeSettings>
 ```
 
+* The ``protocol`` element allows setting global parameters that could possibly be used by all modules.
+* Each ``module`` element defines an analysis module to run. 
+* The order of the ``module`` elements defines the order in which the modules execute.
+
 
