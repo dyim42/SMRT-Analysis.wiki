@@ -25,6 +25,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Issue: SMRT Portal Job fails immediately ]]
    * [[ smrtpipe.log Error: java.lang.OutOfMemoryError: Java heap space]]
    * [[Issue: SMRT Portal has dificulty connecting to the smrtportal mysql database ]]
+   * [[Issue: SMRT Portal freezes]]
 * Distributed Computing
    * [[ Issue: The job is very slow ]]
    * [[ Issue: SMRT Portal jobs are being submitted as root ]] - mj
@@ -36,7 +37,6 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 * Import and Manage Data
    * [[ Issue: Cannot import new SMRT cells ]]
    * [[ Issue: Reference upgrades fail]] - mj
-* [Issue: SMRT Portal freezes](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Issue:-SMRT-Portal-freezes)
 * [Issue: Automatic secondary analysis processing doesn't work](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Issue:-Automatic-secondary-analysis-processing-doesn%E2%80%99t-work)
 
 ## SMRT View
