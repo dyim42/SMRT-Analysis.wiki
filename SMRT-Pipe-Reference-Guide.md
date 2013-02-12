@@ -1,13 +1,11 @@
-# Introduction
-
-
-Installation		2
-Using the Command Line		3
-Command-Line Options 	3
-Specifying SMRT® Pipe Inputs 	4
-Specifying SMRT® Pipe Parameters 	5
-SMRT® Portal Protocols		7
-SMRT® Pipe Modules and Their Parameters		9
+* [[Introduction]]
+* [[Installation]]
+* [[Using the Command Line]]
+ * [[Command-Line Options]]
+ * [[Specifying SMRT® Pipe Inputs]]
+ * [[Specifying SMRT® Pipe Parameters]]
+* [[SMRT® Portal Protocols]]
+* [[SMRT® Pipe Modules and Their Parameters ]]
 Global Parameters 	9
 P_Fetch Module 	9
 P_Filter Module	 10
