@@ -32,7 +32,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Issue: Cannot import new SMRT cells ]]
    * [[ Issue: Reference upgrades fail]] - mj
 * [Issue: SMRT Portal freezes](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Issue:-SMRT-Portal-freezes)
-* Issue: Automatic secondary analysis processing doesn’t work
+* [Issue: Automatic secondary analyis processing doesn't work](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Issue:-Automatic-secondary-analysis-processing-doesn%E2%80%99t-work)
 
 ## SMRT View
   * [[ Issue: SMRT View does not launch ]]
