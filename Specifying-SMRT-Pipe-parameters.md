@@ -79,3 +79,5 @@ Following is a complete example of a settings file for running filtering, mappin
 
 </smrtpipeSettings>
 ```
+
+
