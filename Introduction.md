@@ -4,7 +4,7 @@ This document describes the underlying command-line interface to SMRT Pipe, and 
 
 In a typical installation of the SMRT Analysis Software, the SMRT Portal web application calls SMRT Pipe when a job is started. SMRT Portal provides a convenient and user-friendly way to analyze Pacific Biosciences’ sequencing data through SMRT Pipe. Power users will find that there is more flexibility and customization available by instead running SMRT Pipe analyses from the command line.
 
-The latest version of SMRT Pipe is available here.
+The latest version of SMRT Pipe is available **here**.
 
 SMRT Pipe can also be accessed using the Secondary Analysis Web Services API. For details, see **Secondary Analysis Web Services API**.
 
