@@ -32,6 +32,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Issue: SMRT Portal Job stays at "submitted" forever ]] - mj
    * [[ Issue: When using the sync option in SGE, you may see errors]]
    * [[ Issue: The head node is very slow when more than 20 jobs are running ]]
+   * [[ Issue: Head node may run out of resources ]]
 * Import and Manage Data
    * [[ Issue: Cannot import new SMRT cells ]]
    * [[ Issue: Reference upgrades fail]] - mj
