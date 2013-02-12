@@ -3,8 +3,8 @@ Following are some of the available options for invoking ``smrtpipe.py``:
 ```
 -D key=value
 ```
-* Overrides a configuration variable. Configuration variables are key-value pairs that are read from the global file ``smrtpipe.rc`` before starting an analysis. An example is the ``NPROC`` variable which controls the number of simultaneous processors to use during the analysis. To restrict SMRT Pipe to 4 processors, use ``-D NPROC=4``.
 
+* Overrides a configuration variable. Configuration variables are key-value pairs that are read from the global file ``smrtpipe.rc`` before starting an analysis. An example is the ``NPROC`` variable which controls the number of simultaneous processors to use during the analysis. To restrict SMRT Pipe to 4 processors, use ``-D NPROC=4``.
 ```
 --debug
 ```
@@ -40,5 +40,25 @@ Following are some of the available options for invoking ``smrtpipe.py``:
 params=params.xml
 ```
 * Specifies a settings XML file for running the pipeline analysis. If this option is **not** specified, SMRT Pipe prints a message and then exits.
+
+```
+--totalCells
+```
+* Specifies that if the number of cells in the job is less than ``totalCells``, the job is **not** marked complete when it finishes. Data from additional cells will be appended to the outputs, until the number of cells reaches ``totalCells``. 
+
+```
+--recover
+```
+* Attempts to rerun a SMRT Pipe analysis starting from the last successful stage. The same initial arguments should be specified in this case.
+
+```
+--version
+```
+* Displays the version number of SMRT Pipe and then exits.
+
+```
+--kill
+```
+* Kills a SMRT Pipe job running in the current directory. This works with ``output``.
 
 
