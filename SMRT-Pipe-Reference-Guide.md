@@ -6,7 +6,6 @@
  * [[Specifying SMRT Pipe Parameters]]
 * [[SMRT Portal Protocols]]
 * [[SMRT Pipe Modules and Their Parameters ]]
-SMRT® Pipe Example		34
 * [[SMRT Pipe Tools]]
 * [[SMRT Pipe File Structure]]
 * [[The Reference Repository]]
