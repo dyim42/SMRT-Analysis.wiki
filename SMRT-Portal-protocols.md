@@ -51,3 +51,63 @@ RS_Modification_and_Motif_Analysis
 * P_Mapping
 * P_GenomicConsensus
 * P_MotifFinder
+
+```
+RS_PreAssembler
+```
+* PreAssemblerSFilter
+* P_PreAssembler
+
+```
+RS_PreAssembler_Allora
+```
+* PreAssemblerSFilter
+* AlloraWithPreAssembler
+
+```
+RS_Resequencing
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConsensus
+
+```
+RS_Resequencing_CCS
+```
+* P_Filter
+* BLASR_De_Novo_CCS
+* GenomicConcensus_Plurality
+
+```
+RS_Resequencing_CCS_GATK
+```
+* P_Filter
+* BLASR_De_Novo_CCS
+* P_GATKVC
+
+```
+RS_Resequencing_GATK
+```
+* P_Filter
+* P_Mapping
+* P_GATKVC
+
+```
+RS_Resequencing_GATK_Barcode
+```
+* P_Filter
+* BLASR_Barcode
+* P_GATKVC
+
+```
+RS_Site_Acceptance_Test
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConsensus
+
+```
+RS_cDNA_Mapping
+```
+* P_Filter
+* P_GMAP
