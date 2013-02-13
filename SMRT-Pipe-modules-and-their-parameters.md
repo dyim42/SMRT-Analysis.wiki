@@ -31,10 +31,10 @@ num_stats_regions
 * Default value: ``500``
 
 ## Modules ##
-* P_Fetch Module
-* P_Filter Module
-* P_PreAssembler Module
-* P_Mapping (BLASR) Module
+* [[ P_Fetch Module ]]
+* [[ P_Filter Module ]]
+* [[ P_PreAssembler Module ]]
+* [[ P_Mapping (BLASR) Module ]]
 P_GenomicConsensus (Quiver) Module
 P_AnalysisHook Module
 Assembly (Allora Assembly) Module
