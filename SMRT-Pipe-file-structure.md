@@ -61,4 +61,4 @@ toc.xml
 
 ## Results/Reports Files ##
 
-Modules with **Reports** in their name produce HTML reports with static PNG images using XML+XSLT. These reports are located in the results ``subdirector``y. The underlying XML document for each report is preserved there as well; these can be useful files for data-mining the outputs of SMRT Pipe.
+Modules with **Reports** in their name produce HTML reports with static PNG images using XML+XSLT. These reports are located in the results ``subdirectory``. The underlying XML document for each report is preserved there as well; these can be useful files for data-mining the outputs of SMRT Pipe.
