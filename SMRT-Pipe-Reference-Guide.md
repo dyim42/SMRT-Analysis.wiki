@@ -4,8 +4,8 @@
  * [[Command-Line Options]]
  * [[Specifying SMRT Pipe Inputs]]
  * [[Specifying SMRT Pipe Parameters]]
-* [[SMRT® Portal Protocols]]
-* [[SMRT® Pipe Modules and Their Parameters ]]
+* [[SMRT Portal Protocols]]
+* [[SMRT Pipe Modules and Their Parameters ]]
  * [[Global Parameters]]
 P_Fetch Module 	9
 P_Filter Module	 10
@@ -21,8 +21,8 @@ RS_CeleraAssembler Workflow 	26
 P_CorrelatedVariants (Minor and Compound Variants) Module 	29
 P_MotifFinder (Motif Analysis) Module 	31
 P_GMAP Module	 31
-P_Barcode Module 	32
+P_Barcode Module
 SMRT® Pipe Example		34
 * [[SMRT Pipe Tools]]
-* [[SMRT® Pipe File Structure]]
+* [[SMRT Pipe File Structure]]
 * [[The Reference Repository]]
