@@ -6,6 +6,12 @@ Developers interested in even finer control should look inside the ``validateSet
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
 
+```
+reference
+```
+* Specifies the name of a reference repository entry or FASTA file for mapping reads. (**Required** for resequencing workflows.)
+* Default value: None
+
 
 
 P_Fetch Module 	9
