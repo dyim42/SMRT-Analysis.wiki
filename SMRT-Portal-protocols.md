@@ -111,3 +111,28 @@ RS_cDNA_Mapping
 ```
 * P_Filter
 * P_GMAP
+
+```
+11k_Unrolled_Resequencing
+```
+* P_Filter
+* BLASR_Unrolled
+* P_MotifFinder
+* P_Modification Detection
+* P_AnalysisHook
+
+```
+ecoliK12_RS_Resequencing
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConsensus
+* P_AnalysisHook
+
+```
+lambda_RS_Resequencing
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConcensus
+* P_AnalysisHook
