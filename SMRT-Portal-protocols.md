@@ -5,3 +5,20 @@ RS_AHA_Scaffolding
 ```
 * P_Filter
 * HybridAssembly
+
+```
+RS_ALLORA_Assembly
+```
+* AlloraSFilter
+* Assembly
+```
+RS_ALLORA_Assembly_EC
+```
+* AlloraSFIlter
+* Assembly
+
+RS_CeleraAssembler
+P_PacBioToCA
+P_CeleraAssembler
+RS_Filter_Only
+P_Filter
