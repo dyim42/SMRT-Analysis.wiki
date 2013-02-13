@@ -28,3 +28,26 @@ RS_CeleraAssembler
 RS_Filter_Only
 ```
 * P_Filter
+
+```
+RS_Minor_and_Compound_Variants
+```
+* P_Filter
+* BLASR_Minor_and_Compound_Variants
+* P_CorrelatedVariants
+
+```
+RS_Modification_Detection
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConsensus
+* P_Modification Detection
+
+```
+RS_Modification_and_Motif_Analysis
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConsensus
+* P_MotifFinder
