@@ -12,6 +12,12 @@ reference
 * Specifies the name of a reference repository entry or FASTA file for mapping reads. **Required** for resequencing workflows.
 * Default value: ``None``
 
+```
+control
+```
+* Specifies the name of a reference repository entry or FASTA file for mapping spike-in control reads. **Optional**
+* Default value: ``None``
+
 
 
 P_Fetch Module 	9
