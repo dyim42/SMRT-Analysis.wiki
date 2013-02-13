@@ -2,7 +2,7 @@ Following is an overview of some of the common modules included in SMRT Pipe and
 
 Developers interested in even finer control should look inside the ``validateSettings`` method for each python analysis module. By convention, **all** of the settings known to the analysis module are referenced in this method.
 
-## Global Parameters **
+## Global Parameters ##
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
 
