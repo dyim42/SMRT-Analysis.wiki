@@ -35,14 +35,14 @@ num_stats_regions
 * [[ P_Filter Module ]]
 * [[ P_PreAssembler Module ]]
 * [[ P_Mapping (BLASR) Module ]]
-P_GenomicConsensus (Quiver) Module
-P_AnalysisHook Module
-Assembly (Allora Assembly) Module
-HybridAssembly (AHA Scaffolding) Module
-P_GATKVC (GATK Unified Genotyper) Module
-P_Modification Detection Module
-RS_CeleraAssembler Workflow
-P_CorrelatedVariants (Minor and Compound Variants) Module
-P_MotifFinder (Motif Analysis) Module
-P_GMAP Module
-P_Barcode Module
+* [[ P_GenomicConsensus (Quiver) Module ]]
+* [[ P_AnalysisHook Module ]]
+* [[ Assembly (Allora Assembly) Module ]]
+* [[ HybridAssembly (AHA Scaffolding) Module ]]
+* [[ P_GATKVC (GATK Unified Genotyper) Module ]]
+* [[ P_Modification Detection Module ]]
+* [[ RS_CeleraAssembler Workflow ]]
+* [[ P_CorrelatedVariants (Minor and Compound Variants) Module ]]
+* [[ P_MotifFinder (Motif Analysis) Module ]]
+* [[ P_GMAP Module ]]
+* [[ P_Barcode Module ]]
