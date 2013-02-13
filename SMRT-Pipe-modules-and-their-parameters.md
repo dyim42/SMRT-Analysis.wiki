@@ -9,8 +9,8 @@ Global parameters are potentially used in multiple modules. In the SMRT Pipe int
 ```
 reference
 ```
-* Specifies the name of a reference repository entry or FASTA file for mapping reads. (**Required** for resequencing workflows.)
-* Default value: None
+* Specifies the name of a reference repository entry or FASTA file for mapping reads. **Required** for resequencing workflows.
+* Default value: ``None``
 
 
 
