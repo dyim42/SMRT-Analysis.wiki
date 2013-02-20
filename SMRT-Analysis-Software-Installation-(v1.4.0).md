@@ -159,6 +159,22 @@ The installation script performs the following:
 
 **Note**: The installer will attempt to run without sudo access first. If this fails, the installer will prompt the user for a sudo password and retry.
 
+## <a name="Step5Upgrade"></a> Step 5, Option 2: Run the Upgrade Script
+
+If you are **upgrading** from v1.3.3 to v1.4.0 and want to preserve SMRT Cells, jobs, and users from a previous installation:
+
+Run ``upgrade_and_configure_smrtanalysis.sh`` to update the database schema and the reference repository entries:
+```
+cd $SEYMOUR_HOME/etc/scripts/postinstall
+./upgrade_and_configure_smrtanalysis.sh
+```
+
+Skip setting up the services: (These should already exist from the previous installation.)
+```
+Now creating symbolic links in /etc/init.d. Continue? [Y/n] n
+```
+
+The upgrade process will port over the configuration settings from the previous version.
 ***
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
 
