@@ -98,7 +98,7 @@ assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 
 8. **New Installations only**: [Set up SMRT Portal] (#Step8).
 
-9. [Start](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-9:-Start-the-SMRT-Portal-and-Automatic-Secondary-Analysis-Services) the SMRT Portal and Automatic Secondary Analysis Services
+9. [Start](#Step9)the SMRT Portal and Automatic Secondary Analysis Services.
 
 10. [Verify](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Verify-the-installation) the installation.
 
@@ -305,6 +305,13 @@ http://INSTRUMENT_PAP01:8081
 
 10. Select the new URI, then click **Test** to check if SMRT Portal can communicate with the instrument service.
 11. (Optional) You can delete the pre-existing instrument entry by clicking **Remove**.
+
+## <a name="Step9"></a> Step 9: Start the SMRT® Portal and Automatic Secondary Analysis Services
+
+1. Start Tomcat: ``sudo /$SEYMOUR_HOME/etc/scripts/tomcatd start``
+2. Start kodos: ``sudo /etc/init.d/kodosd start``
+
+
 ***
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
 
