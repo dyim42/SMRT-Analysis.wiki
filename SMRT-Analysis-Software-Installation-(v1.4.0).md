@@ -76,7 +76,7 @@ SEYMOUR_HOME=/opt/smrtanalysis
 ```
   /opt/smrtanalysis/etc/scripts/postinstall/configure_smrtanalysis.sh
 ```
-  * **Option 2**: If you are **upgrading** from v1.3.3 to v1.4.0 and want to preserve SMRT Cells, jobs, and users from a previous installation: Run the [upgrade script](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-5,-Option-2:-Run-the-Upgrade-Script).
+  * **Option 2**: If you are **upgrading** from v1.3.3 to v1.4.0 and want to preserve SMRT Cells, jobs, and users from a previous installation: Run the [upgrade script] (#Step5Upgrade).
 ```
   /opt/smrtanalysis/etc/scripts/postinstall/upgrade_and_configure_smrtanalysis.sh
 ```
