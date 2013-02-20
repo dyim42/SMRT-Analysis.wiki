@@ -267,21 +267,23 @@ The upgrade process will port over the configuration settings from the previous 
 
 ## <a name="Step7"></a> Step 7: (New Installations Only) Set Up User Data Folders
 
-SMRT Analysis saves references and results in its own hierarchy. Note that large amounts of data are generated and storage can get filled up. We suggest that you softlink to an external directory with more storage.
+SMRT Analysis saves references and results in its own hierarchy. Note that large amounts of data are generated and storage can get filled up. We suggest that you softlink to an **external** directory with more storage.
 
-All jobs and references, as well as drop boxes, are contained in $SEYMOUR_HOME/common/userdata. You can move this folder to another location, then soft link $SEYMOUR_HOME/common/userdata to the new location.
+All jobs and references, as well as drop boxes, are contained in ``$SEYMOUR_HOME/common/userdata``. You can move this folder to another location, then soft link ``$SEYMOUR_HOME/common/userdata`` to the new location. 
 
-If performing a fresh installation: For example
-
+**If performing a fresh installation**: For example
+```
 mv $SEYMOUR_HOME/common/userdata /my_offline_storage
 ln -s /my_offline_storage/userdata $SEYMOUR_HOME/common/userdata
+```
 
-If upgrading, you need to point the new build to the external storage location. For example:
-
+If **upgrading**, you need to point the new build to the external storage location. For example:
+```
 rm $SEYMOUR_HOME/common/userdata
 ln -s /my_offline_storage/userdata $SEYMOUR_HOME/common/userdata
+```
 
-Note: The default protocols and underlying support files within common/protocols and subfolders were updated significantly for v1.4.0. We strongly recommend that you recreate protocols for v1.4.0 rather than carry over protocols from previous versions.
+**Note**: The default protocols and underlying support files within ``common/protocols`` and subfolders were updated **significantly** for v1.4.0. We **strongly recommend** that you recreate protocols for v1.4.0 rather than carry over protocols from previous versions.
 
 ***
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
