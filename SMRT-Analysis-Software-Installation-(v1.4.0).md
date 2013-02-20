@@ -187,12 +187,12 @@ assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 
 This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
 
-## Smrtpipe.rc Configuration
+### Smrtpipe.rc Configuration
 Following are the options in the ``$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`` file that you can set to execute distributed SMRT Pipe runs.
 
-**IMAGE of Table here, or a link to the SMRT Pipe section when ready**
+**Link to the SMRT Pipe section when ready**
 
-## Configuring Templates 
+### Configuring Templates 
 
 The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates** (JMTs). JMTs provide a flexible format for specifying how SMRT Analysis communicates with the resident JMS. There are **two** templates which must be modified for your system:
 
@@ -214,14 +214,14 @@ qsub -S /bin/bash -sync y -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${ST
 
 Sample SGE, LSF and PBS templates are included with the installation in ``$SEYMOUR_HOME/analysis/etc/cluste``r.
 
-## Specifying the SGE Job Management System:
+### Specifying the SGE Job Management System:
 
 For this version (v1.4.0), you must still edit **both** ``interactive.tmpl`` and ``start.tmpl`` as follows:
 
 1. Change ``secondary`` to the queue name on your system. (This is the ``–q`` option.) 
 2. Change ``smp`` to the parallel environment on your system. (This is the ``-pe`` option.) 
 
-## Specifying the PBS Job Management System
+### Specifying the PBS Job Management System
 
 PBS does **not** have a ``–sync`` option, so the interactive.tmpl file runs a script named qsw.py to simulate the functionality. You must edit **both** interactive.tmpl and start.tmpl. 
 
@@ -229,11 +229,11 @@ PBS does **not** have a ``–sync`` option, so the interactive.tmpl file runs a 
 2. Change the parallel environment to one that exists on your system. (This is the ``-pe`` option.) 
 3. Make sure that ``interactive.tmpl`` calls the ``–PBS`` option.
 
-## Specifying the LSF Job Management System
+### Specifying the LSF Job Management System
 
 Create an ``interactive.tmpl`` file by copying the ``start.tmpl`` file and adding the ``–K`` functionality in the ``bsub`` call. Or, you can also edit the sample LSF templates.
 
-## Specifying other Job Management Systems
+### Specifying other Job Management Systems
 
 We have **not** tested the ``–sync`` functionally on other systems. Find the equivalent to the ``–sync`` option for your JMS and create an ``interactive.tmpl`` file. If there is **no** ``-sync`` option available, you may need to edit the ``qsw.py`` script in ``$SEYMOUR_HOME/analysis/lib/python2.7/pbpy-0.1-py2.7.egg/EGG-INFO/scripts/qsw.py`` to add additional options for wrapping jobs on your system. 
 
@@ -251,7 +251,7 @@ if '-PBS' in args:
             self.successCode    = SGE_SUCCESS_CODE
             self.qstatCmd       = "qstat -j"
 ```
-## Configuring SMRT Portal
+### Configuring SMRT Portal
 
 Running jobs in distributed mode is **disabled by default** in SMRT Portal.
 To enable distributed processing, set the ``jobsAreDistributed`` value in ``$SEYMOUR_HOME/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml`` to true: 
@@ -264,6 +264,7 @@ To enable distributed processing, set the ``jobsAreDistributed`` value in ``$SEY
 You will need to restart Tomcat.
 
 The upgrade process will port over the configuration settings from the previous version.
+
 ***
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
 
