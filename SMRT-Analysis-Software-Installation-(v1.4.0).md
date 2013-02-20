@@ -60,7 +60,7 @@ Following are the steps for installing SMRT Analysis v1.4.0. For further details
 2. Decide on a sudo user who will perform the installation. In this summary, we use ``<thisuser>``, who belongs to ``<thisgroup>``. 
 **Note**: The user installing SMRT Analysis **must** have sudo access.
 
-3. [Extract the tarball](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Step-3:-Extract-the-Tarball) and softlink the directories:
+3. [Extract the tarball](#Step3) and softlink the directories:
 ```
 tar -C /opt -xvvzf <tarball_name>.tgz
 ln -s /opt/smrtanalysis-1.4.0 /opt/smrtanalysis
@@ -111,6 +111,53 @@ The following are bundled within the application and should **not** depend on wh
 ## Changes from SMRT® Analysis v1.3.3 ##
 See **SMRT Analysis Release Notes (v1.4.0**) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
 
+## <a name="Step3"></a> Step 3: Extract the Tarball
+
+Extract the tarball to its final destination - this creates a ``smrtanalysis-1.4.0/ directory``. Be sure to use the tarball appropriate to your system - Ubuntu or CentOS.
+
+**Note**: You need to run these commands as sudo if you do not have permission to write to the install folder. If the extracted folder is **not** owned by the user performing the installation (``/opt`` is typically owned by root), change the ownership of the folder and all its contents. 
+
+Example: To change permissions within ``/opt``:
+```
+sudo chown -R <thisuser>:<thisgroup> smrtanalysis-1.4.0
+```
+
+We recommend deploying to ``/opt``:
+```
+tar -C /opt -xvvzf <tarball_name>.tgz
+```
+
+We also recommend creating a symbolic link to ``/opt/smrtanalysis-1.4.0`` with ``/opt/smrtanalysis``:
+```
+ln -s /opt/smrtanalysis-1.4.0 /opt/smrtanalysis
+```
+
+This enables subsequent upgrades to be transparent with a change in the symbolic link to the upgraded tarball directory.
+
+## <a name="Step5Install"></a> Step 5: Run the Installation Script
+
+Run the installation script:
+```
+cd $SEYMOUR_HOME/etc/scripts/postinstall
+./configure_smrtanalysis.sh
+```
+
+The installation script requires the following input:
+* The **system name**. (Default: ``hostname -a``)
+* The **port number** that the services will run under. (Default: ``8080``)
+* The Tomcat **shutdown por**t. (Default: ``8005``)
+* The **user/group** to run the services and set permissions for the files. (Default: ``smrtanalysis:smrtanalysis``)
+* The **mysql user name and password** to install the database. (Default: ``root:no password``)
+
+The installation script performs the following:
+* Creates the SMRT Portal database. **Note**: The mysql user performing the install **must** have permissions to alter or create databases. Otherwise, the installer will **reject** the user and prompt for another.
+* Sets the host and port names for various configuration files.
+* Sets the Tomcat/kodos user. The services will run as the specified user.
+* Sets the user and group permissions and ownership of the application to the Tomcat user.
+* Adds links in ``/etc/init.d`` to the Tomcat and kodos services. (The defaults are: ``/etc/init.d/kodosd`` and ``/etc/init.d/tomcatd``.) These are soft links to the actual service files within the application. If a file is already present (for example, tomcatd is already installed), the link can be created with a different name. The permissions of the underlying scripts are limited to the user running the services.
+* Installs the services. The services will automatically restart if the system restarts. (On CentOS, the installer will run ``chkconfig`` to install the services, rather than ``update-rc.d``.)
+
+**Note**: The installer will attempt to run without sudo access first. If this fails, the installer will prompt the user for a sudo password and retry.
 
 ***
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
