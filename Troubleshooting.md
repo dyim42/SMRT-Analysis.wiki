@@ -36,8 +36,8 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Issue: Head node may run out of resources ]]
 * Import and Manage Data
    * [[ Issue: Cannot import new SMRT cells ]]
-   * [[ Issue: Reference upgrades fail]] - mj
-* [Issue: Automatic secondary analysis processing doesn't work](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Issue:-Automatic-secondary-analysis-processing-doesn%E2%80%99t-work)
+   * [[ Issue: Reference upgrades fail]]
+   * [[ Issue: Automatic secondary analysis processing does not work]]
 
 ## SMRT View
   * [[ Issue: SMRT View does not launch ]]
