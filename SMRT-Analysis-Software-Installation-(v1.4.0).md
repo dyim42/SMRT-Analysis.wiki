@@ -58,11 +58,11 @@ Following are the steps for installing SMRT Analysis v1.4.0. For further details
 1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environmental variable. In this summary, we use ``/opt/smrtanalysis``. 
 
 2. Decide on a sudo user who will perform the installation. In this summary, we use ``<thisuser>``, who belongs to ``<thisgroup>``. 
-**Note**: The user installing SMRT Analysis **must** have sudo access.
 
 3. [Extract the tarball](#Step3) and softlink the directories:
 ```
 tar -C /opt -xvvzf <tarball_name>.tgz
+rm /opt/smrtanalysis
 ln -s /opt/smrtanalysis-1.4.0 /opt/smrtanalysis
 sudo chown -R <thisuser>:<thisgroup> smrtanalysis-1.4.0
 ```
@@ -76,23 +76,25 @@ SEYMOUR_HOME=/opt/smrtanalysis
 ```
   /opt/smrtanalysis/etc/scripts/postinstall/configure_smrtanalysis.sh
 ```
-  * **Option 2**: If you are **upgrading** from v1.3.3 to v1.4.0 and want to preserve SMRT Cells, jobs, and users from a previous installation: Run the [upgrade script] (#Step5Upgrade).
+  * **Option 2**: If you are **upgrading** and want to preserve SMRT Cells, jobs, and users from a previous installation: Turn off services and run the [upgrade script] (#Step5Upgrade).
 ```
+  /opt/smrtanalysis-<old-version-number>/etc/scripts/tomcatd/ stop
+  /opt/smrtanalysis-<old-version-number>/etc/scripts/kodosd/ stop
   /opt/smrtanalysis/etc/scripts/postinstall/upgrade_and_configure_smrtanalysis.sh
 ```
 6. Set up [distributed computing](#Step6) by deciding on a job management system (JMS), then edit the following files:
 ```
+/opt/smrtanalysis/analysis/etc/smrtpipe.rc
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/start.tmpl
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/interactive.tmpl
-/opt/smrtanalysis/analysis/etc/smrtpipe.rc
-/opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
+/opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml
 ```
-**Note:** If you are **not** using SGE, you will need to **deactivate** the Celera Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``:
+**Note:** If you are **not** using SGE, you will need to **deactivate** the Celera Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``.  Rename the following files:
 ```
-RS_CeleraAssembler.1.xml to RS_CeleraAssembler.1.bak
-filtering/CeleraAssemblerSFilter.1.xml to CeleraAssemblerSFilter.1.bak
-assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
+from `RS_CeleraAssembler.1.xml` to `RS_CeleraAssembler.1.bak`
+from `filtering/CeleraAssemblerSFilter.1.xml` to `CeleraAssemblerSFilter.1.bak`
+from `assembly/CeleraAssembler.1.xml` to `CeleraAssembler.1.bak`
 ```
 7. **New Installations only**: [Set up user data folders](#Step7) that point to external storage.
 
