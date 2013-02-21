@@ -62,7 +62,7 @@ Following are the steps for installing SMRT Analysis v1.4.0. For further details
 3. [Extract the tarball](#Step3) and softlink the directories:
 ```
 tar -C /opt -xvvzf <tarball_name>.tgz
-rm /opt/smrtanalysis
+rm /opt/smrtanalysis (if it already exists)
 ln -s /opt/smrtanalysis-1.4.0 /opt/smrtanalysis
 sudo chown -R <thisuser>:<thisgroup> smrtanalysis-1.4.0
 ```
@@ -91,11 +91,11 @@ SEYMOUR_HOME=/opt/smrtanalysis
 /opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml
 ```
 **Note:** If you are **not** using SGE, you will need to **deactivate** the Celera Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``.  Rename the following files:
-```
+
 from `RS_CeleraAssembler.1.xml` to `RS_CeleraAssembler.1.bak`
 from `filtering/CeleraAssemblerSFilter.1.xml` to `CeleraAssemblerSFilter.1.bak`
 from `assembly/CeleraAssembler.1.xml` to `CeleraAssembler.1.bak`
-```
+
 7. **New Installations only**: [Set up user data folders](#Step7) that point to external storage.
 
 8. **New Installations only**: [Set up SMRT Portal] (#Step8).
