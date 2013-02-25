@@ -43,7 +43,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
   * [[ Issue: SMRT View does not launch ]]
   * [[ Issue: SMRT View is slow ]]
   * [[ Issue: SMRT View is downloaded from the server every time you access it ]]
-  * [[ Issue: I cannot view bases from reads in the details panel]]
+  * [[ Issue: SMRT View does not show reads in the details panel]]
 
 ## Celera Assembler
   * [[ Issue: Stopping Celera Assembler jobs ]]
