@@ -1,7 +1,7 @@
 * [Introduction](#Intro)
 * [Installation] (#Install)
 * [Using the Command Line] (#CommandLine)
- * [[Command-Line Options]] (#CommandLineOptions)
+ * [Command-Line Options] (#CommandLineOptions)
  * [[Specifying SMRT Pipe Inputs]]
  * [[Specifying SMRT Pipe Parameters]]
 * [[SMRT Portal Protocols]]
