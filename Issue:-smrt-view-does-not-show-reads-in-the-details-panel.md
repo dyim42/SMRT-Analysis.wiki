@@ -27,5 +27,7 @@ Check that the script or command line argument used to start tomcat adds $SEYMOU
 
 Execute: `ps -ef | grep tomcat`
 
-Check that you started tomcat
+Restart tomcat:
+
+Execute: `$SEYMOUR_HOME/etc/scripts/tomcatd restart`   
 
