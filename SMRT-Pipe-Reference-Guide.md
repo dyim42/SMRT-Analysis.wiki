@@ -1,5 +1,5 @@
 * [Introduction](#Intro)
-* [[Installation]]
+* [Installation] (#Install)
 * [[Using the Command Line]]
  * [[Command-Line Options]]
  * [[Specifying SMRT Pipe Inputs]]
@@ -24,3 +24,5 @@ In a typical installation of the SMRT Analysis Software, the SMRT Portal web app
 
 **Note:**
 Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer to the installation directory for SMRT Analysis (also known as ``$SEYMOUR_HOME``). Replace this path with the path appropriate to your installation when using this document.
+
+## <a name="Install"></a> Installation
