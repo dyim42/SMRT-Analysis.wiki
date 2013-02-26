@@ -6,7 +6,7 @@
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
 * [[SMRT Pipe Modules and Their Parameters ]]
-* [[SMRT Pipe Tools]]
+* [SMRT Pipe Tools] (#Tools)
 * [[SMRT Pipe File Structure]]
 * [[The Reference Repository]]
 
@@ -384,4 +384,10 @@ lambda_RS_Resequencing
 * P_GenomicConcensus
 * P_AnalysisHook
 
+## <a name="Tools"></a> SMRT Pipe Tools
 
+**Tools** are programs that run as part of SMRT Pipe. A module, such as P_Mapping, can call several tools (such as the mapping tools summarizeCoverage.py or compareSequences.py) to actually perform the underlying processing. 
+
+All the tools are located at ``$SEYMOUR_HOME/analysis/bin``.
+
+Use the ``--help`` option to see usage information for each tool. (Some tools are undocumented.)
