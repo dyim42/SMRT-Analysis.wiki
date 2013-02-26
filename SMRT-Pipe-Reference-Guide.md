@@ -26,3 +26,7 @@ In a typical installation of the SMRT Analysis Software, the SMRT Portal web app
 Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer to the installation directory for SMRT Analysis (also known as ``$SEYMOUR_HOME``). Replace this path with the path appropriate to your installation when using this document.
 
 ## <a name="Install"></a> Installation
+
+SMRT Pipe is installed as part of the SMRT Analysis software installation.
+
+For details, see [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-%28v1.4.0%29).
