@@ -5,7 +5,7 @@ This page is a work in progress and converts pdf docs to searchable text.
 
 ## Release Documentation
 * [[SMRT Analysis v1.4 Overview]]
-* [[SMRT Analysis Release Notes (v1.4.0) ]]
+* [[SMRT Analysis Release Notes (v2.0) ]]
 * [[SMRT Analysis Software Installation (v1.4.0)]]
 
 ## User Documentation
