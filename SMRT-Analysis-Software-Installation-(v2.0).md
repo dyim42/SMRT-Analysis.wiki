@@ -1,11 +1,11 @@
-* [[System Requirements]] (#SysReq)
-  * [[Operating System]] (#OS)
-  * [[Running SMRT Analysis in the Cloud]] (#Cloud)
-  * [[Software Requirement]] (#SoftReq)
-  * [[Minimum Hardware Requirements]] (#HardReq)
-* [[Installation and Upgrade Summary]] (#Summary)
-* [[Bundled with SMRT® Analysis]] (#Bundled)
-* [[Changes from SMRT® Analysis v1.4.0]] (#Changes)
+* [System Requirements] (#SysReq)
+  * [Operating System] (#OS)
+  * [Running SMRT Analysis in the Cloud] (#Cloud)
+  * [Software Requirement] (#SoftReq)
+  * [Minimum Hardware Requirements] (#HardReq)
+* [Installation and Upgrade Summary] (#Summary)
+* [Bundled with SMRT® Analysis] (#Bundled)
+* [Changes from SMRT® Analysis v1.4.0] (#Changes)
 
 # <a name="SysReq"></a> System Requirements
 
