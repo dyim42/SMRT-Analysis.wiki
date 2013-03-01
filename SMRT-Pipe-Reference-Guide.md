@@ -334,6 +334,7 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 ###Sample params.xml, bas.h5-only input mode###
 * This XML parameter file was tested on 90X short reads and 24X long reads.
 
+```
 <module name="P_PreAssembler">
    <param name="useFastqAsShortReads">
      <value>False</value>
@@ -372,7 +373,7 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
      <value> --qvCut=59.5 --minSeqLen=500 </value>
    </param>
 </module>
-
+```
 
 
 
