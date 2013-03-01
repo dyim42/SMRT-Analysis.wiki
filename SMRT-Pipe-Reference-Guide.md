@@ -375,10 +375,51 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 </module>
 ```
 
+###Sample params.xml (bas.h5-only input mode, CCS)###
 
+```
+<?xml version="1.0" ?>
+<smrtpipeSettings>
+  <module name="P_Fetch"/>
+  <module name="P_PreAssembler">
+   <param name="useFastqAsShortReads">
+     <value>False</value>
+   </param>
+   <param name="useFastaAsLongReads">
+     <value>False</value>
+   </param>
+   <param name="useLongReadsInConsensus">
+     <value>False</value>
+   </param>
+   <param name="useUnalignedReadsInConsensus">
+     <value>False</value>
+   </param>
+   <param name="blasrOpts">
+     <value>-advanceHalf -noSplitSubreads -ignoreQuality -minMatch 10 -minPctIdentity 70 -bestn 20</value>
+   </param>
+   <param name="layoutOpts">
+     <value>--overlapTolerance=25</value>
+   </param>
+</module>
+</smrtpipeSettings>
+```
 
+###Sample input.xml (FASTQ and bas.h5 input mode)###
 
+*This parameter XML file was tested on 50X 100bp Illumina® reads correcting 15X PacBio long reads.
 
+<?xml version="1.0"?>
+<pacbioAnalysisInputs>
+   <dataReferences>
+     <url ref="run:0000000-0001">
+   <location>
+     /path/to/input.bas.h5
+   </location>
+   </url>
+     <url ref="fastq:/path/to/input.fastq"/>
+   </dataReferences>
+</pacbioAnalysisInputs
+```
 
 
 ## Global Parameters ##
