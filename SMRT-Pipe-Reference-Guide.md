@@ -300,7 +300,7 @@ This module filters and trims the raw reads produced by Pacific Biosciences’ p
 ## <a name="P_Pre"></a> P_PreAssembler Module
 
 This module takes as input long reads and short reads in standard formats, aligns the short reads to the long reads, and outputs a consensus from the preassembled short reads using the long reads as seeds.
-**Note:** You **must** run the ``P_Fetch`` and ``P_Filte``r modules before running ``P_PreAssembler`` to get meaningful results.
+**Note:** You **must** run the ``P_Fetch`` and ``P_Filter`` modules before running ``P_PreAssembler`` to get meaningful results.
 
 ###Input:###
 * **Long reads ("seed reads")**: PacBio pls.h5/bas.h5 file(s) and optionally associated rgn.h5 file(s).
@@ -330,6 +330,49 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
    </dataReferences>
 </pacbioAnalysisInputs>
 ```
+
+###Sample params.xml, bas.h5-only input mode###
+* This XML parameter file was tested on 90X short reads and 24X long reads.
+
+<module name="P_PreAssembler">
+   <param name="useFastqAsShortReads">
+     <value>False</value>
+   </param>
+   <param name="useFastaAsLongReads">
+     <value>False</value>
+   </param>
+   <param name="useLongReadsInConsensus">
+     <value>False</value>
+   </param>
+   <param name="useUnalignedReadsInConsensus">
+     <value>False</value>
+   </param>
+   <param name="useCCS">
+     <value>False</value>
+   </param>
+   <param name="minLongReadLength">
+     <value>5000</value>
+   </param>
+   <param name="blasrOpts">
+     <value> -minReadLength 200 -maxScore -1000 -bestn 24 -maxLCPLength 16 -nCandidates 24 </value>
+   </param>
+   <param name="consensusOpts">
+     <value> -L </value>
+   </param>
+   <param name="layoutOpts">
+     <value> --overlapTolerance 100 --trimHit 50 </value>
+   </param>
+   <param name="consensusChunks">
+     <value>60</value>
+   </param>
+   <param name="trimFastq">
+     <value>True</value>
+   </param>
+   <param name="trimOpts">
+     <value> --qvCut=59.5 --minSeqLen=500 </value>
+   </param>
+</module>
+
 
 
 
