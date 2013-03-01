@@ -281,11 +281,9 @@ This module filters and trims the raw reads produced by Pacific Biosciences’ p
 
 ###Parameters:
 
-``minLength``
-* Reads with a high quality region read length below this threshold are filtered out. **(Optional)**
+``minLength``  Reads with a high quality region read length below this threshold are filtered out. **(Optional)**
 
-``maxLength``
-* Reads with a high quality region read length above this threshold are filtered out. **(Optional**
+``maxLength``  Reads with a high quality region read length above this threshold are filtered out. **(Optional)**
 
 ``minSubReadLength``
 * Subreads **shorter** than this length are filtered out.
