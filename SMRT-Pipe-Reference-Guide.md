@@ -285,17 +285,19 @@ This module filters and trims the raw reads produced by Pacific Biosciences’ p
 
 ``maxLength``  Reads with a high quality region read length above this threshold are filtered out. **(Optional)**
 
-``minSubReadLength``
-* Subreads **shorter** than this length are filtered out.
+``minSubReadLength``  Subreads **shorter** than this length are filtered out.
 
-``maxSubReadLength``
-* Subreads **longer** than this length are filtered out.
+``maxSubReadLength``  Subreads **longer** than this length are filtered out.
 
-``minSNR``
-* Reads with signal-to-noise ratio below this threshold are filtered out. **(Optional)**
+``minSNR``  Reads with signal-to-noise ratio below this threshold are filtered out. **(Optional)**
 
-``readScore``
-* Reads with a high quality region (Read Quality) score below this threshold are filtered out. **(Optional)**
+``readScore`` Reads with a high quality region (Read Quality) score below this threshold are filtered out. **(Optional)**
+
+``trim`` Default value = ``True``, Specifies whether to trim reads to the high-quality region. **(Optional)**
+
+``artifact``  Reads with a read artifact score less than this (negative) number are filtered out. No number indicates no artifact filtering. Reasonable thresholds are typically between -1000 and -200. **(Optional)**
+
+
 
 
 
