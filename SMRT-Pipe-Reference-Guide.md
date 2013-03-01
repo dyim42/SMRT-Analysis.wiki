@@ -6,10 +6,10 @@
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
 * [SMRT Pipe Modules and Their Parameters] (#Modules)
- * [[ P_Fetch Module ]]
- * [[ P_Filter Module ]]
- * [[ P_PreAssembler Module ]]
- * [[ P_Mapping (BLASR) Module ]]
+ * [P_Fetch Module] (#P_Fetch)
+ * [P_Filter Module] (#P_Filter)
+ * [P_PreAssembler Module] (#P_Pre)
+ * [P_Mapping (BLASR) Module] (#P_Map)
  * [[ P_GenomicConsensus (Quiver) Module ]]
  * [[ P_AnalysisHook Module ]]
  * [[ Assembly (Allora Assembly) Module ]]
@@ -260,6 +260,14 @@ Following is a complete example of a settings file for running filtering, mappin
 Following is an overview of some of the common modules included in SMRT Pipe and their parameters. Not all modules or parameters are listed here. 
 
 Developers interested in even finer control should look inside the ``validateSettings`` method for each python analysis module. By convention, **all** of the settings known to the analysis module are referenced in this method.
+
+### <a name="P_Fetch"></a> P_Fetch Module
+
+This module fetches the input data and generates a file of the file names of the input .pls files for downstream analysis. This module has **no** exposed parameters.
+
+**Output:**
+* pls.fofn (file of file names of the input .pls files)
+
 
 ## Global Parameters ##
 
