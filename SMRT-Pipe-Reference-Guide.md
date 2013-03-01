@@ -297,6 +297,19 @@ This module filters and trims the raw reads produced by Pacific Biosciences’ p
 
 * ``artifact``  Reads with a read artifact score less than this (negative) number are filtered out. No number indicates no artifact filtering. Reasonable thresholds are typically between -1000 and -200. **(Optional)**
 
+## <a name="P_Pre"></a> P_PreAssembler Module
+
+This module takes as input long reads and short reads in standard formats, aligns the short reads to the long reads, and outputs a consensus from the preassembled short reads using the long reads as seeds.
+**Note:** You **must** run the ``P_Fetch`` and ``P_Filte``r modules before running ``P_PreAssembler`` to get meaningful results.
+
+###Input:###
+* Long reads ("seed reads"): PacBio pls.h5/bas.h5 file(s) and optionally associated rgn.h5 file(s).
+* Short reads: Can be one of the following:
+ * PacBio CCS pls.h5/bas.h5 file(s), without associated rgn.h5 file(s).
+ * Arbitrary high-quality reads in FASTQ format, such as Illumina reads, without Ns.
+ * PacBio pls.h5/bas.h5 file(s): The same reads as used for the long reads. This mode is the first step of HGAP (Hierarchical Genome Assembly Procedure.)
+* params.xml
+* input.xml
 
 
 
