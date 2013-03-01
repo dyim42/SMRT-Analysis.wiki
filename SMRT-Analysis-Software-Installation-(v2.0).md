@@ -203,8 +203,7 @@ This section describes setup for SGE and gives guidance for extensions to other 
 ### Smrtpipe.rc Configuration
 Following are the options in the ``$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`` file that you can set to execute distributed SMRT Pipe runs.
 
-* CLUSTER_MANAGER
- * Default value: SGE
+* ``CLUSTER_MANAGER``  Default value: SGE
  * Text string that points to template files in ``$SEYMOUR_HOME/analysis/etc/cluster/``. These files communicate with the Job Management System. SGE is officially supported, but adding new JMSs is straightforward.
 
 
