@@ -58,7 +58,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * ``$SEYMOUR_HOME`` should be viewable by **all** compute nodes.
 * Compute nodes must be able to write back to the job directory.
 
-# Installation and Upgrade Summary
+# <a name="Summary"></a> Installation and Upgrade Summary
 
 Following are the steps for installing SMRT Analysis v1.4.0. For further details, click the links.
 
@@ -111,14 +111,14 @@ assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 
 10. [Verify] (#Step10) the installation.
 
-## Bundled with SMRT® Analysis ##
+## <a name="Bundled"></a> Bundled with SMRT® Analysis ##
 The following are bundled within the application and should **not** depend on what is already deployed on the system.
 * Java® 1.6
 * Python® 2.5.2
 * Tomcat™ 7.0.23
 
-## Changes from SMRT® Analysis v1.3.3 ##
-See **SMRT Analysis Release Notes (v1.4.0**) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
+## <a name="Changes"></a> Changes from SMRT® Analysis v1.4.0 ##
+See **SMRT Analysis Release Notes (v2.0**) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
 
 ## <a name="Step3"></a> Step 3: Extract the Tarball
 
