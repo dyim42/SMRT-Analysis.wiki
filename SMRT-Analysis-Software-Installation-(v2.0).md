@@ -60,7 +60,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 # <a name="Summary"></a> Installation and Upgrade Summary
 
-Following are the steps for installing SMRT Analysis v1.4.0. For further details, click the links.
+Following are the steps for installing SMRT Analysis v2.0. For further details, click the links.
 
 1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environmental variable. In this summary, we use ``/opt/smrtanalysis``. 
 
@@ -70,10 +70,10 @@ Following are the steps for installing SMRT Analysis v1.4.0. For further details
 ```
 tar -C /opt -xvvzf <tarball_name>.tgz
 rm /opt/smrtanalysis (if it already exists)
-ln -s /opt/smrtanalysis-1.4.0 /opt/smrtanalysis
-sudo chown -R <thisuser>:<thisgroup> smrtanalysis-1.4.0
+ln -s /opt/smrtanalysis-2.0.0 /opt/smrtanalysis
+sudo chown -R <thisuser>:<thisgroup> smrtanalysis-2.0.0
 ```
-4. Edit the setup script ``/opt/smrtanalysis-1.4.0/etc/setup.sh`` to match your installation location:
+4. Edit the setup script ``/opt/smrtanalysis-2.0.0/etc/setup.sh`` to match your installation location:
 ```
 SEYMOUR_HOME=/opt/smrtanalysis
 ```
@@ -118,17 +118,17 @@ The following are bundled within the application and should **not** depend on wh
 * Tomcat™ 7.0.23
 
 ## <a name="Changes"></a> Changes from SMRT® Analysis v1.4.0 ##
-See **SMRT Analysis Release Notes (v2.0**) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
+See **SMRT Analysis Release Notes (v2.0)** for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
 
 ## <a name="Step3"></a> Step 3: Extract the Tarball
 
-Extract the tarball to its final destination - this creates a ``smrtanalysis-1.4.0/ directory``. Be sure to use the tarball appropriate to your system - Ubuntu or CentOS.
+Extract the tarball to its final destination - this creates a ``smrtanalysis-2.0.0/ directory``. Be sure to use the tarball appropriate to your system - Ubuntu or CentOS.
 
 **Note**: You need to run these commands as sudo if you do not have permission to write to the install folder. If the extracted folder is **not** owned by the user performing the installation (``/opt`` is typically owned by root), change the ownership of the folder and all its contents. 
 
 Example: To change permissions within ``/opt``:
 ```
-sudo chown -R <thisuser>:<thisgroup> smrtanalysis-1.4.0
+sudo chown -R <thisuser>:<thisgroup> smrtanalysis-2.0.0
 ```
 
 We recommend deploying to ``/opt``:
@@ -136,9 +136,9 @@ We recommend deploying to ``/opt``:
 tar -C /opt -xvvzf <tarball_name>.tgz
 ```
 
-We also recommend creating a symbolic link to ``/opt/smrtanalysis-1.4.0`` with ``/opt/smrtanalysis``:
+We also recommend creating a symbolic link to ``/opt/smrtanalysis-2.0.0`` with ``/opt/smrtanalysis``:
 ```
-ln -s /opt/smrtanalysis-1.4.0 /opt/smrtanalysis
+ln -s /opt/smrtanalysis-2.0.0 /opt/smrtanalysis
 ```
 
 This enables subsequent upgrades to be transparent with a change in the symbolic link to the upgraded tarball directory.
@@ -170,7 +170,7 @@ The installation script performs the following:
 
 ## <a name="Step5Upgrade"></a> Step 5, Option 2: Run the Upgrade Script
 
-If you are **upgrading** from v1.3.3 to v1.4.0 and want to preserve SMRT Cells, jobs, and users from a previous installation:
+If you are **upgrading** from v1.4.0 to v2.0 and want to preserve SMRT Cells, jobs, and users from a previous installation:
 
 Run ``upgrade_and_configure_smrtanalysis.sh`` to update the database schema and the reference repository entries:
 ```
@@ -225,7 +225,7 @@ Sample SGE, LSF and PBS templates are included with the installation in ``$SEYMO
 
 ### Specifying the SGE Job Management System:
 
-For this version (v1.4.0), you must still edit **both** ``interactive.tmpl`` and ``start.tmpl`` as follows:
+For this version (v2.0.0), you must still edit **both** ``interactive.tmpl`` and ``start.tmpl`` as follows:
 
 1. Change ``secondary`` to the queue name on your system. (This is the ``–q`` option.) 
 2. Change ``smp`` to the parallel environment on your system. (This is the ``-pe`` option.) 
@@ -292,7 +292,7 @@ rm $SEYMOUR_HOME/common/userdata
 ln -s /my_offline_storage/userdata $SEYMOUR_HOME/common/userdata
 ```
 
-**Note**: The default protocols and underlying support files within ``common/protocols`` and subfolders were updated **significantly** for v1.4.0. We **strongly recommend** that you recreate protocols for v1.4.0 rather than carry over protocols from previous versions.
+**Note**: The default protocols and underlying support files within ``common/protocols`` and subfolders were updated **significantly** for v2.0. We **strongly recommend** that you recreate protocols for v2.0 rather than carry over protocols from previous versions.
 
 ## <a name="Step8"></a> Step 8: (New Installations Only) Set Up SMRT® Portal
 
@@ -337,7 +337,7 @@ Open your web browser and clear the browser cache:
 6. Click **Import SMRT Cells**.
 7. Click **Add**.
 8. Enter ``/opt/smrtanalysis/common/test/primary``, then click **OK**.
-9. Select the new path and click **Scan**. You should get a dialog saying “One input was scanned." **Note**: If you are upgrading to v1.4.0, this cell will already have been imported into your system. In addition, the input was downsampled to speed the test and reduce the overall tarball size.
+9. Select the new path and click **Scan**. You should get a dialog saying “One input was scanned." **Note**: If you are upgrading to v2.0, this cell will already have been imported into your system. In addition, the input was downsampled to speed the test and reduce the overall tarball size.
 10. Click **Design Job**.
 11. Click **Create New**.
 12. Enter a job name and comment.
