@@ -261,7 +261,7 @@ Following is an overview of some of the common modules included in SMRT Pipe and
 
 Developers interested in even finer control should look inside the ``validateSettings`` method for each python analysis module. By convention, **all** of the settings known to the analysis module are referenced in this method.
 
-### <a name="P_Fetch"></a> ``P_Fetch Module``
+## <a name="P_Fetch"></a> ``P_Fetch Module``
 
 This module fetches the input data and generates a file of the file names of the input .pls files for downstream analysis. This module has **no** exposed parameters.
 
