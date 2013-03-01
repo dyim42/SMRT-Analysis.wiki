@@ -303,13 +303,35 @@ This module takes as input long reads and short reads in standard formats, align
 **Note:** You **must** run the ``P_Fetch`` and ``P_Filte``r modules before running ``P_PreAssembler`` to get meaningful results.
 
 ###Input:###
-* Long reads ("seed reads"): PacBio pls.h5/bas.h5 file(s) and optionally associated rgn.h5 file(s).
-* Short reads: Can be one of the following:
+* **Long reads ("seed reads")**: PacBio pls.h5/bas.h5 file(s) and optionally associated rgn.h5 file(s).
+* **Short reads**: Can be one of the following:
  * PacBio CCS pls.h5/bas.h5 file(s), without associated rgn.h5 file(s).
  * Arbitrary high-quality reads in FASTQ format, such as Illumina reads, without Ns.
  * PacBio pls.h5/bas.h5 file(s): The same reads as used for the long reads. This mode is the first step of HGAP (Hierarchical Genome Assembly Procedure.)
-* params.xml
-* input.xml
+* ``params.xml``
+* ``input.xml``
+
+The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Following are sample XML inputs for both modes.
+
+###Sample input.xml,bas.h5-only input mode###
+
+* **Note:** bas.h5 input files must have the suffix bas.h5.
+
+```
+<pacbioAnalysisInputs>
+<?xml version="1.0"?>
+<pacbioAnalysisInputs>
+   <dataReferences>
+      <url ref="run:0000000-0001">
+   <location>
+      /path/to/input.bas.h5
+   </location>
+</url>
+   </dataReferences>
+</pacbioAnalysisInputs>
+```
+
+
 
 
 
