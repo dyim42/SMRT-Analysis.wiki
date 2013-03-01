@@ -406,8 +406,9 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 
 ###Sample input.xml (FASTQ and bas.h5 input mode)###
 
-*This parameter XML file was tested on 50X 100bp Illumina® reads correcting 15X PacBio long reads.
+* This parameter XML file was tested on 50X 100bp Illumina® reads correcting 15X PacBio long reads.
 
+```
 <?xml version="1.0"?>
 <pacbioAnalysisInputs>
    <dataReferences>
