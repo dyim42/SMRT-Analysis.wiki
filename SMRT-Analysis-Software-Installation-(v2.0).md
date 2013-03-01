@@ -203,30 +203,42 @@ This section describes setup for SGE and gives guidance for extensions to other 
 ### Smrtpipe.rc Configuration
 Following are the options in the ``$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`` file that you can set to execute distributed SMRT Pipe runs.
 
-* ``CLUSTER_MANAGER``  Default value: SGE
+* ``CLUSTER_MANAGER``  Default value: **SGE**
  * Text string that points to template files in ``$SEYMOUR_HOME/analysis/etc/cluster/``. These files communicate with the Job Management System. SGE is officially supported, but adding new JMSs is straightforward.
 
-* ``EXIT_ON_FAILURE``  Default value: False
+
+* ``EXIT_ON_FAILURE``  Default value: **False**
  * The default behavior is to continue executing tasks as long as possible. Set to ``True`` to specify that smrtpipe.py **not** submit any additional tasks after a failure.
 
-* ``MAX_CHUNKS``  Default value: 64
+
+* ``MAX_CHUNKS``  Default value: **64**
  * SMRT Pipe splits inputs into ‘chunks’ during distributed computing. Different tasks use different chunking mechanisms, but ``MAX_CHUNKS`` sets the maximum number of chunks any file or task will be split into. This also affects the maximum number of tasks, and the size of the graph for a job.
 
-* ``MAX_THREADS``  Default value: 8
+
+* ``MAX_THREADS``  Default value: **8**
  * SMRT Pipe uses one thread per active task to launch, block, and monitor return status for each task. This option limits the number of active threads for a single job. Additional tasks will wait until a thread is freed up before launching.
 
-* ``MAX_SLOTS``  Default value: 256
+
+* ``MAX_SLOTS``  Default value: **256**
  * SMRT Pipe cluster resource management is controlled by the ‘slots’ mechanism. ``MAX_SLOTS`` limits the total number of concurrent slots used by a single job. In a non-distributed environment, this roughly determines the total number of cores to be used at once.
 
-* ``NJOBS``  Default value: 64
+
+* ``NJOBS``  Default value: **64**
  * Specifies the number of jobs to submit for a distributed job. This applies only to assembly workflows (S_* modules).
 
-* ``NPROC``  Default value: 15
- * 1) Determines the number of JMS ‘slots’ reserved by compute-intensive tasks.
-   2) Determines the number of cores that compute-intensive tasks will attempt to use.
-In a distributed environment, NPROC should be at most (total slots - 1).
-This allows an I/O-heavy single process task to share a node with a CPU-intensive
-tasks that would not otherwise be using the I/O.
+
+* ``NPROC``  Default value: **15**
+ * Determines the number of JMS ‘slots’ reserved by compute-intensive tasks.
+ * Determines the number of cores that compute-intensive tasks will attempt to use.
+ * In a distributed environment, NPROC should be at most (total slots - 1). This allows an I/O-heavy single process task to share a node with a CPU-intensive tasks that would not otherwise be using the I/O.
+
+
+* ``SHARED_DIR``  Default value: **/mnt/secondary/Share/tmp**
+ * Used for temporary files that must be visible to more than one compute process. This directory should be set to the path of a shared writeable directory visible to all nodes.
+
+
+* ``TMP``  Default value: **/scratch**
+ * Specifies the local temporary storage location for creation of temporary files and directories used for fast read/write access. For optimal performance, this should have at least 100 GB of free space. **Important:** Make sure to change this to an **actual** temporary location on the head node and compute nodes. Your jobs will **fail** if the path does not exist.
 
 ### Configuring Templates 
 
