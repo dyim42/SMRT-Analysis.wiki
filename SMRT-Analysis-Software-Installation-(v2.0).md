@@ -1,14 +1,15 @@
-* [[System Requirements]]
-  * [[Operating System]]
-  * [[Running SMRT Analysis in the Cloud]]
-  * [[Software Requirement]]
-  * [[Minimum Hardware Requirements]]
-* [[Installation and Upgrade Summary]]
-* [[Bundled with SMRT® Analysis]]
-* [[Changes from SMRT® Analysis v1.4.0]]
+* [[System Requirements]] (#SysReq)
+  * [[Operating System]] (#OS)
+  * [[Running SMRT Analysis in the Cloud]] (#Cloud)
+  * [[Software Requirement]] (#SoftReq)
+  * [[Minimum Hardware Requirements]] (#HardReq)
+* [[Installation and Upgrade Summary]] (#Summary)
+* [[Bundled with SMRT® Analysis]] (#Bundled)
+* [[Changes from SMRT® Analysis v1.4.0]] (#Changes)
 
-# System Requirements
-## Operating System##
+# <a name="SysReq"></a> System Requirements
+
+## <a name="OS"></a> Operating System
 * SMRT Analysis is **only** supported on English-language Ubuntu 10.0.4 and later and English-language CentOS 5.6 and later.
 * SMRT Analysis **cannot** be installed on the Mac OS or Windows.
 * Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. The errors in the ``smrtpipe.log`` file indicate which libraries are needed. Install any missing libraries on your system for an analysis job to complete successfully.
