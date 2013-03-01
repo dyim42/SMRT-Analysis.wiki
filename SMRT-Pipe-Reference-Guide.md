@@ -42,7 +42,7 @@ Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer t
 
 ## <a name="Install"></a> Installation
 
-SMRT Pipe is installed as part of the SMRT Analysis software installation. For details, see [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-%28v2.0.0%29).
+SMRT Pipe is installed as part of the SMRT Analysis software installation. For details, see [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-%28v2.0%29).
 
 ## <a name="CommandLine"></a> Using the Command Line
 
