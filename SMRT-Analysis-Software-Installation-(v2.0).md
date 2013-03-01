@@ -1,6 +1,11 @@
-# Introduction #
-* This document describes the basic requirements for installing SMRT Analysis® v1.4.0 on a customer system.
-* This document is for use by Field Service and Support personnel, as well as Customer IT.
+* [[System Requirements]]
+  * [[Operating System]]
+  * [[Running SMRT Analysis in the Cloud]]
+  * [[Software Requirement]]
+  * [[Minimum Hardware Requirements]]
+* [[Installation and Upgrade Summary]]
+* [[Bundled with SMRT® Analysis]]
+* [[Changes from SMRT® Analysis v1.4.0]]
 
 # System Requirements
 ## Operating System##
