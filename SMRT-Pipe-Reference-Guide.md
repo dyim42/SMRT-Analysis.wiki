@@ -281,6 +281,27 @@ This module filters and trims the raw reads produced by Pacific Biosciences’ p
 
 ###Parameters:
 
+``minLength``
+* Reads with a high quality region read length below this threshold are filtered out. **(Optional)**
+
+``maxLength``
+* Reads with a high quality region read length above this threshold are filtered out. **(Optional**
+
+``minSubReadLength``
+* Subreads **shorter** than this length are filtered out.
+
+``maxSubReadLength``
+* Subreads **longer** than this length are filtered out.
+
+``minSNR``
+* Reads with signal-to-noise ratio below this threshold are filtered out. **(Optional)**
+
+``readScore``
+* Reads with a high quality region (Read Quality) score below this threshold are filtered out. **(Optional)**
+
+
+
+
 ## Global Parameters ##
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
