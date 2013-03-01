@@ -419,7 +419,47 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
    </url>
      <url ref="fastq:/path/to/input.fastq"/>
    </dataReferences>
-</pacbioAnalysisInputs
+</pacbioAnalysisInputs>
+```
+
+###Sample params.xml (FASTQ and bas.h5 input mode)###
+
+```
+<?xml version="1.0" ?>
+<smrtpipeSettings>
+  <module name="P_Fetch"/>
+  <module name="P_Filter">
+    <param name="filters">
+       <value>MinRL=1000,MinReadScore=0.80</value>
+    </param>
+    <param name="artifact">
+       <value>-1000</value>
+    </param>
+  </module>
+  <module name="P_PreAssembler">
+    <param name="useFastqAsShortReads">
+       <value>True</value>
+    </param>
+    <param name="useFastaAsLongReads">
+       <value>False</value>
+    </param>
+    <param name="useLongReadsInConsensus">
+       <value>False</value>
+    </param>
+    <param name="useUnalignedReadsInConsensus">
+       <value>False</value>
+    </param>
+    <param name="blasrOpts">
+       <value>-minMatch 8 -minReadLength 30 -maxScore -100 -minPctIdentity 70 -bestn 100</value>
+    </param>
+    <param name="layoutOpts">
+       <value>--overlapTolerance=25</value>
+    </param>
+    <param name="consensusOpts">
+       <value>-w 2</value>
+    </param>
+</module>
+</smrtpipeSettings>
 ```
 
 
