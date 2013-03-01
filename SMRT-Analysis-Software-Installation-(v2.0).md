@@ -206,6 +206,27 @@ Following are the options in the ``$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`` file
 * ``CLUSTER_MANAGER``  Default value: SGE
  * Text string that points to template files in ``$SEYMOUR_HOME/analysis/etc/cluster/``. These files communicate with the Job Management System. SGE is officially supported, but adding new JMSs is straightforward.
 
+* ``EXIT_ON_FAILURE``  Default value: False
+ * The default behavior is to continue executing tasks as long as possible. Set to ``True`` to specify that smrtpipe.py **not** submit any additional tasks after a failure.
+
+* ``MAX_CHUNKS``  Default value: 64
+ * SMRT Pipe splits inputs into ‘chunks’ during distributed computing. Different tasks use different chunking mechanisms, but ``MAX_CHUNKS`` sets the maximum number of chunks any file or task will be split into. This also affects the maximum number of tasks, and the size of the graph for a job.
+
+* ``MAX_THREADS``  Default value: 8
+ * SMRT Pipe uses one thread per active task to launch, block, and monitor return status for each task. This option limits the number of active threads for a single job. Additional tasks will wait until a thread is freed up before launching.
+
+* ``MAX_SLOTS``  Default value: 256
+ * SMRT Pipe cluster resource management is controlled by the ‘slots’ mechanism. ``MAX_SLOTS`` limits the total number of concurrent slots used by a single job. In a non-distributed environment, this roughly determines the total number of cores to be used at once.
+
+* ``NJOBS``  Default value: 64
+ * Specifies the number of jobs to submit for a distributed job. This applies only to assembly workflows (S_* modules).
+
+* ``NPROC``  Default value: 15
+ * 1) Determines the number of JMS ‘slots’ reserved by compute-intensive tasks.
+   2) Determines the number of cores that compute-intensive tasks will attempt to use.
+In a distributed environment, NPROC should be at most (total slots - 1).
+This allows an I/O-heavy single process task to share a node with a CPU-intensive
+tasks that would not otherwise be using the I/O.
 
 ### Configuring Templates 
 
