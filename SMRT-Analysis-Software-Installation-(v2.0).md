@@ -18,7 +18,7 @@
 Users who do **not** have access to a server with CentOS 5.6 or later or Ubuntu 10.0.4 or later can use the public Amazon Machine Image (AMI). For details, see the document **Running SMRT Analysis on Amazon**, 
 available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com.
 
-## <a name="SOftReq "></a> Software Requirement ##
+## <a name="SoftReq"></a> Software Requirement ##
 
 * MySQL 5
 * bash
@@ -39,7 +39,7 @@ We recommend using Firefox® 15 or Google Chrome® 21 web browsers to run SMRT P
 ### Client Java: ###
 To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users with 64 bit OS), and Java 6 for the Mac OS.
 
-## Minimum Hardware Requirements##
+## <a name="HardReq"></a> Minimum Hardware Requirements ##
 ### 1 head node:###
 * Minimum 16 GB RAM. Larger references such as human may require 32 GB RAM.
 * Minimum 250 GB of disk space
