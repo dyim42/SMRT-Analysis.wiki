@@ -462,6 +462,9 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 </smrtpipeSettings>
 ```
 
+###Output:###
+* ``corrected.fasta``,`` corrected.fastq``: FASTQ or FASTA file of corrected long reads.
+* ``idmap.csv``: csv file mapping corrected long read ids to original read ids
 
 ## Global Parameters ##
 
