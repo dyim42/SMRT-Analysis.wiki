@@ -84,7 +84,7 @@ SEYMOUR_HOME=/opt/smrtanalysis
 ```
   /opt/smrtanalysis/etc/scripts/postinstall/configure_smrtanalysis.sh
 ```
-  * **Option 2**: If you are **upgrading** and want to preserve SMRT Cells, jobs, and users from a previous installation: Turn off services and run the [upgrade script] (#Step5Upgrade).
+  * **Option 2**: If you are **upgrading** and want to preserve SMRT Cells, jobs, and users from a previous installation: Turn off services and run the [upgrade script] (#Step5Upgrade). **Note:** Updating the references may take several hours.
 ```
   /opt/smrtanalysis-<old-version-number>/etc/scripts/tomcatd/ stop
   /opt/smrtanalysis-<old-version-number>/etc/scripts/kodosd/ stop
@@ -172,6 +172,8 @@ The installation script performs the following:
 ## <a name="Step5Upgrade"></a> Step 5, Option 2: Run the Upgrade Script
 
 If you are **upgrading** from v1.4.0 to v2.0 and want to preserve SMRT Cells, jobs, and users from a previous installation:
+
+**Note:** Updating the references may take several hours.
 
 Run ``upgrade_and_configure_smrtanalysis.sh`` to update the database schema and the reference repository entries:
 ```
