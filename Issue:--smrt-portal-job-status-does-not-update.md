@@ -1,6 +1,7 @@
-SMRT Portal jobs are updated using a web services call.  If the job fails to update it may appear to be "stuck in filtering" on SMRT Portal.  
+SMRT Portal jobs are updated using a web services call.  If the job fails to update it may appear to be stuck in "filtering" or "mapping" status on SMRT Portal, when the job is in fact completed according to the smrtpipe.log file.  
 
-First check that the web services are alive by executing `curl http://<hostname>:<port>/smrtportal/api`.  You should get the following response: 
+### Step 1:  Check that the web services are alive.
+Execute `curl http://<hostname>:<port>/smrtportal/api`.  You should get the following response: 
 ```
 {
   "success" : true,
@@ -8,15 +9,24 @@ First check that the web services are alive by executing `curl http://<hostname>
 }
 ```
 
-Try this command from the head node as well as any child nodes.  Most update issues are due to hostname mapping problems.  i.e. the child node does not recognize the head node by the hostname.  
+
+Try this command from the head node as well as any child nodes.  Most update issues are due to hostname mapping problems.  i.e. the child node does not recognize the head node using the hostname provided.  You must examine your network configurations.  
 
 
-You can verify the true status of your job by executing `curl http://<hostname>:<port>/smrtportal/api/jobs/<job_id>/status`.  You should get the following response:
+### Step 2:  Reset the hostname.
+Execute `$SEYMOUR_HOME/postinstall/configure_smrtanalysis.sh`.  When setting the hostname, you may want to consider the following:
+* the hostname needs to be recognized by any compute nodes
+* the hostname needs to be recognized by any external clients
+* the hostname should be immutable between reboots (static ip or dns recognized name) 
+
+
+### Step 3: Verify the reported status of your job.
+Execute `curl http://<hostname>:<port>/smrtportal/api/jobs/<job_id>/status`.  You should get the following response:
 ```
 {
   "jobStatusId" : 1856353,
   "jobId" : 56632,
-  "code" : "Completed",
+  "code" : "Failed",
   "jobStage" : null,
   "moduleName" : null,
   "percentComplete" : 100,
@@ -31,15 +41,13 @@ You can verify the true status of your job by executing `curl http://<hostname>:
 ```
 
 
-curl -u administrator:pacbio -d 'progress={"code":"Failed"}' http://<hostname>:8080/smrtportal/api/jobs/<job_id>/status
+### Step 4: Reset the status to "Complete".
+Execute `curl -u <administrator>:<password> -d 'progress={"code":"Completed"}' http://<hostname>:8080/smrtportal/api/jobs/<job_id>/status`.  You should get the following response:
 
+```
 {
-
   "success" : true,
-
   "message" : "Job status updated"
 }
- 
+```
 
-The job appears to be stuck in filtering, mapping, or consensus
-This idicates a failure for SMRT Pipe to communicate the status to the remote client running the SMRT Portal webapp.  Please follow the steps below to troubleshoot.  A quick manual workaround will also do the trick.
