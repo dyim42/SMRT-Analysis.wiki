@@ -10,7 +10,7 @@
  * [P_Filter Module] (#P_Filter)
  * [P_PreAssembler Module] (#P_Pre)
  * [P_Mapping (BLASR) Module] (#P_Map)
- * [[ P_GenomicConsensus (Quiver) Module ]] (#P_Quiver)
+ * [P_GenomicConsensus (Quiver) Module] (#P_Quiver)
  * [[ P_AnalysisHook Module ]]
  * [[ Assembly (Allora Assembly) Module ]]
  * [[ HybridAssembly (AHA Scaffolding) Module ]]
