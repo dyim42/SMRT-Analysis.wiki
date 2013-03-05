@@ -466,6 +466,21 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 * ``corrected.fasta``,`` corrected.fastq``: FASTQ or FASTA file of corrected long reads.
 * ``idmap.csv``: csv file mapping corrected long read ids to original read ids
 
+## <a name="P_Map"></a> P_Mapping(BLASR) Module
+
+This module aligns reads against a reference sequence, possibly a multi-contig reference.
+If the ``P_Filter`` module is run first, then **only** the reads which passed filtering are aligned.
+
+###Output:###
+
+* ``data/aligned_reads.cmp.h5``: The pairwise alignments for each read.
+* ``data/alignment_summary.gff``: Summary information.
+
+###Parameters:###
+
+
+
+
 ## Global Parameters ##
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
