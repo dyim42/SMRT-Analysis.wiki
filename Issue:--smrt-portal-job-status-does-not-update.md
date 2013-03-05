@@ -26,7 +26,7 @@ Execute `curl http://<hostname>:<port>/smrtportal/api/jobs/<job_id>/status`.  Yo
 {
   "jobStatusId" : 1856353,
   "jobId" : 56632,
-  "code" : "Failed",
+  "code" : "Filtering",
   "jobStage" : null,
   "moduleName" : null,
   "percentComplete" : 100,
