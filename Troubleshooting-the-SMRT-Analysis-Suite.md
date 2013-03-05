@@ -26,6 +26,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ smrtpipe.log Error: java.lang.OutOfMemoryError: Java heap space]]
    * [[Issue: SMRT Portal has dificulty connecting to the smrtportal mysql database ]]
    * [[Issue: SMRT Portal freezes]]
+   * [[Issue:  SMRT Portal job status does not update]]
 * Distributed Computing
    * [[ Issue: The job is very slow ]]
    * [[ Issue: SMRT Portal jobs are being submitted as root ]] - mj
