@@ -27,12 +27,13 @@ available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com
 * MySQL 5
 * bash
 * Perl (v5.8.8)
+  * Statistics::Descriptive Perl module: `sudo cpan Statistics::Descriptive`
 
-**Ubuntu:** ``- aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8``
+**Ubuntu:** `sudo aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8`
 
-**CentOS 5:** ``- yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb``
+**CentOS 5:** `sudo yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb`
 
-**CentOS 6:**``- yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb``
+**CentOS 6:** `sudo yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb`
 
 ### Client web browser: ###
 We recommend using Firefox® 15 or Google Chrome® 21 web browsers to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
