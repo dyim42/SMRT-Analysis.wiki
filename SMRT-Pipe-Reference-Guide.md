@@ -466,7 +466,7 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 * ``corrected.fasta``,`` corrected.fastq``: FASTQ or FASTA file of corrected long reads.
 * ``idmap.csv``: csv file mapping corrected long read ids to original read ids
 
-## <a name="P_Map"></a> P_Mapping(BLASR) Module
+## <a name="P_Map"></a> P_Mapping (BLASR) Module
 
 This module aligns reads against a reference sequence, possibly a multi-contig reference.
 If the ``P_Filter`` module is run first, then **only** the reads which passed filtering are aligned.
@@ -477,6 +477,30 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 * ``data/alignment_summary.gff``: Summary information.
 
 ###Parameters:###
+
+* ``align_opts`` Default value = ``Empty string``, Passes options to the underlying ``compareSequences.py script``. **(Optional)**
+
+* ``--useCcs=`` Default value = ``None``, A parameter sent to the underlying compareSequences.py script via the ``align_opts`` parameter value above. Values are ``{denovo|fullpass|allpass}``. **(Optional)**
+
+  * ``denovo``: Maps just the _de novo_ called sequence and report. (Does not include quality values.)
+
+  * ``fullpass``: Maps the _de novo_ called sequence, then aligns full passes to the sequence that the de novo called sequence aligns to.
+
+  * ``allpass``: Maps the _de novo_ called sequence, then aligns all passes (even ones that don't span the length of the template) to the sequence the de novo called sequence aligned to.
+
+* ``load_pulses`` Default value = ``True``, Specifies whether to load pulse metric information into the cmp.h5 file. **(Optional)**
+
+* ``maxHits`` Default value = ``None``, Attempts to find sub-optimal alignments and report up to this many hits per read. **(Optional)**
+
+* ``minAnchorSize`` Default value = ``None``, Ignores anchors smaller than this size when finding candidate hits for dynamic programming alignment. **(Optional)**
+
+* ``maxDivergence`` Default value = ``None``, Specifies maximum divergence between read and reference to allow a mapping. Divergence = (1 - accuracy).
+
+* ``output_bam`` Default value = ``False``, Specifies whether to output a BAM representation of the cmp.h5 file. **(Optional)**
+
+* ``output_sam`` Default value = ``False``, Specifies whether to output a SAM representation of the cmp.h5 file. **(Optional)**
+
+* ``gff2Bed`` Default value = ``False``, Specifies whether to output a BED representation of the depth of coverage summary. **(Optional)**
 
 
 
