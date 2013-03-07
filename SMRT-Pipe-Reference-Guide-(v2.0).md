@@ -14,8 +14,8 @@
  * [P_AnalysisHook Module] (#P_Hook)
  * [Assembly (Allora Assembly) Module] (#P_Allora)
  * [HybridAssembly (AHA Scaffolding) Module] (#P_AHA)
- * [[ P_GATKVC (GATK Unified Genotyper) Module ]]
- * [[ P_Modification Detection Module ]]
+ * [P_GATKVC (GATK Unified Genotyper) Module] (#P_GATK)
+ * [P_Modification Detection Module]  (#P_MOD)
  * [[ RS_CeleraAssembler Workflow ]]
  * [[ P_CorrelatedVariants (Minor and Compound Variants) Module ]]
  * [[ P_MotifFinder (Motif Analysis) Module ]]
@@ -732,10 +732,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 * ``blasrOpts``: Default value = ``-minMatch 10 -minPctIdentity 60 -bestn 10 -noSplitSubreads``, Options passed directly to BLASR for aligning reads to contigs.
 
-* ``maxIterations``: Default value = ``6``, Specifies the maximum number of iterations to use from paramSchedule.
-  * If ``paramSchedule`` has more than ``maxIterations``, it will be truncated at ``maxIterations``.
-  * If ``paramSchedule`` has less than ``maxIterations``, the last iteration of ``paramSchedule`` is repeated.
-
+* ``maxIterations``: Default value = ``6``, Specifies the maximum number of iterations to use from paramSchedule. If ``paramSchedule`` has more than ``maxIterations``, it will be truncated at ``maxIterations``. If ``paramSchedule`` has less than ``maxIterations``, the last iteration of ``paramSchedule`` is repeated.
 
 * ``cleanup``: Default value = ``True``, Specifies whether to clean up intermediate files. This can be useful for debugging purposes.
 
@@ -754,7 +751,20 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ###Known Issues###
 
 * Depending on the repetitive content of the high-confidence input contigs, a large fraction of the sequence in the contigs can be called repeats. To avoid this, turn off the split repeats step by setting the minimum repeat identity to a number greater than 100, for example:
-``<minRepeatIdentity>1000</minRepeatIdentity>``
+```
+<minRepeatIdentity>1000</minRepeatIdentity>
+```
+
+## <a name="P_GATK"></a> P_GATKVC (GATK Unified Genotyper) Module
+
+This module wraps the Broad Institute's GATK Unified Genotyper for Bayesian diploid and haploid SNP calling, using base quality score recalibration and default settings. The module calls both homozygous and heterozygous SNPs.
+
+We recommend that you use a dbSNP file as a prior for base quality score recalibration. By default, the P_GATKVC (GATK Unified Genotyper) module uses a null prior. To use a prior, see the script ``vcfUploader.py``, included with the SMRT Analysis installation.
+
+**Note:** Indel calling and other options are **not** currently supported through SMRT Pipe.
+
+
+## <a name="P_MOD"></a> P_Modification Detection Module
 
 ## Global Parameters ##
 
