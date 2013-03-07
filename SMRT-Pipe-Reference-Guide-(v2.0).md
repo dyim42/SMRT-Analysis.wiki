@@ -589,28 +589,28 @@ This module takes the trimmed reads which pass filtering and attempts to assembl
     <value>10</value>
     <rule max="1000" message="Value must be an integer between 0 and 1000" min="0" type="digits"/>
    </param>
-<param name="detectChimeras">
-<title>
-Whether to detect chimeras using all-vs-all read comparison.
-</title>
-<value>True</value>
-</param>
-<param name="detectChimerasOptions">
-<value>--detector=Iterative:threshold=2</value>
-</param>
-<param name="trimLayouts">
-<value>False</value>
-</param>
-<param label="Write an ACE output file." name="outputAce">
-<value>False</value>
-</param>
-<param label="Write an AMOS bank directory." name="outputBank">
-<value>True</value>
-</param>
-<param hidden="true" name="autoParameters">
-<value>True</value>
-</param>
-</module>
+   <param name="detectChimeras">
+    <title>
+     Whether to detect chimeras using all-vs-all read comparison.
+    </title>
+    <value>True</value>
+   </param>
+   <param name="detectChimerasOptions">
+    <value>--detector=Iterative:threshold=2</value>
+   </param>
+   <param name="trimLayouts">
+    <value>False</value>
+   </param>
+   <param label="Write an ACE output file." name="outputAce">
+    <value>False</value>
+   </param>
+   <param label="Write an AMOS bank directory." name="outputBank">
+    <value>True</value>
+   </param>
+   <param hidden="true" name="autoParameters">
+    <value>True</value>
+   </param>
+  </module>
 </smrtpipeSettings>
 ```
 
