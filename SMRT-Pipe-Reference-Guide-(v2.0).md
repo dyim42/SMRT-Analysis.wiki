@@ -718,13 +718,13 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ###Parameters:###
 
-* ``paramSchedule``: Default value = ``None``, Specifies parameter schedules used for iterative hybrid assembly. Schedules are in comma-delimited tuples, separated by semicolons. (**Example:** ``6,3,75;6,3,75;6,2,75;6,2,75``). The fields, in order, are:
-
+* ``paramSchedule``: Default value = ``None``, Specifies parameter schedules used for iterative hybrid assembly. Schedules are in comma-delimited tuples, separated by semicolons. **Example:** ``6,3,75;6,3,75;6,2,75;6,2,75``. The fields, in order, are:
 
   * Minimum alignment score. Higher is more stringent.
   * Minimum number of reads needed to link two contigs. (Redundancy)
   * Minimum subread length to participate in alignment.
   * Minimum contig length to participate in alignment.
+
 
 * ``untangler``: Default value = ``pacbio``, Untangling occurs **after** the main scaffolding step. Valid values are bambus and pacbio. **(Recommended)**
 
@@ -736,10 +736,25 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
   * If ``paramSchedule`` has more than ``maxIterations``, it will be truncated at ``maxIterations``.
   * If ``paramSchedule`` has less than ``maxIterations``, the last iteration of ``paramSchedule`` is repeated.
 
+
 * ``cleanup``: Default value = ``True``, Specifies whether to clean up intermediate files. This can be useful for debugging purposes.
 
 * ``runNucmer``: Default value = ``True``, Specifies whether to use ``Nucmer`` to detect repeat locations. This can improve assemblies, but can be very slow on large highly repetitive genomes.
 
+* ``maxContigsLength``: Default value = ``170000000``, Specifies the **maximum** total length of contigs. **Note:** Overriding this value could be risky.
+
+* ``maxNumContigs``: Default value = ``20000``, Specifies the **maximum** number of contigs. **Note:** Overriding this value could be risky.
+
+* ``maxNumReads``: Default value = ``2000000``, Specifies the **maximum** number of reads. **Note:** Overriding this value could be risky.
+
+* ``gapFillOpts``: Default value = ``“”``, Options to be passed directly to ``gapFiller.py``.
+
+* ``noScaffoldImages``: Default value = ``True``, Specifies ``not`` producing SVG files of the scaffolds. Creating these files can be expensive for large assemblies, but is recommended for small assemblies.
+
+###Known Issues###
+
+* Depending on the repetitive content of the high-confidence input contigs, a large fraction of the sequence in the contigs can be called repeats. To avoid this, turn off the split repeats step by setting the minimum repeat identity to a number greater than 100, for example:
+``<minRepeatIdentity>1000</minRepeatIdentity>``
 
 ## Global Parameters ##
 
