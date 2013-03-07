@@ -718,6 +718,28 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ###Parameters:###
 
+* ``paramSchedule``: Default value = ``None``, Specifies parameter schedules used for iterative hybrid assembly. Schedules are in comma-delimited tuples, separated by semicolons. (**Example:** ``6,3,75;6,3,75;6,2,75;6,2,75``).** The fields, in order, are:
+
+  * Minimum alignment score. Higher is more stringent.
+  * Minimum number of reads needed to link two contigs. (Redundancy)
+  * Minimum subread length to participate in alignment.
+  * Minimum contig length to participate in alignment.
+
+* ``untangler``: Default value = ``pacbio``, Untangling occurs **after** the main scaffolding step. Valid values are bambus and pacbio. **(Recommended)**
+
+* ``fillin``: Default value = ``False``, Specifies whether to use long reads.
+
+* ``blasrOpts``: Default value = ``-minMatch 10 -minPctIdentity 60 -bestn 10 -noSplitSubreads``, Options passed directly to BLASR for aligning reads to contigs.
+
+* ``maxIterations``: Default value = ``6``, Specifies the maximum number of iterations to use from paramSchedule.
+  * If ``paramSchedule`` has more than ``maxIterations``, it will be truncated at ``maxIterations``.
+  * If ``paramSchedule`` has less than ``maxIterations``, the last iteration of ``paramSchedule`` is repeated.
+
+* ``cleanup``: Default value = ``True``, Specifies whether to clean up intermediate files. This can be useful for debugging purposes.
+
+* ``runNucmer``: Default value = ``True``, Specifies whether to use ``Nucmer`` to detect repeat locations. This can improve assemblies, but can be very slow on large highly repetitive genomes.
+
+
 ## Global Parameters ##
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
