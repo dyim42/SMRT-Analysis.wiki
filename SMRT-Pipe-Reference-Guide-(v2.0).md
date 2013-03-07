@@ -12,7 +12,7 @@
  * [P_Mapping (BLASR) Module] (#P_Map)
  * [P_GenomicConsensus (Quiver) Module] (#P_Quiver)
  * [P_AnalysisHook Module] (#P_Hook)
- * [[ Assembly (Allora Assembly) Module ]]
+ * [Assembly (Allora Assembly) Module] (#P_Allora)
  * [[ HybridAssembly (AHA Scaffolding) Module ]]
  * [[ P_GATKVC (GATK Unified Genotyper) Module ]]
  * [[ P_Modification Detection Module ]]
@@ -539,6 +539,82 @@ This module allows you to call executable code as part of a SMRT Pipe analysis. 
 
 * ``script``: Default value = ``None``, Path to an executable called with the command line ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
 
+## <a name="P_Allora"></a> Assembly (Allora Assembly) Module
+
+This module takes the trimmed reads which pass filtering and attempts to assemble them into contiguous sequences (contigs).
+
+###Input:###
+
+* ``input.xml`` with bas.h5
+
+* You can also run Allora on raw FASTA or FASTQ files using the following syntax: ``smrtpipe.py --params=settings.xml input.fast[a|q]``
+
+###Sample settings.xml file:###
+
+<?xml version="1.0" ?>
+<smrtpipeSettings>
+<module id="Assembly" label="Allora v1">
+<param label="Overlap permissiveness" name="overlapScoreThreshold">
+<title>
+Overlap permissiveness affects how strictly or permissively reads and
+contigs will be joined.
+</title>
+<value>700</value>
+<select>
+<option value="1300">Least permissive</option>
+<option value="1000">Less permissive</option>
+<option value="700">Normal</option>
+<option value="500">More permissive</option>
+<option value="300">Most permissive</option>
+</select>
+</param>
+<param label="Expected genome size (bp)" name="genomeSize">
+<title>
+The expected genome size helps to estimate coverage and can lead to more
+accurate assembly.
+</title>
+<value>50000000</value>
+<rule message="Value must be positive" min="1" type="number"/>
+</param>
+<param label="Minimum number of iterations" name="minIterations">
+<title>
+The minimum number of iterations before the algorithm halts.
+</title>
+<value>1</value>
+<rule max="1000" message="Value must be an integer between 0 and 1000"
+min="0" type="digits"/>
+</param>
+<param label="Maximum number of iterations" name="maxIterations">
+<title>
+The maximum number of iterations before the algorithm halts.
+</title>
+<value>10</value>
+<rule max="1000" message="Value must be an integer between 0 and 1000"
+min="0" type="digits"/>
+</param>
+<param name="detectChimeras">
+<title>
+Whether to detect chimeras using all-vs-all read comparison.
+</title>
+<value>True</value>
+</param>
+<param name="detectChimerasOptions">
+<value>--detector=Iterative:threshold=2</value>
+</param>
+<param name="trimLayouts">
+<value>False</value>
+</param>
+<param label="Write an ACE output file." name="outputAce">
+<value>False</value>
+</param>
+<param label="Write an AMOS bank directory." name="outputBank">
+<value>True</value>
+</param>
+<param hidden="true" name="autoParameters">
+<value>True</value>
+</param>
+</module>
+</smrtpipeSettings>
 ## Global Parameters ##
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
