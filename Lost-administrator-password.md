@@ -11,8 +11,8 @@
   * Login to mysql as root or using the smrtportal account (password is stored in `$SEYMOUR_HOME/redist/tomcat/webapps/smrtportal/WEB-INF/classesMETA-INF/persistence.xml`
   * Set the role of a user account to "administrator" 
     ```
-    use smrtportal; 
-    alter table User set role = 'administrator' where name = '[the_user_name]'; 
+    USE smrtportal; 
+    UPDATE User SET role = 'administrator' WHERE name = '[the_user_name]'; 
     ```
   * Follow the instructions above to reset the administrator password 
 
@@ -22,9 +22,8 @@
   * Login to mysql as root 
   * Delete the administrator user: 
     ```
-    use smrtportal; 
+    USE smrtportal; 
     truncate table User;
     ``` 
   * Launch SMRT Portal 
   * Register with the user name "administrator" and set a password 
-
