@@ -614,6 +614,16 @@ This module takes the trimmed reads which pass filtering and attempts to assembl
 </smrtpipeSettings>
 ```
 
+###Output:###
+
+* ``data/assembled.fsta``: A FASTA file containing the assembled contig consensus sequences.
+* ``data/assembled_reads.cmp.h5``: The pairwise alignments for each read against its assembled contig consensus.
+* ``data/assembled_summary.gff``: Summary information about each of the contigs.
+* ``data/assembled.ace``: The assembly, in ACE format. **(Optional)**
+* ``data/assembled.bnk.tar.gz`: The assembly, as a compressed AMOS bank. **(Optional)**
+
+###Parameters:###
+
 ## Global Parameters ##
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
