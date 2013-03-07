@@ -8,3 +8,5 @@ can examine for diagnostic information:
 ```
 /opt/smrtanalysis/redist/tomcat/logs
 ```
+
+
