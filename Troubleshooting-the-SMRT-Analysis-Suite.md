@@ -19,7 +19,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 ## SMRT Portal
 
 * Administration
-  * [[ Issue: Cannot see the SMRT Portal page ]]
+  * [[ Cannot see the SMRT® Portal page ]]
   * [[ Issue: You can start SMRT Portal, but cannot log in ]]
 * Creating/Running Jobs
    * [[ Issue: SMRT Portal Job fails immediately ]]
