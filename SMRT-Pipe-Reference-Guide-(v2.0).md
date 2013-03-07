@@ -13,7 +13,7 @@
  * [P_GenomicConsensus (Quiver) Module] (#P_Quiver)
  * [P_AnalysisHook Module] (#P_Hook)
  * [Assembly (Allora Assembly) Module] (#P_Allora)
- * [[ HybridAssembly (AHA Scaffolding) Module ]]
+ * [HybridAssembly (AHA Scaffolding) Module] (#P_AHA)
  * [[ P_GATKVC (GATK Unified Genotyper) Module ]]
  * [[ P_Modification Detection Module ]]
  * [[ RS_CeleraAssembler Workflow ]]
@@ -637,6 +637,15 @@ This module takes the trimmed reads which pass filtering and attempts to assembl
 * ``outputBank``: Default value = ``False``, Specifies whether to output an AMOS representation of the assembly. **(Optional)**
 
 * ``autoParameters``: Default value = ``False``, Specifies whether alignment parameters should be automatically set by the module. **Note:** You can sometimes improve the accuracy of contigs output from the module by feeding these contigs to the Resequencing protocol as a reference sequence, and re-aligning the reads to this reference. The resulting consensus will often improve on the original _de novo_ assembly accuracy.
+
+## <a name="P_AHA"></a> HybridAssembly (AHA Scaffolding) Module
+
+This module scaffolds high-confidence contigs, such as those from Illumina® data, using Pacific Biosciences’ long reads.
+
+###Input:###
+
+* ``settings.xml``: Specifies the parameters to run.
+* ``input.xml``: Specifies the inputs.
 
 ## Global Parameters ##
 
