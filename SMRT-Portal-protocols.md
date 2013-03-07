@@ -1,4 +1,4 @@
-Following are the secondary analysis protocols included in SMRT Analysis v1.4.0, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
+Following are the secondary analysis protocols included in SMRT Analysis v1.4.0, with the SMRT Pipe module(s) called by each protocol.
 
 ```
 RS_AHA_Scaffolding
