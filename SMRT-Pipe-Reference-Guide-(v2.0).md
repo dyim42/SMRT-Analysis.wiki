@@ -672,11 +672,13 @@ This module scaffolds high-confidence contigs, such as those from Illumina® dat
 ```
 <?xml version="1.0"?>
 <smrtpipeSettings>
+
   <!-- HybridAssembly 1.2.0 parameter file for long reads -->
   <module name="HybridAssembly">
 
   <!-- General options -->
-  <!-- Parameter schedules are used for iterative hybrid assembly. They are given in comma delimited tuples separate by semicolons. The fields in order are:
+  <!-- Parameter schedules are used for iterative hybrid assembly. 
+They are given in comma delimited tuples separate by semicolons. The fields in order are:
 - Minimum alignment score (aka Z-score). Higher is more stringent.
 - Minimum number of reads needed to link two contigs. (Redundancy)
 - Minimum subread length to participate in alignment.
@@ -685,7 +687,8 @@ If a tuple contains less than 4 fields, defaults will be used for the remaining 
 
   <paramSchedule>6,3,75;6,3,75;6,2,75;6,2,75</paramSchedule>
 
-<!-- Untangling occurs after the main scaffolding step. Valid values are "bambus" and "pacbio" (recommended and the default). -->
+<!-- Untangling occurs after the main scaffolding step. 
+Valid values are "bambus" and "pacbio" (recommended and the default). -->
   <untangler>pacbio</untangler>
 
 <!-- Gap fillin can be turned on by setting to True or off by setting to False -->
@@ -701,7 +704,19 @@ If a tuple contains less than 4 fields, defaults will be used for the remaining 
 </smrtpipeSettings>
 ```
 
+###Output:###
 
+* ``data/scaffold.gml``: A GraphML file that contains the final scaffold. This file can be readily parsed in python using the networkx package.
+
+* ``data/scaffold.fasta``: A FASTA file with a single entry for each scaffold.
+
+To run ``HybridAssembly.py``, enter the following:
+
+```
+smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
+```
+
+###Parameters:###
 
 ## Global Parameters ##
 
