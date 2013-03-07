@@ -551,47 +551,44 @@ This module takes the trimmed reads which pass filtering and attempts to assembl
 
 ###Sample settings.xml file:###
 
+```
 <?xml version="1.0" ?>
 <smrtpipeSettings>
-<module id="Assembly" label="Allora v1">
-<param label="Overlap permissiveness" name="overlapScoreThreshold">
-<title>
-Overlap permissiveness affects how strictly or permissively reads and
-contigs will be joined.
-</title>
-<value>700</value>
-<select>
-<option value="1300">Least permissive</option>
-<option value="1000">Less permissive</option>
-<option value="700">Normal</option>
-<option value="500">More permissive</option>
-<option value="300">Most permissive</option>
-</select>
-</param>
-<param label="Expected genome size (bp)" name="genomeSize">
-<title>
-The expected genome size helps to estimate coverage and can lead to more
-accurate assembly.
-</title>
-<value>50000000</value>
-<rule message="Value must be positive" min="1" type="number"/>
-</param>
-<param label="Minimum number of iterations" name="minIterations">
-<title>
-The minimum number of iterations before the algorithm halts.
-</title>
-<value>1</value>
-<rule max="1000" message="Value must be an integer between 0 and 1000"
-min="0" type="digits"/>
-</param>
-<param label="Maximum number of iterations" name="maxIterations">
-<title>
-The maximum number of iterations before the algorithm halts.
-</title>
-<value>10</value>
-<rule max="1000" message="Value must be an integer between 0 and 1000"
-min="0" type="digits"/>
-</param>
+  <module id="Assembly" label="Allora v1">
+   <param label="Overlap permissiveness" name="overlapScoreThreshold">
+    <title>
+      Overlap permissiveness affects how strictly or permissively reads and contigs will be joined.
+    </title>
+    <value>700</value>
+    <select>
+     <option value="1300">Least permissive</option>
+     <option value="1000">Less permissive</option>
+     <option value="700">Normal</option>
+     <option value="500">More permissive</option>
+     <option value="300">Most permissive</option>
+    </select>
+   </param>
+   <param label="Expected genome size (bp)" name="genomeSize">
+    <title>
+      The expected genome size helps to estimate coverage and can lead to more accurate assembly.
+    </title>
+    <value>50000000</value>
+    <rule message="Value must be positive" min="1" type="number"/>
+   </param>
+   <param label="Minimum number of iterations" name="minIterations">
+    <title>
+     The minimum number of iterations before the algorithm halts.
+    </title>
+    <value>1</value>
+    <rule max="1000" message="Value must be an integer between 0 and 1000" min="0" type="digits"/>
+   </param>
+   <param label="Maximum number of iterations" name="maxIterations">
+    <title>
+     The maximum number of iterations before the algorithm halts.
+    </title>
+    <value>10</value>
+    <rule max="1000" message="Value must be an integer between 0 and 1000" min="0" type="digits"/>
+   </param>
 <param name="detectChimeras">
 <title>
 Whether to detect chimeras using all-vs-all read comparison.
@@ -615,6 +612,8 @@ Whether to detect chimeras using all-vs-all read comparison.
 </param>
 </module>
 </smrtpipeSettings>
+```
+
 ## Global Parameters ##
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
