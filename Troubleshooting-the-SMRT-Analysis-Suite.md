@@ -21,7 +21,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 * Administration
   * [[ Cannot see the SMRT® Portal page ]]
   * [[ You can start SMRT Portal, but cannot log in ]]
-  * [[ Lost administrator password ]]
+  * [[SMRT Portal: Lost administrator password ]]
 * Creating/Running Jobs
    * [[ SMRT® Portal job fails immediately ]]
    * [[ smrtpipe.log Error: java.lang.OutOfMemoryError: Java heap space]]
