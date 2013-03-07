@@ -24,7 +24,7 @@
 
     ```
     USE smrtportal;
-    truncate table User;
+    DELETE FROM User WHERE name = 'administrator';
     ``` 
 
   * Launch SMRT Portal 
