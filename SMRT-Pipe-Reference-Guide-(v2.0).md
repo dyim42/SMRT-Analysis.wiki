@@ -718,7 +718,8 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ###Parameters:###
 
-* ``paramSchedule``: Default value = ``None``, Specifies parameter schedules used for iterative hybrid assembly. Schedules are in comma-delimited tuples, separated by semicolons. (**Example:** ``6,3,75;6,3,75;6,2,75;6,2,75``).** The fields, in order, are:
+* ``paramSchedule``: Default value = ``None``, Specifies parameter schedules used for iterative hybrid assembly. Schedules are in comma-delimited tuples, separated by semicolons. (**Example:** ``6,3,75;6,3,75;6,2,75;6,2,75``). The fields, in order, are:
+
 
   * Minimum alignment score. Higher is more stringent.
   * Minimum number of reads needed to link two contigs. (Redundancy)
