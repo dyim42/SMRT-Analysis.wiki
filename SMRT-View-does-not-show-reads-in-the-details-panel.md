@@ -1,4 +1,4 @@
-This troubleshooting page assumes you are able to open the SMRT View application itself, if not, please follow the steps in this article: [[ Issue: SMRT View does not launch ]].
+This troubleshooting page assumes you are able to open the SMRT View application itself, if not, please follow the steps in this article: [[ SMRT View does not launch ]].
 
 ## Step 1: Zoom in and turn on read view 
 
