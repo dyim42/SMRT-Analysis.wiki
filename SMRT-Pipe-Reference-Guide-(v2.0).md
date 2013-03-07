@@ -620,9 +620,23 @@ This module takes the trimmed reads which pass filtering and attempts to assembl
 * ``data/assembled_reads.cmp.h5``: The pairwise alignments for each read against its assembled contig consensus.
 * ``data/assembled_summary.gff``: Summary information about each of the contigs.
 * ``data/assembled.ace``: The assembly, in ACE format. **(Optional)**
-* ``data/assembled.bnk.tar.gz`: The assembly, as a compressed AMOS bank. **(Optional)**
+* ``data/assembled.bnk.tar.gz``: The assembly, as a compressed AMOS bank. **(Optional)**
 
 ###Parameters:###
+
+* ``overlapScoreThreshold``: Default value = ``700``, The score threshold for accepting an overlap between two reads. The suggested range is between 300 and 1500, with 700 being a typical threshold. **(Optional)**
+
+* ``genomeSize``: Default value = ``100,000 bases``, A rough estimate of the expected size of this genome. This provides an estimate of expected coverage and modulates parameters based on genome size. **(Optional, but strongly recommended.)**
+
+* ``maxIterations``: Default value = ``10``, Specifies the **maximum number** of iterations for progressive assembly. **(Optional)**
+
+* ``minIterations``: Default value = ``4``, Specifies the **minimum number** of iterations for progressive assembly. **(Optional)**
+
+* ``outputAce``: Default value = ``False``, Specifies whether to output an ACE representation of the assembly. **(Optional)**
+
+* ``outputBank``: Default value = ``False``, Specifies whether to output an AMOS representation of the assembly. **(Optional)**
+
+* ``autoParameters``: Default value = ``False``, Specifies whether alignment parameters should be automatically set by the module. **Note:** You can sometimes improve the accuracy of contigs output from the module by feeding these contigs to the Resequencing protocol as a reference sequence, and re-aligning the reads to this reference. The resulting consensus will often improve on the original _de novo_ assembly accuracy.
 
 ## Global Parameters ##
 
