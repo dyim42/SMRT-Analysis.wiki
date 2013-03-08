@@ -933,6 +933,23 @@ The module also provides a pre-calibrated **Predicted Kinetic Background Control
 
 * Reference Sequence: The path to a SMRT Portal reference repository entry for the reference sequence used to perform alignments.
 
+###Output:###
+
+* ``modifications.csv``: Contains one row for each (reference position, strand) pair that appeared in the dataset with coverage of at least x. (x defaults to 3, but is configurable using the ``ipdSummary.py –minCoverage`` flag.) The reference position index is 1-based for compatibility with the GFF file in the R environment.
+
+* ``modifications.gff``: Each template position/strand pair whose p-value exceeds the p-value threshold displays as a row. (The default threshold is ``p=0.01`` or ``score=20``.) The file is compliant with the GFF version 3 specification, and the template position is 1-based, per the GFF specification. The strand column refers to the strand carrying the detected modification, which is the opposite strand from those used to detect the modification.
+
+The auxiliary data column of the GFF file contains other statistics useful for downstream analysis or filtering. This includes the coverage level of the reads used to make the call, and +/- 20 bp sequence context surrounding the site.
+
+Results are generally indexed by reference position and reference strand. In all cases, the strand value refers to the strand carrying the modification in the DNA sample. The kinetic effect of the modification is observed in read sequences aligning to the opposite strand, so reads aligning to the positive strand carry information about modification on the negative strand and vice versa. The module **always** reports the strand containing the putative modification.
+
+###Parameters###
+
+* ``identifyModifications``: Default value = ``False``, Specifies whether to use a multi-site model to identify the modification type.
+
+* ``tetTreated``: Default value = ``False``, Specifies whether the sample was TET-treated to amplify the signal of m5C modifications.
+
+
 ## Global Parameters ##
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
