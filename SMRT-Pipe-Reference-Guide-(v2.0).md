@@ -904,8 +904,34 @@ We recommend that you use a dbSNP file as a prior for base quality score recalib
 
 **Note:** Indel calling and other options are **not** currently supported through SMRT Pipe.
 
-
 ## <a name="P_MOD"></a> P_Modification Detection Module
+
+This module uses the cmp.h5 output by the ``P_Mapping`` module to:
+
+1. Compare observed IPDs in the cmp.h5 file at each reference position on each strand with control IPDs. Control IPDs are supplied by either an in-silico computational model, or observed IPDs from unmodified “control” DNA.
+
+2.  Generate ``modifications.csv`` and ``modifications.gff`` reporting statistics on the IPD comparison.
+
+###Predicted Kinetic Background Control vs Case-Control Analysis###
+
+By default, the control IPDs are generated per-base of the reference with an in-silico model of the expected IPD values for each position, based on sequence context. The computational model is called the **Predicted IPD Background Control**. Even in normal unmodified DNA, the IPD at any particular point will vary. Internal studies at Pacific Biosciences show that most of the variation in mean IPD across a genome can be predicted from a 12-base sequence context surrounding the active site of the DNA polymerase. The bounds of the relevant context window correspond to the window of DNA in contact with the polymerase, as seen in DNA/polymerase crystal structures. The module includes a pre-trained lookup table mapping 12-mer DNA sequences to mean IPDs observed in PacBio® data.
+
+###Filtering and Trimming###
+
+Some PacBio data features require special attention for good modification detection performance. The module inspects the alignment between the observed bases and the reference sequence. For an IPD measurement to be included in the analysis, the read sequence must match the reference sequence for K around the cognate base; currently, K = 1. The IPD distribution at some locus can be seen as a mixture of the “normal” incorporation process IPD (sensitive to the local sequence context and DNA modifications) and a contaminating “pause” process IPD which has a much longer duration (the mean is >10x longer than normal), but rarely happens (~1% of IPDs).
+
+**Pauses** are defined as pulses with an IPD >10x longer than the mean IPD at that context. Heuristics are used to filter out the pauses.
+
+###Statistical Testing###
+
+The module tests the hypothesis that IPDs observed at a particular locus in the sample have longer means than IPDs observed at the same locus in unmodified DNA. If a Whole-Genome-Amplified dataset is generated, which removes DNA modifications, the module uses a case-control, two-sample t-test.
+
+The module also provides a pre-calibrated **Predicted Kinetic Background Control** model which predicts the unmodified IPD, given a 12-base sequence context. In that case, the module uses a one-sample t-test, with an adjustment to account for error in the control model.
+
+###Input:###
+* ``aligned_reads.cmp.h5``: A standard cmp.h5 file with alignments and IPD information that supplies the kinetic data for modification detection.
+
+* Reference Sequence: The path to a SMRT Portal reference repository entry for the reference sequence used to perform alignments.
 
 ## Global Parameters ##
 
