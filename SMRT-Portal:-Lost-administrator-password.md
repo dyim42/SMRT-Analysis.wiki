@@ -8,7 +8,8 @@
 
 ### Option 2: If you have other user accounts, but none have administrator privileges, you will need a mysql login: 
 
-  * Login to mysql as root or using the smrtportal account (password is stored in `$SEYMOUR_HOME/redist/tomcat/webapps/smrtportal/WEB-INF/classesMETA-INF/persistence.xml`
+  * Login to mysql as root or using the smrtportal account.  Password for smrtportal user is stored in
+    `$SEYMOUR_HOME/redist/tomcat/webapps/smrtportal/WEB-INF/classesMETA-INF/persistence.xml`
   * Set the role of a user account to "administrator" 
     ```
     USE smrtportal; 
