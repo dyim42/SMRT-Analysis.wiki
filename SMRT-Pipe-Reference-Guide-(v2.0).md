@@ -6,6 +6,7 @@
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
 * [SMRT Pipe Modules and Their Parameters] (#Modules)
+ * [Global Parameters] (#Global)
  * [P_Fetch Module] (#P_Fetch)
  * [P_Filter Module] (#P_Filter)
  * [P_PreAssembler Module] (#P_Pre)
@@ -401,6 +402,34 @@ lambda_RS_Resequencing
 Following is an overview of some of the common modules included in SMRT Pipe and their parameters. Not all modules or parameters are listed here. 
 
 Developers interested in even finer control should look inside the ``validateSettings`` method for each python analysis module. By convention, **all** of the settings known to the analysis module are referenced in this method.
+
+## <a name="Global"></a> GLobal Parameters
+
+Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
+
+```
+reference
+```
+* Specifies the name of a reference repository entry or FASTA file for mapping reads. **Required** for resequencing workflows.
+* Default value: ``None``
+
+```
+control
+```
+* Specifies the name of a reference repository entry or FASTA file for mapping spike-in control reads. **Optional**
+* Default value: ``None``
+
+```
+use_subreads
+```
+* Specifies whether to divide reads into subreads using the adapter region boundaries found by the primary analysis software. **Optional**
+* Default value: ``True``
+
+```
+num_stats_regions
+```
+* Specifies how many regions to use when reporting region statistics such as depth of coverage and variant density. **Optional**
+* Default value: ``500``
 
 ## <a name="P_Fetch"></a> P_Fetch Module
 
@@ -1102,34 +1131,6 @@ To run the error correction and assembly modules, enter the following:
 smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 
-
-## Global Parameters ##
-
-Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
-
-```
-reference
-```
-* Specifies the name of a reference repository entry or FASTA file for mapping reads. **Required** for resequencing workflows.
-* Default value: ``None``
-
-```
-control
-```
-* Specifies the name of a reference repository entry or FASTA file for mapping spike-in control reads. **Optional**
-* Default value: ``None``
-
-```
-use_subreads
-```
-* Specifies whether to divide reads into subreads using the adapter region boundaries found by the primary analysis software. **Optional**
-* Default value: ``True``
-
-```
-num_stats_regions
-```
-* Specifies how many regions to use when reporting region statistics such as depth of coverage and variant density. **Optional**
-* Default value: ``500``
 
 
 ## <a name="Tools"></a> SMRT Pipe Tools
