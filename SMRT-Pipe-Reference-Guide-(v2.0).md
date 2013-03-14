@@ -964,6 +964,48 @@ The error correction may be run with external high confidence reads, such as tho
 
 * ``input.xml``: Specifies the inputs.
 
+###Sample settings.xml file:###
+
+```
+<module id="P_PacBioToCA" label="PacBioToCA v1" editableInJob="true">
+  <description>This module wraps pacBioToCA, the error correction pipeline of Celera Assembler v7.0</description>
+```
+
+If ``useCCSFastq`` is set to ``True``, CSS reads are used as the high-confidence reads:
+
+```
+<param name="useCCSFastq" label="Correct With CCS">
+   <title>Use CCS reads to correct long reads</title>
+   <value>True</value>
+   <input type="checkbox" />
+</param>
+```
+
+To use a FASTQ file, set the value of ``shortReadFastqA`` to the full path.
+
+```
+<param name="shortReadFastqA" label="FASTQ to Correct With">
+   <title>(Optional) FASTQ file of reads to correct long reads with </title>
+   <input type="text" />
+   <value></value>
+   <rule remote="api/protocols/resource-exists?paramName=shortReadFastqA" required="false" message="File does not exist" />
+</param>
+```
+
+To use a FASTQ file, set the value of ``shortReadTechnology`` to the correct quality encoding value: ``sanger``, ``454``, or ``illumina``. (Illumina® encoding is shown in the example.)
+
+```
+<param name="shortReadTechnology" label="FASTQ Read Type">
+   <title>Sequencing platform used to generate the FASTQ file, if specified</title>
+   <value>illumina</value>
+   <select>
+     <option value="sanger">~1kb (e.g., Sanger and PacBio CCS)</option>
+     <option value="454">~600bp (e.g., 454)</option>
+     <option value="illumina">~100bp (e.g., Illumina)</option>
+   </select>
+</param>
+```
+
 ## Global Parameters ##
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
