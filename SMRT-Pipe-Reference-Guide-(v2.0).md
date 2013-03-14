@@ -1027,6 +1027,59 @@ To use a FASTQ file, set the value of ``shortReadType`` to the correct quality e
      <rule type="digits" message="Value must be an integer" required="true" />
   </param>
 
+  <param name="specInPacBioToCA" label="Pre-defined spec file">
+    <title>Enter the server path to an existing spec file</title>
+    <input type="text" />
+    <rule remote="api/protocols/resource-exists?paramName=specInPacBioToCA" required="false" message="File does not exist" />
+  </param>
+</Module>
+
+<module id="P_CeleraAssembler" label="CeleraAssembler v1" editableInJob="true">
+   <description>This module wraps the Celera Assembler v7.0</description>
+
+  <param name="genomeSize" label="Genome Size (bp)">
+     <title>Approximate genome size in base pairs</title>
+     <value>5000000</value>
+     <input type="text" />
+     <rule type="digits" message="Must be a value between 1 and 200000000" min="1"
+     required="true" max="200000000" />
+  </param>
+
+  <param name="defaultFrgMinLen" hidden="true">
+    <input type="text" />
+    <value>1000</value>
+  </param>
+
+  <param name="xCoverage" label="Target Coverage">
+    <title>Fold coverage to target when picking frgMinLen for assembly. Typically 15 to 25.</title>
+    <input type="text" />
+    <value>15</value>
+    <rule type="digits" message="Value must be an integer between 10 and 30, inclusive” min="10" max="30" />
+  </param>
+
+  <param name="ovlErrorRate" label="Overlapper error rate">
+    <title>Overlapper error rate</title>
+    <input type="text" />
+    <value>0.015</value>
+    <rule type="number" message="Value must be numeric" />
+  </param>
+
+  <param name="ovlMinLen" label="Overlapper min length">
+    <title>Overlaps shorter than this length are not computed.</title>
+    <input type="text" />
+    <value>40</value>
+    <rule type="digits" message="Value must be an integer" />
+  </param>
+
+  <param name="specInRunCA" label="Pre-defined spec file">
+    <title>Enter the server path to an existing spec file</title>
+    <input type="text" />
+    <rule remote="api/protocols/resource-exists?paramName=specInRunCA" required="false" message="File does not exist" />
+  </param>
+
+ </module>
+</smrtpipeSettings>
+```
 
 ## Global Parameters ##
 
