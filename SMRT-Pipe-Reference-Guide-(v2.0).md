@@ -18,7 +18,7 @@
  * [P_GATKVC (GATK Unified Genotyper) Module] (#P_GATK)
  * [P_Modification Detection Module]  (#P_MOD)
  * [RS_CeleraAssembler Workflow] (#Celera)
- * [[ P_CorrelatedVariants (Minor and Compound Variants) Module ]]
+ * [P_CorrelatedVariants (Minor and Compound Variants) Module] (#P_Cor)
  * [[ P_MotifFinder (Motif Analysis) Module ]]
  * [[ P_GMAP Module ]]
  * [[ P_Barcode Module ]]
@@ -403,7 +403,7 @@ Following is an overview of some of the common modules included in SMRT Pipe and
 
 Developers interested in even finer control should look inside the ``validateSettings`` method for each python analysis module. By convention, **all** of the settings known to the analysis module are referenced in this method.
 
-## <a name="Global"></a> GLobal Parameters
+## <a name="Global"></a> Global Parameters
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
 
@@ -1131,7 +1131,36 @@ To run the error correction and assembly modules, enter the following:
 smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 
+## <a name="P_Cor"></a> P_CorrelatedVariants (Minor and Compound Variants) Module
 
+This module calls and correlates rare variants from a sample and provides support for determining whether or not sets of mutations are co-located. **Note:** This only includes SNPs, not indels.
+
+The module takes high-coverage CCS reads that are aligned without quality scores to a similar reference. The module requires the following:
+
+* CCS reads only.
+* High coverage (at least 500x).
+* Alignment to reference without using quality scores.
+* The sample **cannot** be highly divergent from the reference.
+
+The algorithm uses simple column counting and a plurality call. While it work well with higher depths (> 500x), it does suffer from reference bias, systematic alignment error and sizeable divergence from the reference.
+
+Variants may not only coexist on the same molecule, but they may also be coselected for; that is, inherited together. This algorithm attempts to define a measurable relationship between a set of co-located variants found with some significance on a set of reads.
+
+1. The variant information is read from the GFF input file, then the corresponding cmp.h5 file is searched for reads that cover the variant. Reads that contain the variant are tracked and later assigned any other variants they contain, building a picture of the different haplotypes occuring within the read sets.
+
+2. The frequencies and coverage values for each haplotype are computed. These values will likely deviate (to the downside) from those found in the GFF file as the read set is constrained by whether or not they completely span the region defined by the variant set. Only reads that cover all variants are included in the frequency and coverage calculation.
+
+3. The frequency and coverage values are used to calculate an observed probability of each permutation within the variant set. These probabilities are used to compute the Mutual Information score for the set. Frequency informs mutual information, but does not define it. It is possible to have a lower frequency variant set with a higher mutual information score than a high frequency one.
+
+###Input:##
+
+* A GFF file containing CCS-based variant calls at each position including read information: ID, start, and stop. (start and stop are in (+) strand genomic coordinates.)
+
+* A cmp.h5 alignment file aligned without quality, and with a minimum accuracy of 95%.
+
+*(Optional)
+score: Include the mutual information score in the output. (Default: Don't include.)
+out: The output file name. (Default: Output to screen)
 
 ## <a name="Tools"></a> SMRT Pipe Tools
 
