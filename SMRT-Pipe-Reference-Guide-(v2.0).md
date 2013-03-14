@@ -1081,6 +1081,28 @@ To use a FASTQ file, set the value of ``shortReadType`` to the correct quality e
 </smrtpipeSettings>
 ```
 
+###Output:###
+
+**Note:** Some of the worklflow outputs are produced by the Celera Assembler, and some by Pacific Biosciences’ software.
+
+* ``data/runCa.spec``: The specification file used to run the assembly program. The ``P_CeleraAssembler`` module auto-generates the specification file based on the input data and selected parameters. Alternatively, you can provide an explicit specification file.
+
+* ``data/pacBioToCA.spec``: The specification file used to run the error correction program. The ``P_PacBioToCA`` module auto-generates the specification file based on the input data and selected parameters. Alternatively, you can provide an explicit specification file.
+
+* ``data/celera-assembler.asm``: The official output of Celera Assembler’s assembly program.
+
+* ``data/assembled_reads.cmp.h5``: The pairwise alignment for each read against its assembled contig consensus.
+
+* ``data/assembled_summary.gff.gz``: Summary information about each of the contigs.
+
+* ``data/castats.txt``: Assembly statistics report.
+
+To run the error correction and assembly modules, enter the following:
+```
+smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
+```
+
+
 ## Global Parameters ##
 
 Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
