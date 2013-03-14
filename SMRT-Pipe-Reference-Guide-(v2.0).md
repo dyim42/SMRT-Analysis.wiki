@@ -974,37 +974,59 @@ The error correction may be run with external high confidence reads, such as tho
 If ``useCCSFastq`` is set to ``True``, CSS reads are used as the high-confidence reads:
 
 ```
-<param name="useCCSFastq" label="Correct With CCS">
-   <title>Use CCS reads to correct long reads</title>
-   <value>True</value>
-   <input type="checkbox" />
-</param>
+  <param name="useCCSFastq" label="Correct With CCS">
+     <title>Use CCS reads to correct long reads</title>
+     <value>True</value>
+     <input type="checkbox" />
+  </param>
 ```
 
 To use a FASTQ file, set the value of ``shortReadFastqA`` to the full path.
 
 ```
-<param name="shortReadFastqA" label="FASTQ to Correct With">
-   <title>(Optional) FASTQ file of reads to correct long reads with </title>
-   <input type="text" />
-   <value></value>
-   <rule remote="api/protocols/resource-exists?paramName=shortReadFastqA" required="false" message="File does not exist" />
-</param>
+  <param name="shortReadFastqA" label="FASTQ to Correct With">
+     <title>(Optional) FASTQ file of reads to correct long reads with </title>
+     <input type="text" />
+     <value></value>
+     <rule remote="api/protocols/resource-exists?paramName=shortReadFastqA" required="false" message="File does not exist" />
+  </param>
 ```
 
 To use a FASTQ file, set the value of ``shortReadTechnology`` to the correct quality encoding value: ``sanger``, ``454``, or ``illumina``. (Illumina® encoding is shown in the example.)
 
 ```
-<param name="shortReadTechnology" label="FASTQ Read Type">
-   <title>Sequencing platform used to generate the FASTQ file, if specified</title>
-   <value>illumina</value>
-   <select>
-     <option value="sanger">~1kb (e.g., Sanger and PacBio CCS)</option>
-     <option value="454">~600bp (e.g., 454)</option>
-     <option value="illumina">~100bp (e.g., Illumina)</option>
-   </select>
-</param>
+  <param name="shortReadTechnology" label="FASTQ Read Type">
+     <title>Sequencing platform used to generate the FASTQ file, if specified</title>
+     <value>illumina</value>
+     <select>
+       <option value="sanger">~1kb (e.g., Sanger and PacBio CCS)</option>
+       <option value="454">~600bp (e.g., 454)</option>
+       <option value="illumina">~100bp (e.g., Illumina)</option>
+     </select>
+  </param>
 ```
+
+To use a FASTQ file, set the value of ``shortReadType`` to the correct quality encoding value: ``sanger``, ``solexa``, or ``illumina``. (Illumina® encoding is shown in the example.)
+
+```
+  <param name="shortReadType" label="FASTQ Quality Value Encoding">
+     <title>ASCII encoding of the quality values in the FASTQ file, if specified</title>
+     <value>illumina</value>
+     <select>
+       <option value="sanger">Phred+33 (e.g., Sanger and PacBio fastq)
+       </option>
+       <option value="solexa">Solexa+64 (e.g., Solexa fastq)</option>
+       <option value="illumina">Phred+64 (e.g., Illumina fastq)</option>
+     </select>
+  </param>
+
+  <param name="pbReadMinLength" label="Min fragment length">
+     <title>Minimum length of PacBio RS fragment to keep.</title>
+     <input type="text" />
+     <value>1000</value>
+     <rule type="digits" message="Value must be an integer" required="true" />
+  </param>
+
 
 ## Global Parameters ##
 
