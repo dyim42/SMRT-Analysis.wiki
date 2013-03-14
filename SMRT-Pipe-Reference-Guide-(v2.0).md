@@ -16,7 +16,7 @@
  * [HybridAssembly (AHA Scaffolding) Module] (#P_AHA)
  * [P_GATKVC (GATK Unified Genotyper) Module] (#P_GATK)
  * [P_Modification Detection Module]  (#P_MOD)
- * [[ RS_CeleraAssembler Workflow ]]
+ * [RS_CeleraAssembler Workflow] (#Celera)
  * [[ P_CorrelatedVariants (Minor and Compound Variants) Module ]]
  * [[ P_MotifFinder (Motif Analysis) Module ]]
  * [[ P_GMAP Module ]]
@@ -949,6 +949,20 @@ Results are generally indexed by reference position and reference strand. In all
 
 * ``tetTreated``: Default value = ``False``, Specifies whether the sample was TET-treated to amplify the signal of m5C modifications.
 
+## <a name="Celera"></a> RS_Celera Assembler Workflow
+
+This workflow (comprised of the ``P_PacBioToCA`` and ``P_CeleraAssembler`` modules) wraps the Celera® Assembler’s error correction and assembly programs.
+
+For full documentation of pacBioToCA and the Celera Assembler, see
+http://sourceforge.net/apps/mediawiki/wgs-assembler/index.php?title=Main_Page.
+
+The error correction may be run with external high confidence reads, such as those from Illumina® data, or from internally generated CCS reads.
+
+###Input:###
+
+* ``settings.xml``: Specifies the parameters.
+
+* ``input.xml``: Specifies the inputs.
 
 ## Global Parameters ##
 
