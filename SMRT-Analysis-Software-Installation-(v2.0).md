@@ -11,10 +11,10 @@
 
 ## <a name="OS"></a> Operating System
 * SMRT Analysis is **only** supported on:
-    * English-language Ubuntu 10.04 
-    * English-language RedHat/CentOS 5.6
+    * English-language **Ubuntu 10.04**
+    * English-language **RedHat/CentOS 5.6((
     * By request English-language Ubuntu 8.04 and RedHat/CentOS 5.3 are temporarily supported as well.
-]* SMRT Analysis **cannot** be installed on the Mac OS or Windows.
+* SMRT Analysis **cannot** be installed on the Mac OS or Windows.
 * Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. The errors in the ``smrtpipe.log`` file indicate which libraries are needed. Install any missing libraries on your system for an analysis job to complete successfully.
 
 ## <a name="Cloud"></a> Running SMRT Analysis in the Cloud ##
