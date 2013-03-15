@@ -1,6 +1,6 @@
-[Introduction](#Intro)
-[Security] (#Sec)
-[Overview] (#Ov)
+* [Introduction](#Intro)
+* [Security] (#Sec)
+* [Overview] (#Ov)
 [[ Web Services Behavior ]]
 [[ HTTP Response Codes ]]
 [[ Search ]]
