@@ -1244,11 +1244,11 @@ GMAP is a third-party tool, and requires that we build a GMAP-type database befo
         </select>
       </param>
     </protocol>
-  <module id="P_GMAP" label="GMAP v1">
+    <module id="P_GMAP" label="GMAP v1">
   </smrtpipeSettings
 ```
 
-***Output:***
+###Output:###
 
 * ``/data/alignment_summary.gff``
 * ``/data/aligned_reads.sam``
