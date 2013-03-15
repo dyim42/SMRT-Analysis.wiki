@@ -1,6 +1,6 @@
 [Introduction](#Intro)
-[[ Security ]]
-[[ Overview ]]
+[Security] (#Sec)
+[Overview] (#Ov)
 [[ Web Services Behavior ]]
 [[ HTTP Response Codes ]]
 [[ Search ]]
@@ -38,6 +38,23 @@ The API includes functions for:
 * Managing settings
 
 The latest version of the API and this documentation are available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com.
+
+## <a name="Sec"></a> Security
+
+* Anonymous read-only access to web services is enabled by **default**.
+* Services that **create** and **modify** data require authentication.
+* Authentication is enforced for administrator, scientist and technician-level access and **cannot** be disabled.
+• An application setting (``restrictAccess``) in the web.xml file turns on or off authentication for all those web services **not** solely for administrators.
+
+
+## <a name="Ov"></a> Overview
+
+Secondary Analysis Web Services API:
+
+* Run in or under a standard Linux/Apache environment, and can be accessed from Windows, Mac OS or Linux.
+* Require MySQL.
+* Are installed as part of the secondary analysis system, and require a one-time configuration. Any additional changes can be made using SMRT® Portal.
+* Require that SMRT® Pipe be correctly configured and working.
 
 ***
 
