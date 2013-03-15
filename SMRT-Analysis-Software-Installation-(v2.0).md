@@ -119,7 +119,7 @@ The following are bundled within the application and should **not** depend on wh
 * Tomcat™ 7.0.23
 
 ## <a name="Changes"></a> Changes from SMRT® Analysis v1.4.0 ##
-See **SMRT Analysis Release Notes (v2.0)** for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
+See [SMRT-Analysis-Release-Notes-(v2.0)] for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
 
 ## <a name="Step3"></a> Step 3: Extract the Tarball
 
