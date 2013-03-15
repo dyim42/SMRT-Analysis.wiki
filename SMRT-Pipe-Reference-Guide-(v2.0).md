@@ -1257,13 +1257,11 @@ GMAP is a third-party tool, and requires that we build a GMAP-type database befo
 
 ## <a name="P_BAR"></a> P_Barcode Module
 
-This module provides access to the ``pbbarcod``e command-line tools, which you use to identify barcodes in PacBio reads.
+This module provides access to the ``pbbarcode`` command-line tools, which you use to identify barcodes in PacBio reads.
 
 ###Input:###
 
-* Complete barcode FASTA file: A standard FASTA file with barcodes less than 48 bp in length. Based on the score mode you specify, the barcode file might need to contain an even number of barcodes.
-
-Example:
+* Complete barcode FASTA file: A standard FASTA file with barcodes less than 48 bp in length. Based on the score mode you specify, the barcode file might need to contain an even number of barcodes. **Example:**
 
 ```
 <param name="barcode.fasta">
@@ -1277,18 +1275,16 @@ Example:
 
   * ``asymmetric``: Supports barcode designs with **different** barcodes on each side of a molecule, with no constraints on which barcodes must appear together. Example: For barcodes (A,B,C), the following barcode sets are checked, A--B, A--C, and B--C. There is no orientation, hence there is no difference between A--B and B--A; A--B is arbitrarily chosen because A appears before B in the barcode list.
 
-  * ``paire``d: Each set of two barcodes, (1,2; 3,4, ... (2n-1, n)) are considered as pairs. In contrast, the barcodes, (1,2,3,4,5, ..., n) are considered separate and aligned alone yielding a n*(n-1)/2 possible barcode labels.
+  * ``paired``: Each set of two barcodes, (1,2; 3,4, ... (2n-1, n)) are considered as pairs. In contrast, the barcodes, (1,2,3,4,5, ..., n) are considered separate and aligned alone yielding a n*(n-1)/2 possible barcode labels.
 
-Example:
+**Example:**
 ```
 <param name="mode">
   <value>symmetric</value>
 </param>
 ```
 
-  * Pad arguments: Defines how many bases and to include from the adapter and how many bases to include from the insert. Ideally, this is 0 and 0. This produces shorter alignments; however, if the adapter-calling algorithm slips a little one might lose a little sensitivity and/or specificity because of this. Do **not** set these unless you have a compelling use case.
-
-Examples:
+  * Pad arguments: Defines how many bases and to include from the adapter and how many bases to include from the insert. Ideally, this is 0 and 0. This produces shorter alignments; however, if the adapter-calling algorithm slips a little one might lose a little sensitivity and/or specificity because of this. Do **not** set these unless you have a compelling use case. **Examples:**
 
 ```
 <param name="adapterSidePad">
@@ -1414,6 +1410,7 @@ referenceUploader -c -p/path/to/repository -nHumanGenome -fhuman.fasta --Saw='sa
 There are many more options for reference management. Consult the MAN page entry for referenceUploader by entering ``referenceUploader -h``.
 
 To learn more about what is being stored in the reference entries, look at the directory containing a reference entry. You will find a metadata description (reference.info.xml) of the reference and its associated files. For example, various static indices for BLASR and SMRT View are stored in the sequence directory along with the FASTA sequence.
+
 
 ***
 
