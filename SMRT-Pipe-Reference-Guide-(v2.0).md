@@ -1137,7 +1137,7 @@ This module calls and correlates rare variants from a sample and provides suppor
 
 The module takes high-coverage CCS reads that are aligned without quality scores to a similar reference. The module requires the following:
 
-* CCS reads only.
+* CCS reads **only**.
 * High coverage (at least 500x).
 * Alignment to reference without using quality scores.
 * The sample **cannot** be highly divergent from the reference.
@@ -1158,9 +1158,36 @@ Variants may not only coexist on the same molecule, but they may also be coselec
 
 * A cmp.h5 alignment file aligned without quality, and with a minimum accuracy of 95%.
 
-*(Optional)
-score: Include the mutual information score in the output. (Default: Don't include.)
-out: The output file name. (Default: Output to screen)
+* **(Optional)** ``score``: Include the mutual information score in the output. (Default: Don't include.)
+* **(Optional)**``out``: The output file name. (Default: Output to screen)
+
+##Output:##
+
+* ``data/rare_variants.gff(.gz)``: Contains rare variant information, accessible from SMRT Portal.
+
+* ``data/correlated_variants.gff``: Accessible from SMRT Portal.
+
+* ``results/topRareVariants.xml``: Viewable report based on the contents of the GFF file.
+
+* ``results/topRareVariants.xml``: Viewable report based on the contents of the GFF file.
+
+* CSV file containing the location and count of co-variants. Example:
+
+```
+ref,haplotype,frequency,coverage,percent,mutinf
+ref000001,285-G|297-G,133,2970,4.48,0.263799623501
+ref000001,285-T|286-T,128,2971,4.31,0.256253924909
+ref000001,285-G|406-G,103,2963,3.48,0.217737973781
+ref000001,99-C|285-G,45,2963,1.52,0.113489812305
+ref000001,286-T|406-G,43,2963,1.45,0.109404796397
+ref000001,285-G|286-T,38,2971,1.28,0.0987697454578
+ref000001,99-C|286-T,31,2963,1.05,0.0838430015349
+```
+
+To run the module, enter the following sample:
+```
+cmph5=file.cmph5 gff=file.gff score=1 ./correlated
+```
 
 ## <a name="Tools"></a> SMRT Pipe Tools
 
