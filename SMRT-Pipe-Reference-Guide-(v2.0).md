@@ -21,7 +21,7 @@
  * [P_CorrelatedVariants (Minor and Compound Variants) Module] (#P_Cor)
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
  * [P_GMAP Module] (#P_GMAP)
- * [[ P_Barcode Module ]]
+ * [P_Barcode Module]  (#P_BAR)
 * [SMRT Pipe Tools] (#Tools)
 * [SMRT Pipe File Structure] (#Files)
 * [The Reference Repository] (#RefRep)
@@ -1255,11 +1255,58 @@ GMAP is a third-party tool, and requires that we build a GMAP-type database befo
 * ``/data/aligned_reads.cmp.h5``
 * ``/results/gmap_quality.xml``
 
+## <a name="P_BAR"></a> P_Barcode Module
 
+This module provides access to the ``pbbarcod``e command-line tools, which you use to identify barcodes in PacBio reads.
 
+###Input:###
 
+* Complete barcode FASTA file: A standard FASTA file with barcodes less than 48 bp in length. Based on the score mode you specify, the barcode file might need to contain an even number of barcodes.
 
+Example:
 
+```
+<param name="barcode.fasta">
+  <value>/mnt/secondary/Smrtpipe/martin/prod/data/workflows/barcode_complete.fasta</value>
+</param>
+```
+
+* Barcode scoring method: This directly relates to the particular sample preparation used to construct the molecules. Valid options are:
+
+  *  ``symmetric``: Supports barcode designs with two identical barcodes on both sides of a SMRTbell™ template. Example: For barcodes (A, B), molecules are labeled as A--A or B--B.
+
+  * ``asymmetric``: Supports barcode designs with **different** barcodes on each side of a molecule, with no constraints on which barcodes must appear together. Example: For barcodes (A,B,C), the following barcode sets are checked, A--B, A--C, and B--C. There is no orientation, hence there is no difference between A--B and B--A; A--B is arbitrarily chosen because A appears before B in the barcode list.
+
+  * ``paire``d: Each set of two barcodes, (1,2; 3,4, ... (2n-1, n)) are considered as pairs. In contrast, the barcodes, (1,2,3,4,5, ..., n) are considered separate and aligned alone yielding a n*(n-1)/2 possible barcode labels.
+
+Example:
+```
+<param name="mode">
+  <value>symmetric</value>
+</param>
+```
+
+  * Pad arguments: Defines how many bases and to include from the adapter and how many bases to include from the insert. Ideally, this is 0 and 0. This produces shorter alignments; however, if the adapter-calling algorithm slips a little one might lose a little sensitivity and/or specificity because of this. Do **not** set these unless you have a compelling use case.
+
+Examples:
+
+```
+<param name="adapterSidePad">
+   <value>2</value>
+</param>
+
+<param name="insertSidePad">
+   <value>2</value>
+</param>
+```
+
+###Output:###
+
+* ``/data/*.bc.h5``: Barcode calls and their scores for each ZMW.
+
+* ``/data/barcode.fofn``: Contains a list of files.
+
+* ``/data/aligned_reads.cmp.h5``
 
 ## <a name="Tools"></a> SMRT Pipe Tools
 
