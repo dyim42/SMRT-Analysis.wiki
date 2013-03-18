@@ -14,7 +14,8 @@
  *  [Delete Reference Function] (#REF_Del_Ref)
  *  [List Reference Dropbox Files Function] (#REF_List_DB)
  *  [RSS Feed Function] (#REF_RSS) 
-[User Service]
+* [User Service] (#USER)
+ *  [List Users Function] (#USR_List) 
 [Secondary Analysis Input Service]
 [Jobs Service]
 [Protocol Service]
@@ -255,6 +256,19 @@ Use this function to access an RSS feed which lists when secondary analysis jobs
 * **URL:**  ``/rss``
 * **Method:** ``GET``
 * **Returns:** ``An RSS XML file.``
+
+## <a name="USER"></a> USER Service
+
+The User Service includes functions used to manage users, roles and passwords.
+
+### <a name="USR_List"></a> List Users Function
+
+Use this function to list users on the system. **(Administrators only)**
+
+* **URL:**  ``/users``
+* **Method:** ``GET`` or ``POST``
+* **Parameters:** ``options=SearchOptions``  (Only ``sortOrder``, ``sortBy`` and ``columnNames`` are supported.)
+* **Returns:** ``PagedList<User>``
 
 ***
 
