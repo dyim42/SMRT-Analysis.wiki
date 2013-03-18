@@ -63,28 +63,27 @@ Secondary Analysis Web Services API:
 * Most requests use the HTTP ``GET`` command to retrieve an object in JSON (JavaScript Object Notation) format: GET data to view details of an object: ``/{objects}/{id_or_name}`` **Example:**
 ``curl http://{server}/smrtportal/api/jobs/12345``
 
-* Deleting objects uses the HTTP DELETE command: ``DELETE data: /{objects}/{id_or_name}``. **Example:**
-``curl -X DELETE -u administrator:somepassword http://{server}/smrtportal/api/jobs/12345``
+* **Deleting objects** uses the HTTP DELETE command: ``DELETE data: /{objects}/{id_or_name}``. **Example:** ``curl -X DELETE -u administrator:somepassword http://{server}/smrtportal/api/jobs/12345``
 
-* Saving objects to the server, manipulating objects, and operating on the server: These use the HTTP POST command common to standard HTML forms. This is **not** the same as for file uploads, which use a different mime type (multipart form data). In this case, the request body consists of key-value form pairs. POST data to create a new object: ``/{objects}``. **Example:**
+* **Saving objects to the server, manipulating objects, and operating on the server:** These use the HTTP POST command common to standard HTML forms. This is **not** the same as for file uploads, which use a different mime type (multipart form data). In this case, the request body consists of key-value form pairs. POST data to create a new object: ``/{objects}``. **Example:**
 
 ```
 curl -d 'data={the job returned from the GET method, with some edits}' http://{server}/smrtportal/api/
 jobs/12345
 ```
 
-* Saving objects to the server also supports the PUT and POST commands with alternative content-types, such as application/json and text/xml. In this case, the request body consists of JSON or XML, and contains no key-value form pairs: PUT/POST data to save/update objects: ``/{objects}``
+* **Saving objects to the serve**r also supports the PUT and POST commands with alternative content-types, such as application/json and text/xml. In this case, the request body consists of JSON or XML, and contains no key-value form pairs: PUT/POST data to save/update objects: ``/{objects}``
 
 * Most of the time you use ``/{objects}/create`` for both ways of saving objects.
 
 * Web services requiring authentication use the HTTP header’s Authorization feature. **Example:**
 ``curl –u “janeuser:somepassword” http://server/secret/sauce``. Alternatively, you could log in using the users/log-on method and store the cookie for use with future web service calls.
 
-* Creating objects can be done using an HTTP POST using the ``/create method``, or by using an HTTP PUT with JSON or XML as the request body. The PUT method is considered more of a REST “purist” approach, whereas POST is more widely supported by web browsers.
+* **Creating objects** can be done using an HTTP POST using the ``/create method``, or by using an HTTP PUT with JSON or XML as the request body. The PUT method is considered more of a REST “purist” approach, whereas POST is more widely supported by web browsers.
 
 * By default, most web services return JSON. However, it’s possible in most cases to change the result format by adding an Accept header to the request. Most methods will support ``Accept: text/xml`` as well as ``application/json``, ``text/csv`` and ``text/tsv`` (tab-separated values).
 
-###Passing arguments###
+###Passing Arguments###
 
 * Arguments that are primitive types can be passed like the standard HTTP POST parameters: ``param1=value1&param2=value2``
 
@@ -93,7 +92,7 @@ jobs/12345
 * When using an HTTP PUT, simply pass the JSON or XML object in the request body:
 ``{“name1”: “Value1”, “name2”: “Value2”}``
 
-###Date and time format###
+###Date and Time Format###
 * All dates and times are in the ISO 8601 Universal Time format.
 
 ***
