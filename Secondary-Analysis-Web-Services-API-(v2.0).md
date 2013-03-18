@@ -173,6 +173,14 @@ The References Service includes functions that you use to manage the reference s
 
 ### <a name="REF_List_Ref"></a> List References Function
 
+Use this function to list the reference sequences available on the system.
+
+* **URL:** ``/reference-sequences``  
+* **Method:** ``GET`` or ``POST``
+* **Parameters:**  ``options=SearchOptions`` (Only ``sortOrder`` and ``sortBy`` are supported.)
+* **Returns:** ``PagedList<ReferenceEntry>``
+
+
 
 
 ***
