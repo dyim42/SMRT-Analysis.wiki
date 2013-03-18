@@ -11,13 +11,15 @@
  *  [List References by Type Function] (#REF_List_Ref_Type)
  *  [Create Reference Function] (#REF_Create_Ref)
  *  [Save Reference Function] (#REF_Save_Ref) 
-[[ User Service ]]
-[[ Secondary Analysis Input Service ]]
-[[ Jobs Service ]]
-[[ Protocol Service ]]
-[[ Sample Sheet Service ]]
-[[ Settings Service ]]
-[[ Groups Service ]]
+ *  [Delete Reference Function] (#REF_Del_Ref)
+ *  [List Reference Dropbox Files Function] (#REF_List_DB)
+[User Service]
+[Secondary Analysis Input Service]
+[Jobs Service]
+[Protocol Service]
+[Sample Sheet Service]
+[Settings Service]
+[Groups Service]
 
 
 ## <a name="Intro"></a> Introduction
@@ -228,6 +230,22 @@ Use this function to save a reference sequence.
   * ``data=ReferenceSequence``
 * **Returns:** ``A notice message object``
 
+### <a name="REF_Del_Ref"></a> Delete Reference Function
+
+Use this function to delete a reference sequence.
+
+* **URL:**  ``/reference-sequences/{id}``
+* **Method:** `DELETE``
+* **Parameters:** ``id=string``
+* **Returns:** ``A notice message object``
+
+### <a name="REF_List_DB"></a> List Reference Dropbox Files Function
+
+Use this function to list the reference files located in the Reference Sequence Dropbox.
+
+* **URL:**  ``/reference-sequences/dropbox-files``
+* **Method:** `GET``
+* **Returns:** ``List<String>``
 
 ***
 
