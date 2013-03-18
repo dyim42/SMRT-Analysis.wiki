@@ -13,6 +13,7 @@
  *  [Save Reference Function] (#REF_Save_Ref) 
  *  [Delete Reference Function] (#REF_Del_Ref)
  *  [List Reference Dropbox Files Function] (#REF_List_DB)
+ *  [RSS Feed Function] (#REF_RSS) 
 [User Service]
 [Secondary Analysis Input Service]
 [Jobs Service]
@@ -208,7 +209,7 @@ Use this function to list the reference sequences available on the system by the
 
 ### <a name="REF_Create_Ref"></a> Create Reference Function
 
-Use this function to create a new reference sequence.
+Use this function to **create** a new reference sequence.
 
 * **URL:** 
   * ``/reference-sequences/create`` (Using POST)
@@ -221,7 +222,7 @@ Use this function to create a new reference sequence.
 
 ### <a name="REF_Save_Ref"></a> Save Reference Function
 
-Use this function to save a reference sequence.
+Use this function to **save** a reference sequence.
 
 * **URL:**  ``/reference-sequences/{id}``
 * **Method:** ``POST`` or ``PUT``
@@ -232,10 +233,10 @@ Use this function to save a reference sequence.
 
 ### <a name="REF_Del_Ref"></a> Delete Reference Function
 
-Use this function to delete a reference sequence.
+Use this function to **delete** a reference sequence.
 
 * **URL:**  ``/reference-sequences/{id}``
-* **Method:** `DELETE``
+* **Method:** ``DELETE``
 * **Parameters:** ``id=string``
 * **Returns:** ``A notice message object``
 
@@ -244,8 +245,16 @@ Use this function to delete a reference sequence.
 Use this function to list the reference files located in the Reference Sequence Dropbox.
 
 * **URL:**  ``/reference-sequences/dropbox-files``
-* **Method:** `GET``
+* **Method:** ``GET``
 * **Returns:** ``List<String>``
+
+### <a name="REF_RSS"></a> RSS Feed Function
+
+Use this function to access an RSS feed which lists when secondary analysis jobs complete or fail.
+
+* **URL:**  ``/rss``
+* **Method:** ``GET``
+* **Returns:** ``An RSS XML file.``
 
 ***
 
