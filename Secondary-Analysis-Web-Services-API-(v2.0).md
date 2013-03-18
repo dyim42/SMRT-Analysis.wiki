@@ -3,7 +3,7 @@
 * [Overview] (#Ov)
 * [Web Services Behavior] (#WSB)
 * [HTTP Response Codes] (#HCODE)
-[[ Search ]]
+* [Search Conventions] (#CONV)
 [[ Examples ]]
 [[ Reference Service ]]
  *  [List References Function] (#P_Fetch)
@@ -97,7 +97,7 @@ jobs/12345
 
 ## <a name="HCODE"></a> HTTP Response Codes
 
-###Success Condition###
+###Success Conditions###
 
 When successful, a web services call returns an object or list of objects serialized as JSON, unless a different format is requested using an ``Accept`` header. You can deserialize the object in any language as a dictionary/hashtable, a list, or a list of dictionary/hashtables. For more advanced use, you can create custom, strongly-typed objects.
 
@@ -128,6 +128,25 @@ requested object.
 
 * **Return Value:** ``500 Internal Server Error``  **Explanation:** An internal error occurred.
 
+
+## <a name="CONV"></a> Search Conventions
+
+Lists of objects are retrieved using either the HTTP GET or POST commands. For objects with a small number of members, a JSON list is returned. Searching and filtering are possible through web services; see the documentation for the jqGrid plugin at http://www.trirand.com/jqgridwiki/.
+
+``
+GET the full list: /jobs
+``
+
+For objects with a large number of records (such as secondary analysis jobs and instrument output), results are paged. A wrapper object specifies the page number, total number of records, rows per page, and the list of objects themselves. The data structure is taken directly from the jqGrid plugin; for details see http://www.trirand.com/blog. Following is a sample structure: ``{“page”:1,“records”:50,“total”:510,”rows”:[{object1},{obj2}]}`` where:
+
+* ``page`` is the current page.
+* ``records`` is the number of rows on the current page.
+* ``total`` is the total number of rows.
+* ``rows`` is a list of objects for the current page.
+
+###Usage###
+
+* GET the first page: ``/{objects}``  **Example:**  ``curl http://{server}/smrtportal/api/jobs``
 
 
 ***
