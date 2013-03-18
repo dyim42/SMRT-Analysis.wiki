@@ -2,7 +2,7 @@
 * [Security] (#Sec)
 * [Overview] (#Ov)
 * [Web Services Behavior] (#WSB)
-[[ HTTP Response Codes ]]
+* [HTTP Response Codes] (#HCODE)
 [[ Search ]]
 [[ Examples ]]
 [[ Reference Service ]]
@@ -44,7 +44,7 @@ The latest version of the API and this documentation are available from the PacB
 * Anonymous read-only access to web services is enabled by **default**.
 * Services that **create** and **modify** data require authentication.
 * Authentication is enforced for administrator, scientist and technician-level access and **cannot** be disabled.
-• An application setting (``restrictAccess``) in the web.xml file turns on or off authentication for all those web services **not** solely for administrators.
+* An application setting (``restrictAccess``) in the web.xml file turns on or off authentication for all those web services **not** solely for administrators.
 
 
 ## <a name="Ov"></a> Overview
@@ -94,6 +94,21 @@ jobs/12345
 
 ###Date and Time Format###
 * All dates and times are in the ISO 8601 Universal Time format.
+
+## <a name="HCODE"></a> HTTP Response Codes
+
+###Success Condition###
+
+When successful, a web services call returns an object or list of objects serialized as JSON, unless a different format is requested using an Accept header. You can deserialize the object in any language as a dictionary/hashtable, a list, or a list of dictionary/hashtables. For more advanced use, you can create custom, strongly-typed objects.
+
+For service calls that don’t return data from a server, a Notice message object with a uniform signatured is returned. For example: ``{“success”: true, “message”: “It worked”}``
+
+* **Return Value:** ``200 OK``  **Explanation:** The web service call returned successfully. The
+body of the response contains the requested JSON object. For function calls, the response may be a
+simple status message object.
+
+* **Return Value:** ``201 Created``  **Explanation:** The web service created a new object on the server. A simple PrimaryKey object is returned, such as: ``{“idName”:”id”,”idValue”:12345}``.
+The response will contain a header: Location: ``http://where/the/new/object/is``
 
 ***
 
