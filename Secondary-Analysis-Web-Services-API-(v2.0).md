@@ -16,6 +16,7 @@
  *  [RSS Feed Function] (#REF_RSS) 
 * [User Service] (#USER)
  *  [List Users Function] (#USR_List) 
+ *  [User Details Function] (#USR_Det)
 [Secondary Analysis Input Service]
 [Jobs Service]
 [Protocol Service]
@@ -257,9 +258,9 @@ Use this function to access an RSS feed which lists when secondary analysis jobs
 * **Method:** ``GET``
 * **Returns:** ``An RSS XML file.``
 
-## <a name="USER"></a> USER Service
+## <a name="USER"></a> User Service
 
-The User Service includes functions used to manage users, roles and passwords.
+The User Service includes functions used to manage **users**, **roles** and **passwords**.
 
 ### <a name="USR_List"></a> List Users Function
 
@@ -270,6 +271,14 @@ Use this function to list users on the system. **(Administrators only)**
 * **Parameters:** ``options=SearchOptions``  (Only ``sortOrder``, ``sortBy`` and ``columnNames`` are supported.)
 * **Returns:** ``PagedList<User>``
 
+### <a name="USR_Det"></a> User Details Function
+
+Use this function to obtain information about a specific user. **(Administrators only)**
+
+* **URL:**  ``/users``
+* **Method:** ``GET``
+* **Parameters:** `userName=string`` 
+* **Returns:** ``User``
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
