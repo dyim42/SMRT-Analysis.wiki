@@ -66,18 +66,18 @@ Following are the steps for installing and upgrading SMRT Analysis v2.0. For fur
 1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environmental variable. The default  is ``/opt/smrtanalysis``. 
 
 2. Decide on a user who will perform the installation.  The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  
-* If this user has sudo privileges, you will have the option to add the following softlinks, which allows the tomcatd and kodosd daemon processes to automatically start up after a server reboot:
-```
-/etc/init.d/tomcatd  --> $SEYMOUR_HOME/etc/scripts/tomcatd
-/etc/init.d/kodosd  --> $SEYMOUR_HOME/etc/scripts/kodosd
-```
-* If the smrtanalysis user has sudo privileges, you must start the daemon processes manually:
-```
-$SEYMOUR_HOME/etc/scripts/tomcatd start
-$SEYMOUR_HOME/etc/scripts/kodosd start
-```
+  * If this user has sudo privileges, you will have the option to add the following softlinks, which allows the tomcatd and kodosd daemon processes to automatically start up after a server reboot:
+  ```
+  /etc/init.d/tomcatd  --> $SEYMOUR_HOME/etc/scripts/tomcatd
+  /etc/init.d/kodosd  --> $SEYMOUR_HOME/etc/scripts/kodosd
+  ```
+  * If the smrtanalysis user has sudo privileges, you must start the daemon processes manually:
+  ```
+  $SEYMOUR_HOME/etc/scripts/tomcatd start
+  $SEYMOUR_HOME/etc/scripts/kodosd start
+  ```
 
-If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -l /opt/smrtanalysis-1.4.0``.  
+  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -l /opt/smrtanalysis-1.4.0``.  
 
 3. [Extract the tarball](#Step3) and softlink the directories:
 ```
