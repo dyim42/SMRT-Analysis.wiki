@@ -296,6 +296,9 @@ if '-PBS' in args:
             self.successCode    = SGE_SUCCESS_CODE
             self.qstatCmd       = "qstat -j"
 ```
+### Configuring Submit hosts for Celera Assembler
+In order to run Celera Assembler on a distributed infrastructure, all the execute hosts in your queue must also be submit hosts.  You can add submit hosts by executing `qconf -as <hostname>`
+
 ### Configuring SMRT Portal
 
 Running jobs in distributed mode is **disabled by default** in SMRT Portal.
