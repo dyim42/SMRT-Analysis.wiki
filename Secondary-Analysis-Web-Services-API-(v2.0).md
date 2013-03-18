@@ -7,6 +7,8 @@
 * [Examples] (#EX)
 * [Reference Service] (#REF_SVC)
  *  [List References Function] (#REF_List_Ref)
+ *  [Reference Details Function] (#REF_Ref_Det)
+ *  [List References by Type Function] (#REF_List_Ref_Type)
 [[ User Service ]]
 [[ Secondary Analysis Input Service ]]
 [[ Jobs Service ]]
@@ -180,8 +182,25 @@ Use this function to list the reference sequences available on the system.
 * **Parameters:**  ``options=SearchOptions`` (Only ``sortOrder`` and ``sortBy`` are supported.)
 * **Returns:** ``PagedList<ReferenceEntry>``
 
+### <a name="REF_Ref_Det"></a> Reference Details Function
 
+Use this function to obtain details about a specific reference sequence.
 
+* **URL:** ``/reference-sequences/{id}``  
+* **Method:** ``GET``
+* **Parameters:**  ``id=string``
+* **Returns:** ``ReferenceEntry``
+
+### <a name="REF_List_Ref_Type"></a> List References by Type Function
+
+Use this function to list the reference sequences available on the system by their **type**.
+
+* **URL:** ``/reference-sequences/by-type/{name}``  
+* **Method:** ``GET`` or ``POST``
+* **Parameters:**  
+  * ``name= control`` or ``name=sample``
+  * ``options=SearchOptions`` (Only ``sortOrder``, ``sortBy`` and ``columnNames`` are supported.)
+* **Returns:** ``PagedList<ReferenceEntry>``
 
 ***
 
