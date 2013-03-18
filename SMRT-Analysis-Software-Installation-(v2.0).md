@@ -92,8 +92,8 @@ Following are the steps for installing and upgrading SMRT Analysis v2.0. For fur
   * **Option 1**: If you are performing a **fresh** installation, run the [installation script] (#Step5Install) and start tomcat and kodos:
   ```
   /opt/smrtanalysis/etc/scripts/postinstall/configure_smrtanalysis.sh
-  /opt/smrtanalysis-<old-version-number>/etc/scripts/tomcatd start
-  /opt/smrtanalysis-<old-version-number>/etc/scripts/kodosd start
+  /opt/smrtanalysis/etc/scripts/tomcatd start
+  /opt/smrtanalysis/etc/scripts/kodosd start
   ```
   * **Option 2**: If you are **upgrading** and want to preserve SMRT Cells, jobs, and users from a previous installation: Turn off services in the previous installation, run the [upgrade script] (#Step5Upgrade), and turn on services in the current installation.  **Note:** Updating the references may take **several hours**.
   ```
