@@ -138,7 +138,6 @@ requested object.
 
 * **Return Value:** ``500 Internal Server Error``  **Explanation:** An internal error occurred.
 
-
 ## <a name="CONV"></a> Search Conventions
 
 Lists of objects are retrieved using either the HTTP GET or POST commands. For objects with a small number of members, a JSON list is returned. Searching and filtering are possible through web services; see the documentation for the jqGrid plugin at http://www.trirand.com/jqgridwiki/.
@@ -175,7 +174,7 @@ Arguments can be passed as JSON objects. For example: ``options={“sortOrder”
 
 ## <a name="EX"></a> Examples
 
-Commonly-used methods include sample curl commands and sample returned values. The examples include a user named ``administrator`` and a PacBio® instrument located at http://pssc1:8080/.
+Commonly-used methods include sample curl commands and sample returned values. The examples include a user named ``administrator`` and a PacBio® instrument located at ``http://pssc1:8080/``.
 
 ## <a name="REF_SVC"></a> Reference Service
 
