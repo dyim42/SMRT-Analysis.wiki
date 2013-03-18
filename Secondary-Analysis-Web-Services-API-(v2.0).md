@@ -4,9 +4,9 @@
 * [Web Services Behavior] (#WSB)
 * [HTTP Response Codes] (#HCODE)
 * [Search Conventions] (#CONV)
-[[ Examples ]]
-[[ Reference Service ]]
- *  [List References Function] (#P_Fetch)
+* [Examples] (#EX)
+* [Reference Service] (#REF_SVC)
+ *  [List References Function] (#REF_List_Ref)
 [[ User Service ]]
 [[ Secondary Analysis Input Service ]]
 [[ Jobs Service ]]
@@ -137,7 +137,7 @@ Lists of objects are retrieved using either the HTTP GET or POST commands. For o
 GET the full list: /jobs
 ``
 
-For objects with a large number of records (such as secondary analysis jobs and instrument output), results are paged. A wrapper object specifies the page number, total number of records, rows per page, and the list of objects themselves. The data structure is taken directly from the jqGrid plugin; for details see http://www.trirand.com/blog. Following is a sample structure: ``{“page”:1,“records”:50,“total”:510,”rows”:[{object1},{obj2}]}`` where:
+For objects with a **large** number of records (such as secondary analysis jobs and instrument output), results are paged. A wrapper object specifies the page number, total number of records, rows per page, and the list of objects themselves. The data structure is taken directly from the jqGrid plugin; for details see http://www.trirand.com/blog. Following is a sample structure: ``{“page”:1,“records”:50,“total”:510,”rows”:[{object1},{obj2}]}`` where:
 
 * ``page`` is the current page.
 * ``records`` is the number of rows on the current page.
@@ -147,6 +147,32 @@ For objects with a large number of records (such as secondary analysis jobs and 
 ###Usage###
 
 * GET the first page: ``/{objects}``  **Example:**  ``curl http://{server}/smrtportal/api/jobs``
+
+* POST search or filtering options to the same url: ``/{objects}`` **Example:**  ``curl -d
+'options={"page":2,"rows":10,"sortOrder":"desc","sortBy":"jobId"}' http://{server}/smrtportal/api/jobs``
+
+The set of search and filtering parameters available is extensive, flexible, and is also derived from the jqGrid plugin. Key options include:
+
+* **Option:** ``page``  **Values:** ``int``  **Description:** Page number, starting from 1.
+
+* **Option:** ``rows``  **Values:** ``int``  **Description:** Rows per page. If the requested number is too large, a ``413 Request Entity Too Large`` error is generated.
+
+* **Option:** ``sortOrder``  **Values:** ``asc`` or ``desc``  **Description:** Sort order, ascending or descending.
+
+* **Option:** ``sortBy``  **Values:** ``String``; object property name  **Description:** ID of the column property to sort on. Example: ``JobId``.
+
+Arguments can be passed as JSON objects. For example: ``options={“sortOrder”:“asc”, “sortBy”:“name”, “page”:1}``
+
+## <a name="EX"></a> Examples
+
+Commonly-used methods include sample curl commands and sample returned values. The examples include a user named ``administrator`` and a PacBio® instrument located at http://pssc1:8080/.
+
+## <a name="REF_SVC"></a> Reference Service
+
+The References Service includes functions that you use to manage the reference sequences used in secondary analysis. (Reference sequences are used to map reads against a reference genome for resequencing and for filtering reads.)
+
+### <a name="REF_List_Ref"></a> List References Function
+
 
 
 ***
