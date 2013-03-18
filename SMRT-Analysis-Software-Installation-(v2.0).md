@@ -65,43 +65,45 @@ Following are the steps for installing and upgrading SMRT Analysis v2.0. For fur
 
 1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environmental variable. The default  is ``/opt/smrtanalysis``. 
 
-2. Decide on a user who will perform the installation.  The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  
-  * If this user has sudo privileges, you will have the option to add the following softlinks, which allows the tomcatd and kodosd daemon processes to automatically start up after a server reboot:
+2. Decide on a user who will perform the installation.  The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -l /opt/smrtanalysis-1.4.0``.  
+  * **Option 1:** If this user has sudo privileges, you will have the option to add the following softlinks, which allows the tomcatd and kodosd daemon processes to automatically start up after a server reboot:
   ```
   /etc/init.d/tomcatd  --> $SEYMOUR_HOME/etc/scripts/tomcatd
   /etc/init.d/kodosd  --> $SEYMOUR_HOME/etc/scripts/kodosd
   ```
-  * If the smrtanalysis user has sudo privileges, you must start the daemon processes manually:
+  * **Option 2:** If this user does not have sudo privileges, you must start the daemon processes manually:
   ```
   $SEYMOUR_HOME/etc/scripts/tomcatd start
   $SEYMOUR_HOME/etc/scripts/kodosd start
   ```
 
-  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -l /opt/smrtanalysis-1.4.0``.  
-
 3. [Extract the tarball](#Step3) and softlink the directories:
-```
-tar -C /opt -xvvzf <tarball_name>.tgz
-rm /opt/smrtanalysis (if it already exists)
-ln -s /opt/smrtanalysis-2.0.0 /opt/smrtanalysis
-```
-4. Edit the setup script ``/opt/smrtanalysis-2.0.0/etc/setup.sh`` to match your installation location:
-```
-SEYMOUR_HOME=/opt/smrtanalysis
-```
+  ```
+  tar -C /opt -xvvzf <tarball_name>.tgz
+  rm /opt/smrtanalysis (if it already exists)
+  ln -s /opt/smrtanalysis-2.0.0 /opt/smrtanalysis
+  ```
+4. Edit ``/opt/smrtanalysis-2.0.0/etc/setup.sh`` to match your installation location:
+  ```
+  SEYMOUR_HOME=/opt/smrtanalysis
+  ```
 
 5. Run the appropriate script: 
-  * **Option 1**: If you are performing a **fresh** installation, run the [installation script](#Step5Install):
-```
+  * **Option 1**: If you are performing a **fresh** installation, run the [installation script] (#Step5Install) and start tomcat and kodos:
+  ```
   /opt/smrtanalysis/etc/scripts/postinstall/configure_smrtanalysis.sh
-```
-  * **Option 2**: If you are **upgrading** and want to preserve SMRT Cells, jobs, and users from a previous installation: Turn off services and run the [upgrade script] (#Step5Upgrade). **Note:** Updating the references may take **several hours**.
-```
-  /opt/smrtanalysis-<old-version-number>/etc/scripts/tomcatd/ stop
-  /opt/smrtanalysis-<old-version-number>/etc/scripts/kodosd/ stop
+  /opt/smrtanalysis-<old-version-number>/etc/scripts/tomcatd start
+  /opt/smrtanalysis-<old-version-number>/etc/scripts/kodosd start
+  ```
+  * **Option 2**: If you are **upgrading** and want to preserve SMRT Cells, jobs, and users from a previous installation: Turn off services in the previous installation, run the [upgrade script] (#Step5Upgrade), and turn on services in the current installation.  **Note:** Updating the references may take **several hours**.
+  ```
+  /opt/smrtanalysis-<old-version-number>/etc/scripts/kodosd stop
+  /opt/smrtanalysis-<old-version-number>/etc/scripts/tomcatd stop
   /opt/smrtanalysis/etc/scripts/postinstall/upgrade_and_configure_smrtanalysis.sh
-```
-6. Set up [distributed computing](#Step6) by deciding on a job management system (JMS), then edit the following files:
+  /opt/smrtanalysis-<current-version-number>/etc/scripts/tomcatd start
+  /opt/smrtanalysis-<current-version-number>/etc/scripts/kodosd start
+  ```
+6. **New Installations only:** Set up [distributed computing](#Step6) by deciding on a job management system (JMS), then edit the following files:
 ```
 /opt/smrtanalysis/analysis/etc/smrtpipe.rc
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/start.tmpl
@@ -119,9 +121,7 @@ assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 
 8. **New Installations only**: [Set up SMRT Portal] (#Step8).
 
-9. [Start](#Step9) the SMRT Portal and Automatic Secondary Analysis Services.
-
-10. [Verify] (#Step10) the installation.
+10. [Verify] (#Step9) the installation.
 
 ## <a name="Bundled"></a> Bundled with SMRT® Analysis ##
 The following are bundled within the application and should **not** depend on what is already deployed on the system.
@@ -132,35 +132,26 @@ The following are bundled within the application and should **not** depend on wh
 ## <a name="Changes"></a> Changes from SMRT® Analysis v1.4.0 ##
 See [SMRT Analysis Release Notes (v2.0)](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-%28v2.0%29) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
 
-## <a name="Step3"></a> Step 3: Extract the Tarball
+## <a name="Step3"></a> Step 3 Details: Extract the Tarball
 
-Extract the tarball to its final destination - this creates a ``smrtanalysis-2.0.0/ directory``. Be sure to use the tarball appropriate to your system - Ubuntu or CentOS.
-
-**Note**: You need to run these commands as sudo if you do not have permission to write to the install folder. If the extracted folder is **not** owned by the user performing the installation (``/opt`` is typically owned by root), change the ownership of the folder and all its contents. 
-
-Example: To change permissions within ``/opt``:
-```
-sudo chown -R <thisuser>:<thisgroup> smrtanalysis-2.0.0
-```
-
-We recommend deploying to ``/opt``:
+Extract the tarball to its final destination - this creates a ``smrtanalysis-2.0.0/ directory``. Be sure to use the tarball appropriate to your system - Ubuntu or CentOS.  The following examples assume you have downloaded the tarball to the ``/opt`` directory:
 ```
 tar -C /opt -xvvzf <tarball_name>.tgz
 ```
 
-We also recommend creating a symbolic link to ``/opt/smrtanalysis-2.0.0`` with ``/opt/smrtanalysis``:
+Create a symbolic link to ``/opt/smrtanalysis-2.0.0`` with ``/opt/smrtanalysis``:
 ```
+rm /opt/smrtanalysis
 ln -s /opt/smrtanalysis-2.0.0 /opt/smrtanalysis
 ```
 
-This enables subsequent upgrades to be transparent with a change in the symbolic link to the upgraded tarball directory.
+## <a name="Step5Install"></a> Step 5, Option 1 Details: Run the Installation script and turn on services
 
-## <a name="Step5Install"></a> Step 5: Run the Installation Script
-
-Run the installation script:
 ```
-cd $SEYMOUR_HOME/etc/scripts/postinstall
+cd /opt/smrtanalysis/etc/scripts/postinstall
 ./configure_smrtanalysis.sh
+/opt/smrtanalysis-<current-version-number>/etc/scripts/tomcatd start
+/opt/smrtanalysis-<current-version-number>/etc/scripts/kodosd start
 ```
 
 The installation script requires the following input:
@@ -169,35 +160,39 @@ The installation script requires the following input:
 * The Tomcat **shutdown por**t. (Default: ``8005``)
 * The **user/group** to run the services and set permissions for the files. (Default: ``smrtanalysis:smrtanalysis``)
 * The **mysql user name and password** to install the database. (Default: ``root:no password``)
+* The Job Managment System for your distributed system (SGE)
+  * The queue name (Default: secondary )
+  * The Parpallel environment (Default: smp)
 
 The installation script performs the following:
-* Creates the SMRT Portal database. **Note**: The mysql user performing the install **must** have permissions to alter or create databases. Otherwise, the installer will **reject** the user and prompt for another.
+* Creates the SMRT Portal database. The mysql user performing the install **must** have permissions to alter or create databases. Otherwise, the installer will **reject** the user and prompt for another.
 * Sets the host and port names for various configuration files.
 * Sets the Tomcat/kodos user. The services will run as the specified user.
 * Sets the user and group permissions and ownership of the application to the Tomcat user.
 * Adds links in ``/etc/init.d`` to the Tomcat and kodos services. (The defaults are: ``/etc/init.d/kodosd`` and ``/etc/init.d/tomcatd``.) These are soft links to the actual service files within the application. If a file is already present (for example, tomcatd is already installed), the link can be created with a different name. The permissions of the underlying scripts are limited to the user running the services.
 * Installs the services. The services will automatically restart if the system restarts. (On CentOS, the installer will run ``chkconfig`` to install the services, rather than ``update-rc.d``.)
 
-**Note**: The installer will attempt to run without sudo access first. If this fails, the installer will prompt the user for a sudo password and retry.
 
-## <a name="Step5Upgrade"></a> Step 5, Option 2: Run the Upgrade Script
+## <a name="Step5Upgrade"></a> Step 5, Option 2 Details: Run the Upgrade Script
 
-If you are **upgrading** from v1.4.0 to v2.0 and want to preserve SMRT Cells, jobs, and users from a previous installation:
+Run ``upgrade_and_configure_smrtanalysis.sh`` script. This may take **several hours** if you have many references to upgrade:
+  ```
+  /opt/smrtanalysis-<old-version-number>/etc/scripts/kodosd stop
+  /opt/smrtanalysis-<old-version-number>/etc/scripts/tomcatd stop
+  cd /opt/smrtanalysis/etc/scripts/postinstall/
+  ./upgrade_and_configure_smrtanalysis.sh
+  /opt/smrtanalysis-<current-version-number>/etc/scripts/tomcatd start
+  /opt/smrtanalysis-<current-version-number>/etc/scripts/kodosd start
+  ```
 
-**Note:** Updating the references may take **several hours**.
+The upgrade script performs the following:
+* Preserves SMRT Cells, jobs, and users from a previous installation by updating any smrtportal database schema changes.  
+* Preserves SMRT Cells, jobs, and users from a previous installation by updating the softlink to the userdata directory
+* Preserves computing configurations from a previous installation such that steps 6-8 do not need to be repeated.  
+* The upgrade script does **NOT** port over protocols that were defined in previous versions.  This is because protocol files can be very different between versions due to rapid code development and change.  Please re-create any custom protocols you may have.
 
-Run ``upgrade_and_configure_smrtanalysis.sh`` to update the database schema and the reference repository entries:
-```
-cd $SEYMOUR_HOME/etc/scripts/postinstall
-./upgrade_and_configure_smrtanalysis.sh
-```
 
-Skip setting up the services: (These should already exist from the previous installation.)
-```
-Now creating symbolic links in /etc/init.d. Continue? [Y/n] n
-```
-
-## <a name="Step6"></a> Step 6: Set up Distributed Computing
+## <a name="Step6"></a> Step 6 Details: (New Installations Only) Set up Distributed Computing
 
 SMRT Analysis provides support for distributed computation using an existing job management system. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS.
 
@@ -262,7 +257,7 @@ qsub -S /bin/bash -sync y -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${ST
 2. In ``smrtpipe.rc``, change the ``CLUSTER_MANAGER`` variable to ``NEW_NAME``, as described in “Smrtpipe.rc Configuration”.
 3. Once you have a new JMS directory specified, edit the ``interactive.tmpl`` and ``start.tmpl`` files for your particular setup.
 
-Sample SGE, LSF and PBS templates are included with the installation in ``$SEYMOUR_HOME/analysis/etc/cluste``r.
+Sample SGE, LSF and PBS templates are included with the installation in ``$SEYMOUR_HOME/analysis/etc/cluster``.
 
 ### Specifying the SGE Job Management System:
 
@@ -315,27 +310,18 @@ You will need to restart Tomcat.
 
 The upgrade process will port over the configuration settings from the previous version.
 
-## <a name="Step7"></a> Step 7: (New Installations Only) Set Up User Data Folders
+## <a name="Step7"></a> Step 7 Details: (New Installations Only) Set Up User Data Folders
 
 SMRT Analysis saves references and results in its own hierarchy. Note that large amounts of data are generated and storage can get filled up. We suggest that you softlink to an **external** directory with more storage.
 
 All jobs and references, as well as drop boxes, are contained in ``$SEYMOUR_HOME/common/userdata``. You can move this folder to another location, then soft link ``$SEYMOUR_HOME/common/userdata`` to the new location. 
 
-**If performing a fresh installation**: For example
 ```
 mv $SEYMOUR_HOME/common/userdata /my_offline_storage
 ln -s /my_offline_storage/userdata $SEYMOUR_HOME/common/userdata
 ```
 
-If **upgrading**, you need to point the new build to the external storage location. For example:
-```
-rm $SEYMOUR_HOME/common/userdata
-ln -s /my_offline_storage/userdata $SEYMOUR_HOME/common/userdata
-```
-
-**Note**: The default protocols and underlying support files within ``common/protocols`` and subfolders were updated **significantly** for v2.0. We **strongly recommend** that you recreate protocols for v2.0 rather than carry over protocols from previous versions.
-
-## <a name="Step8"></a> Step 8: (New Installations Only) Set Up SMRT® Portal
+## <a name="Step8"></a> Step 8 Details: (New Installations Only) Set Up SMRT® Portal
 
 1. Use your web browser to start SMRT Portal: ``http://HOST:PORT/smrtportal``
 2. Click **Register** at the top right.
@@ -356,16 +342,11 @@ http://INSTRUMENT_PAP01:8081
 10. Select the new URI, then click **Test** to check if SMRT Portal can communicate with the instrument service.
 11. (Optional) You can delete the pre-existing instrument entry by clicking **Remove**.
 
-## <a name="Step9"></a> Step 9: Start the SMRT® Portal and Automatic Secondary Analysis Services
+## <a name="Step9"></a> Step 9: Verify the installation
 
-1. Start Tomcat: ``sudo /$SEYMOUR_HOME/etc/scripts/tomcatd start``
-2. Start kodos: ``sudo /etc/init.d/kodosd start``
+Create a test job in SMRT Portal using the provided lambda sequence data.  This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size.  If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
-## <a name="Step10"></a> Step 10: Verify the installation
-
-Create a test job in SMRT Portal using canned installation data:
-
-Open your web browser and clear the browser cache:
+1. Open your web browser and clear the browser cache:
 
 * **Google Chrome**: Choose **Tools > Clear browsing data**. Choose **the beginning of time** from the droplist, then check **Empty the cache** and click **Clear browsing data**.
 * **Internet Explorer**: Choose **Tools > Internet Options > General**, then under Browsing history, click **Delete**. Check **Temporary Internet files**, then click **Delete**.
@@ -378,7 +359,7 @@ Open your web browser and clear the browser cache:
 6. Click **Import SMRT Cells**.
 7. Click **Add**.
 8. Enter ``/opt/smrtanalysis/common/test/primary``, then click **OK**.
-9. Select the new path and click **Scan**. You should get a dialog saying “One input was scanned." **Note**: If you are upgrading to v2.0, this cell will already have been imported into your system. In addition, the input was downsampled to speed the test and reduce the overall tarball size.
+9. Select the new path and click **Scan**. You should get a dialog saying “One input was scanned." 
 10. Click **Design Job**.
 11. Click **Create New**.
 12. Enter a job name and comment.
