@@ -72,7 +72,7 @@ curl -d 'data={the job returned from the GET method, with some edits}' http://{s
 jobs/12345
 ```
 
-* **Saving objects to the serve**r also supports the PUT and POST commands with alternative content-types, such as application/json and text/xml. In this case, the request body consists of JSON or XML, and contains no key-value form pairs: PUT/POST data to save/update objects: ``/{objects}``
+* **Saving objects to the server** also supports the PUT and POST commands with alternative content-types, such as application/json and text/xml. In this case, the request body consists of JSON or XML, and contains no key-value form pairs: PUT/POST data to save/update objects: ``/{objects}``
 
 * Most of the time you use ``/{objects}/create`` for both ways of saving objects.
 
@@ -99,9 +99,9 @@ jobs/12345
 
 ###Success Condition###
 
-When successful, a web services call returns an object or list of objects serialized as JSON, unless a different format is requested using an Accept header. You can deserialize the object in any language as a dictionary/hashtable, a list, or a list of dictionary/hashtables. For more advanced use, you can create custom, strongly-typed objects.
+When successful, a web services call returns an object or list of objects serialized as JSON, unless a different format is requested using an ``Accept`` header. You can deserialize the object in any language as a dictionary/hashtable, a list, or a list of dictionary/hashtables. For more advanced use, you can create custom, strongly-typed objects.
 
-For service calls that don’t return data from a server, a Notice message object with a uniform signatured is returned. For example: ``{“success”: true, “message”: “It worked”}``
+For service calls that **don’t** return data from a server, a Notice message object with a uniform signatured is returned. For example: ``{“success”: true, “message”: “It worked”}``
 
 * **Return Value:** ``200 OK``  **Explanation:** The web service call returned successfully. The
 body of the response contains the requested JSON object. For function calls, the response may be a
@@ -109,6 +109,26 @@ simple status message object.
 
 * **Return Value:** ``201 Created``  **Explanation:** The web service created a new object on the server. A simple PrimaryKey object is returned, such as: ``{“idName”:”id”,”idValue”:12345}``.
 The response will contain a header: Location: ``http://where/the/new/object/is``
+
+###Error Conditions###
+
+When errors occur, the web services return an HTTP error code. The body of the response contains a standard JSON object that can be uniformly deserialized as a strongly typed object, or left as a dictionary/hashtable. For example: ``{“success”:false, “type”:”IllegalArgumentException”,
+“message”:“Job id cannot be null”}``
+
+* **Return Value:** ``400 Bad request``  **Explanation:** The arguments were incorrect, or the web service was called incorrectly.
+
+* **Return Value:** ``403 Forbidden``  **Explanation:** The web service requires authentication, and the credentials in the HTTP header’s Authorization section were rejected.
+
+* **Return Value:** ``404 Not Found``  **Explanation:** The search or web service call did not find the
+requested object.
+
+* **Return Value:** ``409 Not Modified``  **Explanation:** The attempt to update or delete an object failed.
+
+* **Return Value:** ``413 Request Entity Too Large``  **Explanation:** When searching a large database table, there may be practical limits to how many records can be returned. The query asked for too many records.
+
+* **Return Value:** ``500 Internal Server Error``  **Explanation:** An internal error occurred.
+
+
 
 ***
 
