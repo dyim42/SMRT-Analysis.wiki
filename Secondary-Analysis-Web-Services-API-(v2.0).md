@@ -17,6 +17,7 @@
 * [User Service] (#USER)
  *  [List Users Function] (#USR_List) 
  *  [User Details Function] (#USR_Det)
+ *  [Create User Function] (#USR_Create)
 [Secondary Analysis Input Service]
 [Jobs Service]
 [Protocol Service]
@@ -277,8 +278,22 @@ Use this function to obtain information about a specific user. **(Administrators
 
 * **URL:**  ``/users``
 * **Method:** ``GET``
-* **Parameters:** `userName=string`` 
+* **Parameters:** ``userName=string`` 
 * **Returns:** ``User``
+
+### <a name="USR_Create"></a> Create User Function
+
+Use this function to **add** a new user to the system. Note that the user needs to be registered to gain access. **(Administrators only)**
+
+* **URL:**  
+ * ``/users/create`` (Using POST)
+ * ``/users`` (Using PUT)
+* **Method:** ``POST``, ``PUT``
+* **Parameters:** 
+ * ``data=User`` (Using POST)
+ * ``User`` (Using PUT)
+* **Returns:** ``PrimaryKey``
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
