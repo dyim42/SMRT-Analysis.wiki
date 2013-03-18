@@ -72,7 +72,6 @@ Following are the steps for installing SMRT Analysis v2.0. For further details, 
 tar -C /opt -xvvzf <tarball_name>.tgz
 rm /opt/smrtanalysis (if it already exists)
 ln -s /opt/smrtanalysis-2.0.0 /opt/smrtanalysis
-sudo chown -R <thisuser>:<thisgroup> smrtanalysis-2.0.0
 ```
 4. Edit the setup script ``/opt/smrtanalysis-2.0.0/etc/setup.sh`` to match your installation location:
 ```
