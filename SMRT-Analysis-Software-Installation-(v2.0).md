@@ -206,9 +206,9 @@ assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
 
 ### Smrtpipe.rc Configuration
-Following are the options in the ``$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`` file that you can set to execute distributed SMRT Pipe runs.
+Following are the options in the ``/opt/smrtanalysis/analysis/etc/smrtpipe.rc`` file that you can set to execute distributed SMRT Pipe runs.
 
-* ``CLUSTER_MANAGER`` Default value: **SGE**   Text string that points to template files in ``$SEYMOUR_HOME/analysis/etc/cluster/``. These files communicate with the Job Management System. SGE is officially supported, but adding new JMSs is straightforward.
+* ``CLUSTER_MANAGER`` Default value: **SGE**   Text string that points to template files in ``/opt/smrtanalysis/analysis/etc/cluster/``. These files communicate with the Job Management System. SGE is officially supported, but adding new JMSs is straightforward.
 
 
 * ``EXIT_ON_FAILURE`` Default value: **False**   The default behavior is to continue executing tasks as long as possible. Set to ``True`` to specify that smrtpipe.py **not** submit any additional tasks after a failure.
@@ -257,7 +257,7 @@ qsub -S /bin/bash -sync y -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${ST
 2. In ``smrtpipe.rc``, change the ``CLUSTER_MANAGER`` variable to ``NEW_NAME``, as described in “Smrtpipe.rc Configuration”.
 3. Once you have a new JMS directory specified, edit the ``interactive.tmpl`` and ``start.tmpl`` files for your particular setup.
 
-Sample SGE, LSF and PBS templates are included with the installation in ``$SEYMOUR_HOME/analysis/etc/cluster``.
+Sample SGE, LSF and PBS templates are included with the installation in ``/opt/smrtanalysis/analysis/etc/cluster``.
 
 ### Specifying the SGE Job Management System:
 
@@ -280,7 +280,7 @@ Create an ``interactive.tmpl`` file by copying the ``start.tmpl`` file and addin
 
 ### Specifying other Job Management Systems
 
-We have **not** tested the ``–sync`` functionally on other systems. Find the equivalent to the ``–sync`` option for your JMS and create an ``interactive.tmpl`` file. If there is **no** ``-sync`` option available, you may need to edit the ``qsw.py`` script in ``$SEYMOUR_HOME/analysis/lib/python2.7/pbpy-0.1-py2.7.egg/EGG-INFO/scripts/qsw.py`` to add additional options for wrapping jobs on your system. 
+We have **not** tested the ``–sync`` functionally on other systems. Find the equivalent to the ``–sync`` option for your JMS and create an ``interactive.tmpl`` file. If there is **no** ``-sync`` option available, you may need to edit the ``qsw.py`` script in ``/opt/smrtanalysis/analysis/lib/python2.7/pbpy-0.1-py2.7.egg/EGG-INFO/scripts/qsw.py`` to add additional options for wrapping jobs on your system. 
 
 The code for PBS and SGE looks like the following: 
 ```
@@ -299,7 +299,7 @@ if '-PBS' in args:
 ### Configuring SMRT Portal
 
 Running jobs in distributed mode is **disabled by default** in SMRT Portal.
-To enable distributed processing, set the ``jobsAreDistributed`` value in ``$SEYMOUR_HOME/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml`` to true: 
+To enable distributed processing, set the ``jobsAreDistributed`` value in ``/opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml`` to true: 
 ```
 <context-param>
 <param-name>jobsAreDistributed</param-name>
@@ -314,11 +314,11 @@ The upgrade process will port over the configuration settings from the previous 
 
 SMRT Analysis saves references and results in its own hierarchy. Note that large amounts of data are generated and storage can get filled up. We suggest that you softlink to an **external** directory with more storage.
 
-All jobs and references, as well as drop boxes, are contained in ``$SEYMOUR_HOME/common/userdata``. You can move this folder to another location, then soft link ``$SEYMOUR_HOME/common/userdata`` to the new location. 
+All jobs and references, as well as drop boxes, are contained in ``/opt/smrtanalysis/common/userdata``. You can move this folder to another location, then soft link ``/opt/smrtanalysis/common/userdata`` to the new location. 
 
 ```
-mv $SEYMOUR_HOME/common/userdata /my_offline_storage
-ln -s /my_offline_storage/userdata $SEYMOUR_HOME/common/userdata
+mv /opt/smrtanalysis/common/userdata /my_offline_storage
+ln -s /my_offline_storage/userdata /opt/smrtanalysis/common/userdata
 ```
 
 ## <a name="Step8"></a> Step 8 Details: (New Installations Only) Set Up SMRT® Portal
