@@ -9,7 +9,8 @@
  *  [List References Function] (#REF_List_Ref)
  *  [Reference Details Function] (#REF_Ref_Det)
  *  [List References by Type Function] (#REF_List_Ref_Type)
- *  [Create Reference Function] (#REF_Create_Ref">
+ *  [Create Reference Function] (#REF_Create_Ref)
+ *  [Save Reference Function] (#REF_Save_Ref) 
 [[ User Service ]]
 [[ Secondary Analysis Input Service ]]
 [[ Jobs Service ]]
@@ -215,6 +216,17 @@ Use this function to create a new reference sequence.
   * ``data=ReferenceSequence`` (Using POST)
   * ``ReferenceSequence`` (Using PUT)
 * **Returns:** ``PrimaryKey``
+
+### <a name="REF_Save_Ref"></a> Save Reference Function
+
+Use this function to save a reference sequence.
+
+* **URL:**  ``/reference-sequences/{id}``
+* **Method:** ``POST`` or ``PUT``
+* **Parameters:**  
+  * ``id=string``
+  * ``data=ReferenceSequence``
+* **Returns:** ``A notice message object``
 
 
 ***
