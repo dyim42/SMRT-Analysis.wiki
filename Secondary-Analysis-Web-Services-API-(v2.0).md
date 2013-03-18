@@ -9,6 +9,7 @@
  *  [List References Function] (#REF_List_Ref)
  *  [Reference Details Function] (#REF_Ref_Det)
  *  [List References by Type Function] (#REF_List_Ref_Type)
+ *  [Create Reference Function] (#REF_Create_Ref">
 [[ User Service ]]
 [[ Secondary Analysis Input Service ]]
 [[ Jobs Service ]]
@@ -201,6 +202,20 @@ Use this function to list the reference sequences available on the system by the
   * ``name= control`` or ``name=sample``
   * ``options=SearchOptions`` (Only ``sortOrder``, ``sortBy`` and ``columnNames`` are supported.)
 * **Returns:** ``PagedList<ReferenceEntry>``
+
+### <a name="REF_Create_Ref"></a> Create Reference Function
+
+Use this function to create a new reference sequence.
+
+* **URL:** 
+  * ``/reference-sequences/create`` (Using POST)
+  * ``/reference-sequences`` (Using PUT)  
+* **Method:** ``POST`` or ``PUT``
+* **Parameters:**  
+  * ``data=ReferenceSequence`` (Using POST)
+  * ``ReferenceSequence`` (Using PUT)
+* **Returns:** ``PrimaryKey``
+
 
 ***
 
