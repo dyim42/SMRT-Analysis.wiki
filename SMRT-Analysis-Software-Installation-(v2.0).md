@@ -42,10 +42,11 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 ## <a name="HardReq"></a> Minimum Hardware Requirements ##
 ### 1 head node:###
-* Minimum 16 GB RAM. Recommended 32 GB RAM for _de novo_ assemblies and larger references such as human
+* Minimum 8 cores, with 2 GB RAM per core. Recommended 16 cores with 4 GB RAM per core for _de novo_ assemblies and larger references such as human
 * Minimum 250 GB of disk space
 
-### 3 compute nodes:###
+### Compute nodes:###
+* Minimum 3 compute nodes. Recommended 5 nodes for high utilization focused on _de novo_ assemblies
 * Minimum 8 cores per node, with 2 GB RAM per core. Recommended 16 cores per node with 4 GB RAM per core
 * Minimum 250 GB of disk space per node
 * To perform _de novo_ assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
