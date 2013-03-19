@@ -20,6 +20,7 @@
  *  [Create User Function] (#USR_Create)
  *  [Save User Function] (#USR_Save)
  *  [Delete User Function] (#USR_Del)
+ *  [Register User Function] (#USR_Reg)
 
 [Secondary Analysis Input Service]
 [Jobs Service]
@@ -300,7 +301,7 @@ Use this function to **add** a new user to the system. Note that the user needs 
 
 Use this function to **save** changes made to a user. **(Administrators only)**
 
-* **URL:**  `/users/{userName}``
+* **URL:**  ``/users/{userName}``
 * **Method:** ``POST`` or ``PUT``
 * **Parameters:** 
  * ``userName=string``
@@ -311,11 +312,24 @@ Use this function to **save** changes made to a user. **(Administrators only)**
 
 Use this function to **delete** a user from the system. **(Administrators only)**
 
-* **URL:**  `/users/{userName}``
+* **URL:**  ``/users/{userName}``
 * **Method:** ``DELETE``
 * **Parameters:** ``userName=string``
 * **Returns:** ``A notice message object.``
 
+### <a name="USR_Reg"></a> Register User Function
+
+Use this function to register a new user.
+
+* **URL:**  ``/users/register``
+* **Method:** ``POST``
+* **Parameters:** 
+ * ``data=User``  **(Required)**
+ * ``userName=string``
+ * ``email=string``
+ * ``password=string``
+ * ``confirmPassword=string``
+* **Returns:** ``User``
 
 ***
 
