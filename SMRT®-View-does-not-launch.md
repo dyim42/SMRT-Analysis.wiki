@@ -2,7 +2,9 @@ SMRT View is a client-server application.  Underlying problems can generally be 
 
 ## Check the client
 
-Your laptop needs Java 6 to execute the .jnlp file.  Check your java version by running `jave -version` on a terminal or command-line prompt.  SMRT View has problems with Java 7 in Macs, but works in Java 6.  If you are running Java 7, please follow the instructions on [this apple support page](http://support.apple.com/kb/HT5559) to revert Java Webstart back to 6.
+**Windows:** SMRT View needs Java 7 to execute the .jnlp file.  Check your java version by running `jave -version` on a terminal or command-line prompt.  
+
+**Mac:** SMRT View has problems with Java 7 in Macs, but works in Java 6.  If you are running Java 7, please follow the instructions on [this apple support page](http://support.apple.com/kb/HT5559) to revert Java Webstart back to 6.
   
 
 
