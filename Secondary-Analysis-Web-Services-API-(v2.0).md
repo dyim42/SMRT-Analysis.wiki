@@ -21,7 +21,10 @@
  *  [Save User Function] (#USR_Save)
  *  [Delete User Function] (#USR_Del)
  *  [Register User Function] (#USR_Reg)
- *  [Change Password Function]  (#USR_CPW)
+ *  [Change Password Function] (#USR_CPW)
+ *  [Reset Password Function] (#USR_RPW)
+ *  [List User-Defined Fields Function] (#USR_LUDF)
+ *  [List User-Defined Field Names Function] (#USR_LUDFN)
 
 [Secondary Analysis Input Service]
 [Jobs Service]
@@ -327,6 +330,28 @@ Use this function to change a user’s password with a specified replacement pas
  * ``password=string``
  * ``confirmPassword=string``
 * **Returns:** ``A notice message object.``
+
+### <a name="USR_RPW"></a> Reset Password Function
+Use this function to reset a user’s password. The user is then asked to change their password. **(Administrators only)**
+
+* **URL:**  ``/users/{userName}/reset-password``
+* **Method:** ``GET``
+* **Returns:** ``A notice message object.``
+
+### <a name="USR_LUDF"></a> List User-Defined Fields Function
+Use this function to obtain a list of user-defined fields. These fields are created using the RS Remote software. If a run specified a secondary analysis protocol, these fields (if defined) propagate throughout the secondary analysis pipeline.
+
+* **URL:**  ``/custom-fields``
+* **Method:** ``GET``
+* **Parameters:** ``options=SearchOptions`` (**Only** ``sortOrder``, ``sortBy`` and ``columnNames`` are supported.)
+* **Returns:** ``PagedList<CustomField>``
+
+### <a name="USR_LUDFN"></a> List User-Defined Field Names Function
+Use this function to obtain a list of the names of user-defined fields. These fields are created using the RS Remote software. If a run specified a secondary analysis protocol, these fields (if defined) propagate throughout the secondary analysis pipeline.
+
+* **URL:**  ``/custom-fields/names``
+* **Method:** ``GET``
+* **Returns:** ``List<String>``
 
 ***
 
