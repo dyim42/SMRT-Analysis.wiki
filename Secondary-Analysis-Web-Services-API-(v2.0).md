@@ -178,15 +178,12 @@ The set of search and filtering parameters available is extensive, flexible, and
 Arguments can be passed as JSON objects. For example: ``options={“sortOrder”:“asc”, “sortBy”:“name”, “page”:1}``
 
 ## <a name="EX"></a> Examples
-
 Commonly-used methods include sample curl commands and sample returned values. The examples include a user named ``administrator`` and a PacBio® instrument located at ``http://pssc1:8080/``.
 
 ## <a name="REF_SVC"></a> Reference Service
-
 The References Service includes functions that you use to manage the reference sequences used in secondary analysis. (Reference sequences are used to map reads against a reference genome for resequencing and for filtering reads.)
 
 ### <a name="REF_List_Ref"></a> List References Function
-
 Use this function to list the reference sequences available on the system.
 
 * **URL:** ``/reference-sequences``  
@@ -195,7 +192,6 @@ Use this function to list the reference sequences available on the system.
 * **Returns:** ``PagedList<ReferenceEntry>``
 
 ### <a name="REF_Ref_Det"></a> Reference Details Function
-
 Use this function to obtain details about a specific reference sequence.
 
 * **URL:** ``/reference-sequences/{id}``  
@@ -204,7 +200,6 @@ Use this function to obtain details about a specific reference sequence.
 * **Returns:** ``ReferenceEntry``
 
 ### <a name="REF_List_Ref_Type"></a> List References by Type Function
-
 Use this function to list the reference sequences available on the system by their **type**.
 
 * **URL:** ``/reference-sequences/by-type/{name}``  
@@ -215,7 +210,6 @@ Use this function to list the reference sequences available on the system by the
 * **Returns:** ``PagedList<ReferenceEntry>``
 
 ### <a name="REF_Create_Ref"></a> Create Reference Function
-
 Use this function to **create** a new reference sequence.
 
 * **URL:** 
@@ -228,7 +222,6 @@ Use this function to **create** a new reference sequence.
 * **Returns:** ``PrimaryKey``
 
 ### <a name="REF_Save_Ref"></a> Save Reference Function
-
 Use this function to **save** a reference sequence.
 
 * **URL:**  ``/reference-sequences/{id}``
@@ -239,7 +232,6 @@ Use this function to **save** a reference sequence.
 * **Returns:** ``A notice message object``
 
 ### <a name="REF_Del_Ref"></a> Delete Reference Function
-
 Use this function to **delete** a reference sequence.
 
 * **URL:**  ``/reference-sequences/{id}``
@@ -248,7 +240,6 @@ Use this function to **delete** a reference sequence.
 * **Returns:** ``A notice message object``
 
 ### <a name="REF_List_DB"></a> List Reference Dropbox Files Function
-
 Use this function to list the reference files located in the Reference Sequence Dropbox.
 
 * **URL:**  ``/reference-sequences/dropbox-files``
@@ -256,7 +247,6 @@ Use this function to list the reference files located in the Reference Sequence 
 * **Returns:** ``List<String>``
 
 ### <a name="REF_RSS"></a> RSS Feed Function
-
 Use this function to access an RSS feed which lists when secondary analysis jobs complete or fail.
 
 * **URL:**  ``/rss``
@@ -264,11 +254,9 @@ Use this function to access an RSS feed which lists when secondary analysis jobs
 * **Returns:** ``An RSS XML file.``
 
 ## <a name="USER"></a> User Service
-
 The User Service includes functions used to manage **users**, **roles** and **passwords**.
 
 ### <a name="USR_List"></a> List Users Function
-
 Use this function to list users on the system. **(Administrators only)**
 
 * **URL:**  ``/users``
@@ -277,7 +265,6 @@ Use this function to list users on the system. **(Administrators only)**
 * **Returns:** ``PagedList<User>``
 
 ### <a name="USR_Det"></a> User Details Function
-
 Use this function to obtain information about a specific user. **(Administrators only)**
 
 * **URL:**  ``/users``
@@ -286,7 +273,6 @@ Use this function to obtain information about a specific user. **(Administrators
 * **Returns:** ``User``
 
 ### <a name="USR_Create"></a> Create User Function
-
 Use this function to **add** a new user to the system. Note that the user needs to be registered to gain access. **(Administrators only)**
 
 * **URL:**  
@@ -299,7 +285,6 @@ Use this function to **add** a new user to the system. Note that the user needs 
 * **Returns:** ``PrimaryKey``
 
 ### <a name="USR_Save"></a> Save User Function
-
 Use this function to **save** changes made to a user. **(Administrators only)**
 
 * **URL:**  ``/users/{userName}``
@@ -310,7 +295,6 @@ Use this function to **save** changes made to a user. **(Administrators only)**
 * **Returns:** ``A notice message object.``
 
 ### <a name="USR_Del"></a> Delete User Function
-
 Use this function to **delete** a user from the system. **(Administrators only)**
 
 * **URL:**  ``/users/{userName}``
@@ -319,7 +303,6 @@ Use this function to **delete** a user from the system. **(Administrators only)*
 * **Returns:** ``A notice message object.``
 
 ### <a name="USR_Reg"></a> Register User Function
-
 Use this function to register a new user.
 
 * **URL:**  ``/users/register``
@@ -344,6 +327,7 @@ Use this function to change a user’s password with a specified replacement pas
  * ``password=string``
  * ``confirmPassword=string``
 * **Returns:** ``A notice message object.``
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
