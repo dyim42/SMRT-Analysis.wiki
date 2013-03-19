@@ -22,6 +22,6 @@ In the above example, the hostname is incorrectly set to localhost, which means 
 
 ## Check the server
 
-Looking for errors in the `$SEYMOUR_HOME/common/log/smrtview/` directory.  
+Go to the SMRT View homepage in http://<hostname>:8080/smrtview/, and click on the Web Services Validation link to check that all web services are on and all library dependencies are installed.  Note any errors you see and correct them.
 
-Go to the SMRT View homepage in http://<hostname>:8080/smrtview/, and click on the Web Services Validation link to check that all web services are on and all library dependencies are installed.
+You can also Look for errors in the `$SEYMOUR_HOME/common/log/smrtview/` directory.  
