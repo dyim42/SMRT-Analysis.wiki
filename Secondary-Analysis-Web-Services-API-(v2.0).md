@@ -21,6 +21,7 @@
  *  [Save User Function] (#USR_Save)
  *  [Delete User Function] (#USR_Del)
  *  [Register User Function] (#USR_Reg)
+ *  [Change Password Function]  (#USR_CPW)
 
 [Secondary Analysis Input Service]
 [Jobs Service]
@@ -331,6 +332,18 @@ Use this function to register a new user.
  * ``confirmPassword=string``
 * **Returns:** ``User``
 
+### <a name="USR_CPW"></a> Change Password Function
+Use this function to change a user’s password with a specified replacement password. This functionality is available to administrators for **all** passwords.
+
+* **URL:**  ``/users/{userName}/change-password``
+* **Method:** ``POST``
+* **Parameters:** 
+ * ``data=User``  **(Required)**
+ * ``userName=string``
+ * ``newPassword=string``
+ * ``password=string``
+ * ``confirmPassword=string``
+* **Returns:** ``A notice message object.``
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
