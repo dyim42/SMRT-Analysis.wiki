@@ -18,6 +18,9 @@
  *  [List Users Function] (#USR_List) 
  *  [User Details Function] (#USR_Det)
  *  [Create User Function] (#USR_Create)
+ *  [Save User Function] (#USR_Save)
+ *  [Delete User Function] (#USR_Del)
+
 [Secondary Analysis Input Service]
 [Jobs Service]
 [Protocol Service]
@@ -292,6 +295,27 @@ Use this function to **add** a new user to the system. Note that the user needs 
  * ``data=User`` (Using POST)
  * ``User`` (Using PUT)
 * **Returns:** ``PrimaryKey``
+
+### <a name="USR_Save"></a> Save User Function
+
+Use this function to **save** changes made to a user. **(Administrators only)**
+
+* **URL:**  `/users/{userName}``
+* **Method:** ``POST`` or ``PUT``
+* **Parameters:** 
+ * ``userName=string``
+ * ``data=User``
+* **Returns:** ``A notice message object.``
+
+### <a name="USR_Del"></a> Delete User Function
+
+Use this function to **delete** a user from the system. **(Administrators only)**
+
+* **URL:**  `/users/{userName}``
+* **Method:** ``DELETE``
+* **Parameters:** ``userName=string``
+* **Returns:** ``A notice message object.``
+
 
 ***
 
