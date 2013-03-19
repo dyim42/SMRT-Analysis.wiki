@@ -28,6 +28,7 @@
 * [Secondary Analysis Input Service] (#SA_SVC)
   * [List Secondary Inputs Function] (#SA_LInput)
   * [Secondary Input Details Function] (#SA_InputDet)
+  * [Create Secondary Input Function] (#SA_CR)
 [Jobs Service]
 [Protocol Service]
 [Sample Sheet Service]
@@ -388,6 +389,17 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/inputs
 } ]
 }
 ```
+### <a name="SA_CR"></a> Create Secondary Input Function
+Use this function to create secondary analysis input.
+
+* **URL:**  
+ * ``/inputs/create`` (Using POST)
+ * ``/inputs`` (Using PUT)
+* **Method:** ``POST``, ``PUT``
+* **Parameters:** 
+ * ``data=Input`` (Using POST)
+ * ``Input`` (Using PUT)
+* **Returns:** ``PrimaryKey``
 
 
 ***
