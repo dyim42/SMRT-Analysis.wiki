@@ -25,8 +25,9 @@
  *  [Reset Password Function] (#USR_RPW)
  *  [List User-Defined Fields Function] (#USR_LUDF)
  *  [List User-Defined Field Names Function] (#USR_LUDFN)
-
-[Secondary Analysis Input Service]
+* [Secondary Analysis Input Service] (#SA_SVC)
+  * [List Secondary Inputs Function] (#SA_LInput)
+  * [Secondary Input Details Function] (#SA_InputDet)
 [Jobs Service]
 [Protocol Service]
 [Sample Sheet Service]
@@ -352,6 +353,42 @@ Use this function to obtain a list of the names of user-defined fields. These fi
 * **URL:**  ``/custom-fields/names``
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
+
+## <a name="SA_SVC"></a> Secondary Analysis Input Service
+The Secondary Analysis Input Service includes functions used to manage the data associated with each SMRT® Cell that is included in a secondary analysis job.
+
+### <a name="SA_LInput"></a> List Secondary Inputs Function
+Use this function to obtain a list of secondary analysis input.
+
+* **URL:**  ``/inputs``
+* **Method:** ``GET`` or ``POST``
+* **Parameters:** ``options=SearchOptions``
+* **Returns:** ``PagedList<Input>``
+
+### <a name="SA_InputDet"></a> Secondary Input Details Function
+Use this function to obtain details for a specfied secondary analysis input.
+
+* **URL:**  ``/inputs``
+* **Method:** ``GET``
+* **Parameters:** ``id=int``
+* **Returns:** ``Input``
+* **Example:**
+```
+curl http://pssc1:8080/smrtportal/api/jobs/16437/inputs
+{
+"page" : 1,
+"records" : 1,
+"total" : 1,
+"rows" : [ {
+"adapterSequence" : "ATCTCTCTCttttcctcctcctccgttgttgttgttGAGAGAGAT",
+"bindingKitBarcode" : "000001001546011123111",
+"bindingKitControl" : "Standard_v1",
+"bindingKitExpirationDate" : "2011-12-31T00:00:00-0800",
+...
+} ]
+}
+```
+
 
 ***
 
