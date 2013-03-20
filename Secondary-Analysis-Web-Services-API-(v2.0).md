@@ -52,6 +52,7 @@
   * [Get Job Inputs Function] (#JOB_Input)
   * [Start Job Function] (#JOB_Start)
   * [Get Job Status Function] (#JOB_GetStatus)
+  * [Update Job Status Function] (#JOB_UpStatus)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -759,6 +760,22 @@ curl http://pssc1:8080/smrtportal/api/jobs/16479/status
 "createdBy" : "smrtpipe",
 "whenModified" : "2012-02-03T17:38:06-0800",
 "modifiedBy" : null
+}
+```
+
+### <a name="JOB_UpStatus"></a> Update Job Status Function
+Use this function to **modify the status** of a secondary analysis job. **(Scientists and administrators only)**
+
+* **URL:**  ``/jobs/{id}/status``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``id=int``, ``progress=JobStatus``
+* **Returns:** ``PrimaryKey``
+* **Example:**
+```
+curl -u administrator:administrator#1 -d 'progress={"code":"Failed"}' http://pssc1:8080/smrtportal/api/jobs/16471/status
+{
+"success" : true,
+"message" : "Job status updated"
 }
 ```
 
