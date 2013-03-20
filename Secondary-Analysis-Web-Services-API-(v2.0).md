@@ -543,7 +543,7 @@ curl -d 'jobStatus=Completed' http://pssc1:8080/smrtportal/api/jobs/by-protocol/
 ### <a name="JOB_Det"></a> Job Details Function
 Use this function to display **details** of a secondary analysis job.
 
-* **URL:**  ``/jobs/{id} or /jobs/by-name/{name}``
+* **URL:**  ``/jobs/{id}`` or ``/jobs/by-name/{name}``
 * **Method:** ``GET``
 * **Parameters:**  ``id=int``, ``name=string``
 * **Returns:** ``Job``
