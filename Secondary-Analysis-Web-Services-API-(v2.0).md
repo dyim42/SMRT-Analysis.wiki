@@ -45,6 +45,7 @@
   * [Save Job Function] (#JOB_Save)
   * [Delete Job Function] (#JOB_Del)
   * [Archive Job Function] (#JOB_Arch)
+  * [Restore Archived Job Function] (#JOB_RestArch)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -619,7 +620,7 @@ curl -u "administrator:administrator#1" -X DELETE http://pssc1:8080/smrtportal/a
 ### <a name="JOB_Arch"></a> Archive Job Function
 Use this function to **archive** a secondary analysis job. **(Administrators only)**
 
-* **URL:**  ``/jobs/{id/archive`` (Using GET), ``/jobs/archive`` (Using POST)
+* **URL:**  ``/jobs/{id}/archive`` (Using GET), ``/jobs/archive`` (Using POST)
 * **Method:** ``GET``, ``POST``
 * **Parameters:**  ``id=int``  (Using GET),  ``ids=int[]``  (Using POST)
 * **Returns:** ``A notice message object.``
@@ -629,6 +630,22 @@ curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/s
 {
 "success" : true,
 "message" : "Archived 2 jobs."
+}
+```
+
+### <a name="JOB_RestArch"></a> Restore Archived Job Function
+Use this function to **restore** a secondary analysis job that was archived. **(Administrators only)**
+
+* **URL:**  ``/jobs/{id}/restore`` (Using GET), ``/jobs/restore`` (Using POST)
+* **Method:** ``GET``, ``POST``
+* **Parameters:**  ``id=int``  (Using GET),  ``ids=int[]``  (Using POST)
+* **Returns:** ``A notice message object.``
+* **Example:**
+```
+curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/smrtportal/api/jobs/restore
+{
+"success" : true,
+"message" : "Restored 2 jobs."
 }
 ```
 
