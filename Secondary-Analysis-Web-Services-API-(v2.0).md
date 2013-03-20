@@ -35,7 +35,10 @@
   * [Scan for New Input Metadata Function] (#SA_Scan)
   * [Delete Secondary Input Function] (#SA_Del)
   * [Compatibility Function] (#SA_Comp)
-[Jobs Service]
+  * [Groups Function] (#SA_Group)
+* [Jobs Service] (#JOB_SVC)
+  * [List Jobs Function] (#JOB_List) 
+
 [Protocol Service]
 [Sample Sheet Service]
 [Settings Service]
@@ -450,6 +453,26 @@ Use this function to return information specifying whether the SMRT® Cell input
 * **Method:** ``GET``
 * **Parameters:**  ``ids=[array of ids]``
 * **Returns:** ``JSON object specifying whether or not the inputs are compatible.``
+
+### <a name="SA_Group"></a> Groups Function
+Use this function to add group information to secondary analysis input.
+
+* **URL:**  ``/inputs/{INPUT_ID}/groups``
+* **Method:** ``POST``
+* **Parameters:**  ``data=[name of groups].``  **Example:** ``data=”[‘grp1’, ‘grp2’]”``
+* **Returns:** ``A notice message object.``
+
+## <a name="JOBS_SVC"></a> Jobs Service
+The Jobs Service includes functions used to manage secondary analysis jobs.
+
+### <a name="JOB_List"></a> List Jobs Function
+Use this function to obtain a list of all secondary analysis jobs.
+
+* **URL:**  ``/jobs`
+* **Method:** ``GET`` or ``POST``
+* **Parameters:**  ``options=SearchOptions``
+* **Returns:** ``PagedList<Job>``
+
 
 ***
 
