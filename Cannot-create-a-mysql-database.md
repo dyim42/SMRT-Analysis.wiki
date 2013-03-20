@@ -16,4 +16,4 @@ Error listing Users. Case; 'hibernate.dialect' must be set when no Connection av
 Check that you are using a different bind address:
 `grep bind /etc/mysql/my.cnf`
 
-If you had changed the bind address to something other than the default 127.0.0.1, then you need to replace localhost in the $SEYMOUR_HOME/redist/tomcat/webapps/smrtportal/WEBINF/classes/META-INF/persistence.xml file with the actual IP address, or hostname of the server running mysql.
+If you had changed the bind address to something other than the default 127.0.0.1, then you need to replace localhost in the `$SEYMOUR_HOME/redist/tomcat/webapps/smrtportal/WEBINF/classes/META-INF/persistence.xml` file with the actual IP address, or hostname of the server running mysql.
