@@ -60,6 +60,8 @@
   * [Mark Job Complete Function] (#JOB_COmplete)
   * [List Jobs in Dropbox Function] (#JOB_inDrop)
   * [Import Job Function] (#JOB_Import)
+  * [Job Overview Function] (#JOB_OV)
+
 
 
 
@@ -933,6 +935,13 @@ curl -u administrator:administrator#1 -d 'paths=["/opt/smrtanalysis/common/jobs_
 "idProperty" : "jobId"
 } ]
 ```
+
+### <a name="JOB_OV"></a> Job Overview Function
+Use this function to obtain metrics and reports for a job. (These are displayed on the SMRT® Portal Overview page.)
+
+* **URL:**  ``/jobs/{id}/Overview``
+* **Method:** ``GET``
+* **Returns:** ``JSON object listing jobs attributes in the file metadata.rdf.``
 
 ***
 
