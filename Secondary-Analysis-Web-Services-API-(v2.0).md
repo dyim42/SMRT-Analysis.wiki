@@ -48,6 +48,7 @@
   * [Restore Archived Job Function] (#JOB_RestArch)
   * [Get Job Metrics Function] (#JOB_Metrics)
   * [Get Job Protocol Function] (#JOB_Prot)
+  * [Set Job Protocol Function] (#JOB_SetProt)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -687,6 +688,14 @@ curl http://pssc1:8080/smrtportal/api/jobss/16437/protocol
 <fileName>settings.xml</fileName>
 </smrtpipeSettings>
 ```
+
+### <a name="JOB_SetProt"></a> Set Job Protocol Function
+Use this function to specify the protocol used by a secondary analysis job.
+
+* **URL:**  ``/jobs/{id}/protocol``
+* **Method:** ``POST``
+* **Parameters:**  ``id=int``, ``data=Xml(escaped)`` This is a function used for transmission from a web browser, such as the Javascript escape function.
+* **Returns:** ``A notice message object.``
 
 
 ***
