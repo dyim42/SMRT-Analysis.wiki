@@ -462,7 +462,7 @@ Use this function to add group information to secondary analysis input.
 * **Parameters:**  ``data=[name of groups].``  **Example:** ``data=”[‘grp1’, ‘grp2’]”``
 * **Returns:** ``A notice message object.``
 
-## <a name="JOBS_SVC"></a> Jobs Service
+## <a name="JOB_SVC"></a> Jobs Service
 The Jobs Service includes functions used to manage secondary analysis jobs.
 
 ### <a name="JOB_List"></a> List Jobs Function
@@ -472,6 +472,25 @@ Use this function to obtain a list of all secondary analysis jobs.
 * **Method:** ``GET`` or ``POST``
 * **Parameters:**  ``options=SearchOptions``
 * **Returns:** ``PagedList<Job>``
+* **Example:**
+
+```
+curl -d 'options={"filters":{"rules":[{"field":"createdBy","op":"eq","data":"AutomationSystem"},{"field":"jobId","op":"lt","data":"30000"}],"groupOp":"and"},"columnNames":["jobId"],"rows":"0"}' http://pssc1:8080/smrtportal/api/jobs
+{
+"page" : 1,
+"records" : 57,
+"total" : 1,
+"rows" : [ {
+"jobId" : 26392
+}, {
+"jobId" : 26360
+}, {
+"jobId" : 26359
+}, {
+...
+}]
+}
+```
 
 
 ***
