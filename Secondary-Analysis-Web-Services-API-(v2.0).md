@@ -42,6 +42,8 @@
   * [List Jobs By Protocol Function] (#JOB_ListBProt)
   * [Job Details Function] (#JOB_Det)
   * [Create Job Function] (#JOB_CR)
+  * [Save Job Function] (#JOB_Save)
+  * [Delete Job Function] (#JOB_Del)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -586,6 +588,30 @@ curl -u administrator:administrator#1 -d 'data={"name":"DemoJobName", "createdBy
 {
 "idValue" : 16478,
 "idProperty" : "jobId"
+}
+```
+
+### <a name="JOB_Save"></a> Save Job Function
+Use this function to **save** a secondary analysis job.
+
+* **URL:**  ``/jobs/{id}``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``id=int``, ``data=Job``
+* **Returns:** ``A notice message object.``
+
+### <a name="JOB_Del"></a> Delete Job Function
+Use this function to **delete** a secondary analysis job. **(Administrators only)**
+
+* **URL:**  ``/jobs/{id}``
+* **Method:** ``DELETE``
+* **Parameters:**  ``id=int``
+* **Returns:** ``A notice message object.``
+* **Example:**
+```
+curl -u "administrator:administrator#1" -X DELETE http://pssc1:8080/smrtportal/api/jobs/16478
+{
+"success" : true,
+"message" : "Job 16478 has been permanently deleted"
 }
 ```
 
