@@ -50,6 +50,7 @@
   * [Get Job Protocol Function] (#JOB_Prot)
   * [Set Job Protocol Function] (#JOB_SetProt)
   * [Get Job Inputs Function] (#JOB_Input)
+  * [Start Job Function] (#JOB_Start)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -705,6 +706,33 @@ Use this function to return information about the SMRT® Cell data used for a se
 * **Method:** ``GET``
 * **Parameters:**  ``id=int``
 * **Returns:** ``PagedList<Input>``
+
+### <a name="JOB_Start"></a> Start Job Function
+Use this function to start a secondary analysis job.
+
+* **URL:**  ``/jobs/{id}/start``
+* **Method:** ``POST``
+* **Parameters:**  ``id=int``
+* **Returns:** ``JobStatus``
+* **Example:**
+```
+curl -u administrator:administrator#1 http://pssc1:8080/smrtportal/api/jobs/16479/start
+{
+"jobStatusId" : 1775,
+"jobId" : 16479,
+"code" : "Submitted",
+"jobStage" : null,
+"moduleName" : null,
+"percentComplete" : 0,
+"message" : "Job submitted",
+"name" : null,
+"description" : null,
+"whenCreated" : null,
+"createdBy" : null,
+"whenModified" : null,
+"modifiedBy" : null
+}
+```
 
 
 ***
