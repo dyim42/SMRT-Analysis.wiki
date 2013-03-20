@@ -41,6 +41,7 @@
   * [List Jobs by Status Function] (#JOB_ListBStatus)
   * [List Jobs By Protocol Function] (#JOB_ListBProt)
   * [Job Details Function] (#JOB_Det)
+  * [Create Job Function] (#JOB_CR)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -547,7 +548,6 @@ Use this function to display **details** of a secondary analysis job.
 * **Parameters:**  ``id=int``, ``name=string``
 * **Returns:** ``Job``
 * **Examples:**
-
 ```
 By ID:
 curl -u administrator:administrator#1 http://pssc1:8080/smrtportal/api/jobs/016437
@@ -572,6 +572,23 @@ curl -u administrator:administrator#1 http://pssc1:8080/smrtportal/api/jobs/by-n
 "modifiedBy" : null
 }
 ```
+
+### <a name="JOB_CR"></a> Create Job Function
+Use this function to **create** a new secondary analysis job.
+
+* **URL:**  ``/jobs/create`` (Using POST), ``/jobs`` (Using PUT)
+* **Method:** ``POST`` or ``PUT``
+* **Parameters:**  `data=Job`` (Using POST), ``job`` (Using PUT). In both cases, the name must be **unique**, and ``CreatedBy`` must be **non-null**.
+* **Returns:** ``PrimaryKey``
+* **Example:**
+```
+curl -u administrator:administrator#1 -d 'data={"name":"DemoJobName", "createdBy":"testuser", "description":"demo job", "protocolName":"RS_Resequencing.1", "groupNames":["all"], "inputIds":["78807"]}' http://pssc1:8080/smrtportal/api/jobs/create
+{
+"idValue" : 16478,
+"idProperty" : "jobId"
+}
+```
+
 
 ***
 
