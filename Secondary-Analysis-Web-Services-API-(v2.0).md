@@ -40,6 +40,7 @@
   * [List Jobs Function] (#JOB_List) 
   * [List Jobs by Status Function] (#JOB_ListBStatus)
   * [List Jobs By Protocol Function] (#JOB_ListBProt)
+  * [Job Details Function] (#JOB_Det)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -535,6 +536,40 @@ curl -d 'jobStatus=Completed' http://pssc1:8080/smrtportal/api/jobs/by-protocol/
 ...
 "whenStarted" : null
 } ]
+}
+```
+
+### <a name="JOB_Det"></a> Job Details Function
+Use this function to display **details** of a secondary analysis job.
+
+* **URL:**  ``/jobs/{id} or /jobs/by-name/{name}``
+* **Method:** ``GET``
+* **Parameters:**  ``id=int``, ``name=string``
+* **Returns:** ``Job``
+* **Examples:**
+
+```
+By ID:
+curl -u administrator:administrator#1 http://pssc1:8080/smrtportal/api/jobs/016437
+{
+"jobId" : 16437,
+"protocolName" : "RS_Site_Acceptance_Test.1",
+"referenceSequenceName" : "lambda",
+"jobStatus" : "Completed",
+...
+"whenModified" : "2012-01-31T09:12:48-0800",
+"modifiedBy" : null
+}
+By Name:
+curl -u administrator:administrator#1 http://pssc1:8080/smrtportal/api/jobs/by-name/2311084_0002
+{
+"jobId" : 16437,
+"protocolName" : "RS_Site_Acceptance_Test.1",
+"referenceSequenceName" : "lambda",
+"jobStatus" : "Completed",
+...
+"whenModified" : "2012-01-31T09:12:48-0800",
+"modifiedBy" : null
 }
 ```
 
