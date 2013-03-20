@@ -55,6 +55,8 @@
   * [Update Job Status Function] (#JOB_UpStatus)
   * [Job History Function] (#JOB_Hist)
   * [Job Log Function] (#JOB_Log)
+  * [Analysis Table of Content Function] (#JOB_TOC)
+
 
 
 [Protocol Service]
@@ -830,6 +832,28 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/log
 ***
 ```
 
+### <a name="JOB_TOC"></a> Analysis Table of Content Function
+Use this function to returns a JSON object listing the reports and data files that were generated for a secondary analysis job. This function is used primarily for SMRT® Portal to display the report and data links in the View Data/Job Details page.
+
+* **URL:**  ``/jobs/{id}/contents``
+* **Method:** ``GET``
+* **Parameters:**  ``id=int``
+* **Returns:** ``JSON object listing contents.``
+* **Example:**
+```
+curl http://pssc1:8080/smrtportal/api/jobs/16437/contents
+{
+"reportGroups" : [ {
+"name" : "General",
+"members" : [ {
+"group" : "General",
+"title" : "Workflow",
+"links" : [ {
+"path" : "workflow/Workflow.summary.html",
+"format" : "text/html"
+...
+}
+```
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
 
 Pacific Biosciences, the Pacific Biosciences logo, PacBio, SMRT and SMRTbell are trademarks of Pacific Biosciences in the United States and/or certain other countries. All other trademarks are the sole property of their respective owners.
