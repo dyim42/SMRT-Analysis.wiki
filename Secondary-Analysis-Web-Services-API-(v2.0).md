@@ -65,6 +65,7 @@
   * [Job Raw-Read Function] (#JOB_RR)
 * [Protocol Service] (#PRO_SVC)
   * [List Protocols Function] (#PRO_List)
+  * [List Protocol Names Function] (#PRO_ListNames)
 
 [Sample Sheet Service]
 [Settings Service]
@@ -1022,11 +1023,19 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/raw-reads?format=fasta
 The Protocol Service includes functions that you use to manage the protocols used by secondary analysis jobs.
 
 ### <a name="PRO_List"></a> List Protocols Function
-Use this function to obtain all the **activ** and **inactive** protocols in the system.
+Use this function to obtain all the **active** and **inactive** protocols in the system.
 
 * **URL:**  ``/protocols``
 * **Method:** ``GET``
 * **Returns:** ``PagedList<Protocol>``
+
+### <a name="PRO_ListNames"></a> List Protocol Names Function
+Use this function to obtain the names of all the **active** protocols in the system.
+
+* **URL:**  ``/protocols/names``
+* **Method:** ``GET``
+* **Returns:** ``List<string>``
+
 
 ***
 
