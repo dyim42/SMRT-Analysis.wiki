@@ -10,8 +10,8 @@ A01_2
     Analysis_Results
         m130227_075201_42141_c100505662540000001823074808081361_s1_p0.bas.h5
 B01_1    
-    m130227_075201_42141_c100505662540000001823074808081362_s1_p0.metadata.xml
-    m130227_075201_42141_c100505662540000001823074808081362_s2_p0.metadata.xml
+    m130227_090546_42141_c100505662540000001823074808081362_s1_p0.metadata.xml
+    m130227_090546_42141_c100505662540000001823074808081362_s2_p0.metadata.xml
     Analysis_Results
         m130227_090546_42141_c100505662540000001823074808081362_s1_p0.bas.h5
         m130227_090546_42141_c100505662540000001823074808081362_s2_p0.bas.h5
@@ -21,4 +21,3 @@ In this example, it is easy to tell that the sample in well `A01` was sequenced 
 
 
 Make sure the directory is in this file structure, and execute `ls -l` to make sure that the smrtanalysis user has read permissions to the files and execute permissions to the directories.
-
