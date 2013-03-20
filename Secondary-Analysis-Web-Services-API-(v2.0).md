@@ -49,6 +49,7 @@
   * [Get Job Metrics Function] (#JOB_Metrics)
   * [Get Job Protocol Function] (#JOB_Prot)
   * [Set Job Protocol Function] (#JOB_SetProt)
+  * [Get Job Inputs Function] (#JOB_Input)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -696,6 +697,14 @@ Use this function to specify the protocol used by a secondary analysis job.
 * **Method:** ``POST``
 * **Parameters:**  ``id=int``, ``data=Xml(escaped)`` This is a function used for transmission from a web browser, such as the Javascript escape function.
 * **Returns:** ``A notice message object.``
+
+### <a name="JOB_Input"></a> Get Job Inputs Function
+Use this function to return information about the SMRT® Cell data used for a secondary analysis job.
+
+* **URL:**  ``/jobs/{id}/inputs``
+* **Method:** ``GET``
+* **Parameters:**  ``id=int``
+* **Returns:** ``PagedList<Input>``
 
 
 ***
