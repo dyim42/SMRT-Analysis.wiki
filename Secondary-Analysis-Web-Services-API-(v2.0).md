@@ -393,12 +393,12 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/inputs
 Use this function to create secondary analysis input.
 
 * **URL:**  
- * ``/inputs/create`` (Using POST)
- * ``/inputs`` (Using PUT)
+  * ``/inputs/create`` (Using POST)
+  * ``/inputs`` (Using PUT)
 * **Method:** ``POST``, ``PUT``
-* **Parameters:** 
- * ``data=Input`` (Using POST)
- * ``Input`` (Using PUT)
+* **Parameters:**  
+  * ``data=Input`` (Using POST)
+  * ``Input`` (Using PUT)
 * **Returns:** ``PrimaryKey``
 
 
