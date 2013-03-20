@@ -30,6 +30,7 @@
   * [Secondary Input Details Function] (#SA_InputDet)
   * [Create Secondary Input Function] (#SA_CR)
   * [Save Secondary Input Function] (#SA_SA)
+  * [Last Timestamp of Secondary Input Function} (#SA_LTime)
 [Jobs Service]
 [Protocol Service]
 [Sample Sheet Service]
@@ -386,6 +387,7 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/inputs
 } ]
 }
 ```
+
 ### <a name="SA_CR"></a> Create Secondary Input Function
 Use this function to create secondary analysis input.
 
@@ -405,6 +407,13 @@ Use this function to save secondary analysis input.
   * ``data=Input``
   * ``id=int``
 * **Returns:** ``A notice message object.``
+
+### <a name="SA_LTime"></a> Last Timestamp of Secondary Input Function
+Use this function to obtain the time of the last secondary analysis input saved to the database.
+
+* **URL:**  ``/inputs/last-timestamp``
+* **Method:** ``GET``
+* **Returns:** ``Date``
 
 ***
 
