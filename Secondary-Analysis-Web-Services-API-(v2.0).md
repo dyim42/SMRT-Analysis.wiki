@@ -56,8 +56,7 @@
   * [Job History Function] (#JOB_Hist)
   * [Job Log Function] (#JOB_Log)
   * [Analysis Table of Content Function] (#JOB_TOC)
-
-
+  * [Job Analysis File Function] (#JOB_File)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -854,6 +853,28 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/contents
 ...
 }
 ```
+
+### <a name="JOB_File"></a> Job Analysis File Function
+Use this function to obtain any specified **file** that was generated during a secondary analysis job.
+
+* **URL:**  ``/jobs/{id}/contents/{file}`` or ``/jobs/{id}/contents/{dir}/{file}``
+* **Method:** ``GET``
+* **Parameters:**  ``id=int``, ``file=filename``, ``dir=directory``
+* **Returns:** ``Data file, report XML, image, and so on.``
+* **Example:**
+```
+curl http://pssc1:8080/smrtportal/api/jobs/16437/contents/results/overview.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<report>
+<layout onecolumn="true"/>
+<title>General Attribute Report</title>
+<attributes>
+<attribute id="n_smrt_cells" name="# of SMRT Cells" value="1">1</attribute>
+<attribute id="n_movies" name="# of Movies" value="2">2</attribute>
+</attributes>
+</report>
+```
+
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
 
 Pacific Biosciences, the Pacific Biosciences logo, PacBio, SMRT and SMRTbell are trademarks of Pacific Biosciences in the United States and/or certain other countries. All other trademarks are the sole property of their respective owners.
