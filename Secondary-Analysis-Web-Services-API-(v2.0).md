@@ -31,6 +31,7 @@
   * [Create Secondary Input Function] (#SA_CR)
   * [Save Secondary Input Function] (#SA_SA)
   * [Last Timestamp of Secondary Input Function] (#SA_LTime)
+  * [Import Secondary Input Metadata Function] (#SA_Imp)
 [Jobs Service]
 [Protocol Service]
 [Sample Sheet Service]
@@ -347,7 +348,7 @@ Use this function to obtain a list of user-defined fields. These fields are crea
 * **Returns:** ``PagedList<CustomField>``
 
 ### <a name="USR_LUDFN"></a> List User-Defined Field Names Function
-Use this function to obtain a list of the names of user-defined fields. These fields are created using the RS Remote software. If a run specified a secondary analysis protocol, these fields (if defined) propagate throughout the secondary analysis pipeline.
+Use this function to obtain a list of the names of **user-defined fields**. These fields are created using the RS Remote software. If a run specified a secondary analysis protocol, these fields (if defined) propagate throughout the secondary analysis pipeline.
 
 * **URL:**  ``/custom-fields/names``
 * **Method:** ``GET``
@@ -389,7 +390,7 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/inputs
 ```
 
 ### <a name="SA_CR"></a> Create Secondary Input Function
-Use this function to create secondary analysis input.
+Use this function to **create** secondary analysis input.
 
 * **URL:**  ``/inputs/create`` (Using POST), ``/inputs`` (Using PUT)
 * **Method:** ``POST``, ``PUT``
@@ -399,7 +400,7 @@ Use this function to create secondary analysis input.
 * **Returns:** ``PrimaryKey``
 
 ### <a name="SA_SA"></a> Save Secondary Input Function
-Use this function to save secondary analysis input.
+Use this function to **save** secondary analysis input.
 
 * **URL:**  ``/inputs/{id}``
 * **Method:** ``POST``, ``PUT``
@@ -414,6 +415,14 @@ Use this function to obtain the time of the last secondary analysis input saved 
 * **URL:**  ``/inputs/last-timestamp``
 * **Method:** ``GET``
 * **Returns:** ``Date``
+
+### <a name="SA_Imp"></a> Import Secondary Input Metadata Function
+Use this function to **import** secondary analysis input.
+
+* **URL:**  ``/inputs/import``
+* **Method:** ``POST``
+* **Parameters:**  ``data=array of Collections from instrument``
+* **Returns:** ``List<Input>``
 
 ***
 
