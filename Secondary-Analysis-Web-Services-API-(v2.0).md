@@ -578,7 +578,7 @@ Use this function to **create** a new secondary analysis job.
 
 * **URL:**  ``/jobs/create`` (Using POST), ``/jobs`` (Using PUT)
 * **Method:** ``POST`` or ``PUT``
-* **Parameters:**  `data=Job`` (Using POST), ``job`` (Using PUT). In both cases, the name must be **unique**, and ``CreatedBy`` must be **non-null**.
+* **Parameters:**  ``data=Job`` (Using POST), ``job`` (Using PUT). In both cases, the name must be **unique**, and ``CreatedBy`` must be **non-null**.
 * **Returns:** ``PrimaryKey``
 * **Example:**
 ```
