@@ -58,6 +58,8 @@
   * [Analysis Table of Content Function] (#JOB_TOC)
   * [Job Analysis File Function] (#JOB_File)
   * [Mark Job Complete Function] (#JOB_COmplete)
+  * [List Jobs in Dropbox Function] (#JOB_inDrop)
+
 
 
 [Protocol Service]
@@ -903,6 +905,17 @@ http://pssc1:8080/smrtportal/api/jobs/16477/complete
 }
 ```
 
+### <a name="JOB_inDrop"></a> List Jobs in Dropbox Function
+Use this function to list the jobs located in the Job Import Dropbox.
+
+* **URL:**  ``/jobs/dropbox-paths``
+* **Method:** ``GET``
+* **Returns:** ``List<String>``
+* **Example:**
+```
+curl -u administrator:administrator#1 http://pssc1:8080/smrtportal/api/jobs/dropbox-paths
+[ "999991" ]
+```
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
