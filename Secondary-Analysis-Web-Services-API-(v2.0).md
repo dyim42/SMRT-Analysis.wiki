@@ -46,6 +46,8 @@
   * [Delete Job Function] (#JOB_Del)
   * [Archive Job Function] (#JOB_Arch)
   * [Restore Archived Job Function] (#JOB_RestArch)
+  * [Get Job Metrics Function] (#JOB_Metrics)
+  * [Get Job Protocol Function] (#JOB_Prot)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -648,6 +650,44 @@ curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/s
 "message" : "Restored 2 jobs."
 }
 ```
+
+### <a name="JOB_Metrics"></a> Get Job Metrics Function
+Use this function to retrieve **metrics** for one or more secondary analysis jobs, in CSV format.
+
+* **URL:**  ``/jobs/{id}/metrics`` (Using GET), ``/jobs/metrics`` (Using POST)
+* **Method:** ``GET``, ``POST``
+* **Parameters:**  ``id=int``  (Using GET),  ``ids=int[]``  (Using POST)
+* **Returns:** ``A notice message object.``
+* **Example:**
+```
+curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/smrtportal/api/jobs/metrics
+[ {
+"Job ID" : 16437,
+"Job Name" : "2311084_0002",
+...
+},{
+...
+}]
+```
+
+### <a name="JOB_Prot"></a> Get Job Protocol Function
+Use this function to return the **protocol** used by a secondary analysis job.
+
+* **URL:**  ``/jobs/{id}/protocol``
+* **Method:** ``GET``
+* **Parameters:**  ``id=int``
+* **Returns:** ``Protocol XML document``
+* **Example:**
+```
+curl http://pssc1:8080/smrtportal/api/jobss/16437/protocol
+<smrtpipeSettings>
+<protocol version="1.3.0" id="RS_Site_Acceptance_Test.1" editable="false">
+<param name="name" label="Protocol Name" editable="false">
+...
+<fileName>settings.xml</fileName>
+</smrtpipeSettings>
+```
+
 
 ***
 
