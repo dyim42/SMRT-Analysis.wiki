@@ -38,6 +38,7 @@
   * [Groups Function] (#SA_Group)
 * [Jobs Service] (#JOB_SVC)
   * [List Jobs Function] (#JOB_List) 
+  * [List Jobs by Status Function] (#JOB_ListBStatus)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -466,9 +467,9 @@ Use this function to add group information to secondary analysis input.
 The Jobs Service includes functions used to manage secondary analysis jobs.
 
 ### <a name="JOB_List"></a> List Jobs Function
-Use this function to obtain a list of all secondary analysis jobs.
+Use this function to obtain a list of **all** secondary analysis jobs.
 
-* **URL:**  ``/jobs`
+* **URL:**  ``/jobs``
 * **Method:** ``GET`` or ``POST``
 * **Parameters:**  ``options=SearchOptions``
 * **Returns:** ``PagedList<Job>``
@@ -492,7 +493,27 @@ curl -d 'options={"filters":{"rules":[{"field":"createdBy","op":"eq","data":"Aut
 }
 ```
 
+### <a name="JOB_ListBStatus"></a> List Jobs by Status Function
+Use this function to obtain a list of secondary analysis jobs, based on their **job status**.
 
+* **URL:**  ``/jobs/by-status/{jobStatus}``
+* **Method:** ``GET`` or ``POST``
+* **Parameters:**  ``options=SearchOptions``
+* **Returns:** ``PagedList<Job>``
+* **Example:**
+```
+curl http://pssc1:8080/smrtportal/api/jobs/by-status/Completed
+{
+"page" : 1,
+"records" : 25,
+"total" : 3,
+"rows" : [ {
+"automated" : true,
+"collectionProtocol" : "Standard Seq v2",
+...
+} ]
+}
+```
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
