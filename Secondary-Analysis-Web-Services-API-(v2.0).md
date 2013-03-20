@@ -39,6 +39,7 @@
 * [Jobs Service] (#JOB_SVC)
   * [List Jobs Function] (#JOB_List) 
   * [List Jobs by Status Function] (#JOB_ListBStatus)
+  * [List Jobs By Protocol Function] (#JOB_ListBProt)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -514,6 +515,29 @@ curl http://pssc1:8080/smrtportal/api/jobs/by-status/Completed
 } ]
 }
 ```
+
+### <a name="JOB_ListBProt"></a> List Jobs By Protocol Function
+Use this function to list the currently open secondary analysis jobs, based on a specified **protocol**.
+
+* **URL:**  ``/jobs/by-protocol/{protocol}``
+* **Method:** ``GET`` or ``POST``
+* **Parameters:**  ``protocol=string``, ``options=SearchOptions``, ``jobStatus=`` status code such as ``NotStarted``.
+* **Returns:** ``PagedList<Job>``
+* **Example:**
+```
+curl -d 'jobStatus=Completed' http://pssc1:8080/smrtportal/api/jobs/by-protocol/RS_resequencing.1
+{
+"page" : 1,
+"records" : 1,
+"total" : 1,
+"rows" : [ {
+"automated" : false,
+...
+"whenStarted" : null
+} ]
+}
+```
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
