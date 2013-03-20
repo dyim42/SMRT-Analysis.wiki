@@ -32,6 +32,8 @@
   * [Save Secondary Input Function] (#SA_SA)
   * [Last Timestamp of Secondary Input Function] (#SA_LTime)
   * [Import Secondary Input Metadata Function] (#SA_Imp)
+  * [Scan for New Input Metadata Function] (#SA_Scan)
+  * [Delete Secondary Input Function] (#SA_Del)
 [Jobs Service]
 [Protocol Service]
 [Sample Sheet Service]
@@ -423,6 +425,22 @@ Use this function to **import** secondary analysis input.
 * **Method:** ``POST``
 * **Parameters:**  ``data=array of Collections from instrument``
 * **Returns:** ``List<Input>``
+
+### <a name="SA_Scan"></a> Scan for New Input Metadata Function
+Use this function to **scan** for secondary analysis input.
+
+* **URL:**  ``/inputs/scan``
+* **Method:** ``POST``
+* **Parameters:**  ``path=array of string``
+* **Returns:** ``List<Input>``
+
+### <a name="SA_Del"></a> Delete Secondary Input Function
+Use this function to **delete** specified secondary analysis input. **(Scientists and administrators only)**
+
+* **URL:**  ``/inputs/{id}``
+* **Method:** ``DELETE``
+* **Parameters:**  ``id=int``
+* **Returns:** ``A notice message object.``
 
 ***
 
