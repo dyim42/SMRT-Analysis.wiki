@@ -51,6 +51,7 @@
   * [Set Job Protocol Function] (#JOB_SetProt)
   * [Get Job Inputs Function] (#JOB_Input)
   * [Start Job Function] (#JOB_Start)
+  * [Get Job Status Function] (#JOB_GetStatus)
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -674,7 +675,7 @@ curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/s
 ```
 
 ### <a name="JOB_Prot"></a> Get Job Protocol Function
-Use this function to return the **protocol** used by a secondary analysis job.
+Use this function to **return the protocol** used by a secondary analysis job.
 
 * **URL:**  ``/jobs/{id}/protocol``
 * **Method:** ``GET``
@@ -692,7 +693,7 @@ curl http://pssc1:8080/smrtportal/api/jobss/16437/protocol
 ```
 
 ### <a name="JOB_SetProt"></a> Set Job Protocol Function
-Use this function to specify the protocol used by a secondary analysis job.
+Use this function to **specify the protocol** used by a secondary analysis job.
 
 * **URL:**  ``/jobs/{id}/protocol``
 * **Method:** ``POST``
@@ -708,7 +709,7 @@ Use this function to return information about the SMRT® Cell data used for a se
 * **Returns:** ``PagedList<Input>``
 
 ### <a name="JOB_Start"></a> Start Job Function
-Use this function to start a secondary analysis job.
+Use this function to **start** a secondary analysis job.
 
 * **URL:**  ``/jobs/{id}/start``
 * **Method:** ``POST``
@@ -734,6 +735,32 @@ curl -u administrator:administrator#1 http://pssc1:8080/smrtportal/api/jobs/1647
 }
 ```
 
+### <a name="JOB_GetStatus"></a> Get Job Status Function
+Use this function to obtain the **status** of a secondary analysis job.
+
+* **URL:**  ``/jobs/{id}/status``
+* **Method:** ``GET``
+* **Parameters:**  ``id=int``
+* **Returns:** ``JobStatus``
+* **Example:**
+```
+curl http://pssc1:8080/smrtportal/api/jobs/16479/status
+{
+"jobStatusId" : 1780,
+"jobId" : 16479,
+"code" : "In Progress",
+"jobStage" : "Filtering",
+"moduleName" : "P_FilterReports/adapterRpt",
+"percentComplete" : 100,
+"message" : "task://016479/P_FilterReports/adapterRpt complete",
+"name" : null,
+"description" : null,
+"whenCreated" : "2012-02-03T17:38:06-0800",
+"createdBy" : "smrtpipe",
+"whenModified" : "2012-02-03T17:38:06-0800",
+"modifiedBy" : null
+}
+```
 
 ***
 
