@@ -53,6 +53,8 @@
   * [Start Job Function] (#JOB_Start)
   * [Get Job Status Function] (#JOB_GetStatus)
   * [Update Job Status Function] (#JOB_UpStatus)
+  * [Job History Function] (#JOB_Hist)
+
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -777,6 +779,35 @@ curl -u administrator:administrator#1 -d 'progress={"code":"Failed"}' http://pss
 "success" : true,
 "message" : "Job status updated"
 }
+```
+
+### <a name="JOB_Hist"></a> Job History Function
+Use this function to **modify the status** of a secondary analysis job. **(Scientists and administrators only)**
+
+* **URL:**  ``/jobs/{id}/history``
+* **Method:** ``GET``
+* **Parameters:**  ``id=int``
+* **Returns:** ``List<JobStatus>``
+* **Example:**
+```
+curl http://pssc1:8080/smrtportal/api/jobs/16437/history
+[ {
+"jobStatusId" : 1773,
+"jobId" : 16437,
+"code" : "Completed",
+"jobStage" : null,
+"moduleName" : null,
+"percentComplete" : 0,
+"message" : null,
+"name" : null,
+"description" : null,
+"whenCreated" : "2012-02-03T17:13:31-0800",
+"createdBy" : null,
+"whenModified" : "2012-02-03T17:13:31-0800",
+"modifiedBy" : null
+}, {
+...
+}]
 ```
 
 ***
