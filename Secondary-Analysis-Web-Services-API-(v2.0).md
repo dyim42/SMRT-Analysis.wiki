@@ -57,6 +57,8 @@
   * [Job Log Function] (#JOB_Log)
   * [Analysis Table of Content Function] (#JOB_TOC)
   * [Job Analysis File Function] (#JOB_File)
+  * [Mark Job Complete Function] (#JOB_COmplete)
+
 
 [Protocol Service]
 [Sample Sheet Service]
@@ -874,6 +876,34 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/contents/results/overview.xml
 </attributes>
 </report>
 ```
+
+### <a name="JOB_COmplete"></a> Mark Job Complete Function
+Use this function to specify that a job using more than one SMRT® Cell is complete
+
+* **URL:**  ``/jobs/{id}/complete``
+* **Method:** ``GET``
+* **Returns:** ``A notice message object.``
+* **Example:**
+```
+http://pssc1:8080/smrtportal/api/jobs/16477/complete
+{
+"jobStatusId" : 1844,
+"jobId" : 16477,
+"code" : "Submitted",
+"jobStage" : null,
+"moduleName" : null,
+"percentComplete" : 0,
+"message" : "Job submitted",
+"name" : null,
+"description" : null,
+"whenCreated" : null,
+"createdBy" : null,
+"whenModified" : null,
+"modifiedBy" : null
+}
+```
+
+***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
 
