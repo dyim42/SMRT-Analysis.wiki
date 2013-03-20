@@ -29,6 +29,7 @@
   * [List Secondary Inputs Function] (#SA_LInput)
   * [Secondary Input Details Function] (#SA_InputDet)
   * [Create Secondary Input Function] (#SA_CR)
+  * [Save Secondary Input Function] (#SA_SA)
 [Jobs Service]
 [Protocol Service]
 [Sample Sheet Service]
@@ -217,9 +218,7 @@ Use this function to list the reference sequences available on the system by the
 ### <a name="REF_Create_Ref"></a> Create Reference Function
 Use this function to **create** a new reference sequence.
 
-* **URL:** 
-  * ``/reference-sequences/create`` (Using POST)
-  * ``/reference-sequences`` (Using PUT)  
+* **URL:** ``/reference-sequences/create`` (Using POST), ``/reference-sequences`` (Using PUT)  
 * **Method:** ``POST`` or ``PUT``
 * **Parameters:**  
   * ``data=ReferenceSequence`` (Using POST)
@@ -280,9 +279,7 @@ Use this function to obtain information about a specific user. **(Administrators
 ### <a name="USR_Create"></a> Create User Function
 Use this function to **add** a new user to the system. Note that the user needs to be registered to gain access. **(Administrators only)**
 
-* **URL:**  
- * ``/users/create`` (Using POST)
- * ``/users`` (Using PUT)
+* **URL:**  ``/users/create`` (Using POST),``/users`` (Using PUT)
 * **Method:** ``POST``, ``PUT``
 * **Parameters:** 
  * ``data=User`` (Using POST)
@@ -345,7 +342,7 @@ Use this function to obtain a list of user-defined fields. These fields are crea
 
 * **URL:**  ``/custom-fields``
 * **Method:** ``GET``
-* **Parameters:** ``options=SearchOptions`` (**Only** ``sortOrder``, ``sortBy`` and ``columnNames`` are supported.)
+* **Parameters:** ``options=SearchOptions`` (**Only **``sortOrder``, ``sortBy`` and ``columnNames`` are supported.)
 * **Returns:** ``PagedList<CustomField>``
 
 ### <a name="USR_LUDFN"></a> List User-Defined Field Names Function
@@ -392,15 +389,22 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/inputs
 ### <a name="SA_CR"></a> Create Secondary Input Function
 Use this function to create secondary analysis input.
 
-* **URL:**  
-  * ``/inputs/create`` (Using POST)
-  * ``/inputs`` (Using PUT)
+* **URL:**  ``/inputs/create`` (Using POST), ``/inputs`` (Using PUT)
 * **Method:** ``POST``, ``PUT``
 * **Parameters:**  
   * ``data=Input`` (Using POST)
   * ``Input`` (Using PUT)
 * **Returns:** ``PrimaryKey``
 
+### <a name="SA_SA"></a> Save Secondary Input Function
+Use this function to save secondary analysis input.
+
+* **URL:**  ``/inputs/{id}``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  
+  * ``data=Input``
+  * ``id=int``
+* **Returns:** ``A notice message object.``
 
 ***
 
