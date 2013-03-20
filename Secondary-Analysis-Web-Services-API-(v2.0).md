@@ -54,6 +54,7 @@
   * [Get Job Status Function] (#JOB_GetStatus)
   * [Update Job Status Function] (#JOB_UpStatus)
   * [Job History Function] (#JOB_Hist)
+  * [Job Log Function] (#JOB_Log)
 
 
 [Protocol Service]
@@ -782,7 +783,7 @@ curl -u administrator:administrator#1 -d 'progress={"code":"Failed"}' http://pss
 ```
 
 ### <a name="JOB_Hist"></a> Job History Function
-Use this function to **modify the status** of a secondary analysis job. **(Scientists and administrators only)**
+Use this function to obtain the **history** of a secondary analysis job.
 
 * **URL:**  ``/jobs/{id}/history``
 * **Method:** ``GET``
@@ -810,7 +811,24 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/history
 }]
 ```
 
+### <a name="JOB_Log"></a> Job Log Function
+Use this function to obtain the **log** for a secondary analysis job.
+
+* **URL:**  ``/jobs/{id}/log``
+* **Method:** ``GET``
+* **Parameters:**  ``id=int``
+* **Returns:** ``Text file``
+* **Example:**
+```
+curl http://pssc1:8080/smrtportal/api/jobs/16437/log
+[INFO] 2012-01-30 23:52:41,437 [SmrtPipeContext 139] Configuration override for PROGRESS_URL: Old: --> New: http://pssc1:8080/smrtportal/api
+[INFO] 2012-01-30 23:52:41,437 [SmrtPipeContext 150] Changing working directory to /tmp/tmpTKPKi4
+...
+[INFO] 2012-01-31 00:35:10,443 [SmrtPipeContext 362] Removed 2 temporary directories
+[INFO] 2012-01-31 00:35:10,450 [SmrtPipeContext 365] Removed 1 temporary files
+[INFO] 2012-01-31 00:35:10,450 [SmrtPipeMain 394] Successfully exiting smrtpipe
 ***
+```
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
 
