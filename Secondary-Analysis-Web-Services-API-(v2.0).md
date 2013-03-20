@@ -30,7 +30,7 @@
   * [Secondary Input Details Function] (#SA_InputDet)
   * [Create Secondary Input Function] (#SA_CR)
   * [Save Secondary Input Function] (#SA_SA)
-  * [Last Timestamp of Secondary Input Function} (#SA_LTime)
+  * [Last Timestamp of Secondary Input Function] (#SA_LTime)
 [Jobs Service]
 [Protocol Service]
 [Sample Sheet Service]
