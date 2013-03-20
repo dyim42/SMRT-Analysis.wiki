@@ -34,6 +34,7 @@
   * [Import Secondary Input Metadata Function] (#SA_Imp)
   * [Scan for New Input Metadata Function] (#SA_Scan)
   * [Delete Secondary Input Function] (#SA_Del)
+  * [Compatibility Function] (#SA_Comp)
 [Jobs Service]
 [Protocol Service]
 [Sample Sheet Service]
@@ -441,6 +442,14 @@ Use this function to **delete** specified secondary analysis input. **(Scientist
 * **Method:** ``DELETE``
 * **Parameters:**  ``id=int``
 * **Returns:** ``A notice message object.``
+
+### <a name="SA_Comp"></a> Compatibility Function
+Use this function to return information specifying whether the SMRT® Cell inputs for the job are compatible. Mixing data that was generated using v1.2.1 primary analysis software with data generated with later versions may fail. (v1.2.1 calculated Quality Values differently than later versions.)
+
+* **URL:**  ``/inputs/compatibility``
+* **Method:** ``GET``
+* **Parameters:**  ``ids=[array of ids]``
+* **Returns:** ``JSON object specifying whether or not the inputs are compatible.``
 
 ***
 
