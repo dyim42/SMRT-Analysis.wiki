@@ -94,6 +94,8 @@
   * [Check Anonymous Web Services Access Function] (#SET_CheckWS)
   * [Set Anonymous Web Services Access Function] (#SET_SetWS)
   * [Set Anonymous Web and UI Access Function] (#SET_SetUIWS)
+  * [Get Job Archive Directory Function] (#SET_GetArch)
+  * Set Job Archive Directory Path Function] (#[SET_SetArch)
 
 [Groups Service]
 
@@ -1267,6 +1269,21 @@ Use this function to specify 1) Whether a user has read-only access to SMRT® Po
 * **URL:**  ``/settings/restrict-access``
 * **Method:** ``POST``
 * **Parameters:**  ``web=true|false``, ``service=true|false``
+* **Returns:** ``A notice message object.``
+
+### <a name="SET_GetArch"></a> Get Job Archive Directory Function
+Use this function to obtain the path to the directory used to store archived jobs.
+
+* **URL:**  ``/settings/job-archive``
+* **Method:** ``GET``
+* **Returns:** ``The path for the job archive directory.``
+
+### <a name="SET_SetArch"></a> Set Job Archive Directory Path Function
+Use this function to **set** the path to the directory used to store archived jobs.
+
+* **URL:**  ``/settings/job-archive``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``path=string``
 * **Returns:** ``A notice message object.``
 
 ***
