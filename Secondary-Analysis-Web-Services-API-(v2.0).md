@@ -101,8 +101,9 @@
   * [Save Group Function] (#GR_Save)
   * [Delete Group Function] (#GR_Del)
   * [List Group Names Function] (#GR_ListNames)
+  * [List Groups Function] (#GR_List)
 
-
+***
 
 ## <a name="Intro"></a> Introduction
 
@@ -1323,6 +1324,14 @@ Use this function to get a list of the names of groups of users on the system. *
 * **URL:**  ``/groups/names``
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
+
+### <a name="GR_List"></a> List Groups Function
+Use this function to return information about the groups of users available on the system.  **(Administrators only)**.
+
+* **URL:**  ``/groups``
+* **Method:** ``GET``, ``POST``
+* **Parameters:**  ``options=SearchOptions``
+* **Returns:** ``PagedList<Group>``
 
 ***
 
