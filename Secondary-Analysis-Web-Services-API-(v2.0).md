@@ -90,6 +90,7 @@
   * [Remove Instrument URIs Function] (#SET_DelURI)
   * [Test Instrument URIs Function] (#SET_TestURI)
   * [Check Anonymous UI Access Function] (#SET_CheckUI)
+  * [Set Anonymous UI Access Function] (#SET_SetUI)
 
 [Groups Service]
 
@@ -1233,6 +1234,14 @@ Use this function to check whether users have read-only access to SMRT® Portal 
 * **URL:**  ``/settings/restrict-web-access``
 * **Method:** ``GET``
 * **Returns:** ``True/False``
+
+### <a name="SET_SetUI"></a> Set Anonymous UI Access Function
+Use this function to **specify** whether users have read-only access to SMRT® Portal without logging in.(Users must still log in to **create** or **modify** jobs.)
+
+* **URL:**  ``/settings/restrict-web-access``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``value=true|false``
+* **Returns:** ``A notice message object.``
 
 ***
 
