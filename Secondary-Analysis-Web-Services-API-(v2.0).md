@@ -93,6 +93,7 @@
   * [Set Anonymous UI Access Function] (#SET_SetUI)
   * [Check Anonymous Web Services Access Function] (#SET_CheckWS)
   * [Set Anonymous Web Services Access Function] (#SET_SetWS)
+  * [Set Anonymous Web and UI Access Function] (#SET_SetUIWS)
 
 [Groups Service]
 
@@ -1258,6 +1259,14 @@ Use this function when your organization has written custom software to access S
 * **URL:**  ``/settings/restrict-service-access``
 * **Method:** ``POST``, ``PUT``
 * **Parameters:**  ``value=true|false``
+* **Returns:** ``A notice message object.``
+
+### <a name="SET_SetUIWS"></a> Set Anonymous Web and UI Access Function
+Use this function to specify 1) Whether a user has read-only access to SMRT® Portal and 2) Whether software can use certain web services methods without authentication.
+
+* **URL:**  ``/settings/restrict-access``
+* **Method:** ``POST``
+* **Parameters:**  ``web=true|false``, ``service=true|false``
 * **Returns:** ``A notice message object.``
 
 ***
