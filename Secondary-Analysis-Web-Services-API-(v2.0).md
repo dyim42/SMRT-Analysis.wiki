@@ -100,6 +100,7 @@
   * [Create Group Function] (#GR_CR)
   * [Save Group Function] (#GR_Save)
   * [Delete Group Function] (#GR_Del)
+  * [List Group Names Function] (#GR_ListNames)
 
 
 
@@ -1316,6 +1317,12 @@ Use this function to **delete** a specified group of users. **(Administrators on
 * **Parameters:**  ``id=int``
 * **Returns:** ``A notice message object.``
 
+### <a name="GR_ListNames"></a> List Group Names Function
+Use this function to get a list of the names of groups of users on the system. **(Administrators only)**.
+
+* **URL:**  ``/groups/names``
+* **Method:** ``GET``
+* **Returns:** ``List<String>``
 
 ***
 
