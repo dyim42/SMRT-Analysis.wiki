@@ -133,7 +133,7 @@ The latest version of the API and this documentation are available from the PacB
 * Anonymous read-only access to web services is enabled by **default**.
 * Services that **create** and **modify** data require authentication.
 * Authentication is enforced for administrator, scientist and technician-level access and **cannot** be disabled.
-* An application setting (``restrictAccess``) in the web.xml file turns on or off authentication for all those web services **not** solely for administrators.
+* An application setting (``restrictAccess``) in the ``web.xml`` file turns on or off authentication for all those web services **not** solely for administrators.
 
 
 ## <a name="Ov"></a> Overview
