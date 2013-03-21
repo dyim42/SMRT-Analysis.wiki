@@ -75,6 +75,8 @@
 * [Settings Service] (#SET_SVC)
   * [Check Free Disk Space Function] (#SET_CheckSpace)
   * [Get Job Dropbox Function] (#SET_GetDrop)
+  * [Set Job Dropbox Function] (#SET_SetDrop)
+
 
 
 [Groups Service]
@@ -1104,6 +1106,15 @@ Use this function to obtain the location of the dropbox where SMRT® Portal look
 * **URL:**  ``/settings/job-dropbox``
 * **Method:** ``GET``
 * **Returns:** ``The path for the job dropbox directory.``
+
+### <a name="SET_SetDrop"></a> Set Job Dropbox Function
+Use this function to **specify** the location of the Job Import Dropbox where SMRT® Portal looks for jobs to import.
+
+* **URL:**  ``/settings/job-dropbox``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``path=string``
+* **Returns:** ``A notice message object.``
+
 
 
 
