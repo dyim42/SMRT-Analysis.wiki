@@ -87,6 +87,7 @@
   * [Validate Path for use in pbids Function] (#SET_ValPath)
   * [Get Instrument URIs Function] (#SET_GetURI)
   * [Add Instrument URIs Function] (#SET_SetURI)
+  * [Remove Instrument URIs Function] (#SET_DelURI)
 
 [Groups Service]
 
@@ -1205,6 +1206,14 @@ Use this function to **specify** the URI (Universal Resource Identifier) that sp
 
 * **URL:**  ``/settings/instrument-uris``
 * **Method:** ``POST``,  ``PUT``
+* **Parameters:**  ``data=array of URIs``
+* **Returns:** ``A notice message object.``
+
+### <a name="SET_DelURI"></a> Remove Instrument URIs Function
+Use this function to **remove** the URI (Universal Resource Identifier) that specifies the location of the PacBio® instrument(s) running the Instrument Control Web Services.
+
+* **URL:**  ``/settings/instrument-uris``
+* **Method:** ``DELETE``
 * **Parameters:**  ``data=array of URIs``
 * **Returns:** ``A notice message object.``
 
