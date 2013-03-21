@@ -88,6 +88,7 @@
   * [Get Instrument URIs Function] (#SET_GetURI)
   * [Add Instrument URIs Function] (#SET_SetURI)
   * [Remove Instrument URIs Function] (#SET_DelURI)
+  * [Test Instrument URIs Function] (#SET_TestURI)
 
 [Groups Service]
 
@@ -1215,6 +1216,14 @@ Use this function to **remove** the URI (Universal Resource Identifier) that spe
 * **URL:**  ``/settings/instrument-uris``
 * **Method:** ``DELETE``
 * **Parameters:**  ``data=array of URIs``
+* **Returns:** ``A notice message object.``
+
+### <a name="SET_TestURI"></a> Test Instrument URIs Function
+Use this function to **test** the URI (Universal Resource Identifier) that specifies the location of the PacBio® instrument(s) running the Instrument Control Web Services.
+
+* **URL:**  ``settings/instrument-uris/test``
+* **Method:** ``POST``
+* **Parameters:**  ``uri=instrument URI``
 * **Returns:** ``A notice message object.``
 
 ***
