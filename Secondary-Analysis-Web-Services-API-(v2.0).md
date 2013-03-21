@@ -76,6 +76,9 @@
   * [Check Free Disk Space Function] (#SET_CheckSpace)
   * [Get Job Dropbox Function] (#SET_GetDrop)
   * [Set Job Dropbox Function] (#SET_SetDrop)
+  * [Get Reference Sequence Dropbox Function] (#SET_GetRefDrop)
+  * [Set Reference Sequence Dropbox Function] (#SET_SetRefDrop)
+
 
 
 
@@ -1115,8 +1118,20 @@ Use this function to **specify** the location of the Job Import Dropbox where SM
 * **Parameters:**  ``path=string``
 * **Returns:** ``A notice message object.``
 
+### <a name="SET_GetRefDrop"></a> Get Reference Sequence Dropbox Function
+Use this function to obtain the location of the Reference Sequence Dropbox where SMRT® Portal looks for reference sequences.
 
+* **URL:**  ``/settings/reference-dropbox``
+* **Method:** ``GET``
+* **Returns:** ``The path for the reference sequence dropbox directory.``
 
+### <a name="SET_SetRefDrop"></a> Set Reference Sequence Dropbox Function
+Use this function to **specify** the location of the Reference Sequence Dropbox where SMRT® Portal looks for reference sequences.
+
+* **URL:**  ``/settings/reference-dropbox``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``path=string``
+* **Returns:** ``A notice message object.``
 
 ***
 
