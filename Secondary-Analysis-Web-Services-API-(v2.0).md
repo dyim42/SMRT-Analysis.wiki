@@ -84,6 +84,7 @@
   * [Get Input Paths Function] (#SET_GetPath)
   * [Add Input Paths Function] (#SET_AddPath)
   * [Remove Input Paths Function] (#SET_AddPath)
+  * [Validate Path for use in pbids Function] (#SET_ValPath)
 
 [Groups Service]
 
@@ -1181,6 +1182,15 @@ Use this function to **remove** file input paths where SMRT® Portal looks for s
 * **Method:** ``DELETE``
 * **Parameters:**  ``data=array of paths``
 * **Returns:** ``A notice message object.``
+
+### <a name="SET_ValPath"></a> Validate Path for use in pbids Function
+Use this function to validate the URI (Universal Resource Identifier) path that specifies where the primary analysis data is stored. You specify the path using the RS Remote software; the path uses the ``pbids`` format.
+
+* **URL:**  ``/settings/validate-path``
+* **Method:** ``POST``
+* **Parameters:**  ``path=string``
+* **Returns:** ``A notice message object.``
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
