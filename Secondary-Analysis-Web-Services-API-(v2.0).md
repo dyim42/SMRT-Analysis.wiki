@@ -99,6 +99,7 @@
 * [Groups Service] (#GR_SVC)
   * [Create Group Function] (#GR_CR)
   * [Save Group Function] (#GR_Save)
+  * [Delete Group Function] (#GR_Del)
 
 
 
@@ -1294,7 +1295,7 @@ The Group Service includes functions that you use to manage groups of SMRT® Por
 ### <a name="GR_CR"></a> Create Group Function
 Use this function to **create** a new group of users. **(Administrators only)**.
 
-* **URL:**  ``/groups/create`` (Using POST), ``/group`` (Using PUT)
+* **URL:**  ``/groups/create`` (Using POST), ``/groups`` (Using PUT)
 * **Method:** ``POST`` or ``PUT``
 * **Parameters:**  ``data=Group`` (Using POST), ``group`` (Using PUT). In both cases, the name must be **unique**, and ``CreatedBy`` must be **non-null**.
 * **Returns:** ``PrimaryKey``
@@ -1306,6 +1307,15 @@ Use this function to **save** a specified group of users. **(Administrators only
 * **Method:** ``POST`` or ``PUT``
 * **Parameters:**  ``id=int``, ``data=group``
 * **Returns:** ``A notice message object.``
+
+### <a name="GR_Del"></a> Delete Group Function
+Use this function to **delete** a specified group of users. **(Administrators only)**.
+
+* **URL:**  ``/groups/{id}``
+* **Method:** ``DELETE``
+* **Parameters:**  ``id=int``
+* **Returns:** ``A notice message object.``
+
 
 ***
 
