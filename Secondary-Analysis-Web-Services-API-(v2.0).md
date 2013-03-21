@@ -91,6 +91,8 @@
   * [Test Instrument URIs Function] (#SET_TestURI)
   * [Check Anonymous UI Access Function] (#SET_CheckUI)
   * [Set Anonymous UI Access Function] (#SET_SetUI)
+  * [Check Anonymous Web Services Access Function] (#SET_CheckWS)
+  * [Set Anonymous Web Services Access Function] (#SET_SetWS)
 
 [Groups Service]
 
@@ -1236,9 +1238,24 @@ Use this function to check whether users have read-only access to SMRT® Portal 
 * **Returns:** ``True/False``
 
 ### <a name="SET_SetUI"></a> Set Anonymous UI Access Function
-Use this function to **specify** whether users have read-only access to SMRT® Portal without logging in.(Users must still log in to **create** or **modify** jobs.)
+Use this function to **specify** whether users have read-only access to SMRT® Portal without logging in. (Users must still log in to **create** or **modify** jobs.)
 
 * **URL:**  ``/settings/restrict-web-access``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``value=true|false``
+* **Returns:** ``A notice message object.``
+
+### <a name="SET_CheckWS"></a> Check Anonymous Web Services Access Function
+Use this function when your organization has written custom software to access SMRT® Pipe, or integrate with a LIMS system. The function checks whether software can have access to certain web services methods **without** authentication.
+
+* **URL:**  ``/settings/restrict-service-access``
+* **Method:** ``GET``
+* **Returns:** ``True/False``
+
+### <a name="SET_SetWS"></a> Set Anonymous Web Services Access Function
+Use this function when your organization has written custom software to access SMRT® Pipe, or integrate with a LIMS system. The function specifies whether software can have access to certain web services methods **without** authentication. (The software would supply the credentials programmatically.)
+
+* **URL:**  ``/settings/restrict-service-access``
 * **Method:** ``POST``, ``PUT``
 * **Parameters:**  ``value=true|false``
 * **Returns:** ``A notice message object.``
