@@ -1114,8 +1114,6 @@ The Sample Sheet Service includes a function to validate a specified sample shee
 ## <a name="SET_SVC"></a> Settings Service
 The Settings Service includes functions that you use to manage the SMTP host, send test email, manage instrument URIs, and manage the file input paths where SMRT® Portal looks for secondary analysis input, reference sequences, and jobs to import.
 
-**Note:** None of the Settings services (except Check Free Disk Space) apply if you are running SMRT® Analysis Cloud Beta.
-
 ### <a name="SET_CheckSpace"></a> Check Free Disk Space Function
 Use this function to check how much free space resides on the disk containing the jobs directory, by default located at ``/opt/smrtanalysis/common/jobs``.
 
