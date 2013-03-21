@@ -70,10 +70,9 @@
   * [Create Protocol Function] (#PRO_CR)
   * [Update Protocol Function] (#PRO_UP)
   * [Delete Protocol Function] (#PRO_Del)
-
-
-[Sample Sheet Service]
-[Settings Service]
+* [Sample Sheet Service] (#SAM_SVC)
+  * [Validate Sample Sheet Function] (#SAM_Val)
+* [Settings Service] (#SET_SVC)
 [Groups Service]
 
 
@@ -1072,6 +1071,23 @@ Use this function to **permanently delete** a protocol.
 * **Method:** ``DELETE``
 * **Parameters:**  ``id=string``
 * **Returns:** ``A notice message object.``
+
+## <a name="SAM_SVC"></a> Sample Sheet Service
+The Sample Sheet Service includes a function to validate a specified sample sheet.
+
+### <a name="SAM_Val"></a> Validate Sample Sheet Function
+
+* **URL:**  ``/sample-sheets/validate``
+* **Method:** ``POST``
+* **Parameters:**  ``sampleSheet=SampleSheet``
+* **Returns:** ``A notice message object.``
+
+## <a name="SET_SVC"></a> Settings Service
+The Settings Service includes functions that you use to manage the SMTP host, send test email, manage instrument URIs, and manage the file input paths where SMRT® Portal looks for secondary analysis input, reference sequences, and jobs to import.
+
+**Note:** None of the Settings services (except Check Free Disk Space) apply if you are running SMRT® Analysis Cloud Beta.
+
+
 
 ***
 
