@@ -68,6 +68,9 @@
   * [List Protocol Names Function] (#PRO_ListNames)
   * [Protocol Details Function] (#PRO_Det)
   * [Create Protocol Function] (#PRO_CR)
+  * [Update Protocol Function] (#PRO_UP)
+  * [Delete Protocol Function] (#PRO_Del)
+
 
 [Sample Sheet Service]
 [Settings Service]
@@ -1052,8 +1055,23 @@ Use this function to **add** a new protocol to the system.
 * **URL:**  ``/protocols/create`` (Using POST), ``/protocols`` (Using PUT)
 * **Method:** ``POST``, ``PUT``
 * **Parameters:**  ``data=Xml(escaped)`` (Using POST), ``Xml`` (Using PUT). ``Xml`` a function used for transmission from a web browser, such as the Javascript escape function.
-* **Returns:** ``PrimaryKey.``
+* **Returns:** ``PrimaryKey``
 
+### <a name="PRO_UP"></a> Update Protocol Function
+Use this function to **update** a protocol.
+
+* **URL:**  ``/protocols/{id}``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``id=string``, ``data=Xml``
+* **Returns:** ``A notice message object.``
+
+### <a name="PRO_Del"></a> Delete Protocol Function
+Use this function to **permanently delete** a protocol.
+
+* **URL:**  ``/protocols/{id}``
+* **Method:** ``DELETE``
+* **Parameters:**  ``id=string``
+* **Returns:** ``A notice message object.``
 
 ***
 
