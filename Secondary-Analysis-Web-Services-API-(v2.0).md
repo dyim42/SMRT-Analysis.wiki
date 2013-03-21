@@ -117,14 +117,14 @@ Secondary Analysis Web Services follow the **REST** (Representational State Tran
 * Support AJAX access from web clients and can be used from the command line with wget or curl; from scripting languages (PHP, Python, PERL), and from Java and C Sharp.
 
 The API includes functions for:
-* Managing reference sequences
-* Managing user accounts and passwords
-* Managing groups of users
-* Managing instrument output (SMRT® Cell data)
-* Managing secondary analysis jobs
-* Managing protocols
-* Validating sample sheets
-* Managing settings
+* Managing **reference sequences**
+* Managing **user accounts** and **passwords**
+* Managing **groups of users**
+* Managing **instrument output** (SMRT® Cell data)
+* Managing secondary analysis **jobs**
+* Managing **protocols**
+* Validating **sample sheets**
+* Managing **settings**
 
 The latest version of the API and this documentation are available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com.
 
