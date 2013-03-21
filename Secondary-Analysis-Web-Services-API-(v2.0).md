@@ -81,6 +81,7 @@
   * [Get SMTP Host Function] (#SET_GetSMTP)
   * [Set SMTP Host Function] (#SET_SetSMTP)
   * [Send Test Email Function] (#SET_Email)
+  * [Get Input Paths Function] (#SET_GetPath)
 
 
 
@@ -1158,6 +1159,13 @@ Use this function to send a test email to the administrator, using the specified
 * **Method:** ``GET``
 * **Parameters:**  ``host=string``
 * **Returns:** ``A notice message object, then sends an email to the administrator.``
+
+### <a name="SET_GetPath"></a> Get Input Paths Function
+Use this function to obtain the file input paths where SMRT® Portal looks for secondary analysis input.
+
+* **URL:**  ``/settings/input-paths``
+* **Method:** ``GET``
+* **Returns:** ``List<String>``
 
 ***
 
