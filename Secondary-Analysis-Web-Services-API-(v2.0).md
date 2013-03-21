@@ -85,6 +85,8 @@
   * [Add Input Paths Function] (#SET_AddPath)
   * [Remove Input Paths Function] (#SET_AddPath)
   * [Validate Path for use in pbids Function] (#SET_ValPath)
+  * [Get Instrument URIs Function] (#SET_GetURI)
+  * [Add Instrument URIs Function] (#SET_SetURI)
 
 [Groups Service]
 
@@ -1189,6 +1191,21 @@ Use this function to validate the URI (Universal Resource Identifier) path that 
 * **URL:**  ``/settings/validate-path``
 * **Method:** ``POST``
 * **Parameters:**  ``path=string``
+* **Returns:** ``A notice message object.``
+
+### <a name="SET_GetURI"></a> Get Instrument URIs Function
+Use this function to obtain the URI (Universal Resource Identifier) that specifies the location of the PacBio® instrument(s) running the Instrument Control Web Services.
+
+* **URL:**  ``/settings/instrument-uris``
+* **Method:** ``GET``
+* **Returns:** ``List<String>``
+
+### <a name="SET_SetURI"></a> Add Instrument URIs Function
+Use this function to **specify** the URI (Universal Resource Identifier) that specifies the location of the PacBio® instrument(s) running the Instrument Control Web Services.
+
+* **URL:**  ``/settings/instrument-uris``
+* **Method:** ``POST``,  ``PUT``
+* **Parameters:**  ``data=array of URIs``
 * **Returns:** ``A notice message object.``
 
 ***
