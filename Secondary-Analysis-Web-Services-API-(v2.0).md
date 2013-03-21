@@ -80,6 +80,7 @@
   * [Set Reference Sequence Dropbox Function] (#SET_SetRefDrop)
   * [Get SMTP Host Function] (#SET_GetSMTP)
   * [Set SMTP Host Function] (#SET_SetSMTP)
+  * [Send Test Email Function] (#SET_Email)
 
 
 
@@ -1149,6 +1150,14 @@ Use this function to **specify** the name of the SMTP host to use.
 * **Method:** ``POST``, ``PUT``
 * **Parameters:**  ``host=string``
 * **Returns:** ``A notice message object.``
+
+### <a name="SET_Email"></a> Send Test Email Function
+Use this function to send a test email to the administrator, using the specified SMTP Host.
+
+* **URL:**  ``/settings/smtp-host/test``
+* **Method:** ``GET``
+* **Parameters:**  ``host=string``
+* **Returns:** ``A notice message object, then sends an email to the administrator.``
 
 ***
 
