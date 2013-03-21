@@ -95,7 +95,7 @@
   * [Set Anonymous Web Services Access Function] (#SET_SetWS)
   * [Set Anonymous Web and UI Access Function] (#SET_SetUIWS)
   * [Get Job Archive Directory Function] (#SET_GetArch)
-  * [Set Job Archive Directory Path Function] (#[SET_SetArch)
+  * [Set Job Archive Directory Path Function] (#SET_SetArch)
 
 [Groups Service]
 
