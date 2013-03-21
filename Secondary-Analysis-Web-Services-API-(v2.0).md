@@ -66,6 +66,7 @@
 * [Protocol Service] (#PRO_SVC)
   * [List Protocols Function] (#PRO_List)
   * [List Protocol Names Function] (#PRO_ListNames)
+  * [Protocol Details Function] (#PRO_Det)
 
 [Sample Sheet Service]
 [Settings Service]
@@ -1036,6 +1037,13 @@ Use this function to obtain the names of all the **active** protocols in the sys
 * **Method:** ``GET``
 * **Returns:** ``List<string>``
 
+### <a name="PRO_Det"></a> Protocol Details Function
+Use this function to obtain details about a protocol
+
+* **URL:**  ``/protocols/{id}``
+* **Method:** ``GET``
+* **Parameters:**  ``id=string``
+* **Returns:** ``An XML protocol file.``
 
 ***
 
