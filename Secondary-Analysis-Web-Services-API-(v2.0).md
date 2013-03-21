@@ -74,6 +74,8 @@
   * [Validate Sample Sheet Function] (#SAM_Val)
 * [Settings Service] (#SET_SVC)
   * [Check Free Disk Space Function] (#SET_CheckSpace)
+  * [Get Job Dropbox Function] (#SET_GetDrop)
+
 
 [Groups Service]
 
@@ -1096,6 +1098,12 @@ Use this function to check how much free space resides on the disk containing th
 * **Method:** ``GET``
 * **Returns:** ``Floating point value between 0 and 1, representing the fraction of disk space that is free.``
 
+### <a name="SET_GetDrop"></a> Get Job Dropbox Function
+Use this function to obtain the location of the dropbox where SMRT® Portal looks for jobs to import.
+
+* **URL:**  ``/settings/job-dropbox``
+* **Method:** ``GET``
+* **Returns:** ``The path for the job dropbox directory.``
 
 
 
