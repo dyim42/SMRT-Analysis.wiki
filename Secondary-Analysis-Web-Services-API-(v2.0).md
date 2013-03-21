@@ -67,6 +67,7 @@
   * [List Protocols Function] (#PRO_List)
   * [List Protocol Names Function] (#PRO_ListNames)
   * [Protocol Details Function] (#PRO_Det)
+  * [Create Protocol Function] (#PRO_CR)
 
 [Sample Sheet Service]
 [Settings Service]
@@ -1038,12 +1039,21 @@ Use this function to obtain the names of all the **active** protocols in the sys
 * **Returns:** ``List<string>``
 
 ### <a name="PRO_Det"></a> Protocol Details Function
-Use this function to obtain details about a protocol
+Use this function to obtain **details** about a protocol.
 
 * **URL:**  ``/protocols/{id}``
 * **Method:** ``GET``
 * **Parameters:**  ``id=string``
 * **Returns:** ``An XML protocol file.``
+
+### <a name="PRO_CR"></a> Create Protocol Function
+Use this function to **add** a new protocol to the system.
+
+* **URL:**  ``/protocols/create`` (Using POST), ``/protocols`` (Using PUT)
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``data=Xml(escaped)`` (Using POST), ``Xml`` (Using PUT). ``Xml`` a function used for transmission from a web browser, such as the Javascript escape function.
+* **Returns:** ``PrimaryKey.``
+
 
 ***
 
