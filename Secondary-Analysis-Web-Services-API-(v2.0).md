@@ -82,9 +82,8 @@
   * [Set SMTP Host Function] (#SET_SetSMTP)
   * [Send Test Email Function] (#SET_Email)
   * [Get Input Paths Function] (#SET_GetPath)
-
-
-
+  * [Add Input Paths Function] (#SET_AddPath)
+  * [Remove Input Paths Function] (#SET_AddPath)
 
 [Groups Service]
 
@@ -1167,6 +1166,21 @@ Use this function to obtain the file input paths where SMRT® Portal looks for s
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
 
+### <a name="SET_AddPath"></a> Add Input Paths Function
+Use this function to **add** file input paths where SMRT® Portal looks for secondary analysis input.
+
+* **URL:**  ``/settings/input-paths``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``data=array of paths``
+* **Returns:** ``A notice message object.``
+
+### <a name="SET_AddPath"></a> Remove Input Paths Function
+Use this function to **remove** file input paths where SMRT® Portal looks for secondary analysis input.
+
+* **URL:**  ``/settings/input-paths``
+* **Method:** ``DELETE``
+* **Parameters:**  ``data=array of paths``
+* **Returns:** ``A notice message object.``
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
