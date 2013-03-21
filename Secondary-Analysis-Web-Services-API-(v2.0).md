@@ -96,8 +96,10 @@
   * [Set Anonymous Web and UI Access Function] (#SET_SetUIWS)
   * [Get Job Archive Directory Function] (#SET_GetArch)
   * [Set Job Archive Directory Path Function] (#SET_SetArch)
+* [Groups Service] (#GR_SVC)
+  * [Create Group Function] (#GR_CR)
+  * [Save Group Function] (#GR_Save)
 
-[Groups Service]
 
 
 ## <a name="Intro"></a> Introduction
@@ -1284,6 +1286,25 @@ Use this function to **set** the path to the directory used to store archived jo
 * **URL:**  ``/settings/job-archive``
 * **Method:** ``POST``, ``PUT``
 * **Parameters:**  ``path=string``
+* **Returns:** ``A notice message object.``
+
+## <a name="GR_SVC"></a> Group Service
+The Group Service includes functions that you use to manage groups of SMRT® Portal users.
+
+### <a name="GR_CR"></a> Create Group Function
+Use this function to **create** a new group of users. **(Administrators only)**.
+
+* **URL:**  ``/groups/create`` (Using POST), ``/group`` (Using PUT)
+* **Method:** ``POST`` or ``PUT``
+* **Parameters:**  ``data=Group`` (Using POST), ``group`` (Using PUT). In both cases, the name must be **unique**, and ``CreatedBy`` must be **non-null**.
+* **Returns:** ``PrimaryKey``
+
+### <a name="GR_Save"></a> Save Group Function
+Use this function to **save** a specified group of users. **(Administrators only)**.
+
+* **URL:**  ``/groups/{id}``
+* **Method:** ``POST`` or ``PUT``
+* **Parameters:**  ``id=int``, ``data=group``
 * **Returns:** ``A notice message object.``
 
 ***
