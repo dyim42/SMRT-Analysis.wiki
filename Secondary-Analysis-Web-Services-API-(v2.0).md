@@ -78,6 +78,8 @@
   * [Set Job Dropbox Function] (#SET_SetDrop)
   * [Get Reference Sequence Dropbox Function] (#SET_GetRefDrop)
   * [Set Reference Sequence Dropbox Function] (#SET_SetRefDrop)
+  * [Get SMTP Host Function] (#SET_GetSMTP)
+  * [Set SMTP Host Function] (#SET_SetSMTP)
 
 
 
@@ -1131,6 +1133,21 @@ Use this function to **specify** the location of the Reference Sequence Dropbox 
 * **URL:**  ``/settings/reference-dropbox``
 * **Method:** ``POST``, ``PUT``
 * **Parameters:**  ``path=string``
+* **Returns:** ``A notice message object.``
+
+### <a name="SET_GetSMTP"></a> Get SMTP Host Function
+Use this function to obtain the name of the current SMTP host.
+
+* **URL:**  ``/settings/smtp-host``
+* **Method:** ``GET``
+* **Returns:** ``The host name.``
+
+### <a name="SET_SetSMTP"></a> Set SMTP Host Function
+Use this function to **specify** the name of the SMTP host to use.
+
+* **URL:**  ``/settings/smtp-host``
+* **Method:** ``POST``, ``PUT``
+* **Parameters:**  ``host=string``
 * **Returns:** ``A notice message object.``
 
 ***
