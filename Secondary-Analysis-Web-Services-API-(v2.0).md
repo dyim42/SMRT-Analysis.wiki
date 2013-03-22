@@ -495,7 +495,7 @@ Use this function to **scan** for secondary analysis input.
 
 * **URL:**  ``/inputs/scan``
 * **Method:** ``POST``
-* **Parameters:**  ``path=array of string``
+* **Parameters:**  ``paths=array of string``
 * **Returns:** ``List<Input>``
 
 ### <a name="SA_Del"></a> Delete Secondary Input Function
@@ -758,7 +758,7 @@ Use this function to return information about the SMRT® Cell data used for a se
 Use this function to **start** a secondary analysis job.
 
 * **URL:**  ``/jobs/{id}/start``
-* **Method:** ``POST``
+* **Method:** ``GET``
 * **Parameters:**  ``id=int``
 * **Returns:** ``JobStatus``
 * **Example:**
