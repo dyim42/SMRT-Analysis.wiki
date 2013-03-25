@@ -2,7 +2,6 @@
 
 This page is a work in progress.
 
-
 ## Release Documentation
 * [[SMRT Analysis Release Notes (v2.0) ]]    **April 15**
 * [[SMRT Analysis Software Installation (v2.0)]] **April 15**
@@ -17,13 +16,12 @@ This page is a work in progress.
 
 ## File formats
 * [[Run Definition File Format]] **April 15, PDF**
-* [[base file]]
-alignment, metadata, statistics, barcodes
+* base file, alignment, metadata, statistics, barcodes
 
 ## File APIs
 * [[Python]]
  R, Java (user guide)
 
 ## Web services
-* [[Secondary Analysis Web Services API v2.0]]
+* [[Secondary Analysis Web Services API (v2.0) ]] **April 15**
 * [[Instrument Control Web Services API ]]
