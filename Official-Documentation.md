@@ -11,7 +11,7 @@ This page is a work in progress.
 * [[ SMRT Pipe Reference Guide (v2.0) ]] **April 15**
 * [[ SMRT Portal Help v2.0 ]] **April 15**
 * [[ SMRT ViewHelp v2.0 ]] **April 15**
-Software Getting Started Guide.pdf
+* [[ Software Getting Started Guide ]] **Maybe**
 
 
 ## File formats
@@ -25,4 +25,4 @@ alignment, metadata, statistics, barcodes
 
 ## Web services
 * [[Secondary Analysis Web Services API v2.0]]
-* [[instrument]]
+* [[Instrument Control Web Services API ]]
