@@ -42,7 +42,8 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * The installation now checks for version mismatches on compute nodes.
 * Includes many small improvements to the upgrade and post-installation scripts.
 * The ``doc/`` directory in the SMRT Analysis installation now includes a README file pointing to the online documentation.
-* The SMRT Analysis installation documentation is now delivered as a web page.
+* The SMRT Analysis installation documentation is now delivered as a web page: [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.0).
+
 
 ## <a name="Fixed"></a> Fixed Issues in v2.0
 
