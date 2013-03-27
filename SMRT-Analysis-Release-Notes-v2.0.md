@@ -79,6 +79,16 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * You **cannot** select an inactive protocol in the **Manage Secondary Analysis Protocols** page. (22068)
 * You **cannot** add SMRT Cells after saving a job containing no cells. (22400)
 
+###SMRT Pipe - Mapping###
+* BLASR does **not** process renamed files correctly. (21439)
+* BLASR may align subreads from the same ZMW to different genomic coordinates. (20755)
+
+###SMRT Pipe - System###
+* MySQL passwords containing ``&`` (ampersand) characters are not handled correctly. (22761)
+* The ``configure_smrtanalysis.sh`` script aborts when [y/n] is not chosen. (22323)
+* ``CCS allpass`` mode produces incorrect results when ``--placeRepeatsRandomly`` is specified. (22935)
+* BaseQV is not passed to the SAM file in the ``P_GMAP`` module. (21884)
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
