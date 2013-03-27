@@ -15,6 +15,8 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 * SMRT Analysis Upgrade
    * [[ User does not have the correct permissions to upgrade ]]
 * SMRT Analysis [Log Files](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Log-File-Locations)
+* SMRT Analysis Migration
+   * [[How to migrate SMRT Analysis to a different server]]
 
 ## SMRT Portal
 
@@ -41,6 +43,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Reference upgrades fail]]
    * [[ Automatic secondary analysis processing does not work]]
    * [[ How to delete SMRT cells]]
+
 
 ## SMRT View
   * [[ SMRT® View does not launch ]]
