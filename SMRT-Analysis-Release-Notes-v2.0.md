@@ -13,7 +13,6 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="New"></a> New Features in v2.0
 
 ###SMRT® Portal###
-
 * Now includes the ``RS_HGAP_Assembly`` protocol to perform pre-assembly, assembly with Celera Assembler, and assembly polishing with Quiver, all in one integrated workflow.
 
 * You can now upload references using SMRT Portal **without** first placing the reference FASTA file in the dropbox.
@@ -27,12 +26,25 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * You can now use a new web service call to clean up duplicate SMRT Cells located at different paths. Administrator credentials are required. When you scan and import SMRT Cells from SMRT Portal and the same SMRT Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created.
 
 ###SMRT® View###
-
 * Multiple UI enhancements: 
  * When run in stand-alone mode, uses the native file system browser.
  * The toolbar includes new, more intuitive icons for base modifications and showing/hiding bases. 
  * You can now **remove** tracks from the display without exiting SMRT View.
  * Now displays variant call tracks per barcode.
+
+###SMRT® Pipe###
+* Now includes improved support for chemistries. (21233)
+* Many SMRT Pipe command-line tools now include improved documentation and command-line examples. (22856)
+* Now includes a new examples directory. (22397)
+* Quiver was enhanced to improve consensus and variant calling for XL-C2 chemistry. (22401)
+* Now includes improved sensitivity for XL-C2 chemistry. (22390)
+* Now supports analysis of fractionally methylated or modified base positions within a sample. (21941)
+
+###Installation###
+* The installation now checks for version mismatches on compute nodes. (21076)
+* Includes many small improvements to the upgrade and post-installation scripts. (22019)
+* The ``doc/`` directory in the SMRT Analysis installation now includes a README file pointing to the online documentation.
+* The SMRT Analysis installation documentation is now delivered as a web page.
 
 ***
 
