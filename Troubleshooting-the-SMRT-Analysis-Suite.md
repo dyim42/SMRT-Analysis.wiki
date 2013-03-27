@@ -40,6 +40,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Cannot import new SMRT cells ]]
    * [[ Reference upgrades fail]]
    * [[ Automatic secondary analysis processing does not work]]
+   * [[ How to delete SMRT cells]]
 
 ## SMRT View
   * [[ SMRT® View does not launch ]]
