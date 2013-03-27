@@ -5,7 +5,7 @@ SMRT Analysis software performs automated and distributed secondary analysis of 
 
 For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.0).
 
-* [New Features in v2.0](#New)
+* [New Features in v2.0] (#New)
 * [Fixed Issues in v2.0] (#Fixed)
 * [Known Issues in v2.0] (#Known)
 
@@ -39,6 +39,30 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * Includes many small improvements to the upgrade and post-installation scripts.
 * The ``doc/`` directory in the SMRT Analysis installation now includes a README file pointing to the online documentation.
 * The SMRT Analysis installation documentation is now delivered as a web page.
+
+## <a name="Fixed"></a> Fixed Issues in v2.0
+
+###SMRT Pipe##
+* The minor and compound variant detection algorithm now allows adjustment of the minimum coverage requirement. (21474)
+* The long insert control was renamed from ``Strobe_v1`` to ``4kb_Control_c2``, and is intended for use only with C2 sequencing runs. The shorter insert control is now called ``600bp_Control_c2``. (19483)
+* ``bash5tools.py`` now outputs subreads within the HQ region only. (21565)
+* To more accurately show the uniformity of coverage in BLASR mapping, the default is now to place repeats randomly. (21769)
+* Mapping results are now reproducible due to fully deterministic pseudo-randomization. (22126)
+* GMAP download link names were changed for consistency and intuitiveness. (22238)
+* The consensus sequence no longer includes N's by default when there is no evidence. Instead, the reference base is output, but in lowercase. (22227)
+
+###SMRT Pipe - Assembly###
+* The Pre-Assembler protocol now outputs summary metrics for the pre-assembly. (22631)
+
+###SMRT Pipe - Reference Uploader###
+* The reference import mechanism now rejects duplicate FASTA sequences. (21947)
+
+###Installation/Upgrades###
+* The ``conf_main.log`` file was moved to ``common/log/install``. (22612)
+* The ``conf_main.log`` file now contains all output from the installation. (22200)
+* The ``upgrade_and_configur``e script now manages soft links and Tomcat and Kodos services. (22599)
+* The ``upgrade_and_configure`` script now displays a warning if reference repository updates are required, as this operation may take a long time. (22324)
+* The CentOS 5.6 binaries for SMRT Analysis now include ``libgfortran.so.3``. (22464)
 
 ***
 
