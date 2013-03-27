@@ -8,3 +8,7 @@ For installation instructions, see the document SMRT Analysis Software Installat
 ## [New Features in v2.0](#New)
 ## [Fixed Issues in v2.0] (#Fixed)
 ## [Known Issues in v2.0] (#Known)
+
+***
+
+For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
