@@ -9,6 +9,16 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ## [Fixed Issues in v2.0] (#Fixed)
 ## [Known Issues in v2.0] (#Known)
 
+
+## <a name="New"></a> New Features in v2.0
+
+###SMRT Portal###
+
+* Now includes the ``RS_HGAP_Assembly`` protocol to perform pre-assembly, assembly with Celera Assembler, and assembly polishing with Quiver, all in one integrated workflow.
+
+* You can now upload references using SMRT Portal **without** first placing the reference FASTA file in the dropbox.
+
+* The Motif report now includes separate histograms of modification QV per motif.
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
