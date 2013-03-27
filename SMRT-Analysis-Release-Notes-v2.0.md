@@ -64,6 +64,21 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * The ``upgrade_and_configure`` script now displays a warning if reference repository updates are required, as this operation may take a long time. (22324)
 * The CentOS 5.6 binaries for SMRT Analysis now include ``libgfortran.so.3``. (22464)
 
+###SMRT Analysis System###
+* The sample data sets were updated. (22839)
+* The ``cmp.h5`` file was updated to address barcoding and multi-streamed base files. (22491).
+
+## <a name="Known"></a> Known Issues in v2.0
+
+###SMRT Portal###
+* In the **Create New** and **View Data** pages, Advanced search may not display the calendar on some browsers. (17275)
+* Exporting Table Data does **not** correctly export Group names. (22567)
+* Exporting Table data from the **Create New Job** page results in an empty version field. (22627)
+* In the **View Data** page, sorting by Groups returns empty values. (22666)
+* In the **SMRT Cell Available** table, sorting on Version returns empty values. You also **cannot** search the table on Version. (22687)
+* You **cannot** select an inactive protocol in the **Manage Secondary Analysis Protocols** page. (22068)
+* You **cannot** add SMRT Cells after saving a job containing no cells. (22400)
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
