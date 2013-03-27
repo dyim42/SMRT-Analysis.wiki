@@ -36,6 +36,7 @@
   * [Delete Secondary Input Function] (#SA_Del)
   * [Compatibility Function] (#SA_Comp)
   * [Groups Function] (#SA_Group)
+  * [Cleanup Function] (#SA_Clean)
 * [Jobs Service] (#JOB_SVC)
   * [List Jobs Function] (#JOB_List) 
   * [List Jobs by Status Function] (#JOB_ListBStatus)
@@ -521,6 +522,15 @@ Use this function to add group information to secondary analysis input.
 * **Method:** ``POST``
 * **Parameters:**  ``data=[name of groups].``  **Example:** ``data=”[‘grp1’, ‘grp2’]”``
 * **Returns:** ``A notice message object.``
+
+### <a name="SA_Clean"></a> Cleanup Function
+Use this function to delete any input that is **unassociated** with a job and has an invalid
+or empty collectionPathUri. **(Scientists and administrators only)**
+
+* **URL:**  ``/inputs/{INPUT_ID}/cleanup``
+* **Method:** ``DELETE``
+* **Returns:** ``A notice message object that includes the list of deleted input IDs.``
+
 
 ## <a name="JOB_SVC"></a> Jobs Service
 The Jobs Service includes functions used to manage secondary analysis jobs.
