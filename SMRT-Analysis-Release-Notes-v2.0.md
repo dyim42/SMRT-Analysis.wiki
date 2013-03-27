@@ -5,24 +5,18 @@ SMRT Analysis software performs automated and distributed secondary analysis of 
 
 For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.0).
 
-## [New Features in v2.0](#New)
-## [Fixed Issues in v2.0] (#Fixed)
-## [Known Issues in v2.0] (#Known)
-
+* [New Features in v2.0](#New)
+* [Fixed Issues in v2.0] (#Fixed)
+* [Known Issues in v2.0] (#Known)
 
 ## <a name="New"></a> New Features in v2.0
 
 ###SMRT® Portal###
 * Now includes the ``RS_HGAP_Assembly`` protocol to perform pre-assembly, assembly with Celera Assembler, and assembly polishing with Quiver, all in one integrated workflow.
-
 * You can now upload references using SMRT Portal **without** first placing the reference FASTA file in the dropbox.
-
 * The Motif report now includes separate histograms of modification QV per motif.
-
 * Now displays simplified metric names, including Polymerase Read metrics and Read Length of Insert. To shorten the names, the definitions now clarify whether a particular metric refers to the mean or another summary statistic. Several detailed metrics are  no longer displayed on the summary page; they continue to be displayed in the more detailed reports.
-
 * The **View Log** window now includes a link to download the log file. 
-
 * You can now use a new web service call to clean up duplicate SMRT Cells located at different paths. Administrator credentials are required. When you scan and import SMRT Cells from SMRT Portal and the same SMRT Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created.
 
 ###SMRT® View###
@@ -33,16 +27,16 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
  * Now displays variant call tracks per barcode.
 
 ###SMRT® Pipe###
-* Now includes improved support for chemistries. (21233)
-* Many SMRT Pipe command-line tools now include improved documentation and command-line examples. (22856)
-* Now includes a new examples directory. (22397)
-* Quiver was enhanced to improve consensus and variant calling for XL-C2 chemistry. (22401)
-* Now includes improved sensitivity for XL-C2 chemistry. (22390)
-* Now supports analysis of fractionally methylated or modified base positions within a sample. (21941)
+* Now includes improved support for chemistries.
+* Many SMRT Pipe command-line tools now include improved documentation and command-line examples.
+* Now includes a new examples directory.
+* Quiver was enhanced to improve consensus and variant calling for XL-C2 chemistry.
+* Now includes improved sensitivity for XL-C2 chemistry.
+* Now supports analysis of fractionally methylated or modified base positions within a sample.
 
 ###Installation###
-* The installation now checks for version mismatches on compute nodes. (21076)
-* Includes many small improvements to the upgrade and post-installation scripts. (22019)
+* The installation now checks for version mismatches on compute nodes.
+* Includes many small improvements to the upgrade and post-installation scripts.
 * The ``doc/`` directory in the SMRT Analysis installation now includes a README file pointing to the online documentation.
 * The SMRT Analysis installation documentation is now delivered as a web page.
 
