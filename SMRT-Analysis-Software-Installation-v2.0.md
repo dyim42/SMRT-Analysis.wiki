@@ -352,7 +352,7 @@ http://INSTRUMENT_PAP01:8081
 
 Create a test job in SMRT Portal using the provided lambda sequence data.  This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size.  If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
-1. Open your web browser and clear the browser cache:
+Open your web browser and clear the browser cache:
 
 * **Google Chrome**: Choose **Tools > Clear browsing data**. Choose **the beginning of time** from the droplist, then check **Empty the cache** and click **Clear browsing data**.
 * **Internet Explorer**: Choose **Tools > Internet Options > General**, then under Browsing history, click **Delete**. Check **Temporary Internet files**, then click **Delete**.
