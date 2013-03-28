@@ -23,8 +23,9 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 * Administration
   * [[ Cannot see the SMRT® Portal page ]]
   * [[ You can start SMRT Portal, but cannot log in ]]
-  * [[SMRT Portal Lost administrator password ]]
-  * [[SLF4J Failed to load class org.slf4j.impl.StaticLoggerBinder message]]
+  * [[ Cannot create register administrator for the first time due to hibernate.dialect error ]]
+  * [[ SMRT Portal Lost administrator password ]]
+  * [[ SLF4J Failed to load class org.slf4j.impl.StaticLoggerBinder message ]]
 * Creating/Running Jobs
    * [[ SMRT® Portal job fails immediately ]]
    * [[ smrtpipe.log Error: java.lang.OutOfMemoryError: Java heap space]]
