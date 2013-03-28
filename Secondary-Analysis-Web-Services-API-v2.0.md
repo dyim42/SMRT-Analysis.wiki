@@ -498,6 +498,8 @@ Use this function to **scan** for secondary analysis input.
 * **Method:** ``POST``
 * **Parameters:**  ``paths=array of string``
 * **Returns:** ``List<Input>``
+* **Example:** ``curl -u administrator:administrator#1 -d 'paths=["/data/smrta/smrtanalysis/common/inputs_dropbox"]'
+http://secondary_host:8088/smrtportal/api/inputs/scan``
 
 ### <a name="SA_Del"></a> Delete Secondary Input Function
 Use this function to **delete** specified secondary analysis input. **(Scientists and administrators only)**
