@@ -10,7 +10,7 @@
 # <a name="SysReq"></a> System Requirements
 
 ## <a name="OS"></a> Operating System
-* SMRT Analysis is **only** supported on:
+* SMRT® Analysis is **only** supported on:
     * English-language **Ubuntu 10.04**
     * English-language **RedHat/CentOS 5.6**
     * By request English-language **Ubuntu 8.04** and **RedHat/CentOS 5.3** are temporarily supported as well.
