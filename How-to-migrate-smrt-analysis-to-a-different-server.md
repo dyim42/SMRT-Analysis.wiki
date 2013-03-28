@@ -19,7 +19,7 @@ Perform a file system move or copy of the $SEYMOUR_HOME directory and all of its
 
 4. `/etc/init.d/tomcatd` should point to `$SEYMOUR_HOME/etc/scripts/tomcatd` if you have sudo
 
-5. `/etc/init.d/tomcatd` should point to `$SEYMOUR_HOME/etc/scripts/kodosd` if you have sudo
+5. `/etc/init.d/kodosd` should point to `$SEYMOUR_HOME/etc/scripts/kodosd` if you have sudo
 
 
 ## Step 3. Move or copy the primary analysis data directory
