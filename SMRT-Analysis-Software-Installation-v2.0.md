@@ -1,6 +1,6 @@
 * [System Requirements] (#SysReq)
   * [Operating System] (#OS)
-  * [Running SMRT Analysis in the Cloud] (#Cloud)
+  * [Running SMRT® Analysis in the Cloud] (#Cloud)
   * [Software Requirement] (#SoftReq)
   * [Minimum Hardware Requirements] (#HardReq)
 * [Installation and Upgrade Summary] (#Summary)
@@ -17,7 +17,7 @@
 * SMRT Analysis **cannot** be installed on the Mac OS or Windows.
 * Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. The errors in the ``smrtpipe.log`` file indicate which libraries are needed. Install any missing libraries on your system for an analysis job to complete successfully.
 
-## <a name="Cloud"></a> Running SMRT Analysis in the Cloud ##
+## <a name="Cloud"></a> Running SMRT® Analysis in the Cloud ##
 Users who do **not** have access to a server with CentOS 5.6 or later or Ubuntu 10.0.4 or later can use the public Amazon Machine Image (AMI). For details, see the document **Running SMRT Analysis on Amazon**, 
 available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com.
 
@@ -64,7 +64,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 Following are the steps for installing and upgrading SMRT Analysis v2.0. For further details, click the links.
 
-**It is currently impossible to perform skip-level upgrades.  The upgrade script expects that you are upgrading from v1.4 to v2.0. If you are on an older version of SMRT Analysis, you can either perform a fresh installation and manually import old smrt cells and jobs, or download and upgrade any intermediate versions (v1.3.0, v1.3.1, v1.3.3, v1.4).**   
+**It is currently impossible to perform skip-level upgrades. The upgrade script expects that you are upgrading from v1.4 to v2.0. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.3.0, v1.3.1, v1.3.3, v1.4).**   
 
 1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environmental variable. The default  is ``/opt/smrtanalysis``. 
 
