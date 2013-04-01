@@ -13,7 +13,7 @@ Pacific Biosciences does **not** currently enforce any access control at the web
 The following example displays a typical use case of LIMS (Laboratory Information Management System) integration using the Instrument Control Web Services API.
 
 1. The LIMS creates and registers plates to the PacBio® System.
-2. The PacBio® Systemprocesses the plate job based on the imported sample sheet.
+2. The PacBio® System processes the plate job based on the imported sample sheet.
 3. The LIMS periodically queries the plate job status, as well as individual job acquisition status.
 4. The Primary Analysis Pipeline creates one base file for each acquisition job. Based on the results of the job status query, the LIMS decides how to process the Primary Analysis output files.
 
@@ -22,18 +22,35 @@ The interface for the following services follow the **RESTful** (Representationa
 
 * If the method indicates **success**, the body of the HTTP response may contain the result of the query, if there is any.
 * If a response includes data, the data is formatted in **JSON** (JavaScript Object Notation) format, unless otherwise specified.
-* If a request returns an **error cod**, the body of the response contains a JSON object that describes the nature of the error.
+* If a request returns an **error code**, the body of the response contains a JSON object that describes the nature of the error.
 
 ##HTTP Response Codes##
 ###Return values for queries using the HTTP GET call:###
 
-*  **Return Value**: ``200 OK``  Explanation: The web service call returned successfully. The body of the response contains the query result.
+*  **Return Value**: ``200 OK``  **Explanation:** The web service call returned successfully. The body of the response contains the query result.
 
-*  **Return Value**: ``404 Not Found``  Explanation: The object requested was not found.
+*  **Return Value**: ``404 Not Found``  **Explanation:** The object requested was not found.
 
-*  **Return Value**: ``413 Request Entity Too Large``  Explanation: The request will return a response that is too large for the client.
+*  **Return Value**: ``413 Request Entity Too Large``  **Explanation:** The request will return a response that is too large for the client.
 
-*  **Return Value**: ``500 Internal Server Error``  Explanation: An internal error occurred while processing the request.
+*  **Return Value**: ``500 Internal Server Error``  **Explanation:** An internal error occurred while processing the request.
+
+###Return values for queries using the HTTP PUT or POST call:###
+
+*  **Return Value**: ``200 OK``  **Explanation:** The PUT updated an existing object in the system. The PUT or POST operation was successful.
+
+*  **Return Value**: ``201 Created``  **Explanation:** The PUT created a new object on the system. The PUT or POST operation was successful.
+
+*  **Return Value**: ``400 Bad request``  **Explanation:** The contents of the PUT or POST were invalid and the data was rejected.
+
+*  **Return Value**: ``409 Conflict``  **Explanation:** The PUT or POST attempted to modify an existing object that cannot be modified. The PUT or POST operation was unsuccessful.
+
+*  **Return Value**: ``500 Internal Server Error``  **Explanation:** An internal error occurred while processing the request.
+
+**POST** requests **must** have content-type multipart/form-data, and the object(s) being uploaded must be added as input type ``file``.
+
+
+
 
 
 
