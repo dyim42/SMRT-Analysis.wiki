@@ -49,13 +49,11 @@ The interface for the following services follow the **RESTful** (Representationa
 
 **POST** requests **must** have content-type multipart/form-data, and the object(s) being uploaded must be added as input type ``file``.
 
+##Sample Sheet Service##
+The Sample Sheet Service includes functions to manage plate registration.
 
+**Important!** Use port number **80** or **8081** when specifying the URL for the following functions.
 
+***
 
-
-
-
-
-
-*  **Return Value**:  ``201 Created`` Explanation: The web service created a new object on the server. A simple PrimaryKey object is returned, such as: {“idName”:”id”,”idValue”:12345}. The response will contain a header: Location: http://where/the/new/object/is
-
+For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
