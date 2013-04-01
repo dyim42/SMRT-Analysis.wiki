@@ -208,7 +208,7 @@ Use this function to obtain information about a transfer of data for secondary a
   * ``/Jobs/PrimaryAnalysis/Query?status=Complete&before=2010-03-15&after=2010-01-15&max=100``
   * ``curl -s -H 'Expect: ' "http://host_ipaddress:8081/Jobs/PrimaryAnalysis/Query?status=Complete&before=2010-03-15&after=2010-01-15&max=100"``
 
-**Sample C# code to determine when a cell has been transferred, using TransferQuery:**
+**Sample C# code to determine when a cell has been transferred, using ``TransferQuery``:**
 
 ```
 using System.IO;
