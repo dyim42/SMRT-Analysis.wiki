@@ -1,15 +1,21 @@
+* [Introduction](#Intro)
+* [Security] (#Sec)
+* [LIMS Integration] (#LIMS)
+* [Web Services Behavior] (#WSB)
+* [HTTP Response Codes] (#HCODE)
+
+## <a name="Intro"></a> Introduction
 This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
 * **Registering** plates
 * Obtaining **job status information** about different types of jobs
 
 The latest version of the API and this documentation are available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com.
 
-##Security##
-
+## <a name="Sec"></a> Security
 Pacific Biosciences does **not** currently enforce any access control at the web service level.
 * We assume that the instrument(s) and web services are hosted **inside** an intranet only, for security reasons.
 
-##LIMS Integration##
+## <a name ="LIMS"></a> LIMS Integration
 The following example displays a typical use case of LIMS (Laboratory Information Management System) integration using the Instrument Control Web Services API.
 
 1. The LIMS creates and registers plates to the PacBio® System.
@@ -17,14 +23,14 @@ The following example displays a typical use case of LIMS (Laboratory Informatio
 3. The LIMS periodically queries the plate job status, as well as individual job acquisition status.
 4. The Primary Analysis Pipeline creates one base file for each acquisition job. Based on the results of the job status query, the LIMS decides how to process the Primary Analysis output files.
 
-##Web Services Behavior##
+## <a name ="WSB"></a> Web Services Behavior
 The interface for the following services follow the **RESTful** (Representational State Transfer) model for web services. The status of an operation is communicated by way of the HTTP response code:
 
 * If the method indicates **success**, the body of the HTTP response may contain the result of the query, if there is any.
 * If a response **includes data**, the data is formatted in **JSON** (JavaScript Object Notation) format, unless otherwise specified.
 * If a request returns an **error code**, the body of the response contains a JSON object that describes the nature of the error.
 
-##HTTP Response Codes##
+## <a name ="HCODE"></a> HTTP Response Codes
 ###Return values for queries using the HTTP GET call:###
 
 *  **Return Value**: ``200 OK``  **Explanation:** The web service call returned successfully. The body of the response contains the query result.
@@ -53,6 +59,15 @@ The interface for the following services follow the **RESTful** (Representationa
 The Sample Sheet Service includes functions to manage plate registration.
 
 **Important!** Use port number **80** or **8081** when specifying the URL for the following functions.
+
+### <a name="SA_Val"></a> Sample Sheet Validate Function
+Use this function to run validation on the sample sheet being uploaded.
+
+* **URL:**  ``/SampleSheet/Validate``
+* **Method:** ``PUT`` or ``POST``
+* **Input Format:**  Well-formatted native sample sheet format (CSV). For formatting details, see the document Run Definition FIle Format. (Include link)
+* **Returns:** On success, includes a dictionary containing the barcode of the validated sample sheet, in JSON format.
+* **Example:** ``curl -s -H 'Expect: ' -T "filename_to_validate" http://host_ipaddress:8081/SampleSheet/Validate``
 
 ***
 
