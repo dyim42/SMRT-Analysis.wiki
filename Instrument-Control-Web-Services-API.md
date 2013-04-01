@@ -13,6 +13,7 @@
  * [Plate Job Status Function] (#JOB_Stat)
  * [Acquisition Job Status Function] (#JOB_Aq)
  * [Reagent Mixing Job Status Function] (#JOB_Rea)
+ * [Primary Analysis Job Status Function] (#JOB_PAStat)
 
 ## <a name="Intro"></a> Introduction
 This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
@@ -152,6 +153,15 @@ Use this function to obtain the job status of a reagent mixing job.
 * **Method:** ``GET``
 * **Parameters:**  ``plate_id``: The plate ID of the sample sheet, ``samplewell_num``: The sample well number.
 * **Returns:** A JobState structure, in JSON format.
+
+### <a name="JOB_PAStat"></a> Primary Analysis Job Status Function
+Use this function to obtain the job status of a primary analysis job. The JobStatus object returned can include information about the status of **multiple** jobs.
+
+* **URL:**  ``/Jobs/PrimaryAnalysis/plate_id/samplewell_num/Status``
+* **Method:** ``GET``
+* **Parameters:**  ``samplewell_num``: The number of the sample well being analyzed.
+* **Returns:** A JobState structure, in JSON format.
+
 
 ***
 
