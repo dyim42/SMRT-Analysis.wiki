@@ -240,8 +240,7 @@ void LookForCompleteCell(string uploadDataPath) {
          "http://pap01-" + instrument
          +
          ":8081/Jobs/TransferQuery/Query?status=Complete&platform=Windows&after="
-         + ("20" + yr + "-" + mo + "-" + dy + "T" + hr + ":" + mi + ":" +
-sec);
+         + ("20" + yr + "-" + mo + "-" + dy + "T" + hr + ":" + mi + ":" + sec);
       HttpWebRequest webRequest = WebRequest.Create(serviceUrl) as HttpWebRequest;
       HttpWebResponse webResponse = webRequest.GetResponse() as HttpWebResponse;
       StreamReader sr = new StreamReader(webResponse.GetResponseStream());
