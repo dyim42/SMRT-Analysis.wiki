@@ -1,0 +1,5 @@
+This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
+* Registering plates
+* Obtaining job status information about different types of jobs
+
+The latest version of the API and this documentation are available from the PacBio Developer’s Network.
