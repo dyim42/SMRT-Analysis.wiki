@@ -23,7 +23,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 * Administration
   * [[ Cannot see the SMRT® Portal page ]]
   * [[ You can start SMRT Portal, but cannot log in ]]
-  * [[ Cannot create register administrator for the first time due to hibernate.dialect error ]]
+  * [[ Cannot register administrator for the first time due to hibernate.dialect error ]]
   * [[ SMRT Portal Lost administrator password ]]
   * [[ SLF4J Failed to load class org.slf4j.impl.StaticLoggerBinder message ]]
 * Creating/Running Jobs
