@@ -9,3 +9,36 @@ The latest version of the API and this documentation are available from the PacB
 Pacific Biosciences does **not** currently enforce any access control at the web service level.
 * We assume that the instrument(s) and web services are hosted **inside** an intranet only, for security reasons.
 
+##LIMS Integration##
+The following example displays a typical use case of LIMS (Laboratory Information Management System) integration using the Instrument Control Web Services API.
+
+1. The LIMS creates and registers plates to the PacBio® System.
+2. The PacBio® Systemprocesses the plate job based on the imported sample sheet.
+3. The LIMS periodically queries the plate job status, as well as individual job acquisition status.
+4. The Primary Analysis Pipeline creates one base file for each acquisition job. Based on the results of the job status query, the LIMS decides how to process the Primary Analysis output files.
+
+##Web Services Behavior##
+The interface for the following services follow the **RESTful** (Representational State Transfer) model for web services. The status of an operation is communicated by way of the HTTP response code:
+
+* If the method indicates **success**, the body of the HTTP response may contain the result of the query, if there is any.
+* If a response includes data, the data is formatted in **JSON** (JavaScript Object Notation) format, unless otherwise specified.
+* If a request returns an **error cod**, the body of the response contains a JSON object that describes the nature of the error.
+
+##HTTP Response Codes##
+###Return values for queries using the HTTP GET call:###
+
+*  **Return Value**: ``200 OK``  Explanation: The web service call returned successfully. The body of the response contains the query result.
+
+*  **Return Value**: ``404 Not Found``  Explanation: The object requested was not found.
+
+*  **Return Value**: ``413 Request Entity Too Large``  Explanation: The request will return a response that is too large for the client.
+
+*  **Return Value**: ``500 Internal Server Error``  Explanation: An internal error occurred while processing the request.
+
+
+
+
+
+
+*  **Return Value**:  ``201 Created`` Explanation: The web service created a new object on the server. A simple PrimaryKey object is returned, such as: {“idName”:”id”,”idValue”:12345}. The response will contain a header: Location: http://where/the/new/object/is
+
