@@ -9,6 +9,7 @@
  * [Sample Sheet Export Function] (#SA_Exp)
  * [Sample Sheet Update Function] (#SA_Upd)
  * [Sample Sheet Delete Function] (#SA_Del)
+* [Job Status Service] (#JSS)
 
 ## <a name="Intro"></a> Introduction
 This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
@@ -111,6 +112,19 @@ Use this function to **delete** an existing sample sheet.
 * **Parameters:**  ``plate_id``: The plate ID of the sample sheet.
 * **Returns:** Success or failure is indicated through the HTTP response code.
 * **Example:** ``curl -s -H 'Expect: ' -X DELETE http://host_ipaddress:8081/SampleSheet/XY12345``
+
+## <a name ="JSS"></a> Job Status Service
+The Job Status Service includes functions to obtain the status of different types of jobs. The return type for these queries is a **JobState** structure, which includes two fields:
+
+* **JobStatus:** The JobStatus enumeration value, which can be ``Ready``, ``Running``, ``Aborted``, ``Failed`` or ``Complete``.
+
+* **CustomState:** An optional text string that provides additional information about the job state.
+
+Following is an example JSON structure for JobStatus:
+
+```
+{ Status: Ready, CustomState: “Ready to run.” }
+```
 
 ***
 
