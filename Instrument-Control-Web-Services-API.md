@@ -21,7 +21,7 @@ The following example displays a typical use case of LIMS (Laboratory Informatio
 The interface for the following services follow the **RESTful** (Representational State Transfer) model for web services. The status of an operation is communicated by way of the HTTP response code:
 
 * If the method indicates **success**, the body of the HTTP response may contain the result of the query, if there is any.
-* If a response includes data, the data is formatted in **JSON** (JavaScript Object Notation) format, unless otherwise specified.
+* If a response **includes data**, the data is formatted in **JSON** (JavaScript Object Notation) format, unless otherwise specified.
 * If a request returns an **error code**, the body of the response contains a JSON object that describes the nature of the error.
 
 ##HTTP Response Codes##
