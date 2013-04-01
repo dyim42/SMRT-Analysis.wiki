@@ -14,6 +14,7 @@
  * [Acquisition Job Status Function] (#JOB_Aq)
  * [Reagent Mixing Job Status Function] (#JOB_Rea)
  * [Primary Analysis Job Status Function] (#JOB_PAStat)
+ * [Primary Analysis Query Function] (#JOB_PAQuery)
 
 ## <a name="Intro"></a> Introduction
 This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
@@ -161,6 +162,28 @@ Use this function to obtain the job status of a primary analysis job. The JobSta
 * **Method:** ``GET``
 * **Parameters:**  ``samplewell_num``: The number of the sample well being analyzed.
 * **Returns:** A JobState structure, in JSON format.
+
+### <a name="JOB_PAQuery"></a> Primary Analysis Query Function
+Use this function to obtain information about a primary analysis job.
+
+* **URL:**  ``/Jobs/PrimaryAnalysis/Query``
+* **Method:** ``GET``
+* **Parameters (Optional):**  
+  * ``after``: The earliest date and time to search to.
+  * ``before``: The latest date and time to search from.
+  * ``max``: The maximum number of entries to return, currently 108.
+  * ``status``: The status of the job to search for. Allowed values: ``None, Pending, Ready, Running, Interrupted, Aborted, Failed, Complete``, and ``SpecificState``.
+  * Parameters are given as ``GET`` arguments.
+* **Returns:** An array of objects (in JSON format) that contain the following members:
+  * ``WhenModified``: The date and time the job was last modified.
+  * ``JobStatus``: The current job status.
+  * ``OutputFilePath``: The output path for the analysis job.
+  * ``AcquisitionNumber``: The acquisition ID.
+  * ``Well``: The sample well for this job.
+  * ``Plate``: The barcode of the plate used.
+* **Examples:** 
+  * ``/Jobs/PrimaryAnalysis/Query?status=Complete&before=2010-03-15&after=2010-01-15&max=100``
+  * ``curl -s -H 'Expect: ' "http://host_ipaddress:8081/Jobs/PrimaryAnalysis/Query?status=Complete&before=2010-03-15&after=2010-01-15&max=100"``
 
 
 ***
