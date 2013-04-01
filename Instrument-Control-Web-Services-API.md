@@ -12,6 +12,7 @@
 * [Job Status Service] (#JSS)
  * [Plate Job Status Function] (#JOB_Stat)
  * [Acquisition Job Status Function] (#JOB_Aq)
+ * [Reagent Mixing Job Status Function] (#JOB_Rea)
 
 ## <a name="Intro"></a> Introduction
 This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
@@ -119,7 +120,6 @@ Use this function to **delete** an existing sample sheet.
 The Job Status Service includes functions to obtain the status of different types of jobs. The return type for these queries is a **JobState** structure, which includes two fields:
 
 * **JobStatus:** The JobStatus enumeration value, which can be ``Ready``, ``Running``, ``Aborted``, ``Failed`` or ``Complete``.
-
 * **CustomState:** An optional text string that provides additional information about the job state.
 
 Following is an example JSON structure for JobStatus:
@@ -144,7 +144,15 @@ Use this function to obtain the job status of an acquisition job. The JobStatus 
 * **Method:** ``GET``
 * **Parameters:**  ``plate_id``: The plate ID of the sample sheet, ``samplewell_num``: The sample well number.
 * **Returns:** An array of JobState structures, in JSON format.
-* **Example:** ``curl -s -v http://host_ipaddress:8081/Jobs/Plate/platebarcode/Status``
+
+### <a name="JOB_Rea"></a> Reagent Mixing Job Status Function
+Use this function to obtain the job status of a reagent mixing job.
+
+* **URL:**  ``/Jobs/ReagentMix/plate_id/samplewell_num/Status``
+* **Method:** ``GET``
+* **Parameters:**  ``plate_id``: The plate ID of the sample sheet, ``samplewell_num``: The sample well number.
+* **Returns:** A JobState structure, in JSON format.
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
