@@ -3,6 +3,8 @@
 * [LIMS Integration] (#LIMS)
 * [Web Services Behavior] (#WSB)
 * [HTTP Response Codes] (#HCODE)
+* [Sample Sheet Service] (#SSS)
+ * [Sample Sheet Validate Function] (#SA_Val)
 
 ## <a name="Intro"></a> Introduction
 This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
@@ -55,7 +57,7 @@ The interface for the following services follow the **RESTful** (Representationa
 
 **POST** requests **must** have content-type multipart/form-data, and the object(s) being uploaded must be added as input type ``file``.
 
-##Sample Sheet Service##
+## <a name ="SSS"></a> Sample Sheet Service
 The Sample Sheet Service includes functions to manage plate registration.
 
 **Important!** Use port number **80** or **8081** when specifying the URL for the following functions.
