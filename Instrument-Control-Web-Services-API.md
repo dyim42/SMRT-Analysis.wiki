@@ -208,6 +208,74 @@ Use this function to obtain information about a transfer of data for secondary a
   * ``/Jobs/PrimaryAnalysis/Query?status=Complete&before=2010-03-15&after=2010-01-15&max=100``
   * ``curl -s -H 'Expect: ' "http://host_ipaddress:8081/Jobs/PrimaryAnalysis/Query?status=Complete&before=2010-03-15&after=2010-01-15&max=100"``
 
+**Sample C# code to determine when a cell has been transferred, using TransferQuery:**
+
+```
+using System.IO;
+using System.Net;
+using System.Web.Script.Serialization;
+
+// @param uploadDataPath looks like "\\usmp-data3\vol53\RS_DATA_STAGING"
+void LookForCompleteCell(string uploadDataPath) {
+   DirectoryInfo di = new DirectoryInfo(uploadDataPath);
+// Only look for look 1 metadata, to even know what to look for
+   FileInfo[] files = di.GetFiles("m*_s1_p0.metadata.xml"
+     , SearchOption.AllDirectories);
+   JavaScriptSerializer jSerialize = new JavaScriptSerializer();
+
+   foreach (FileInfo file in files)
+{
+//e.g m120201_025018_42142_c100208912554400001515048402131234_s1_p0
+string context = file.Name.Split('.')[0];
+var actx = context.Split('_');
+string yr = dates.Substring(0, 2)
+, mo = dates.Substring(2, 2)
+, dy = dates.Substring(4, 2)
+, mi = times.Substring(2, 2)
+, sec = times.Substring(4, 2);
+var collectionName = di.Name;//would be something like C02_1
+var runId = di.Parent.Name;//would be something like
+20120131_ETv26097p_scales_442
+var plate = runId.Substring(0, runId.LastIndexOf('_'));
+string serviceUrl =
+"http://pap01-" + instrument
++
+":8081/Jobs/TransferQuery/Query?status=Complete&platform=Windows&after="
++ ("20" + yr + "-" + mo + "-" + dy + "T" + hr + ":" + mi + ":" +
+sec);
+HttpWebRequest webRequest = WebRequest.Create(serviceUrl) as
+HttpWebRequest;
+HttpWebResponse webResponse = webRequest.GetResponse() as
+HttpWebResponse;
+StreamReader sr = new StreamReader(webResponse.GetResponseStream());
+var aj = jSerialize.Deserialize<List<Dictionary<string,
+object>>>(sr.ReadToEnd());
+var status = aj.Find(d => d["Plate"] == plate
+&& (d["Well"] + "_" + d["ColectionNumber"]) == collectionName
+&& (int)d["IndexOfLook"] == 1);
+if (status == null)
+{
+Logger.Log("{0}/{1} look 1 not found among Complete TransferJob;
+bailing till next time"
+, plate, collectionName);
+continue;
+}
+//If this is a 2 look case, look for the 2nd look TransferJob being complete
+if ((int)status["TotalMoviesExpected"] == 2
+&& aj.Find(d => d["Plate"] == plate
+&& (d["Well"] + "_" + d["ColectionNumber"]) == collectionName
+&& (int)d["IndexOfLook"] == 2) == null)
+{
+Logger.Log("{0}/{1} look 2 not found among Complete TransferJob;
+bailing till next time"
+, plate, collectionName);
+continue;
+}
+//At this point, we have both look 1 and look 2 (if this is a 2 look movie).
+//This SMRT Cell is ready for analysis
+}
+}
+```
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
