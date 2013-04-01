@@ -8,6 +8,7 @@
  * [Sample Sheet Import Function] (#SA_Imp)
  * [Sample Sheet Export Function] (#SA_Exp)
  * [Sample Sheet Update Function] (#SA_Upd)
+ * [Sample Sheet Delete Function] (#SA_Del)
 
 ## <a name="Intro"></a> Introduction
 This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
@@ -101,6 +102,15 @@ Use this function to **update** an existing sample sheet.
 * **Parameters:**  ``plate_id``: The plate ID of the sample sheet.
 * **Returns:** Success or failure is indicated through the HTTP response code.
 * **Example:** ``curl -s -H 'Expect: ' -T "filename_to_update" http://host_ipaddress:8081/SampleSheet/XY12345``
+
+### <a name="SA_Del"></a> Sample Sheet Delete Function
+Use this function to **delete** an existing sample sheet.
+
+* **URL:**  ``/SampleSheet/plate_id``
+* **Method:** ``DELETE``
+* **Parameters:**  ``plate_id``: The plate ID of the sample sheet.
+* **Returns:** Success or failure is indicated through the HTTP response code.
+* **Example:** ``curl -s -H 'Expect: ' -X DELETE http://host_ipaddress:8081/SampleSheet/XY12345``
 
 ***
 
