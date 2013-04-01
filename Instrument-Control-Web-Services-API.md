@@ -224,53 +224,48 @@ void LookForCompleteCell(string uploadDataPath) {
    JavaScriptSerializer jSerialize = new JavaScriptSerializer();
 
    foreach (FileInfo file in files)
-{
-//e.g m120201_025018_42142_c100208912554400001515048402131234_s1_p0
-string context = file.Name.Split('.')[0];
-var actx = context.Split('_');
-string yr = dates.Substring(0, 2)
-, mo = dates.Substring(2, 2)
-, dy = dates.Substring(4, 2)
-, mi = times.Substring(2, 2)
-, sec = times.Substring(4, 2);
-var collectionName = di.Name;//would be something like C02_1
-var runId = di.Parent.Name;//would be something like
-20120131_ETv26097p_scales_442
-var plate = runId.Substring(0, runId.LastIndexOf('_'));
-string serviceUrl =
-"http://pap01-" + instrument
-+
-":8081/Jobs/TransferQuery/Query?status=Complete&platform=Windows&after="
-+ ("20" + yr + "-" + mo + "-" + dy + "T" + hr + ":" + mi + ":" +
+   {
+      //e.g m120201_025018_42142_c100208912554400001515048402131234_s1_p0
+      string context = file.Name.Split('.')[0];
+      var actx = context.Split('_');
+      string yr = dates.Substring(0, 2)
+         , mo = dates.Substring(2, 2)
+         , dy = dates.Substring(4, 2)
+         , mi = times.Substring(2, 2)
+         , sec = times.Substring(4, 2);
+      var collectionName = di.Name;//would be something like C02_1
+      var runId = di.Parent.Name;//would be something like 20120131_ETv26097p_scales_442
+      var plate = runId.Substring(0, runId.LastIndexOf('_'));
+      string serviceUrl =
+         "http://pap01-" + instrument
+         +
+         ":8081/Jobs/TransferQuery/Query?status=Complete&platform=Windows&after="
+         + ("20" + yr + "-" + mo + "-" + dy + "T" + hr + ":" + mi + ":" +
 sec);
-HttpWebRequest webRequest = WebRequest.Create(serviceUrl) as
-HttpWebRequest;
-HttpWebResponse webResponse = webRequest.GetResponse() as
-HttpWebResponse;
-StreamReader sr = new StreamReader(webResponse.GetResponseStream());
-var aj = jSerialize.Deserialize<List<Dictionary<string,
+      HttpWebRequest webRequest = WebRequest.Create(serviceUrl) as HttpWebRequest;
+      HttpWebResponse webResponse = webRequest.GetResponse() as HttpWebResponse;
+      StreamReader sr = new StreamReader(webResponse.GetResponseStream());
+      var aj = jSerialize.Deserialize<List<Dictionary<string,
 object>>>(sr.ReadToEnd());
-var status = aj.Find(d => d["Plate"] == plate
-&& (d["Well"] + "_" + d["ColectionNumber"]) == collectionName
-&& (int)d["IndexOfLook"] == 1);
-if (status == null)
-{
-Logger.Log("{0}/{1} look 1 not found among Complete TransferJob;
-bailing till next time"
-, plate, collectionName);
-continue;
-}
+      var status = aj.Find(d => d["Plate"] == plate
+        && (d["Well"] + "_" + d["ColectionNumber"]) == collectionName
+        && (int)d["IndexOfLook"] == 1);
+      if (status == null)
+      {
+       Logger.Log("{0}/{1} look 1 not found among Complete TransferJob; bailing till next time"
+       , plate, collectionName);
+       continue;
+      }
 //If this is a 2 look case, look for the 2nd look TransferJob being complete
-if ((int)status["TotalMoviesExpected"] == 2
-&& aj.Find(d => d["Plate"] == plate
-&& (d["Well"] + "_" + d["ColectionNumber"]) == collectionName
-&& (int)d["IndexOfLook"] == 2) == null)
-{
-Logger.Log("{0}/{1} look 2 not found among Complete TransferJob;
-bailing till next time"
-, plate, collectionName);
-continue;
-}
+      if ((int)status["TotalMoviesExpected"] == 2
+         && aj.Find(d => d["Plate"] == plate
+         && (d["Well"] + "_" + d["ColectionNumber"]) == collectionName
+         && (int)d["IndexOfLook"] == 2) == null)
+         {
+         Logger.Log("{0}/{1} look 2 not found among Complete TransferJob; bailing till next time"
+         , plate, collectionName);
+         continue;
+         }
 //At this point, we have both look 1 and look 2 (if this is a 2 look movie).
 //This SMRT Cell is ready for analysis
 }
