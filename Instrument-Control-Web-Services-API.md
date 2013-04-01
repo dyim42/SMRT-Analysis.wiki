@@ -6,6 +6,7 @@
 * [Sample Sheet Service] (#SSS)
  * [Sample Sheet Validate Function] (#SA_Val)
  * [Sample Sheet Import Function] (#SA_Imp)
+ * [Sample Sheet Export Function] (#SA_Exp)
 
 ## <a name="Intro"></a> Introduction
 This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
@@ -73,7 +74,7 @@ Use this function to run validation on the sample sheet being uploaded.
 * **Example:** ``curl -s -H 'Expect: ' -T "filename_to_validate" http://host_ipaddress:8081/SampleSheet/Validate``
 
 ### <a name="SA_Imp"></a> Sample Sheet Import Function
-Use this function to import a new sample sheet into the system, or to update an existing sample sheet with the same barcode ID (if updates are permitted.)
+Use this function to **import** a new sample sheet into the system, or to update an existing sample sheet with the same barcode ID (if updates are permitted.)
 
 * **URL:**  ``/SampleSheet/Import``
 * **Method:** ``PUT`` or ``POST``
@@ -81,6 +82,14 @@ Use this function to import a new sample sheet into the system, or to update an 
 * **Returns:** On success, includes a dictionary containing the barcode of the imported (and validated) sample sheet, in JSON format.
 * **Example:** ``curl -s -H 'Expect: ' -T "filename_to_import" http://host_ipaddress:8081/SampleSheet/Import``
 
+### <a name="SA_Exp"></a> Sample Sheet Export Function
+Use this function to obtain a previously-imported sample sheet.
+
+* **URL:**  ``/SampleSheet/plate_id``
+* **Method:** ``GET``
+* **Parameters:**  ``plate_id``: The plate ID of the sample sheet.
+* **Returns:** The sample sheet requested, in native sample sheet format (CSV).
+* **Example:** ``curl -s -H 'Expect: ' http://host_ipaddress:8081/SampleSheet/XY12345``
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
