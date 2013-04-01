@@ -10,6 +10,8 @@
  * [Sample Sheet Update Function] (#SA_Upd)
  * [Sample Sheet Delete Function] (#SA_Del)
 * [Job Status Service] (#JSS)
+ * [Plate Job Status Function] (#JOB_Stat)
+ * [Acquisition Job Status Function] (#JOB_Aq)
 
 ## <a name="Intro"></a> Introduction
 This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
@@ -126,6 +128,23 @@ Following is an example JSON structure for JobStatus:
 { Status: Ready, CustomState: “Ready to run.” }
 ```
 
+### <a name="JOB_Stat"></a> Plate Job Status Function
+Use this function to obtain the job status of a plate job.
+
+* **URL:**  ``/Jobs/Plate/plate_id/Status``
+* **Method:** ``GET``
+* **Parameters:**  ``plate_id``: The plate ID of the sample sheet.
+* **Returns:** A JobState structure in JSON format.
+* **Example:** ``curl -s -v http://host_ipaddress:8081/Jobs/Plate/platebarcode/Status``
+
+### <a name="JOB_Aq"></a> Acquisition Job Status Function
+Use this function to obtain the job status of an acquisition job. The JobStatus object that is returned can include information about the status of **multiple** jobs.
+
+* **URL:**  ``/Jobs/Collection/plate_id/samplewell_num/Status``
+* **Method:** ``GET``
+* **Parameters:**  ``plate_id``: The plate ID of the sample sheet, ``samplewell_num``: The sample well number.
+* **Returns:** An array of JobState structures, in JSON format.
+* **Example:** ``curl -s -v http://host_ipaddress:8081/Jobs/Plate/platebarcode/Status``
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
