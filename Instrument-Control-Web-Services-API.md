@@ -5,6 +5,7 @@
 * [HTTP Response Codes] (#HCODE)
 * [Sample Sheet Service] (#SSS)
  * [Sample Sheet Validate Function] (#SA_Val)
+ * [Sample Sheet Import Function] (#SA_Imp)
 
 ## <a name="Intro"></a> Introduction
 This document describes the Instrument Control Web Services API provided by Pacific Biosciences. The API allows developers to access some of the functionality provided by the PacBio® System. The API includes functions for:
@@ -70,6 +71,15 @@ Use this function to run validation on the sample sheet being uploaded.
 * **Input Format:**  Well-formatted native sample sheet format (CSV). For formatting details, see the document Run Definition FIle Format. (Include link)
 * **Returns:** On success, includes a dictionary containing the barcode of the validated sample sheet, in JSON format.
 * **Example:** ``curl -s -H 'Expect: ' -T "filename_to_validate" http://host_ipaddress:8081/SampleSheet/Validate``
+
+### <a name="SA_Imp"></a> Sample Sheet Import Function
+Use this function to import a new sample sheet into the system, or to update an existing sample sheet with the same barcode ID (if updates are permitted.)
+
+* **URL:**  ``/SampleSheet/Import``
+* **Method:** ``PUT`` or ``POST``
+* **Input Format:**  Well-formatted native sample sheet format (CSV). For formatting details, see the document Run Definition FIle Format. (Include link)
+* **Returns:** On success, includes a dictionary containing the barcode of the imported (and validated) sample sheet, in JSON format.
+* **Example:** ``curl -s -H 'Expect: ' -T "filename_to_import" http://host_ipaddress:8081/SampleSheet/Import``
 
 ***
 
