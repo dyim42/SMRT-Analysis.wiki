@@ -66,7 +66,10 @@ Following are the steps for installing and upgrading SMRT Analysis v2.0. For fur
 
 **It is currently impossible to perform skip-level upgrades. The upgrade script expects that you are upgrading from v1.4 to v2.0. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.3.0, v1.3.1, v1.3.3, v1.4).**   
 
-1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environmental variable. The default  is ``/opt/smrtanalysis``. 
+
+0. Set aside a few hours to perform the install or upgrade.  You may want to save your session using `screen`.
+
+1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environmental variable. The default is ``/opt/smrtanalysis``. 
 
 2. Decide on a user who will perform the installation.  The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -l /opt/smrtanalysis-1.4.0``.  
   * **Option 1:** If this user has sudo privileges, the script will prompt you to add tomdatd and kodosd services softlinks to `/etc/init.d/`.  This allows the daemon processes to automatically start up after a server reboot via the softlinks.  Tomcat is the web server that allows SMRT Portal to function, and kodos is the automatic secondary analysis daemon that continually pings the instrument for SMRT cells to import:
