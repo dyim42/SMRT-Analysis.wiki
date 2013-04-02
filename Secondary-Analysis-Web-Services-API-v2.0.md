@@ -500,7 +500,95 @@ Use this function to **scan** for secondary analysis input.
 * **Returns:** ``List<Input>``
 * **Example:** ``curl -u administrator:administrator#1 -d 'paths=["/data/smrta/smrtanalysis/common/inputs_dropbox"]'
 http://secondary_host:8088/smrtportal/api/inputs/scan``
+* ** Python code example:**
 
+```
+import os
+import logging
+import urllib
+import urllib2
+import json
+import base64
+
+log = logging.getLogger(__name__)
+
+class DefaultProgressErrorHandler(urllib2.HTTPDefaultErrorHandler):
+    def http_error_default(self, req, fp, code, msg, headers):
+        result = urllib2.HTTPError(req.get_full_url(), code, msg, headers, fp)
+        result.status = code
+        return result
+
+def request_to_string(request):
+    "for debugging"
+    buffer = []
+    buffer.append('Method: %s' % request.get_method())
+    buffer.append('Host: %s' % request.get_host())
+    buffer.append('Selector: %s' % request.get_selector())
+    buffer.append('Data: %s' % request.get_data())
+    return os.linesep.join(buffer)
+
+def scan():
+    url = 'http://localhost:8080/smrtportal/api/inputs/scan'
+    #You'd want to use something like this: /opt/testdata/LIMS/2311013/0002
+    #Having trouble getting this to work with > 1 path. How to pass multiple form params of same name to urllib2?
+    c_path = '/data/smrta/smrtanalysis/common/inputs_dropbox'
+    scan_data = urllib.urlencode({'paths[]': c_path } )
+    request = urllib2.Request(url, data=scan_data)
+    request.add_header('User-Agent', 'admin-user')
+    key = 'Basic %s' % (base64.b64encode("administrator:administrator#1"))
+    request.add_header('Authorization', key)
+    opener = urllib2.build_opener(DefaultProgressErrorHandler())
+    response = opener.open(request)
+    #response.read() - in this case - returns a list of len == to number of paths you're passing as data
+    retList = json.loads( response.read() ) 
+    return retList[0]['idValue']
+
+def saveJob(inputId):
+    url = 'http://localhost:8080/smrtportal/api/jobs/create'
+    job = {
+        'name':'test_job',
+        'createdBy':'admin',
+        'protocolName':'RS_Filter_Only.1',
+        'groupNames':['all'],
+        'inputIds':[inputId]
+    }
+    job_data = urllib.urlencode( {'data': json.dumps(job)  } )
+
+    request = urllib2.Request(url, data=job_data)
+    print request_to_string(request)
+
+    request.add_header('User-Agent', 'admin-user')
+    key = 'Basic %s' % (base64.b64encode("administrator:administrator#1"))
+    request.add_header('Authorization', key)
+
+    opener = urllib2.build_opener(DefaultProgressErrorHandler())
+    response = opener.open(request)
+    ret = json.loads( response.read() )
+    return ret['idValue']
+
+def startJob(jobId):
+    url = 'http://localhost:8080/smrtportal/api/jobs/{i}/start'.format(i=jobId)
+
+    #This is a GET
+    request = urllib2.Request(url)
+    print request_to_string(request)
+
+    request.add_header('User-Agent', 'admin-user')
+    key = 'Basic %s' % (base64.b64encode("administrator:administrator#1"))
+    request.add_header('Authorization', key)
+
+    opener = urllib2.build_opener(DefaultProgressErrorHandler())
+    response = opener.open(request)
+    ret = json.loads( response.read() )
+    print( ret )
+
+def test():
+    inputId = scan()
+    print( 'Scanned inputId = %s' % inputId ) 
+    jobId = saveJob(inputId)
+    print( 'jobId = %s' % jobId )     
+    startJob(jobId)
+```
 ### <a name="SA_Del"></a> Delete Secondary Input Function
 Use this function to **delete** specified secondary analysis input. **(Scientists and administrators only)**
 
