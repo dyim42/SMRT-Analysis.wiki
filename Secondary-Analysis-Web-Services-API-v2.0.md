@@ -500,7 +500,7 @@ Use this function to **scan** for secondary analysis input.
 * **Returns:** ``List<Input>``
 * **Example:** ``curl -u administrator:administrator#1 -d 'paths=["/data/smrta/smrtanalysis/common/inputs_dropbox"]'
 http://secondary_host:8088/smrtportal/api/inputs/scan``
-* ** Python code example:**
+* **Python code example:**
 
 ```
 import os
