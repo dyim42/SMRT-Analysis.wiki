@@ -828,7 +828,7 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
  * **Mapped Polymerase Bases:**
  * **Mapped Subread Bases:** The number of post-filter bases that mapped to the reference sequence. This does not include adapters.
  * **Mapped Polymerase Read Length:** The mean trimmed read length of all polymerase reads. The value includes bases from adaptors as well as multiple passes around a circular template.
- * **Mapped Subread Length:**
+ * **Mapped Subread Length:** The mean read length of post-filter subreads that mapped to the reference sequence. This does not include adapters.
  * **Mapped Polymerase Read Length 95%:** The 95th percentile of read length of post-filter polymerase reads that mapped to the reference sequence.
  * **Mapped Read Length of Insert:** The average length of the Read of Insert, which is a representative read of a DNA molecule from a single ZMW; that is, the sequence of a DNA molecule read from a single ZMW. On circularized SMRTbell™  templates that are shorter than the read length, a Read of Insert length distribution will closely resemble the insert size distribution.
  * **Mapped Polymerase Read Length Max:**
