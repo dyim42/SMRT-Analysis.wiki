@@ -808,42 +808,40 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
 * **Method:** ``GET``, ``POST``
 * **Parameters:**  ``id=int``  (Using GET),  ``ids=int[]``  (Using POST)
 * **Returns:** ``A notice message object`` containing the following fields:
- * **Adapter Dimers (%):** The % of pre-filter ZMWs which have observed inserts of 0-10bp. These are likely
-adapter dimers.
- * **Short Inserts (%): The % of pre-filter ZMWs which have observed inserts of 11-100bp. These are likely
-short fragment contamination.
+ * **Adapter Dimers (%):** The % of pre-filter ZMWs which have observed inserts of 0-10bp. These are likely adapter dimers.
+ * **Short Inserts (%):** The % of pre-filter ZMWs which have observed inserts of 11-100bp. These are likely short fragment contamination.
  * **Medium Insert (%):**
- * **Pre-Filter Polymerase Read Bases:**
+ * **Pre-Filter Polymerase Read Bases:** The number of bases in the polymerase reads before filtering, including adaptors.
  * **Post-Filter Polymerase Read Bases:** The number of bases in the polymerase reads after filtering, including adaptors.
- * **Pre-Filter Polymerase Reads:**
+ * **Pre-Filter Polymerase Reads:** The number of polymerases generating trimmed reads before filtering. Polymerase reads include bases from adaptors and multiple passes around a circular template.
  * **Post-Filter Polymerase Reads:** The number of polymerases generating trimmed reads after filtering. Polymerase reads include bases from adaptors and multiple passes around a circular template.
  * **Pre-Filter Polymerase Read Length:**
  * **Post-Filter Polymerase Read Length:** The mean trimmed read length of all polymerase reads after filtering. The value includes bases from adaptors as well as multiple passes around a circular template.
- * **Pre-Filter Polymerase Read Quality:**
+ * **Pre-Filter Polymerase Read Quality:** The mean single-pass read quality of all polymerase reads before filtering.
  * **Post-Filter Polymerase Read Quality:** The mean single-pass read quality of all polymerase reads after filtering.
- * **Post-Filter Reads:**
+ * **Post-Filter Reads:**  The number of reads that passed filtering.
  * **Mapped Subread Accuracy:** The mean accuracy of post-filter subreads that mapped to the reference sequence.
  * **Mapped Reads:** The number of post-filter reads that mapped to the reference sequence.
  * **Mapped Subreads:** The number of post-filter subreads that mapped to the reference sequence.
  * **Mapped Polymerase Bases:**
- * **Mapped Subread Bases:**
+ * **Mapped Subread Bases:** The number of post-filter bases that mapped to the reference sequence. This does not include adapters.
  * **Mapped Polymerase Read Length:** The mean trimmed read length of all polymerase reads. The value includes bases from adaptors as well as multiple passes around a circular template.
  * **Mapped Subread Length:**
  * **Mapped Polymerase Read Length 95%:** The 95th percentile of read length of post-filter polymerase reads that mapped to the reference sequence.
  * **Mapped Read Length of Insert:** The average length of the Read of Insert, which is a representative read of a DNA molecule from a single ZMW; that is, the sequence of a DNA molecule read from a single ZMW. On circularized SMRTbell™  templates that are shorter than the read length, a Read of Insert length distribution will closely resemble the insert size distribution.
  * **Mapped Polymerase Read Length Max:**
- * **Mapped Full Subread Length:**
+ * **Mapped Full Subread Length:**  The lengths of full subreads, which includes only mapped subreads. Full subreads are subreads flanked by two adapters.
  * **First Subread Length:**
  * **Reads Starting Within 50 bp (%):**
  * **Reads Starting Within 100 bp (%):**
- * **Coverage:**
+ * **Coverage:** The mean depth of coverage across the reference sequence.
  * **Missing Bases (%):** The percentage of the reference sequence that has zero coverage.
- * **Reference Length - ecoli K12 MG1655:**
- * **Bases Called (%) - ecoli K12 MG1655:**
- * **Consensus Accuracy - ecoli K12 MG1655:**
- * **Coverage - ecoli K12 MG1655:**
- * **SMRT Cells:**
- * **Movies:**
+ * **Reference Length - ecoli K12 MG1655:** The length of the reference sequence.
+ * **Bases Called (%) - ecoli K12 MG1655:** The percentage of reference sequence that has ≥ 1x coverage. % Bases Called + % Missing Bases should equal 100.
+ * **Consensus Accuracy - ecoli K12 MG1655:** The accuracy of the consensus sequence compared to the reference.
+ * **Coverage - ecoli K12 MG1655:** The mean depth of coverage across the reference sequence.
+ * **SMRT Cells:** The number of SMRT Cells used in the job.
+ * **Movies:** The number of movies generated in the job.
 
 * **Example:**
 ```
