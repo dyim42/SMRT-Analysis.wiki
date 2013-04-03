@@ -825,7 +825,7 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
  * **Mapped Subread Accuracy:** The mean accuracy of post-filter subreads that mapped to the reference sequence.
  * **Mapped Reads:** The number of post-filter reads that mapped to the reference sequence.
  * **Mapped Subreads:** The number of post-filter subreads that mapped to the reference sequence.
- * **Mapped Polymerase Bases:**
+ * **Mapped Polymerase Bases:** The number of post-filter bases that mapped to the reference sequence. **Correct??**
  * **Mapped Subread Bases:** The number of post-filter bases that mapped to the reference sequence. This does not include adapters.
  * **Mapped Polymerase Read Length:** The mean trimmed read length of all polymerase reads. The value includes bases from adaptors as well as multiple passes around a circular template.
  * **Mapped Subread Length:** The mean read length of post-filter subreads that mapped to the reference sequence. This does not include adapters.
