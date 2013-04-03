@@ -808,6 +808,8 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
 * **Method:** ``GET``, ``POST``
 * **Parameters:**  ``id=int``  (Using GET),  ``ids=int[]``  (Using POST)
 * **Returns:** ``A notice message object`` containing the following fields:
+ * **Job ID:** Numeric ID for the job.
+ * **Job Name:** Name given to the job when created in SMRT POrtal.
  * **Adapter Dimers (%):** The % of pre-filter ZMWs which have observed inserts of 0-10bp. These are likely adapter dimers.
  * **Short Inserts (%):** The % of pre-filter ZMWs which have observed inserts of 11-100bp. These are likely short fragment contamination.
  * **Medium Insert (%):**
@@ -815,7 +817,7 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
  * **Post-Filter Polymerase Read Bases:** The number of bases in the polymerase reads after filtering, including adaptors.
  * **Pre-Filter Polymerase Reads:** The number of polymerases generating trimmed reads before filtering. Polymerase reads include bases from adaptors and multiple passes around a circular template.
  * **Post-Filter Polymerase Reads:** The number of polymerases generating trimmed reads after filtering. Polymerase reads include bases from adaptors and multiple passes around a circular template.
- * **Pre-Filter Polymerase Read Length:**
+ * **Pre-Filter Polymerase Read Length:** The mean trimmed read length of all polymerase reads before filtering. The value includes bases from adaptors as well as multiple passes around a circular template.
  * **Post-Filter Polymerase Read Length:** The mean trimmed read length of all polymerase reads after filtering. The value includes bases from adaptors as well as multiple passes around a circular template.
  * **Pre-Filter Polymerase Read Quality:** The mean single-pass read quality of all polymerase reads before filtering.
  * **Post-Filter Polymerase Read Quality:** The mean single-pass read quality of all polymerase reads after filtering.
