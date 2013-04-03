@@ -807,7 +807,44 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
 * **URL:**  ``/jobs/{id}/metrics`` (Using GET), ``/jobs/metrics`` (Using POST)
 * **Method:** ``GET``, ``POST``
 * **Parameters:**  ``id=int``  (Using GET),  ``ids=int[]``  (Using POST)
-* **Returns:** ``A notice message object.``
+* **Returns:** ``A notice message object`` containing the following fields:
+ * **Adapter Dimers (%):** The % of pre-filter ZMWs which have observed inserts of 0-10bp. These are likely
+adapter dimers.
+ * **Short Inserts (%): The % of pre-filter ZMWs which have observed inserts of 11-100bp. These are likely
+short fragment contamination.
+ * **Medium Insert (%):**
+ * **Pre-Filter Polymerase Read Bases:**
+ * **Post-Filter Polymerase Read Bases:** 
+ * **Pre-Filter Polymerase Reads:**
+ * **Post-Filter Polymerase Reads:**
+ * **Pre-Filter Polymerase Read Length:**
+ * **Post-Filter Polymerase Read Length:**
+ * **Pre-Filter Polymerase Read Quality:**
+ * **Post-Filter Polymerase Read Quality:**
+ * **Post-Filter Reads:**
+ * **Mapped Subread Accuracy:**
+ * **Mapped Reads:**
+ * **Mapped Subreads:**
+ * **Mapped Polymerase Bases:**
+ * **Mapped Subread Bases:**
+ * **Mapped Polymerase Read Length:**
+ * **Mapped Subread Length:**
+ * **Mapped Polymerase Read Length 95%:**
+ * **Mapped Read Length of Insert:**
+ * **Mapped Polymerase Read Length Max:**
+ * **Mapped Full Subread Length:**
+ * **First Subread Length:**
+ * **Reads Starting Within 50 bp (%):**
+ * **Reads Starting Within 100 bp (%):**
+ * **Coverage:**
+ * **Missing Bases (%):**
+ * **Reference Length - ecoli K12 MG1655:**
+ * **Bases Called (%) - ecoli K12 MG1655:**
+ * **Consensus Accuracy - ecoli K12 MG1655:**
+ * **Coverage - ecoli K12 MG1655:**
+ * **SMRT Cells:**
+ * **Movies:**
+
 * **Example:**
 ```
 curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/smrtportal/api/jobs/metrics
