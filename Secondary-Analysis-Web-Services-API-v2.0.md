@@ -809,7 +809,7 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
 * **Parameters:**  ``id=int``  (Using GET),  ``ids=int[]``  (Using POST)
 * **Returns:** ``A notice message object`` containing the following fields:
  * **Job ID:** Numeric ID for the job.
- * **Job Name:** Name given to the job when created in SMRT POrtal.
+ * **Job Name:** Name given to the job when created in SMRT Portal.
  * **Adapter Dimers (%):** The % of pre-filter ZMWs which have observed inserts of 0-10bp. These are likely adapter dimers.
  * **Short Inserts (%):** The % of pre-filter ZMWs which have observed inserts of 11-100bp. These are likely short fragment contamination.
  * **Medium Insert (%):**
