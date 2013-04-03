@@ -814,30 +814,30 @@ adapter dimers.
 short fragment contamination.
  * **Medium Insert (%):**
  * **Pre-Filter Polymerase Read Bases:**
- * **Post-Filter Polymerase Read Bases:** 
+ * **Post-Filter Polymerase Read Bases:** The number of bases in the polymerase reads after filtering, including adaptors.
  * **Pre-Filter Polymerase Reads:**
- * **Post-Filter Polymerase Reads:**
+ * **Post-Filter Polymerase Reads:** The number of polymerases generating trimmed reads after filtering. Polymerase reads include bases from adaptors and multiple passes around a circular template.
  * **Pre-Filter Polymerase Read Length:**
- * **Post-Filter Polymerase Read Length:**
+ * **Post-Filter Polymerase Read Length:** The mean trimmed read length of all polymerase reads after filtering. The value includes bases from adaptors as well as multiple passes around a circular template.
  * **Pre-Filter Polymerase Read Quality:**
- * **Post-Filter Polymerase Read Quality:**
+ * **Post-Filter Polymerase Read Quality:** The mean single-pass read quality of all polymerase reads after filtering.
  * **Post-Filter Reads:**
- * **Mapped Subread Accuracy:**
- * **Mapped Reads:**
- * **Mapped Subreads:**
+ * **Mapped Subread Accuracy:** The mean accuracy of post-filter subreads that mapped to the reference sequence.
+ * **Mapped Reads:** The number of post-filter reads that mapped to the reference sequence.
+ * **Mapped Subreads:** The number of post-filter subreads that mapped to the reference sequence.
  * **Mapped Polymerase Bases:**
  * **Mapped Subread Bases:**
- * **Mapped Polymerase Read Length:**
+ * **Mapped Polymerase Read Length:** The mean trimmed read length of all polymerase reads. The value includes bases from adaptors as well as multiple passes around a circular template.
  * **Mapped Subread Length:**
- * **Mapped Polymerase Read Length 95%:**
- * **Mapped Read Length of Insert:**
+ * **Mapped Polymerase Read Length 95%:** The 95th percentile of read length of post-filter polymerase reads that mapped to the reference sequence.
+ * **Mapped Read Length of Insert:** The average length of the Read of Insert, which is a representative read of a DNA molecule from a single ZMW; that is, the sequence of a DNA molecule read from a single ZMW. On circularized SMRTbell™  templates that are shorter than the read length, a Read of Insert length distribution will closely resemble the insert size distribution.
  * **Mapped Polymerase Read Length Max:**
  * **Mapped Full Subread Length:**
  * **First Subread Length:**
  * **Reads Starting Within 50 bp (%):**
  * **Reads Starting Within 100 bp (%):**
  * **Coverage:**
- * **Missing Bases (%):**
+ * **Missing Bases (%):** The percentage of the reference sequence that has zero coverage.
  * **Reference Length - ecoli K12 MG1655:**
  * **Bases Called (%) - ecoli K12 MG1655:**
  * **Consensus Accuracy - ecoli K12 MG1655:**
