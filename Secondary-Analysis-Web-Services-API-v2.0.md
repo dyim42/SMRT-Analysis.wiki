@@ -615,7 +615,7 @@ Use this function to add group information to secondary analysis input.
 
 ### <a name="SA_Clean"></a> Cleanup Function
 Use this function to delete any input that is **unassociated** with a job and has an invalid
-or empty collectionPathUri. **(Scientists and administrators only)**
+or empty collectionPathUri. This is useful for cleaning up duplicate SMRT Cells located at different paths. When you scan and import SMRT Cells from SMRT Portal and the same SMRT Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created. **(Scientists and administrators only)**
 
 * **URL:**  ``/inputs/{INPUT_ID}/cleanup``
 * **Method:** ``DELETE``
