@@ -21,7 +21,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * The Motif report now includes separate histograms of modification QV per motif.
 * Now displays **simplified metric names**, including Polymerase Read metrics and Read Length of Insert. To shorten the names, the definitions now clarify whether a particular metric refers to the mean or another summary statistic. Several detailed metrics are  no longer displayed on the Summary page; they continue to be displayed in the more detailed reports.
 * The **View Log** window now includes a link to download the log file. 
-* You can now use a new web service call to clean up duplicate SMRT Cells located at different paths. Administrator credentials are required. When you scan and import SMRT Cells from SMRT Portal and the same SMRT Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created.
+* You can now use a new web service call (Cleanup Function)to clean up duplicate SMRT Cells located at different paths. When you scan and import SMRT Cells from SMRT Portal and the same SMRT Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created.
 
 ###SMRT® View###
 * Multiple UI enhancements: 
