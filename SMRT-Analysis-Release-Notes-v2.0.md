@@ -31,12 +31,11 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
  * Now displays variant call tracks per barcode.
 
 ###SMRT® Pipe###
-* Now includes improved support for chemistries.
+* Now includes improved sensitivity for XL-C2 chemistry. Base modification detection with C2 continues to be supported as well.
+* Now supports analysis of fractionally methylated or modified base positions within a sample.
 * Many SMRT Pipe command-line tools now include improved documentation and command-line examples.
 * Now includes a new examples directory.
 * Quiver was enhanced to improve consensus and variant calling for XL-C2 chemistry.
-* Now includes improved sensitivity for XL-C2 chemistry.
-* Now supports analysis of fractionally methylated or modified base positions within a sample.
 
 ###Installation###
 * The installation now checks for version mismatches on compute nodes.
