@@ -17,9 +17,9 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###SMRT® Portal###
 * Now includes the ``RS_HGAP_Assembly`` protocol to perform pre-assembly, assembly with Celera Assembler, and assembly polishing with Quiver, all in one integrated workflow.
-* You can now upload references using SMRT Portal **without** first placing the reference FASTA file in the dropbox.
+* You can now upload references using SMRT Portal **without** first placing the reference FASTA file in the dropbox by using the **Select Reference Sequence Files(s) to Import** dialog.
 * The Motif report now includes separate histograms of modification QV per motif.
-* Now displays **simplified metric names**, including Polymerase Read metrics and Read Length of Insert. To shorten the names, the definitions now clarify whether a particular metric refers to the mean or another summary statistic. Several detailed metrics are  no longer displayed on the Summary page; they continue to be displayed in the more detailed reports.
+* Now displays **simplified metric names**, including Polymerase Read metrics and Read Length of Insert. To shorten the names, the tooltip definitions now clarify whether a particular metric refers to the mean or another summary statistic. Several detailed metrics are  no longer displayed on the Summary page; they continue to be displayed in the more detailed reports.
 * The **View Log** window now includes a link to download the log file. 
 * A new web service call, the **Cleanup** Function, cleans up duplicate SMRT Cells located at different paths, if the cells are unassociated with jobs. When you scan and import SMRT Cells from SMRT Portal and the same SMRT Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created.
 
@@ -35,7 +35,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * Now supports analysis of fractionally methylated or modified base positions within a sample.
 * Many SMRT Pipe command-line tools now include improved documentation and command-line examples.
 * Now includes a new examples directory.
-* Quiver was enhanced to improve consensus and variant calling for XL-C2 chemistry.
+* Quiver was enhanced to reduce errors in long dinucleotide repeats.
 
 ###Installation###
 * The installation now checks for version mismatches on compute nodes.
