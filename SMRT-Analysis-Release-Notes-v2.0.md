@@ -46,7 +46,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ## <a name="Fixed"></a> Fixed Issues in v2.0
 
-###SMRT Pipe##
+###SMRT® Pipe##
 * The minor and compound variant detection algorithm now allows adjustment of the minimum coverage requirement. (21474)
 * The long insert control was renamed from ``Strobe_v1`` to ``4kb_Control_c2``, and is intended for use only with C2 sequencing runs. The shorter insert control is now called ``600bp_Control_c2``. (19483)
 * ``bash5tools.py`` now outputs subreads within the HQ region only. (21565)
@@ -55,10 +55,10 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * GMAP download link names were changed for consistency and intuitiveness. (22238)
 * The consensus sequence no longer includes N's by default when there is no evidence. Instead, the reference base is output, but in lowercase. (22227)
 
-###SMRT Pipe - Assembly###
+###SMRT® Pipe - Assembly###
 * The Pre-Assembler protocol now outputs summary metrics for the pre-assembly. (22631)
 
-###SMRT Pipe - Reference Uploader###
+###SMRT® Pipe - Reference Uploader###
 * The reference import mechanism now rejects duplicate FASTA sequences. (21947)
 
 ###Installation/Upgrades###
@@ -68,13 +68,13 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * The ``upgrade_and_configure`` script now displays a warning if reference repository updates are required, as this operation may take a long time. (22324)
 * The CentOS 5.6 binaries for SMRT Analysis now include ``libgfortran.so.3``. (22464)
 
-###SMRT Analysis System###
+###SMRT® Analysis System###
 * The sample data sets were updated. (22839)
 * The ``cmp.h5`` file was updated to address barcoding and multi-streamed base files. (22491).
 
 ## <a name="Known"></a> Known Issues in v2.0
 
-###SMRT Portal###
+###SMRT® Portal###
 * In the **Create New** and **View Data** pages, Advanced search may not display the calendar on some browsers. (17275)
 * Exporting Table Data does **not** correctly export Group names. (22567)
 * Exporting Table data from the **Create New Job** page results in an empty version field. (22627)
@@ -83,11 +83,11 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * You **cannot** select an inactive protocol in the **Manage Secondary Analysis Protocols** page. (22068)
 * You **cannot** add SMRT Cells after saving a job containing no cells. (22400)
 
-###SMRT Pipe - Mapping###
+###SMRT® Pipe - Mapping###
 * BLASR does **not** process renamed files correctly. (21439)
 * BLASR may align subreads from the same ZMW to different genomic coordinates. (20755)
 
-###SMRT Pipe - System###
+###SMRT® Pipe - System###
 * MySQL passwords containing ``&`` (ampersand) characters are not handled correctly. (22761)
 * The ``configure_smrtanalysis.sh`` script aborts when [y/n] is not chosen. (22323)
 * ``CCS allpass`` mode produces incorrect results when ``--placeRepeatsRandomly`` is specified. (22935)
