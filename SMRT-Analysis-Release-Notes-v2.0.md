@@ -19,7 +19,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * Now includes the ``RS_HGAP_Assembly`` protocol to perform pre-assembly, assembly with Celera Assembler, and assembly polishing with Quiver, all in one integrated workflow.
 * You can now upload references using SMRT Portal **without** first placing the reference FASTA file in the dropbox by using the **Select Reference Sequence Files(s) to Import** dialog.
 * The Motif report now includes separate histograms of modification QV per motif.
-* Now displays **simplified metric names**, including Polymerase Read metrics and Read Length of Insert. To shorten the names, the tooltip definitions now clarify whether a particular metric refers to the mean or another summary statistic. Several detailed metrics are  no longer displayed on the Summary page; they continue to be displayed in the more detailed reports.
+* Now displays **simplified metric names**, including Polymerase Read metrics and Read Length of Insert. To shorten the names, the report tooltip definitions now clarify whether a particular metric refers to the mean or another summary statistic. Several detailed metrics are no longer displayed on the Summary page; they continue to be displayed in the more detailed reports.
 * The **View Log** window now includes a link to download the log file. 
 * A new web service call, the **Cleanup** Function, cleans up duplicate SMRT Cells located at different paths, if the cells are unassociated with jobs. When you scan and import SMRT Cells from SMRT Portal and the same SMRT Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created.
 
@@ -40,7 +40,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###Installation###
 * The installation now checks for version mismatches on compute nodes.
 * Includes many small improvements to the upgrade and post-installation scripts.
-* The ``doc/`` directory in the SMRT Analysis installation now includes a README file pointing to the online documentation.
+* The ``/opt/smrtanalysis/doc/`` directory in the SMRT Analysis installation now includes a README file pointing to the online documentation.
 * The SMRT Analysis installation documentation is now delivered as a web page: [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.0).
 
 
@@ -54,10 +54,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * Mapping results are now reproducible due to fully deterministic pseudo-randomization. (22126)
 * GMAP download link names were changed for consistency and intuitiveness. (22238)
 * The consensus sequence no longer includes N's by default when there is no evidence. Instead, the reference base is output, but in lowercase. (22227)
+* Now correctly produces a Barcoded Reads FASTQ file for barcode output. (22341)
 
 ###SMRT® Pipe - Assembly###
 * The Pre-Assembler protocol now outputs summary metrics for the pre-assembly. (22631)
-* The ``P_PreAssembler`` Module now correctly writes the``tmp.fasta`` and ``tmp.fastq`` files to the correct ``sharedTmp`` directory. (22964)
+* The ``P_PreAssembler`` protocol now correctly writes the``tmp.fasta`` and ``tmp.fastq`` files to the correct ``sharedTmp`` directory. (22964)
+* The P_PreAssembler protocol now completes correctly when using SMRT Cell inputs created by different ICS versions. (22205)
 
 ###SMRT® Pipe - Reference Uploader###
 * The reference import mechanism now rejects duplicate FASTA sequences. (21947)
