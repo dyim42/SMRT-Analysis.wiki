@@ -844,7 +844,7 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
  * **Coverage:** The mean depth of coverage across the reference sequence.
  * **SMRT Cells:** The number of SMRT Cells used in the job.
  * **Movies:** The number of movies generated in the job.
-* Example Notice Message Object returned:
+* **Example Notice Message Object returned:**
 ```
 {
   "Job ID" : 58765,
