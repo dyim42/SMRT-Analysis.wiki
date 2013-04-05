@@ -57,6 +57,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###SMRT® Pipe - Assembly###
 * The Pre-Assembler protocol now outputs summary metrics for the pre-assembly. (22631)
+* The ``P_PreAssembler`` Module now correctly writes the``tmp.fasta`` and ``tmp.fastq`` files to the correct ``sharedTmp`` directory. (22964)
 
 ###SMRT® Pipe - Reference Uploader###
 * The reference import mechanism now rejects duplicate FASTA sequences. (21947)
