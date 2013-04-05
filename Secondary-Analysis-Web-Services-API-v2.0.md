@@ -838,10 +838,10 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
  * **Reads Starting Within 100 bp (%):**
  * **Coverage:** The mean depth of coverage across the reference sequence.
  * **Missing Bases (%):** The percentage of the reference sequence that has zero coverage.
- * **Reference Length - ecoli K12 MG1655:** The length of the reference sequence.
- * **Bases Called (%) - ecoli K12 MG1655:** The percentage of reference sequence that has ≥ 1x coverage. % Bases Called + % Missing Bases should equal 100.
- * **Consensus Accuracy - ecoli K12 MG1655:** The accuracy of the consensus sequence compared to the reference.
- * **Coverage - ecoli K12 MG1655:** The mean depth of coverage across the reference sequence.
+ * **Reference Length:** The length of the reference sequence.
+ * **Bases Called (%):** The percentage of reference sequence that has ≥ 1x coverage. % Bases Called + % Missing Bases should equal 100.
+ * **Consensus Accuracy:** The accuracy of the consensus sequence compared to the reference.
+ * **Coverage:** The mean depth of coverage across the reference sequence.
  * **SMRT Cells:** The number of SMRT Cells used in the job.
  * **Movies:** The number of movies generated in the job.
 * Example Notice Message Object returned:
