@@ -844,8 +844,48 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
  * **Coverage - ecoli K12 MG1655:** The mean depth of coverage across the reference sequence.
  * **SMRT Cells:** The number of SMRT Cells used in the job.
  * **Movies:** The number of movies generated in the job.
-
-* **Example:**
+* Example Notice Message Object returned:
+```
+{
+  "Job ID" : 58765,
+  "Job Name" : "20130404_891_Final_v2_q1",
+  "Adapter Dimers (%)" : "0.46",
+  "Short Inserts (%)" : "0.04",
+  "Medium Insert (%)" : "0.03",
+  "Pre-Filter Polymerase Read Bases" : "342682225",
+  "Post-Filter Polymerase Read Bases" : "321587405",
+  "Pre-Filter Polymerase Reads" : "450918",
+  "Post-Filter Polymerase Reads" : "103439",
+  "Pre-Filter Polymerase Read Length" : "760",
+  "Post-Filter Polymerase Read Length" : "3109",
+  "Pre-Filter Polymerase Read Quality" : "0.203",
+  "Post-Filter Polymerase Read Quality" : "0.844",
+  "Coverage" : "137.94",
+  "Missing Bases (%)" : "0.00",
+  "Post-Filter Reads" : "103439",
+  "Mapped Subread Accuracy" : "86.49",
+  "Mapped Reads" : "95308",
+  "Mapped Subreads" : "117348",
+  "Mapped Polymerase Bases" : "278385730",
+  "Mapped Subread Bases" : "274408990",
+  "Mapped Polymerase Read Length" : "2921",
+  "Mapped Subread Length" : "2338",
+  "Mapped Polymerase Read Length 95%" : "7997",
+  "Mapped Read Length of Insert" : "2564",
+  "Mapped Polymerase Read Length Max" : "15085",
+  "Mapped Full Subread Length" : "2025",
+  "First Subread Length" : "2488",
+  "Reads Starting Within 50 bp (%)" : "0.06",
+  "Reads Starting Within 100 bp (%)" : "0.06",
+  "Reference Length - Campylobacter_891_8523_chromosome|quiver" : "1853005",
+  "Bases Called (%) - Campylobacter_891_8523_chromosome|quiver" : "100.00",
+  "Consensus Accuracy - Campylobacter_891_8523_chromosome|quiver" : "100.0000",
+  "Coverage - Campylobacter_891_8523_chromosome|quiver" : "137.94",
+  "SMRT Cells" : "6",
+  "Movies" : "6"
+}
+```
+* **Example command to call the function:**
 ```
 curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/smrtportal/api/jobs/metrics
 [ {
