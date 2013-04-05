@@ -821,11 +821,13 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
  * **Post-Filter Polymerase Read Length:** The mean trimmed read length of all polymerase reads after filtering. The value includes bases from adaptors as well as multiple passes around a circular template.
  * **Pre-Filter Polymerase Read Quality:** The mean single-pass read quality of all polymerase reads before filtering.
  * **Post-Filter Polymerase Read Quality:** The mean single-pass read quality of all polymerase reads after filtering.
+ * **Coverage:** The mean depth of coverage across the reference sequence.
+ * **Missing Bases (%):** The percentage of the reference sequence that has zero coverage.
  * **Post-Filter Reads:**  The number of reads that passed filtering.
  * **Mapped Subread Accuracy:** The mean accuracy of post-filter subreads that mapped to the reference sequence.
  * **Mapped Reads:** The number of post-filter reads that mapped to the reference sequence.
  * **Mapped Subreads:** The number of post-filter subreads that mapped to the reference sequence.
- * **Mapped Polymerase Bases:** The number of post-filter bases that mapped to the reference sequence. **Correct??**
+ * **Mapped Polymerase Bases:** The number of post-filter bases that mapped to the reference sequence. 
  * **Mapped Subread Bases:** The number of post-filter bases that mapped to the reference sequence. This does not include adapters.
  * **Mapped Polymerase Read Length:** The mean trimmed read length of all polymerase reads. The value includes bases from adaptors as well as multiple passes around a circular template.
  * **Mapped Subread Length:** The mean read length of post-filter subreads that mapped to the reference sequence. This does not include adapters.
@@ -836,8 +838,6 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
  * **First Subread Length:**
  * **Reads Starting Within 50 bp (%):**
  * **Reads Starting Within 100 bp (%):**
- * **Coverage:** The mean depth of coverage across the reference sequence.
- * **Missing Bases (%):** The percentage of the reference sequence that has zero coverage.
  * **Reference Length:** The length of the reference sequence.
  * **Bases Called (%):** The percentage of reference sequence that has ≥ 1x coverage. % Bases Called + % Missing Bases should equal 100.
  * **Consensus Accuracy:** The accuracy of the consensus sequence compared to the reference.
