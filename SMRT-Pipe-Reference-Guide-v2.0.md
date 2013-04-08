@@ -1326,7 +1326,7 @@ $ export BOOST=/usr/local/boost_1_47_0
 
 ###To prepare the source files:###
 
-Supposed the user saved the source tarball at $HOME/Downloads/smrtpipe-sources-2.0.0.tar.gz
+Assume that the user saved the source tarball at ``$HOME/Downloads/smrtpipe-sources-2.0.0.tar.gz``:
 ```
 $ tar zxf $HOME/Downloads/smrtpipe-sources-2.0.0.tar.gz -C $HOME
 ```
