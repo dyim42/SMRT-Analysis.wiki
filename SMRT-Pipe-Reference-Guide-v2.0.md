@@ -1317,6 +1317,7 @@ Use the ``--help`` option to see usage information for each tool. (Some tools ar
 ### <a name="Build_SPTools"></a> Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos
 
 **Requirements:**
+
 BOOST C++ Libraries (http://www.boost.org/); usually located at ``/usr/include`` if it came with the Operating System. For this procedure, we assume that the BOOST Library is located here: ``/usr/local/boost_1_47_0``:
 
 ```
