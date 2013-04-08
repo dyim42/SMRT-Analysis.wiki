@@ -23,6 +23,7 @@
  * [P_GMAP Module] (#P_GMAP)
  * [P_Barcode Module]  (#P_BAR)
 * [SMRT Pipe Tools] (#Tools)
+  * [Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos] (#Build_SPTools)
 * [SMRT Pipe File Structure] (#Files)
 * [The Reference Repository] (#RefRep)
 
@@ -1311,6 +1312,68 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 All the tools are located at ``$SEYMOUR_HOME/analysis/bin``.
 
 Use the ``--help`` option to see usage information for each tool. (Some tools are undocumented.)
+
+
+### <a name="Build_SPTools"></a> Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos
+
+**Requirements:**
+BOOST C++ Libraries (http://www.boost.org/); usually located at ``/usr/include`` if it came with the Operating System. For this procedure, we assume that the BOOST Library is located here: ``/usr/local/boost_1_47_0``:
+
+```
+$ export BOOST=/usr/local/boost_1_47_0
+```
+
+**To prepare the source files:**
+
+```
+$ mkdir $HOME/smrtpipe_src
+$ cd $HOME/smrtpipe_src/
+$  (cd ~/depot/branches/springfield/S2.0/software && tar cf - bioinformatics common assembly)|tar xf -
+```
+The file structure should look like this before starting to build the software:
+
+├── assembly
+│   ├── build
+│   ├── cpp
+│   ├── java
+│   ├── papers
+│   ├── pbpy
+│   ├── seymour
+│   └── smrtpipe-doc
+├── bioinformatics
+│   ├── doc
+│   ├── lib
+│   ├── release-utils
+│   ├── third-party
+│   └── tools
+└── common
+    └── ConsensusCore
+
+**To determine where to install smrtpipe.py, and set the environment variable SEYMOUR_HOME to this location:**
+
+```
+$ mkdir $HOME/smrtpipe_build
+$ export SEYMOUR_HOME=$HOME/smrtpipe_build/
+```
+
+**To build the software:**
+```
+
+$ cd $HOME/smrtpipe_build/assembly
+$ make
+$ make install
+```
+
+**To test the smrtpipe build:**
+
+```
+$ . $SEYMOUR_HOME/etc/setup.sh
+$ smrtpipe.py –h
+```
+
+This should display the man page for ``smrtpipe.py``.
+
+
 
 ## <a name="Files"></a> SMRT Pipe File Structure
 
