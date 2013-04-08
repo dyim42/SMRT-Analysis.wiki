@@ -1341,7 +1341,8 @@ The file structure should look like this before starting to build the software:
 │   ├── papers
 │   ├── pbpy
 │   ├── seymour
-│   └── smrtpipe-doc
+│   ├── smrtpipe-doc
+│   └── third-party
 ├── bioinformatics
 │   ├── doc
 │   ├── lib
