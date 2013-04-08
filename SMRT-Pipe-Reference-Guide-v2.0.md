@@ -1246,7 +1246,7 @@ GMAP is a third-party tool, and requires that we build a GMAP-type database befo
       </param>
     </protocol>
     <module id="P_GMAP" label="GMAP v1">
-  </smrtpipeSettings
+  </smrtpipeSettings>
 ```
 
 ###Output:###
