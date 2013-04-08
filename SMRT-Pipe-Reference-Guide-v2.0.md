@@ -1326,10 +1326,9 @@ $ export BOOST=/usr/local/boost_1_47_0
 
 ###To prepare the source files:###
 
+Supposed the user saved the source tarball at $HOME/Downloads/smrtpipe-sources-2.0.0.tar.gz
 ```
-$ mkdir $HOME/smrtpipe_src
-$ cd $HOME/smrtpipe_src/
-$  (cd ~/depot/branches/springfield/S2.0/software && tar cf - bioinformatics common assembly)|tar xf -
+$ tar zxf $HOME/Downloads/smrtpipe-sources-2.0.0.tar.gz -C $HOME
 ```
 The file structure should look like this before starting to build the software:
 
@@ -1356,14 +1355,14 @@ The file structure should look like this before starting to build the software:
 ###To determine where to install smrtpipe.py, and set the environment variable SEYMOUR_HOME to this location:###
 
 ```
-$ mkdir $HOME/smrtpipe_build
-$ export SEYMOUR_HOME=$HOME/smrtpipe_build/
+$ mkdir $HOME/smrtpipe-build
+$ export SEYMOUR_HOME=$HOME/smrtpipe-build/
 ```
 
 ###To build the software:###
 ```
 
-$ cd $HOME/smrtpipe_build/assembly
+$ cd $HOME/smrtpipe-sources-2.0.0/assembly
 $ make
 $ make install
 ```
