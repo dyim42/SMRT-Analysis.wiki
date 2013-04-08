@@ -1332,6 +1332,7 @@ $  (cd ~/depot/branches/springfield/S2.0/software && tar cf - bioinformatics com
 ```
 The file structure should look like this before starting to build the software:
 
+```
 ├── assembly
 │   ├── build
 │   ├── cpp
@@ -1348,6 +1349,7 @@ The file structure should look like this before starting to build the software:
 │   └── tools
 └── common
     └── ConsensusCore
+```
 
 **To determine where to install smrtpipe.py, and set the environment variable SEYMOUR_HOME to this location:**
 
