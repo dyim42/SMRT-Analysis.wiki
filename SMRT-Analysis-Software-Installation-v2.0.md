@@ -60,7 +60,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * ``$SEYMOUR_HOME`` should be viewable by **all** compute nodes.
 * Compute nodes must be able to write back to the job directory.
 
-**Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine.  You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long and support will be limited as the software may not have sufficient resources to complete the job.
+**Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine.  You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
 
 # <a name="Summary"></a> Installation and Upgrade Summary
