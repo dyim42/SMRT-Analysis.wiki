@@ -51,7 +51,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * Minimum 250 GB of disk space per node
 * To perform _de novo_ assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
-### Data storage:### 
+### Data storage: ### 
 * 10 TB (Actual storage depends on usage.)
 
 ### Network File System Requirement###
@@ -60,7 +60,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * ``$SEYMOUR_HOME`` should be viewable by **all** compute nodes.
 * Compute nodes must be able to write back to the job directory.
 
-**Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine.  You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
+**Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine (please see the distributed computing section).  You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
 
 # <a name="Summary"></a> Installation and Upgrade Summary
@@ -201,7 +201,7 @@ The upgrade script performs the following:
 
 ## <a name="Step6"></a> Step 6 Details: (New Installations Only) Set up Distributed Computing
 
-SMRT Analysis provides support for distributed computation using an existing job management system. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS.
+SMRT Analysis provides support for distributed computation using an existing job management system. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS.  You only need to configure the software once during initial install.  The upgrade process will port over any configuration settings from the previous version.  This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
 
 **Note**: Celera Assembler 7.0 will **only** work correctly with the SGE job management system. If you are **not** using SGE, you will need to **deactivate** the Celera Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``:
 ```
@@ -210,7 +210,20 @@ filtering/CeleraAssemblerSFilter.1.xml to CeleraAssemblerSFilter.1.bak
 assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 ```
 
-This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
+
+### Configuring SMRT Portal
+
+Running jobs in distributed mode is **disabled by default** in SMRT Portal.  To enable distributed processing, set the `jobsAreDistributed` value in `/opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml` to true, and then restart Tomcat: 
+
+```
+<context-param>
+<param-name>jobsAreDistributed</param-name>
+<param-value>true</param-value>
+</context-param>
+```
+
+
+
 
 ### Smrtpipe.rc Configuration
 Following are the options in the ``/opt/smrtanalysis/analysis/etc/smrtpipe.rc`` file that you can set to execute distributed SMRT Pipe runs.
@@ -240,13 +253,14 @@ Following are the options in the ``/opt/smrtanalysis/analysis/etc/smrtpipe.rc`` 
 
 
 
-* ``SHARED_DIR`` Default value: **/mnt/secondary/Share/tmp**   Used for temporary files that must be visible to more than one compute process. This directory should be set to the path of a shared writeable directory visible to all nodes.
+* ``SHARED_DIR`` Default value: **$SEYMOUR_HOME/common/userdata/shared_dir/.**  A **shared writeable directory** visible to all nodes.  Used for sharing temporary files that can be used by more than one compute process. 
 
-* ``TMP`` Default value: **/scratch**   Specifies the local temporary storage location for creation of temporary files and directories used for fast read/write access. For optimal performance, this should have at least 100 GB of free space. **Important:** Make sure to change this to an **actual** temporary location on the head node and compute nodes. Your jobs will **fail** if the path does not exist.
+* ``TMP`` Default value: **/tmp/**   Specifies the **local** temporary storage location for creation of temporary files and directories used for fast read/write access. For optimal performance, this should have at least 100 GB of free space. **Important:** Make sure to change this to an **actual** temporary location on the head node and compute nodes. Your jobs will **fail** if the path does not exist.
+
 
 ### Configuring Templates 
 
-The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates** (JMTs). JMTs provide a flexible format for specifying how SMRT Analysis communicates with the resident JMS. There are **two** templates which must be modified for your system:
+The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates** (JMTs). JMTs provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). There are **two** templates which must be modified for your system:
 
 * ``start.tmpl`` is the legacy template used for assembly algorithms.
 * ``interactive.tmpl`` is the new template used for resequencing algorithms. The difference between the two is the additional requirement of a sync option in ``interactive.tmpl``. (``kill.tmpl`` is not used.)
@@ -306,19 +320,6 @@ if '-PBS' in args:
 ### Configuring Submit hosts for Celera Assembler
 In order to run Celera Assembler on a distributed infrastructure, all the execute hosts in your queue must also be submit hosts.  You can add submit hosts by executing `qconf -as <hostname>` in SGE.
 
-### Configuring SMRT Portal
-
-Running jobs in distributed mode is **disabled by default** in SMRT Portal.
-To enable distributed processing, set the ``jobsAreDistributed`` value in ``/opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml`` to true: 
-```
-<context-param>
-<param-name>jobsAreDistributed</param-name>
-<param-value>true</param-value>
-</context-param>
-```
-You will need to restart Tomcat.
-
-The upgrade process will port over the configuration settings from the previous version.
 
 ## <a name="Step7"></a> Step 7 Details: (New Installations Only) Set Up User Data Folders
 
