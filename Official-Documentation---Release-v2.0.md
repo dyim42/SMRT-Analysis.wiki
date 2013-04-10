@@ -3,24 +3,22 @@
 This page is a work in progress.
 
 ## Release Documentation
-* [[SMRT Analysis Release Notes v2.0]]    **April 15**
-* [[SMRT Analysis Software Installation v2.0]] **April 15**
-* [[Running SMRT Analysis on Amazon ]] **April 15, PDF**
+* [[SMRT Analysis Release Notes v2.0]]
+* [[SMRT Analysis Software Installation v2.0]]
+* [[Running SMRT Analysis on Amazon ]]  PDF document
 
 ## User Documentation
-* [[ SMRT Pipe Reference Guide v2.0 ]] **April 15**
-* [[ SMRT Portal Help v2.0 ]] **April 15**
-* [[ SMRT ViewHelp v2.0 ]] **April 15**
+* [[ SMRT Pipe Reference Guide v2.0 ]] 
+* [[ SMRT Portal Help v2.0 ]] 
+* [[ SMRT ViewHelp v2.0 ]] 
 
 
 ## File formats
-* [[Run Definition File Format]] **April 15, PDF**
-* base file, alignment, metadata, statistics, barcodes
+* [[Run Definition File Format]]  PDF document
+* [[Metadata Output Guide]]  PDF document
+* [[bas.h5 Reference Guide]] PDF document
 
-## File APIs
-* [[Python]]
- R, Java (user guide)
 
 ## Web services
-* [[Secondary Analysis Web Services API v2.0 ]] **April 15**
-* [[Instrument Control Web Services API ]] **April 15**
+* [[Secondary Analysis Web Services API v2.0 ]]
+* [[Instrument Control Web Services API ]]
