@@ -41,6 +41,8 @@ We recommend using Firefox® 15 or Google Chrome® 21 web browsers to run SMRT P
 To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users with 64 bit OS), and Java 6 for the Mac OS.
 
 ## <a name="HardReq"></a> Minimum Hardware Requirements ##
+
+
 ### 1 head node:###
 * Minimum 8 cores, with 2 GB RAM per core. Recommended 16 cores with 4 GB RAM per core for _de novo_ assemblies and larger references such as human
 * Minimum 250 GB of disk space
@@ -51,7 +53,10 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * Minimum 250 GB of disk space per node
 * To perform _de novo_ assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
-### Data storage: ### 
+**Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine (please see the distributed computing section).  You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
+
+
+### Data storage: ###
 * 10 TB (Actual storage depends on usage.)
 
 ### Network File System Requirement###
@@ -59,9 +64,6 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * NFS mounts to the output locations ``($SEYMOUR_HOME/common/userdata)``.
 * ``$SEYMOUR_HOME`` should be viewable by **all** compute nodes.
 * Compute nodes must be able to write back to the job directory.
-
-**Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine (please see the distributed computing section).  You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
-
 
 # <a name="Summary"></a> Installation and Upgrade Summary
 
