@@ -14,8 +14,6 @@ This page is a work in progress.
 
 
 ## File formats
-* [[Run Definition File Format]]  **PDF document**
-* [[Metadata Output Guide]]  **PDF document**
 * [[bas.h5 Reference Guide]] **PDF document**
 
 
