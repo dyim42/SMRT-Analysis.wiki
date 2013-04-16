@@ -17,6 +17,8 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###SMRT® Portal###
 * Now includes the ``RS_HGAP_Assembly`` protocol to perform pre-assembly, assembly with Celera Assembler, and assembly polishing with Quiver, all in one integrated workflow.
+* ``RS_Modification_and_Motif_Analysis`` and ``RS_Modification_Detection`` protocols now include improved accuracy for XL-C2 chemistry. Base modification detection with C2 continues to be supported as well.
+* ``RS_Modification_and_Motif_Analysis`` now supports analysis of fractionally methylated or modified base positions within a sample.
 * You can now upload references using SMRT Portal **without** first placing the reference FASTA file in the dropbox by using the **Select Reference Sequence Files(s) to Import** dialog.
 * The Motif report now includes separate histograms of modification QV per motif.
 * Now displays **simplified metric names**, including Polymerase Read metrics and Read Length of Insert. To shorten the names, the report tooltip definitions now clarify whether a particular metric refers to the mean or another summary statistic. Several detailed metrics are no longer displayed on the Summary page; they continue to be displayed in the more detailed reports.
