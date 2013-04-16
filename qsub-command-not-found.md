@@ -1,4 +1,4 @@
-If you see a `qsub: command not found` or `qconf: not found` error in your smrtpipe.log file, this indicates that your Job Managment system (In this case SGE) is not configured properly, and the smrtanalysis user does not have the `qsub` command defined in its path.
+If you see a `qsub: command not found` or `qconf: not found` error in your smrtpipe.log file, this indicates that your Job Managment system (In this case SGE) is not configured properly, and the smrtanalysis user does not have the `qsub` or any `q-`commands defined in its path.
 
 To fix this problem for the smrtanalysis user, you must define the `SGE_ROOT` and `SGE_CELL` variables in the user's .bashrc file.  Append the following lines to the `~smrtanalysis/.bashrc` file by typing:
 
