@@ -5,7 +5,7 @@ This page is a work in progress.
 ## Release Documentation
 * [[SMRT Analysis Release Notes v2.0]]
 * [[SMRT Analysis Software Installation v2.0]]
-* [[Running SMRT Analysis on Amazon]]  
+* [Running SMRT Analysis on Amazon] (http://files.pacb.com/software/smrtanalysis/2.0.0/doc/Running SMRT Analysis on Amazon.pdf)
 
 ## User Documentation
 * [[SMRT Pipe Reference Guide v2.0]] 
