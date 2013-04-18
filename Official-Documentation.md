@@ -10,7 +10,7 @@ This page is a work in progress.
 ## User Documentation
 * [[SMRT Pipe Reference Guide v2.0]] 
 * [SMRT Portal Help v2.0](http://files.pacb.com/software/smrtanalysis/2.0.0/doc/smrtportal/help/SMRT_Portal_csh.htm) 
-* [SMRT View Help v2.0](http://files.pacb.com/software/smrtanalysis/2.0.0/doc/smrtview/help/SMRT_View_csh.htm) 
+* [SMRT View Help v2.0](http://files.pacb.com/software/smrtanalysis/2.0.0/doc/smrtview/help/SMRT_View.htm) 
 
 
 ## File formats
