@@ -14,7 +14,7 @@ This page is a work in progress.
 
 
 ## File formats
-* [[bas.h5 Reference Guide]] **PDF document**
+* [bas.h5 Reference Guide] (http://files.pacb.com/software/instrument/2.0.0/bas.h5 Reference Guide.pdf)
 
 
 ## Web services
