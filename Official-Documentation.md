@@ -14,7 +14,7 @@ This page is a work in progress.
 
 
 ## File formats - Release v2.0
-* [bas.h5 Reference Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/bas.h5 Reference Guide.pdf)
+* [bas.h5 Reference Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/bas.h5 Reference Guide.pdf)   **(PDF)**
 
 
 ## Web services - Release v2.0
