@@ -18,8 +18,7 @@
 * Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. The errors in the ``smrtpipe.log`` file indicate which libraries are needed. Install any missing libraries on your system for an analysis job to complete successfully.
 
 ## <a name="Cloud"></a> Running SMRT® Analysis in the Cloud ##
-Users who do **not** have access to a server with CentOS 5.6 or later or Ubuntu 10.0.4 or later can use the public Amazon Machine Image (AMI). For details, see the document **Running SMRT Analysis on Amazon**, 
-available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com.
+Users who do **not** have access to a server with CentOS 5.6 or later or Ubuntu 10.0.4 or later can use the public Amazon Machine Image (AMI). For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.0.0/doc/Running SMRT Analysis on Amazon.pdf).
 
 ## <a name="SoftReq"></a> Software Requirement ##
 
