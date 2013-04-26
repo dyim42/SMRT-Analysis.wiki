@@ -1,4 +1,4 @@
-<table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" width="1436" style='width:1077.0pt'>
+<table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" width="100%" style='width:1077.0pt'>
               <tr>
                 <td valign="top" style='padding:.75pt .75pt .75pt .75pt'>
                   <table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" width="1397"
