@@ -1,4 +1,3 @@
-
 **SMRT Analysis Installation/Upgrade**
 
 Log of SMRT Analysis installation and upgrade events
@@ -17,9 +16,4 @@ Records all analysis events and issues when running a SMRT Pipe job.
 
 `$SEYMOUR_HOME/common/jobs/<jobid_prefix>/<jobid>/log/smrtpipe.log`
 
-**Distributed SMRT Pipe Job**
-
-Records all analysis events and issues that happen when the job is spawned off to a child node.
-
-`Look for "tmp" directory in smrtpipe.log.  It should look something like /tmp/tmp6w8WPk/tmpdvRNDh/<job>_err`
-
+For troubleshooting distributed SMRT Pipe jobs and analysis events and issues that happen when the job is spawned off to a child node, look for "tmp" directory in smrtpipe.log.  It should look something like /tmp/tmp6w8WPk/tmpdvRNDh/<job>_err
