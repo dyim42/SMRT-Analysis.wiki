@@ -28,7 +28,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
   * [[ SMRT Portal Lost administrator password ]]
   * [[ SLF4J Failed to load class org.slf4j.impl.StaticLoggerBinder message ]]
 * Creating/Running Jobs
-   * [[ SMRT® Portal job fails immediately ]]
+   * [[ SMRT® Portal job fails ]]
    * [[ smrtpipe.log Error: java.lang.OutOfMemoryError: Java heap space]]
    * [[ SMRT Portal has dificulty connecting to the smrtportal mysql database ]]
    * [[ SMRT Portal freezes]]
