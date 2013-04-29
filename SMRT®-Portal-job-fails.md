@@ -30,3 +30,13 @@ The main difference is that we get rid of extraneous arguments and full paths.  
 cd $SEYMOUR_HOME/common/jobs/<job_id_prefix>/<job_id>/
 ./job_debug.sh
 ```
+
+### Step 4. Report an issue 
+
+Highlight the error in the smrtpipe.log file and report your results from running a lambda control run.
+
+Report an issue on github https://github.com/PacificBiosciences/SMRT-Analysis/issues
+
+OR
+
+Report an issue on the customer portal if you have a PacBio RS:  http://www.pacbioportal.com/
