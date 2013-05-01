@@ -5,9 +5,8 @@ There is a bug in SMRT Analysis 1.4.0 pertaining only to the RS_Transcriptome_Ma
 ```
 
 
-Please use the following workaround to restore full functionality:
 
-Edit lines 6 and 16 of `SEYMOUR_HOME/analysis/bin/gmap_home/bin/gmap_build`.  
+Please edit lines 6 and 16 of `SEYMOUR_HOME/analysis/bin/gmap_home/bin/gmap_build` to restore full functionality.
 
 Line 6 should be:
 
@@ -16,5 +15,4 @@ Line 6 should be:
 Line 16 should be:
 
 `$bindir = $ENV{"SEYMOUR_HOME"} . "/analysis/bin/gmap_home/bin";`
-
 
