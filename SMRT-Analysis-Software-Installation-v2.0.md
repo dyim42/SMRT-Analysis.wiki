@@ -58,11 +58,13 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 ### Data storage: ###
 * 10 TB (Actual storage depends on usage.)
 
-### Network File System Requirement###
-* NFS mounts to the input locations (metadata.xml, bas.h5 files, and so on).
-* NFS mounts to the output locations ``($SEYMOUR_HOME/common/userdata)``.
-* ``$SEYMOUR_HOME`` should be viewable by **all** compute nodes.
-* Compute nodes must be able to write back to the job directory.
+### Network File System Requirement### 
+1.  The SMRT Analysis software directory ``$SEYMOUR_HOME`` must have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via NFS.
+2.  The SMRT Cell input directories containing metadata.xml and bas.h5 files must have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via NFS.
+3.  The SMRT Analysis output location ``$SEYMOUR_HOME/common/userdata`` must have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via NFS.  This directory is usually soft linked to a large storage volume.
+4.  The local temporary directory ``$TMP`` specified in smrtpipe.rc and default to `/scratch/` must be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
+5.  The shared temporary directory ``$SHARED_DIR`` specified in smrtpipe.rc and default to `$SEYMOUR_HOME/common/userdata/shared_dir/` must be **writable** by the smrtanalysis user across **all** compute nodes via NFS.  This functionality is enabled by (3), but is listed again here to provide guidance to users who want to change the location of this directory.
+
 
 # <a name="Summary"></a> Installation and Upgrade Summary
 
