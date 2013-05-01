@@ -33,6 +33,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ SMRT Portal has dificulty connecting to the smrtportal mysql database ]]
    * [[ SMRT Portal freezes]]
    * [[ SMRT Portal job status does not update]]
+   * [[ SMRT Portal GMAP "No such file or directory" error]]
 * Distributed Computing
    * [[ The job is very slow ]]
    * [[ SMRT Portal jobs are being submitted as root ]] - mj
