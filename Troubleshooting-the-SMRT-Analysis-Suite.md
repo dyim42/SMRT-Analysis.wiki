@@ -36,6 +36,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ SMRT Portal freezes]]
    * [[ SMRT Portal job status does not update]]
    * [[ SMRT Portal GMAP "No such file or directory" error]]
+   * [[ KeyError: "unable to open object (Symbol table: Can't open object)" ]]
 * Distributed Computing
    * [[ The job is very slow ]]
    * [[ SMRT Portal jobs are being submitted as root ]] - mj
