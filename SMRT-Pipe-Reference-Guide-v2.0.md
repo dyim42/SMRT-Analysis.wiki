@@ -872,7 +872,7 @@ Valid values are "bambus" and "pacbio" (recommended and the default). -->
 
 <!-- These options allow long reads -->
   <longReadsAsStrobe>True</longReadsAsStrobe>
-  <blasrOpts>-minMatch 10 -minPctIdentity 70 -bestn 10 \ -noSplitSubreads</blasrOpts>
+  <blasrOpts>-minMatch 10 -minPctIdentity 70 -bestn 10 -noSplitSubreads</blasrOpts>
 
 <!-- Parallelization options -->
   <numberProcesses>16</numberProcesses>
