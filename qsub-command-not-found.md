@@ -3,17 +3,17 @@ If you see a `qsub: command not found` or `qconf: not found` or `qstat: command 
 To fix this problem for the smrtanalysis user, you must define the `SGE_ROOT` and `SGE_CELL` variables in the user's .bashrc file.  Execute the following lines (including quotations) to add the relevant lines in the `~smrtanalysis/.bashrc` file:
 
 ```
-echo "export SGE_ROOT=<sge_root>
+echo "export SGE_ROOT=<root_name>
 export SGE_CELL=<cell_name>
 source $SGE_ROOT/$SGE_CELL/common/settings.sh" >> ~smrtanalysis/.bashrc
 ```
-Where `<sge_root>` is usually `/usr/share/gridengine` in CentOS, or `/var/lib/gridengine` in Ubuntu, and `<cell_name>` is usually `default` if you installed SGE using yum or apt (recommended).
+Where `<root_name>` is usually `/usr/share/gridengine` in CentOS, or `/var/lib/gridengine` in Ubuntu, and `<cell_name>` is usually `default` if you installed SGE using yum or apt (recommended).
 
 To fix this problem more universally and for all users, you can add the following lines to the `SEYMOUR_HOME/etc/setup.sh` file:
 
 ```
-export SGE_ROOT=/opt/gridengine
-export SGE_CELL=default
+export SGE_ROOT=<root_name>
+export SGE_CELL=<cell_name>
 ```
 
 ```
@@ -23,5 +23,4 @@ CONFIG_FILES=(
   "${SGE_ROOT}/${SGE_CELL}/common/settings.sh"  <-- add this line without the quotes to the CONFIG_FILES definition
 )
 ```
-
 
