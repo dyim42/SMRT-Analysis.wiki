@@ -3,9 +3,16 @@ The error mesage:
 KeyError: "unable to open object (Symbol table: Can't open object)"
 ```
 
-indicates a potentially corrupted HDF5 file.
+can indicate:
+* a problem with specifying bas.h5/bax.h5 SMRT Pipe inputs
+* a potentially corrupted HDF5 file.
 
-To diagnose:
+Starting with SMRT Analysis 2.0, a new file format was introduced, bax.h5.  The details of this change are in the bas.h5 Reference Guide at http://files.pacb.com/software/instrument/2.0.0/bas.h5%20Reference%20Guide.pdf
+
+Users running custom scripts in conjunction with SMRT Pipe must take into account these changes.
+See Specifying SMRT Pipe Inputs at: https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Pipe-Reference-Guide-v2.0#wiki-PipeInputs
+
+To diagnose a corrupted HDF5 file:
 ```
 $ source $SEYMOUR_HOME/etc/setup.sh
 $ h5debug /path/to/bas.h5
@@ -46,4 +53,3 @@ Root group symbol table entry:
 ```
 
 An error message means the file is corrupt.
-
