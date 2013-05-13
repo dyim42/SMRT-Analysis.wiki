@@ -140,29 +140,54 @@ params=params.xml
 
 The input file is an XML file specifying the sequencing data to process. Generally, you specify the inputs as URIs (Universal Resource Identifiers) which are resolved by code internal to SMRT Pipe. In practice, this is most useful to large enterprise users that have a data management scheme and are able to modify the SMRT Pipe code to include their own resolver.
 
-The simpler way to specify inputs is to fully resolve the path to each input file, which is almost always a bas.h5 file. The script ``fofnToSmrtpipeInput.py`` is provided to convert a file of bas.h5 file names (a "file of file names" file) to the input format expected by SMRT Pipe. If ``my_inputs.fofn`` looks like
+The simpler way to specify inputs is to fully resolve the path to each input file, which as of version 2.0.0, is a bax.h5 file. (For more information, see bas.h5 Reference Guide at http://files.pacb.com/software/instrument/2.0.0/bas.h5%20Reference%20Guide.pdf)
+
+The script ``fofnToSmrtpipeInput.py`` is provided to convert a FOFN (a "file of file names" file) to the input format expected by SMRT Pipe. If ``my_inputs.fofn`` looks like
+```
+/mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.2.bax.h5
+/mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.3.bax.h5
+/mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.1.bax.h5
+```
+or, for SMRT Pipe versions <2.0.0:
 ```
 /share/data/run_1/m100923_005722_00122_c15301919401091173_s0_p0.bas.h5
 /share/data/run_2/m100820_063008_00118_c04442556811011070_s0_p0.bas.h5
 ```
+
+
 then it can be converted to a SMRT Pipe input XML file by entering:
 ```
 fofnToSmrtpipeInput.py my_inputs.fofn > my_inputs.xml
 ```
-Following is the resulting XML file:
+Following is the resulting XML file for SMRT Pipe version 2.0.0:
+```
+<?xml version="1.0"?>
+<pacbioAnalysisInputs>
+  <dataReferences>
+    <url ref="run:0000000-0000"><location>/mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524
+962550000001823079609281357_s1_p0.2.bax.h5</location></url>
+    <url ref="run:0000000-0001"><location>/mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524
+962550000001823079609281357_s1_p0.3.bax.h5</location></url>
+    <url ref="run:0000000-0002"><location>/mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524
+962550000001823079609281357_s1_p0.1.bax.h5</location></url>
+  </dataReferences>
+</pacbioAnalysisInputs>
+```
+
+...and for SMRT Pipe versions <2.0.0:
 ```
 <?xml version="1.0"?>
 <pacbioAnalysisInputs>
  <dataReferences>
     <url ref="run:0000000-0000"><location>/share/data/
-    run_1 m100923_005722_00122_c15301919401091173_s0_
+    /share/data/run_1 m100923_005722_00122_c15301919401091173_s0_p0.bas.h5
     <url ref="run:0000000-0001"><location>/share/data/
-    run_2/m100820_063008_00118_c04442556811011070_s0_
+    /share/data/run_2/m100820_063008_00118_c04442556811011070_s0_p0.bas.h5
  </dataReferences>
 </pacbioAnalysisInputs>
 ```
 
-To run an analysis using these two bas.h5 files as input, enter the following command:
+To run an analysis using these input files, use the following command:
 ```
 smrtpipe.py --params=settings.xml xml:my_inputs.xml
 ```
