@@ -8,41 +8,13 @@
                          <td><p><b>Path</b></b></p></td>
                          <td><p><b>Purpose</b></p></td>
                     </tr>
-                    <tr style='height:15.0pt'>
-                      <td width="177" valign="top"
-                      style='width:132.75pt;border:solid black 1.0pt; border-top:none;padding:6.0pt 6.0pt 6.0pt 6.0pt;height:15.0pt'>
-
-                        <p class="MsoNormal" style='margin-bottom:0in;margin-bottom:.0001pt; line-height:normal'>
-                          <b>
-                            <span style='font-size:12.0pt;font-family:&quot;Arial&quot;,&quot;sans-serif&quot;; color:black'>Homer</span>
-                          </b>
-                        </p>
-                      </td>
-                      <td width="205" valign="top"
-                      style='width:153.75pt;border-top:none; border-left:none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt; padding:6.0pt 6.0pt 6.0pt 6.0pt;height:15.0pt'>
-
-                        <p class="MsoNormal" style='margin-bottom:0in;margin-bottom:.0001pt; line-height:normal'>
-                          <span style='font-size:12.0pt;font-family:&quot;Arial&quot;,&quot;sans-serif&quot;; color:black'>instrument:
-                          pap01</span>
-                        </p>
-                      </td>
-                      <td width="504" valign="top"
-                      style='width:5.25in;border-top:none;border-left: none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt; padding:6.0pt 6.0pt 6.0pt 6.0pt;height:15.0pt'>
-
-                        <p class="MsoNormal" style='margin-bottom:0in;margin-bottom:.0001pt; line-height:normal'>
-                          <span style='font-size:12.0pt;font-family:&quot;Arial&quot;,&quot;sans-serif&quot;; color:black'>/pacbio/log/homer/InstrumentControl.log.&lt;date&gt;</span>
-                        </p>
-                      </td>
-                      <td width="510" valign="top"
-                      style='width:382.5pt;border-top:none;border-left: none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt; padding:6.0pt 6.0pt 6.0pt 6.0pt;height:15.0pt'>
-
-                        <p class="MsoNormal" style='margin-bottom:0in;margin-bottom:.0001pt; line-height:normal'>
-                          <span style='font-size:12.0pt;font-family:&quot;Arial&quot;,&quot;sans-serif&quot;; color:black'>Records
-                          instrument control and workflow events and issues.</span>
-                        </p>
-                      </td>
+                    <tr>
+                         <td><p><b>Homer</b></p></td>
+                         <td><p>instrument: pap01</p></td>
+                         <td><p>/pacbio/log/homer/InstrumentControl.log.&lt;date&gt;</p></td>
+                         <td><p>Records instrument control and workflow events and issues.</p></td>
                     </tr>
-                    <tr style='height:15.0pt'>
+                    <tr>
                       <td width="177" valign="top"
                       style='width:132.75pt;border:solid black 1.0pt; border-top:none;padding:6.0pt 6.0pt 6.0pt 6.0pt;height:15.0pt'>
 
