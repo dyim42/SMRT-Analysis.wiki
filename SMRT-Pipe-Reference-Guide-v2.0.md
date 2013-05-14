@@ -1216,10 +1216,6 @@ ref000001,285-G|286-T,38,2971,1.28,0.0987697454578
 ref000001,99-C|286-T,31,2963,1.05,0.0838430015349
 ```
 
-To run the module, enter the following sample:
-```
-cmph5=file.cmph5 gff=file.gff score=1 ./correlated
-```
 
 ## <a name="P_Motif"></a> P_MotifFinder (Motif Analysis) Module
 
