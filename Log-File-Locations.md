@@ -5,7 +5,7 @@ charset=ISO-8859-1">
 <title></title>
 </head>
 <body>
-<table width="100%">
+<table width="70%">
 <tbody>
 <tr>
 <th> Log Name </th>
