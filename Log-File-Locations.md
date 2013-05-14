@@ -125,14 +125,14 @@ SMRT Pipe job. </td>
 <tr>
 <td><b> Distributed SMRT Pipe job </b></td>
 <td> SMRT Analysis Linux child node </td>
-<td><code> *Look for tmp directory in smrtpipe.log. It should
-look something like
-/tmp/tmp6w8WPk/tmpdvRNDh/&lt;job&gt;_err </code></td>
+<td><code> </code><br>
+</td>
 <td> Records all analysis events and issues that happen when
-the job is spawned off to a child node. </td>
+the job is spawned off to a child node. *Look for tmp
+directory in smrtpipe.log. It should look something like
+/tmp/tmp6w8WPk/tmpdvRNDh/&lt;job&gt;_err </td>
 </tr>
 </tbody>
 </table>
 </body>
 </html>
-
