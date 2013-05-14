@@ -1,45 +1,12 @@
 <table border="0" cellspacing="0" cellpadding="0" width="100%">
-              <tr>
-                <td valign="top" style='padding:.75pt .75pt .75pt .75pt'>
-                  <table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" width="1397"
-                  style='width:1047.75pt;border-collapse:collapse'>
-                    <tr style='height:15.0pt'>
-                      <td width="177" valign="top"
-                      style='width:132.75pt;border:solid black 1.0pt; padding:6.0pt 6.0pt 6.0pt 6.0pt;height:15.0pt'>
-                        <p class="MsoNormal" style='margin-bottom:0in;margin-bottom:.0001pt; line-height:normal'>
-                          <b>
-                            <span style='font-size:12.0pt;font-family:&quot;Arial&quot;,&quot;sans-serif&quot;; color:black'>Log
-                            name</span>
-                          </b>
-                        </p>
-                      </td>
-                      <td width="205" valign="top"
-                      style='width:153.75pt;border:solid black 1.0pt; border-left:none;padding:6.0pt 6.0pt 6.0pt 6.0pt;height:15.0pt'>
-
-                        <p class="MsoNormal" style='margin-bottom:0in;margin-bottom:.0001pt; line-height:normal'>
-                          <b>
-                            <span style='font-size:12.0pt;font-family:&quot;Arial&quot;,&quot;sans-serif&quot;; color:black'>Location</span>
-                          </b>
-                        </p>
-                      </td>
-                      <td width="504" valign="top"
-                      style='width:5.25in;border:solid black 1.0pt; border-left:none;padding:6.0pt 6.0pt 6.0pt 6.0pt;height:15.0pt'>
-
-                        <p class="MsoNormal" style='margin-bottom:0in;margin-bottom:.0001pt; line-height:normal'>
-                          <b>
-                            <span style='font-size:12.0pt;font-family:&quot;Arial&quot;,&quot;sans-serif&quot;; color:black'>Path</span>
-                          </b>
-                        </p>
-                      </td>
-                      <td width="510" valign="top"
-                      style='width:382.5pt;border:solid black 1.0pt; border-left:none;padding:6.0pt 6.0pt 6.0pt 6.0pt;height:15.0pt'>
-
-                        <p class="MsoNormal" style='margin-bottom:0in;margin-bottom:.0001pt; line-height:normal'>
-                          <b>
-                            <span style='font-size:12.0pt;font-family:&quot;Arial&quot;,&quot;sans-serif&quot;; color:black'>Purpose</span>
-                          </b>
-                        </p>
-                      </td>
+     <tr>
+          <td>
+               <table border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                         <td><p><b>Log Name</b></p></td>
+                         <td><p><b>Location</b></p></td>
+                         <td><p><b>Path</b></b></p></td>
+                         <td><p><b>Purpose</b></p></td>
                     </tr>
                     <tr style='height:15.0pt'>
                       <td width="177" valign="top"
