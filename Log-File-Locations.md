@@ -5,7 +5,7 @@ charset=ISO-8859-1">
 <title></title>
 </head>
 <body>
-<table width="70%">
+<table width="60%">
 <tbody>
 <tr>
 <th> Log Name </th>
@@ -125,7 +125,7 @@ SMRT Pipe job. </td>
 <tr>
 <td><b> Distributed SMRT Pipe job </b></td>
 <td> SMRT Analysis Linux child node </td>
-<td><code> </code><br>
+<td><code></code><br>
 </td>
 <td> Records all analysis events and issues that happen when
 the job is spawned off to a child node. *Look for tmp
