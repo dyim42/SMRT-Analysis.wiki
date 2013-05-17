@@ -22,6 +22,6 @@ In the above example, the hostname is incorrectly set to localhost, which means 
 
 ## Check the server
 
-Go to the SMRT View homepage in `http://<hostname>:8080/smrtview/`, and click on the Web Services Validation link to check that all web services are on and all library dependencies are installed.  Note any errors you see and correct them.
+Go to the SMRT View homepage in `http://<hostname>:8080/smrtview/`, and click on the "Web Services Validation" link to check that all web services are on and all library dependencies are installed.  Note any errors you see and correct them.  Look for errors in the `$SEYMOUR_HOME/common/log/smrtview/` directory.  
 
-You can also Look for errors in the `$SEYMOUR_HOME/common/log/smrtview/` directory.  
+Go to the SMRT View homepage in `http://<hostname>:8080/smrtview/`, and click on the "SMRT View Test Page" link and launch the example provided.  If this example does not launch, you may have to re-evaluate what you used as the "hostname" during initial installation.  The `configure_smrtnalysis.sh` script uses the return from `hostname -a` as the default hostname.  If you did not change this, or if you have dual DNS, or other more esoteric configurations, you must choose, or configure a hostname that can be recognized both by the client machines you wish to serve, as well as all the nodes that are internal to your compute cluster.  Once you have chosen the appropriate hostname, re-run `configure_smrtanalysis.sh` and manually type in this hostname when prompted.  Skip the mysql creation portion of the script as you already have a mysql database instance.
