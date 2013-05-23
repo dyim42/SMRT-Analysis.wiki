@@ -5,7 +5,7 @@
   * [Minimum Hardware Requirements] (#HardReq)
 * [Installation and Upgrade Summary] (#Summary)
 * [Bundled with SMRT® Analysis] (#Bundled)
-* [Changes from SMRT® Analysis v1.4.0] (#Changes)
+* [Changes from SMRT® Analysis v2.0.0] (#Changes)
 
 # <a name="SysReq"></a> System Requirements
 
