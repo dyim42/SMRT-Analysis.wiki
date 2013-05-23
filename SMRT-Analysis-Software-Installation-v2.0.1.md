@@ -68,14 +68,14 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 # <a name="Summary"></a> Installation and Upgrade Summary
 
-Following are the steps for installing and upgrading SMRT Analysis v2.0. For further details, click the links.
+Following are the steps for installing and upgrading SMRT Analysis v2.0.1. For further details, click the links.
 
-**It is currently impossible to perform skip-level upgrades. The upgrade script expects that you are upgrading from v1.4 to v2.0. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.3.0, v1.3.1, v1.3.3, v1.4).**   
+**It is currently impossible to perform skip-level upgrades. The upgrade script expects that you are upgrading from v2.0 to v2.0.1. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.3.0, v1.3.1, v1.3.3, v1.4, v2.0).**   
 
 
 1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environmental variable. The default is ``/opt/smrtanalysis``. 
 
-2. Decide on a user who will perform the installation.  The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -l /opt/smrtanalysis-1.4.0``.  
+2. Decide on a user who will perform the installation.  The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -l /opt/smrtanalysis-2.0.0``.  
   * **Option 1:** If this user has sudo privileges, the script will prompt you to add tomdatd and kodosd services softlinks to `/etc/init.d/`.  This allows the daemon processes to automatically start up after a server reboot via the softlinks.  Tomcat is the web server that allows SMRT Portal to function, and kodos is the automatic secondary analysis daemon that continually pings the instrument for SMRT cells to import:
   ```
   /etc/init.d/tomcatd start
@@ -91,9 +91,9 @@ Following are the steps for installing and upgrading SMRT Analysis v2.0. For fur
   ```
   tar -C /opt -xvvzf <tarball_name>.tgz
   rm /opt/smrtanalysis (if it already exists)
-  ln -s /opt/smrtanalysis-2.0.0 /opt/smrtanalysis
+  ln -s /opt/smrtanalysis-2.0.1 /opt/smrtanalysis
   ```
-4. Edit ``/opt/smrtanalysis-2.0.0/etc/setup.sh`` to match your installation location:
+4. Edit ``/opt/smrtanalysis-2.0.1/etc/setup.sh`` to match your installation location:
   ```
   SEYMOUR_HOME=/opt/smrtanalysis
   ```
@@ -139,20 +139,20 @@ The following are bundled within the application and should **not** depend on wh
 * Python® 2.5.2
 * Tomcat™ 7.0.23
 
-## <a name="Changes"></a> Changes from SMRT® Analysis v1.4.0 ##
-See [SMRT Analysis Release Notes v2.0](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.0) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
+## <a name="Changes"></a> Changes from SMRT® Analysis v2.0.0 ##
+See [SMRT Analysis Release Notes v2.0](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.0) for changes and known issues.
 
 ## <a name="Step3"></a> Step 3 Details: Extract the Tarball
 
-Extract the tarball to its final destination - this creates a ``smrtanalysis-2.0.0/ directory``. Be sure to use the tarball appropriate to your system - Ubuntu or CentOS.  The following examples assume you have downloaded the tarball to the ``/opt`` directory:
+Extract the tarball to its final destination - this creates a ``smrtanalysis-2.0.1/ directory``. Be sure to use the tarball appropriate to your system - Ubuntu or CentOS.  The following examples assume you have downloaded the tarball to the ``/opt`` directory:
 ```
 tar -C /opt -xvvzf <tarball_name>.tgz
 ```
 
-Create a symbolic link to ``/opt/smrtanalysis-2.0.0`` with ``/opt/smrtanalysis``:
+Create a symbolic link to ``/opt/smrtanalysis-2.0.1`` with ``/opt/smrtanalysis``:
 ```
 rm /opt/smrtanalysis
-ln -s /opt/smrtanalysis-2.0.0 /opt/smrtanalysis
+ln -s /opt/smrtanalysis-2.0.1 /opt/smrtanalysis
 ```
 
 ## <a name="Step5Install"></a> Step 5, Option 1 Details: Run the Installation script and turn on services
@@ -285,7 +285,7 @@ Sample SGE, LSF and PBS templates are included with the installation in ``/opt/s
 
 ### Specifying the SGE Job Management System:
 
-For this version (v2.0.0), you must still edit **both** ``interactive.tmpl`` and ``start.tmpl`` as follows:
+For this version (v2.0.1), you must still edit **both** ``interactive.tmpl`` and ``start.tmpl`` as follows:
 
 1. Change ``secondary`` to the queue name on your system. (This is the ``–q`` option.) 
 2. Change ``smp`` to the parallel environment on your system. (This is the ``-pe`` option.) 
