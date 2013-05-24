@@ -149,7 +149,7 @@ combination until we update the in silico control with more training data.
 ###  Fixed Issues
 
 * Fixed an Instrument Web Services problem with well status queries. (23191)
-* Removed a time limit to the Sun Grid Engine (SGE) that caused analysis jobs to stop after 12 hours. Any limits must now be placed by your IT department; SMRT Pipe will not limit the run time. (23312)
+* Removed a time limit to the Sun Grid Engine (SGE) that caused analysis jobs to stop after 12 hours. Any limits must now be placed by your IT department; SMRT Pipe will **not** limit the run time. (23312)
 * Fixed an issue where sample barcodes were not working properly with multi-streamed data files (bax.h5), and most barcodes were not being recognized. (23136)
 * Modified HGAP defaults so that partial alignments are allowed and Celera® Assembler will run on a single node.
 
