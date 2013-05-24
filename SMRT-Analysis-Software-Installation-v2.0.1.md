@@ -208,9 +208,9 @@ Run ``upgrade_and_configure_smrtanalysis.sh`` script. This may take **several ho
 
 The upgrade script performs the following:
 * Preserves SMRT Cells, jobs, and users from a previous installation by updating any smrtportal database schema changes.  
-* Preserves SMRT Cells, jobs, and users from a previous installation by updating the softlink to the userdata directory
+* Preserves SMRT Cells, jobs, and users from a previous installation by updating the softlink to the ``userdata`` directory
 * Preserves computing configurations from a previous installation such that steps 6-8 do not need to be repeated.  
-* The upgrade script does **NOT** port over protocols that were defined in previous versions.  This is because protocol files can be very different between versions due to rapid code development and change.  Please re-create any custom protocols you may have.
+* The upgrade script does **not** port over protocols that were defined in previous versions. This is because protocol files can vary a great deal between versions due to rapid code development and change.  Please recreate any custom protocols you may have.
 
 
 ## <a name="Step6"></a> Step 6 Details: (New Installations Only) Set up Distributed Computing
