@@ -59,11 +59,11 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * 10 TB (Actual storage depends on usage.)
 
 ### Network File System Requirement 
-1.  The **SMRT Analysis software directory** ``$SEYMOUR_HOME`` must have the same path and be _readable_ by the smrtanalysis user across _all_ compute nodes via **NFS**.
-2.  The **SMRT Cell input directories** containing `metadata.xml` and `bas.h5` files must have the same path and be _readable_ by the smrtanalysis user across _all_ compute nodes via **NFS**.
-3.  The **SMRT Analysis output directory** ``$SEYMOUR_HOME/common/userdata`` must have the same path and be _writable_ by the smrtanalysis user across _all_ compute nodes via **NFS**.  This directory is usually soft linked to a large storage volume.
-4.  The **local temporary directory** ``$TMP`` specified in smrtpipe.rc and default to `/scratch/` must be _writable_ by the smrtanalysis user and exist as independent directories on _all_ compute nodes.
-5.  The **shared temporary directory** ``$SHARED_DIR`` specified in smrtpipe.rc and default to `$SEYMOUR_HOME/common/userdata/shared_dir/` must be _writable_ by the smrtanalysis user across _all_ compute nodes via **NFS**.  This functionality is enabled by (3), but is listed again here to provide guidance to users who want to change the location of this directory.
+1.  The **SMRT Analysis software directory** ``$SEYMOUR_HOME`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.
+2.  The **SMRT Cell input directories** containing `metadata.xml` and `bas.h5` files **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.
+3.  The **SMRT Analysis output directory** ``$SEYMOUR_HOME/common/userdata`` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This directory is usually soft-linked to a large storage volume.
+4.  The **local temporary directory** ``$TMP`` specified in smrtpipe.rc and default to `/scratch/` **must** be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
+5.  The **shared temporary directory** ``$SHARED_DIR`` specified in smrtpipe.rc and default to `$SEYMOUR_HOME/common/userdata/shared_dir/` **must** be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This functionality is enabled by (3), but is listed again here to provide guidance to users who want to change the location of this directory.
 
 
 # <a name="Summary"></a> Installation and Upgrade Summary
