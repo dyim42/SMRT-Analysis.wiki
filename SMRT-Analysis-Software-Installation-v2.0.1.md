@@ -178,12 +178,12 @@ cd /opt/smrtanalysis/etc/scripts/postinstall
 The installation script requires the following input:
 * The **system name**. (Default: ``hostname -a``)
 * The **port number** that the services will run under. (Default: ``8080``)
-* The Tomcat **shutdown por**t. (Default: ``8005``)
+* The Tomcat **shutdown port**. (Default: ``8005``)
 * The **user/group** to run the services and set permissions for the files. (Default: ``smrtanalysis:smrtanalysis``)
 * The **mysql user name and password** to install the database. (Default: ``root:no password``)
-* The Job Managment System for your distributed system (SGE)
-  * The queue name (Default: secondary )
-  * The Parpallel environment (Default: smp)
+* The Job Management System for your distributed system (SGE)
+  * The **queue name**. (Default: ``secondary``)
+  * The **Parallel environment**. (Default: ``smp``)
 
 The installation script performs the following:
 * Creates the SMRT Portal database. The mysql user performing the install **must** have permissions to alter or create databases. Otherwise, the installer will **reject** the user and prompt for another.
