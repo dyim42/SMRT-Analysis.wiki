@@ -142,8 +142,9 @@ The following are bundled within the application and should **not** depend on wh
 ## <a name="Changes"></a> Changes from SMRT® Analysis v2.0.0 ##
 ###  New Features
 * Now includes Quiver training for DNA/Polymerase P4.
-* Now includes modification detection using the P4/C2 combination with an updated in silico control. Modification identification of 6-methyladenine (6-mA) and 4-methylcytosine (4-mC) is also supported, and is expected to have equivalent performance to previous chemistry releases.
-* Modification identification of 5-methylcytosine (5-mC) using TET treated samples is also supported. Due to a limited training dataset, this will continue to be improved with updates in the future. We expect that on average the accuracy in identifying Tetconverted 5-mC modifications will be lower with the P4/C2
+* Now includes modification detection using the P4/C2 combination with an updated in silico control. 
+** Modification identification of 6-methyladenine (6-mA) and 4-methylcytosine (4-mC) is also supported, and is expected to have equivalent performance to previous chemistry releases.
+** Modification identification of 5-methylcytosine (5-mC) using TET treated samples is also supported. Due to a limited training dataset, this will continue to be improved with updates in the future. We expect that on average the accuracy in identifying Tet-converted 5-mC modifications will be lower with the P4/C2
 combination until we update the in silico control with more training data.
 
 ###  Fixed Issues
