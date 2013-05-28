@@ -62,11 +62,16 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 ### Network File System Requirement 
 Please refer to the IT Site Prep guide provided with your instrument purchase for more details.
-1.  The **SMRT Analysis software directory** ``$SEYMOUR_HOME`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  Note the smrtanalysis user is specified during the installation and does not have to be "smrtanalysis".  
-2.  The **SMRT Cell input directories** contain data from the PacBio RS. The `metadata.xml` and `bas.h5` files under this directory **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
-3.  The **SMRT Analysis output directory** ``$SEYMOUR_HOME/common/userdata`` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This directory is usually soft-linked to a large storage volume.
-4.  The **local temporary directory** ``$TMP`` specified in smrtpipe.rc and default to `/tmp/` **must** be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
-5.  The **shared temporary directory** ``$SHARED_DIR`` specified in smrtpipe.rc and default to `$SEYMOUR_HOME/common/userdata/shared_dir/` **must** be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This functionality is enabled by (3), but is listed again here to provide guidance to users who want to change the location of this directory.
+
+1. The **SMRT Analysis software directory** ``$SEYMOUR_HOME`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  Note the smrtanalysis user is specified during the installation and does not have to be "smrtanalysis".  
+
+2. The **SMRT Cell input directories** contain data from the PacBio RS. The `metadata.xml` and `bas.h5` files under this directory **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
+
+3. The **SMRT Analysis output directory** ``$SEYMOUR_HOME/common/userdata`` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This directory is usually soft-linked to a large storage volume.
+
+4. The **local temporary directory** ``$TMP`` specified in smrtpipe.rc and default to `/tmp/` **must** be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
+
+5. The **shared temporary directory** ``$SHARED_DIR`` specified in smrtpipe.rc and default to `$SEYMOUR_HOME/common/userdata/shared_dir/` **must** be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This functionality is enabled by (3), but is listed again here to provide guidance to users who want to change the location of this directory.
 
 
 # <a name="Summary"></a> Installation and Upgrade Summary
