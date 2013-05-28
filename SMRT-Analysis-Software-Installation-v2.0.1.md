@@ -52,7 +52,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * Minimum 3 compute nodes. We recommend 5 nodes for high utilization focused on _de novo_ assemblies
 * Minimum 8 cores per node, with 2 GB RAM per core. We recommend 16 cores per node with 4 GB RAM per core
 * Minimum 250 GB of disk space per node
-* To perform _de novo_ assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
+* To perform _de novo_ assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
 **Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine (see the distributed computing section).  You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
@@ -129,7 +129,7 @@ Following are the steps for installing and upgrading SMRT Analysis v2.0.1. For f
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
 /opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml
 ```
-**Note:** If you are **not** using SGE, you will need to **deactivate** the Celera Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``.  Rename the following files:
+**Note:** If you are **not** using SGE, you will need to **deactivate** the Celera® Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``.  Rename the following files:
 ```
 RS_CeleraAssembler.1.xml to RS_CeleraAssembler.1.bak
 filtering/CeleraAssemblerSFilter.1.xml to CeleraAssemblerSFilter.1.bak
@@ -212,7 +212,7 @@ The upgrade script performs the following:
 
 SMRT Analysis provides support for distributed computation using an existing job management system. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS.  You only need to configure the software once during initial install.  The upgrade process will port over any configuration settings from the previous version.  This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
 
-**Note**: Celera Assembler 7.0 will **only** work correctly with the SGE job management system. If you are **not** using SGE, you will need to **deactivate** the Celera Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``:
+**Note**: Celera® Assembler 7.0 will **only** work correctly with the SGE job management system. If you are **not** using SGE, you will need to **deactivate** the Celera® Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``:
 ```
 RS_CeleraAssembler.1.xml to RS_CeleraAssembler.1.bak
 filtering/CeleraAssemblerSFilter.1.xml to CeleraAssemblerSFilter.1.bak
@@ -326,8 +326,8 @@ if '-PBS' in args:
             self.successCode    = SGE_SUCCESS_CODE
             self.qstatCmd       = "qstat -j"
 ```
-### Configuring Submit hosts for Celera Assembler
-In order to run Celera Assembler on a distributed infrastructure, all the execute hosts in your queue must also be submit hosts.  You can add submit hosts by executing `qconf -as <hostname>` in SGE.
+### Configuring Submit hosts for Celera® Assembler
+To run Celera® Assembler on a distributed infrastructure, **all** the execute hosts in your queue must also be submit hosts. You can add submit hosts by executing `qconf -as <hostname>` in SGE.
 
 
 ## <a name="Step7"></a> Step 7 Details: (New Installations Only) Set Up User Data Folders
