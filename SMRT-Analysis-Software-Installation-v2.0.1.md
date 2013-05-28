@@ -234,7 +234,7 @@ assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 
 ### Configuring SMRT Portal
 
-Running jobs in distributed mode is **disabled by default** in SMRT Portal.  To enable distributed processing, set the `jobsAreDistributed` value in `/opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml` to true, and then restart Tomcat: 
+Running jobs in distributed mode is **disabled by default** in SMRT Portal. To enable distributed processing, set the `jobsAreDistributed` value in `/opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml` to ``true``, and then restart Tomcat: 
 
 ```
 <context-param>
