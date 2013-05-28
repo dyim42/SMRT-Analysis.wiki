@@ -15,7 +15,8 @@
     * English-language **RedHat/CentOS 5.6**
     * By request English-language **Ubuntu 8.04** and **RedHat/CentOS 5.3** are temporarily supported as well.
 * SMRT Analysis **cannot** be installed on the Mac OS or Windows.
-* Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. The errors in the ``smrtpipe.log`` file indicate which libraries are needed. Install any missing libraries on your system for an analysis job to complete successfully.
+* Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. Install the following missing libraries on your system for an analysis job to complete successfully.
+
 
 ## <a name="Cloud"></a> Running SMRT® Analysis in the Cloud ##
 Users who do **not** have access to a server with CentOS 5.6 or later or Ubuntu 10.0.4 or later can use the public Amazon Machine Image (AMI). For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.0.0/doc/Running SMRT Analysis on Amazon.pdf).
@@ -32,6 +33,7 @@ Users who do **not** have access to a server with CentOS 5.6 or later or Ubuntu 
 **CentOS 5:** `sudo yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb`
 
 **CentOS 6:** `sudo yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb`
+
 
 ### Client web browser: ###
 We recommend using Firefox® 15 or Google Chrome® 21 web browsers to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
@@ -59,10 +61,11 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * 10 TB (Actual storage depends on usage.)
 
 ### Network File System Requirement 
-1.  The **SMRT Analysis software directory** ``$SEYMOUR_HOME`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.
-2.  The **SMRT Cell input directories** containing `metadata.xml` and `bas.h5` files **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.
+Please refer to the IT Site Prep guide provided with your instrument purchase for more details.
+1.  The **SMRT Analysis software directory** ``$SEYMOUR_HOME`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  Note the smrtanalysis user is specified during the installation and does not have to be "smrtanalysis".  
+2.  The **SMRT Cell input directories** contain data from the PacBio RS. The `metadata.xml` and `bas.h5` files under this directory **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 3.  The **SMRT Analysis output directory** ``$SEYMOUR_HOME/common/userdata`` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This directory is usually soft-linked to a large storage volume.
-4.  The **local temporary directory** ``$TMP`` specified in smrtpipe.rc and default to `/scratch/` **must** be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
+4.  The **local temporary directory** ``$TMP`` specified in smrtpipe.rc and default to `/tmp/` **must** be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
 5.  The **shared temporary directory** ``$SHARED_DIR`` specified in smrtpipe.rc and default to `$SEYMOUR_HOME/common/userdata/shared_dir/` **must** be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This functionality is enabled by (3), but is listed again here to provide guidance to users who want to change the location of this directory.
 
 
@@ -70,18 +73,18 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 Following are the steps for installing and upgrading SMRT Analysis v2.0.1. For further details, click the links.
 
-**IMPORTANT**: The upgrade script works **only** from **v2.0 to v2.0.1**. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.3.0, v1.3.1, v1.3.3, v1.4, v2.0).  
+**IMPORTANT**: The upgrade script works **only** from **v2.0.0 to v2.0.1**. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.3.0, v1.3.1, v1.3.3, v1.4, v2.0.0).  
 
 
-1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environmental variable. The default is ``/opt/smrtanalysis``. 
+1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environment variable. The default is ``/opt/smrtanalysis``. 
 
-2. Decide on a user who will perform the installation.  The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -l /opt/smrtanalysis-2.0.0``.  
-  * **Option 1:** If this user has sudo privileges, the script will prompt you to add tomdatd and kodosd services softlinks to `/etc/init.d/`.  This allows the daemon processes to automatically start up after a server reboot via the softlinks.  Tomcat is the web server that allows SMRT Portal to function, and kodos is the automatic secondary analysis daemon that continually pings the instrument for SMRT cells to import:
+2. Decide on a user who will perform the installation.  The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -lLd /opt/smrtanalysis``.  
+  * **Option 1:** If the `configure_smrtanalysis.sh` script is invoked as user `root`, it will prompt you to add tomcatd and kodosd services softlinks to `/etc/init.d/`.  This allows the daemon processes to automatically start up after a server reboot via the softlinks.  Tomcat is the web server that allows SMRT Portal to function, and kodos is the automatic secondary analysis daemon that continually pings the instrument for SMRT cells to import:
   ```
   /etc/init.d/tomcatd start
   /etc/init.d/kodosd start
   ```
-  * **Option 2:** If this user does not have sudo privileges, you must start the daemon processes in the original directories:
+  * **Option 2:** If this user does not have sudo privileges, you must start the daemon processes in the original directories as the chosen smrtanalysis user.
   ```
   /opt/smrtanalysis/etc/scripts/tomcatd start
   /opt/smrtanalysis/etc/scripts/kodosd start
@@ -115,7 +118,6 @@ Following are the steps for installing and upgrading SMRT Analysis v2.0.1. For f
   ```
 6. **New Installations only:** Set up [distributed computing](#Step6) by deciding on a job management system (JMS), then edit the following files:
 ```
-/opt/smrtanalysis/analysis/etc/smrtpipe.rc
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/start.tmpl
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/interactive.tmpl
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
