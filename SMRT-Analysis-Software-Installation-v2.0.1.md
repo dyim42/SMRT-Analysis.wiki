@@ -95,12 +95,13 @@ Following are the steps for installing and upgrading SMRT Analysis v2.0.1. For f
   /opt/smrtanalysis/etc/scripts/kodosd start
   ```
 
-3. [Extract the tarball](#Step3) and softlink the directories:
+3. Extract the tarball and softlink the directories:
   ```
   tar -C /opt -xvvzf <tarball_name>.tgz
   rm /opt/smrtanalysis (if it already exists)
   ln -s /opt/smrtanalysis-2.0.1 /opt/smrtanalysis
   ```
+
 4. Edit ``/opt/smrtanalysis-2.0.1/etc/setup.sh`` to match your installation location:
   ```
   SEYMOUR_HOME=/opt/smrtanalysis
@@ -160,19 +161,6 @@ The following are bundled within the application and should **not** depend on wh
 * Fixed an issue where sample barcodes were not working properly with multi-streamed data files (bax.h5), and most barcodes were not being recognized. (23136)
 * Modified HGAP defaults so that partial alignments are allowed and Celera® Assembler will run on a single node.
 
-## <a name="Step3"></a> Step 3 Details: Extract the Tarball
-
-Extract the tarball to its final destination - this creates a ``smrtanalysis-2.0.1/ directory``. Be sure to use the tarball appropriate to your system - Ubuntu or CentOS.  The following examples assume you have downloaded the tarball to the ``/opt`` directory:
-```
-tar -C /opt -xvvzf <tarball_name>.tgz
-```
-
-Create a symbolic link to ``/opt/smrtanalysis-2.0.1`` with ``/opt/smrtanalysis``:
-```
-rm /opt/smrtanalysis
-ln -s /opt/smrtanalysis-2.0.1 /opt/smrtanalysis
-```
-
 ## <a name="Step5Install"></a> Step 5, Option 1 Details: Run the Installation script and turn on services
 
 ```
@@ -197,7 +185,7 @@ The installation script performs the following:
 * Sets the host and port names for various configuration files.
 * Sets the Tomcat/kodos user. The services will run as the specified user.
 * Sets the user and group permissions and ownership of the application to the Tomcat user.
-* Adds links in ``/etc/init.d`` to the Tomcat and kodos services. (The defaults are: ``/etc/init.d/kodosd`` and ``/etc/init.d/tomcatd``.) These are soft links to the actual service files within the application. If a file is already present (for example, tomcatd is already installed), the link can be created with a different name. The permissions of the underlying scripts are limited to the user running the services.
+* Adds links in ``/etc/init.d`` to the tomcat and kodos services if invoked as `root`. (The defaults are: ``/etc/init.d/kodosd`` and ``/etc/init.d/tomcatd``.) These are soft links to the actual service files within the application. If a file is already present (for example, tomcatd is already installed), the link can be created with a different name. The permissions of the underlying scripts are limited to the user running the services.
 * Installs the services. The services will automatically restart if the system restarts. (On CentOS, the installer will run ``chkconfig`` to install the services, rather than ``update-rc.d``.)
 
 
