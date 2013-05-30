@@ -1,8 +1,12 @@
 The following error messages in smrtpipe.log:
 
-`/bin/sh: qsub: command not found`
-`/bin/sh: qstat: command not found`
-`/bin/sh: qconf: command not found`
+```
+/bin/sh: qsub: command not found
+
+/bin/sh: qstat: command not found
+
+/bin/sh: qconf: command not found
+```
 
 These messages in smrtpipe.log indicate that the SMRT Analysis user does not have the correct environment defined for the job management scheduler installed on the cluster (in this case, SGE).  More specifically, the user cannot find the `qsub`, `qstat`, or `qconf` commands in `$PATH`.
 
