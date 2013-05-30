@@ -13,7 +13,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Installation assumes local MySQL instance ]]
    * [[ Environment variables are not set correctly ]]
    * [[ Cannot create softlinks to services ]]
-   * [[ qsub command not found ]]
+   * [[ /bin/sh: qsub: command not found ]]
 * SMRT Analysis Upgrade
    * [[ User does not have the correct permissions to upgrade ]]
    * [[ Finding $SEYMOUR_HOME on an existing SMRT Analysis Installation ]]
