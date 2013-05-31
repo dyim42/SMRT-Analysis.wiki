@@ -26,7 +26,6 @@ The user which SMRT Analysis will be running under will need to be created, as w
 
 SEE ALSO: [SMRT Analysis Software Installation]
 
-### Issue: I cannot create a mysql database - Joey
 ### Issue: Environment variables are not set correctly 
 All environment variables used by SMRT Analysis are specified in `/opt/smrtanalysis/analysis/etc/smrtpipe.rc`.  A common error occurs when the **TMP** and **SHARED_DIR** variables are set to directories that do not exist on your file system.  To correct the error, create the directories in the local file system, and give the directories write permissions.
 
