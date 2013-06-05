@@ -10,4 +10,4 @@
 
 ### Known Issues
 
-*  The case-control run scenario for the RS_BaseModification protocol is not functional.  The _in silico_ use case is still supported.  
+*  The case-control run scenario for the ``RS_BaseModification`` protocol is not functional. The _in silico_ use case is still supported.  
