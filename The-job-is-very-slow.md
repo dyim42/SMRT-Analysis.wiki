@@ -41,8 +41,11 @@ It is highly configurable, and sometimes critical for performance to match the o
 #### Step 2a: Decrease NPROC
 
 The `NPROC` environment variable controls how many cores/processes/slots are reserved for each job.  We use this option because SMRTpipe has a number of multi-threaded algorithms.  This number is by default, one less the total number of cores on your head node, but may be different for your compute nodes.  Change the `NPROC` environment variable by editing it in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`.  This is an iterative process where you:
+
 1. Change NPROC to a smaller number so that it doesn't go over the CPU limit for the least CPU intensive node in your cluster.
+
 2. Restart tomcat
+
 3. execute $SEYMOUR_HOME/common/jobs/<id_prefix>/<id>/job.sh and check how long it takes to complete the job
 
 
