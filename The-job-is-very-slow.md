@@ -19,34 +19,68 @@ If SMRT Analysis is only running on a single-server, the software makes no attem
 
 If SMRT Analysis is configured for distributed computing, but the jobs are still running slowly you will need to edits the template file for your job management system (JMS).  These files are `$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/start.tmpl` and `$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/interactive.tmpl`.  
 
-See below for more specific suggestions.
+See Step 3 for more specific suggestions.
 
-## Step 2:  Diagnose the problem in distributed computing environment
+## Step 2:  Make sure `TMP` is a local (not NFS) directory
+Temporary files are written to the `TMP` directory specified in `$SEYMOUR_HOME/etc/smrtpipe.rc`.  Unlike `SHARED_DIR`, that must be cross-mounted on all nodes to share files, `TMP` should be set to a local directory to speed up I/O overheads.  Edit `smrtpipe.rc`, restart tomcat and rerun the job.
 
-1.  Check which jobs are stuck in the queue.  For example, you can use `qstat` if your Job Management system is SGE. 
+## Step 2:  Examine the .tmpl files 
 
-2.  The first column of the return will be the job id, and you can find out which node is running that job by executing `qstat -j <job_id>`.
-
-
-
-If there are other, perhaps larger jobs, being submitted to the same queue, change the designated queue (-q option) to an exclusive environment and monitor the resource usage. For example, the start.tmpl file for Sun Grid Engine (SGE) looks like this:
+The default start.tmpl file for Sun Grid Engine (SGE) looks like this:
 ```
 qsub -pe <your_parallel_environment> ${NPROC} -S /bin/bash -V -q <your new_queue> -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
 ```
 
-You can also add options to limit the memory usage, for example, using the -M option for the bsub command in LSF:
+It is highly configurable, and sometimes critical for performance it to match the options such that they are specific to your hardware.  Any option available to the qsub command can be added to the .tmpl file.  You can also add additional scripts to the .tmpl file to prepare the job for submission.  Some typical settings to change are:
+
+#### Step 2a: Decrease NPROC
+
+The `NPROC` environment variable controls how many jobs are submitted at one time.  You can change the `NPROC` environment variable by editing it in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`.  This is an iterative process where you:
+1. Change NPROC to a smaller number so that fewer jobs are submitted
+2. Restart tomcat
+3. execute $SEYMOUR_HOME/common/jobs/<id_prefix>/<id>/job.sh and check how long it takes to complete the job
+
+
+#### Step 2b option 1 for memory:  Add `mem_free` and `h_vmem` to the `-l` option in SGE:
+When submitting your job(s), if you did not specify any memory requirements, SGE would choose the cluster node(s) with the lowest CPU load WITHOUT REGARD TO MEMORY AVAILABILITY.  For example, by adding the options `-l mem_free=4G,h_vmem=6G` to your qsub command, your job would go to a node with at least 4GB of memory available at the time the job starts and the job would automatically be stopped if it exceeded 6GB of memory usage at any time.
+
+Restart tomcat.  Double check the memory usage of your job by executing `qstat -j <job_number> | grep vmem` while it is running
+
+#### Step 2b option 2 for memory:  Edit the `virtual_free` entry for each node if you have a heterogeneous cluster
+
+1. Call up the complex attribute modification editor:  `qconf -mc`
+2. Edit the "slots" entry, so it looks like:
+`slots               s          INT`         
+3. Edit the "virtual_free" entry, so it looks like:
+`virtual_free        vf         MEMORY`
+4. For each host with the name/address "", type `$ qconf -me` and either add or edit the existing `complex_values` entry so that it looks like:
+`complex_values        slots=8, virtual_free=16G`
+
+Restart tomcat.  Double check the memory usage of your job by executing `qstat -j <job_number> | grep vmem` while it is running
+
+#### Step 2c: Add the `-M` option in LSF:
 ```
 bsub -q pacbio -g /pacbio/smrtanalysis -J ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} -M 33000000 -n 4 ${CMD}
 ```
 
+#### Step 2d: Add the `-R` option in LSF:
 If you have a heterogeneous cluster, you can also use the -R option to specify compute nodes that meet certain resource requrements:
 ```
 bsub -q pacbio -g /pacbio/smrtanalysis -J ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} -M 33000000 -R 'select[type==LINUX64 && mem>=32000 && tmp>=300000] rusage[mem=32000, tmp=250000] span[hosts=1] -n 4 ${CMD} '
 ```
 
-Finally, you can add any arbitrary number of operations to the job submission by adding lines to the tmpl files.  In the following example, additional environment variables are being defined in a profile script, instead of being managed by the parallel environment (-pe) option:
+#### Step 2e: Add a script to override options
+You can add any arbitrary number of operations to the job submission by adding lines to the tmpl files.  In the following example, additional environment variables are being defined in a profile script, instead of being managed by the parallel environment (-pe) option:
 
 ```
 . /path/to/profile
 qsub  ${NPROC} -S /bin/bash -V -q <your new_queue> -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
 ```
+
+## Step 4:  Troubleshoot the distributed computing environment
+
+1.  Check which jobs are stuck in the queue.  For example, you can use `qstat` if your Job Management system is SGE. The first column of the return will be the job id, and you can find out which node is running that job by executing `qstat -j <job_id>`.
+
+2.  If `qstat -f` shows a node in `E` error status, disable the queue on the node `qmod -d <queue name>` and re-enable it `qmod -e <queue name>`
+
+A good summary for troubleshooting Grid Engine issues was published by [bioteam in 2009](http://www.bioteam.net/wp-content/uploads/2009/09/07-SGE-6-Admin-Troubleshooting.pdf).  This document describes troubleshooting at two levels:
