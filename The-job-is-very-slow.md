@@ -36,12 +36,12 @@ The default start.tmpl file for Sun Grid Engine (SGE) looks like this:
 qsub -pe <your_parallel_environment> ${NPROC} -S /bin/bash -V -q <your new_queue> -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
 ```
 
-It is highly configurable, and sometimes critical for performance to match the options such that they are specific to your hardware. Any option available to the qsub command can be added to both start.tmpl and interactive.tmpl files. You can also add additional scripts to the .tmpl file to prepare the job for submission.  Any change you make to the start.tmpl file should also be repeated in the interactive.tmpl file, making sure to preserve the extra `-sync y` option in the interactive.tmpl file.  The Some typical settings to change are:
+It is highly configurable, and sometimes critical for performance to match the options such that they are specific to your hardware. Any option available to the qsub command can be added to both start.tmpl and interactive.tmpl files. You can also add additional scripts to the .tmpl file to prepare the job for submission.  Any change you make to the start.tmpl file should also be repeated in the interactive.tmpl file, making sure to preserve the extra `-sync y` option in the interactive.tmpl file. Some typical settings to change are:
  
 #### Step 2a: Decrease NPROC
 
-The `NPROC` environment variable controls how many jobs are submitted at one time.  You can change the `NPROC` environment variable by editing it in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`.  This is an iterative process where you:
-1. Change NPROC to a smaller number so that fewer jobs are submitted
+The `NPROC` environment variable controls how many cores/processes/slots are reserved for each job.  We use this option because SMRTpipe has a number of multi-threaded algorithms.  This number is by default, one less the total number of cores on your head node, but may be different for your compute nodes.  Change the `NPROC` environment variable by editing it in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`.  This is an iterative process where you:
+1. Change NPROC to a smaller number so that it doesn't go over the CPU limit for the least CPU intensive node in your cluster.
 2. Restart tomcat
 3. execute $SEYMOUR_HOME/common/jobs/<id_prefix>/<id>/job.sh and check how long it takes to complete the job
 
