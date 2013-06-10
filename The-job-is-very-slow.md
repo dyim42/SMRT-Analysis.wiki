@@ -17,9 +17,14 @@ If SMRT Analysis is only running on a single-server, the software makes no attem
 
 ### You **do** meet resource requirements and are running on a distributed computing environment
 
-If SMRT Analysis is configured for distributed computing, but the jobs are still running slowly you will need to edits the template file for your job management system (JMS).  These files are `$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/start.tmpl` and `$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/interactive.tmpl`.  
+If SMRT Analysis is configured for distributed computing, but the jobs are still running slowly you will need to edit the template file for your job management system (JMS):
+```
+$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/start.tmpl
+$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/interactive.tmpl
+$SEYMOUR_HOME/analysis/etc/cluster/<JMS>/kill.tmpl
+```
 
-See Step 3 for more specific suggestions.
+Step 3 provides more specific suggestions on what options to edit.
 
 ## Step 2:  Make sure `TMP` is a local (not NFS) directory
 Temporary files are written to the `TMP` directory specified in `$SEYMOUR_HOME/etc/smrtpipe.rc`.  Unlike `SHARED_DIR`, that must be cross-mounted on all nodes to share files, `TMP` should be set to a local directory to speed up I/O overheads.  Edit `smrtpipe.rc`, restart tomcat and rerun the job.
@@ -31,7 +36,7 @@ The default start.tmpl file for Sun Grid Engine (SGE) looks like this:
 qsub -pe <your_parallel_environment> ${NPROC} -S /bin/bash -V -q <your new_queue> -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
 ```
 
-It is highly configurable, and sometimes critical for performance it to match the options such that they are specific to your hardware.  Any option available to the qsub command can be added to the .tmpl file.  You can also add additional scripts to the .tmpl file to prepare the job for submission.  Some typical settings to change are:
+It is highly configurable, and sometimes critical for performance to match the options such that they are specific to your hardware.  Any option available to the qsub command can be added to the .tmpl file.  You can also add additional scripts to the .tmpl file to prepare the job for submission.  Some typical settings to change are:
 
 #### Step 2a: Decrease NPROC
 
