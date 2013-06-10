@@ -13,9 +13,14 @@
 * SMRT® Analysis is **only** supported on:
     * English-language **Ubuntu 10.04**
     * English-language **RedHat/CentOS 5.6**
-    * By request English-language **Ubuntu 8.04** and **RedHat/CentOS 5.3** are temporarily supported as well.
+    * English-language **Ubuntu 12.04**
+    * English-language **RedHat/CentOS 6.4**
+* Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. It may be possible to overcome these errors on:
+    * Alternate versions of English-language **RedHat/CentOS 5.xxx** by doing `sudo yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb`
+    * Alternate versions of English-language **RedHat/CentOS 6.xxx** by doing `sudo yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb`
+    * Alternate versions of **Ubuntu 10.xxx** by doing `sudo aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8`
 * SMRT Analysis **cannot** be installed on the Mac OS or Windows.
-* Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. Install the following missing libraries on your system for an analysis job to complete successfully.
+* 
 
 
 ## <a name="Cloud"></a> Running SMRT® Analysis in the Cloud ##
@@ -27,12 +32,6 @@ Users who do **not** have access to a server with CentOS 5.6 or later or Ubuntu 
 * bash
 * Perl (v5.8.8)
   * Statistics::Descriptive Perl module: `sudo cpan Statistics::Descriptive`
-
-**Ubuntu:** `sudo aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8`
-
-**CentOS 5:** `sudo yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb`
-
-**CentOS 6:** `sudo yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb`
 
 
 ### Client web browser: ###
