@@ -29,7 +29,7 @@ Step 3 provides more specific suggestions on what options to edit.
 ## Step 2:  Make sure `TMP` is a local (not NFS) directory
 Temporary files are written to the `TMP` directory specified in `$SEYMOUR_HOME/etc/smrtpipe.rc`.  Unlike `SHARED_DIR`, that must be cross-mounted on all nodes to share files, `TMP` should be set to a local directory to speed up I/O overheads.  Edit `smrtpipe.rc`, restart tomcat and rerun the job.
 
-## Step 2:  Examine the .tmpl files 
+## Step 3:  Examine the .tmpl files 
 
 The default start.tmpl file for Sun Grid Engine (SGE) looks like this:
 ```
