@@ -20,11 +20,10 @@
     * Alternate versions of English-language **RedHat/CentOS 6.xxx** by doing `sudo yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb`
     * Alternate versions of **Ubuntu 10.xxx** by doing `sudo aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8`
 * SMRT Analysis **cannot** be installed on the Mac OS or Windows.
-* 
 
 
 ## <a name="Cloud"></a> Running SMRT® Analysis in the Cloud ##
-Users who do **not** have access to a server with CentOS 5.6 or later or Ubuntu 10.0.4 or later can use the public Amazon Machine Image (AMI). For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.0.0/doc/Running SMRT Analysis on Amazon.pdf).
+Users who do **not** have access to a server with the supported OS can use the public Amazon Machine Image (AMI). For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.0.0/doc/Running SMRT Analysis on Amazon.pdf).
 
 ## <a name="SoftReq"></a> Software Requirement ##
 
