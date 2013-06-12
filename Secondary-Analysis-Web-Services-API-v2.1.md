@@ -1508,6 +1508,13 @@ Use this function to return information about the groups of users available on t
 * **Parameters:**  ``options=SearchOptions``
 * **Returns:** ``PagedList<Group>``
 
+### <a name="GR_About"></a> About Function
+Use this function to return the version number of the SMRT Analysis installation.  
+
+* **URL:**  ``/about``
+* **Method:** ``GET``
+* **Returns:** ``XML file``
+* **Example:** ``$ curl -s http://mp-f017:8080/smrtportal/api/about|grep '<components'|awk -F '"' '{print "version: "$2", build: "$4}' ``
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.  P/N xxx-xxx-xxx
