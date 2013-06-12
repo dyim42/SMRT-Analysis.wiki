@@ -1467,6 +1467,14 @@ Use this function to **set** the path to the directory used to store archived jo
 * **Parameters:**  ``path=string``
 * **Returns:** ``A notice message object.``
 
+### <a name="SET_About"></a> About Function
+Use this function to return the version number of the SMRT Analysis installation.  
+
+* **URL:**  ``/about``
+* **Method:** ``GET``
+* **Returns:** ``XML file``
+* **Example:** ``$ curl -s http://mp-f017:8080/smrtportal/api/about|grep '<components'|awk -F '"' '{print "version: "$2", build: "$4}' ``
+
 ## <a name="GR_SVC"></a> Group Service
 The Group Service includes functions that you use to manage groups of SMRT® Portal users.
 
@@ -1508,14 +1516,6 @@ Use this function to return information about the groups of users available on t
 * **Method:** ``GET``, ``POST``
 * **Parameters:**  ``options=SearchOptions``
 * **Returns:** ``PagedList<Group>``
-
-### <a name="SET_About"></a> About Function
-Use this function to return the version number of the SMRT Analysis installation.  
-
-* **URL:**  ``/about``
-* **Method:** ``GET``
-* **Returns:** ``XML file``
-* **Example:** ``$ curl -s http://mp-f017:8080/smrtportal/api/about|grep '<components'|awk -F '"' '{print "version: "$2", build: "$4}' ``
 
 ***
 
