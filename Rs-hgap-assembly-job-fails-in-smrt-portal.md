@@ -49,7 +49,7 @@ Look at the `.tmpl` template files in `$SEYMOUR_HOME/analysis/etc/cluster/sge/` 
 3. Re-run the RS_HGAP_Assembly job using lambda.
 
  
-#### Step 3b. Fine tune the `runCA.spec` file.
+#### Step 3c. Fine tune the `runCA.spec` file.
 The parameters set in the `.tmpl` and `smrtpipe.rc` files are interpreted and written to a `runCA.spec` file that can be found in `$SEYMOUR_HOME/common/jobs/<id_prefix>/<id>/data/runCA.spec`.  If none of the NPROC values result in a successful run, you need to examine other parameters listed at the [Celera Assembler website.](http://sourceforge.net/apps/mediawiki/wgs-assembler/index.php?title=RunCA#Sun_Grid_Engine_Options).  Pay particular attention to the Overlap parameters.  Do the following a few times until you find an optimal spec file:
 
 1. Edit the `runCA.spec` file
