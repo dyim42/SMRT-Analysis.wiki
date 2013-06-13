@@ -1,14 +1,14 @@
 ### Step 1:  Check smrtpipe.log
 When any SMRT Portal job fails, you can troubleshoot the errors by looking at the `$SEYMOUR_HOME/common/jobs/<job_id_prefix>/<job_id>/log/smrtpipe.log` file.  Some common errors related to HGAP are:
 
-#### Step 1a:  Not enough long reads
+#### Problem 1a:  Not enough long reads
 ```
 Exiting smrtpipe last error: SmrtExit Seed read filter failed, check cutoffs
 ```
 
 You do not have any reads that are longer than the minimumm Seed read length filter.  Look at the distribution of Subread lengths plotted in SMRT portal, and lower your "Minimum Seed Read Length parameter".  A good rule of thumb is to sets this equal to the mean subread length.
 
-#### Step 1b:  Bad SPEC file (See step 3)
+#### Problem 1b:  Bad SPEC file (See step 3)
 ```
 [ERROR] [pbpy.smrtpipe.engine.SmrtPipeTasks __run_task 806] task://017112/P_CeleraAssembler/writeRunCASpec returned non-zero exit status
 ```
