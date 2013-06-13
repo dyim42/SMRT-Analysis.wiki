@@ -15,6 +15,12 @@ You do not have any reads that are longer than the minimumm Seed read length fil
 
 There is something wrong with your Celera Assembler SPEC file.  See step 3.
 
+#### Problem 1x: Trying to resubmit job.sh (mj)
+```
+[ERROR] [pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > ERROR: Bank path already exists
+```
+
+Please don't resubmit job.sh through command line
 
 ### Step 2.  Check the run parameters for your data set
 The assembly algorithms does not check that your data matches the parameters that are set.  The most critical parameters are "Estimated Genome size" and "Minimum Seed Read Length".  Look in the `smrtpipe.log` file and find the following lines:
