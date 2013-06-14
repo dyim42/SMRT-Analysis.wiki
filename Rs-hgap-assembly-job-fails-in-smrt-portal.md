@@ -19,8 +19,7 @@ There is something wrong with your Celera Assembler SPEC file.  See step 3.
 ```
 [ERROR] [pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > ERROR: Bank path already exists
 ```
-
-Please don't resubmit job.sh through command line
+You cannot re-run HGAP jobs using job.sh.  You must re-run through the GUI.
 
 ### Step 2.  Check the run parameters for your data set
 The assembly algorithms does not check that your data matches the parameters that are set.  The most critical parameters are "Estimated Genome size" and "Minimum Seed Read Length".  Look in the `smrtpipe.log` file and find the following lines:
