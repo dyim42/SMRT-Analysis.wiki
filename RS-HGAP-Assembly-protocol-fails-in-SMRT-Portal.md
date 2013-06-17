@@ -18,7 +18,7 @@ If you have SGE, please see step 3.
 If you do not have SGE, please see step 4.
 
 
-#### Problem 1d:  Something failed at the Celera Assembler step
+#### Problem 1c:  Something failed at the Celera Assembler step
 
 ```
 [ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks __run_task 806] task://017227/P_CeleraAssembler/runCaHgap returned non-zero exit status (1)
@@ -34,7 +34,7 @@ rected.frg
 
 Dig into the Celeara Assembler logs to find the error.  They are located in the <job_id>/data directory.
 
-#### Problem 1c: Resubmitting job.sh on the command-line does not work
+#### Problem 1d: Resubmitting job.sh on the command-line does not work
 ```
 [ERROR] [pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > ERROR: Bank path already exists
 ```
