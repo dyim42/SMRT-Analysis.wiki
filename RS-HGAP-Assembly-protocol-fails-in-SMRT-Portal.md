@@ -28,8 +28,7 @@ This is a pure Celera Assembler problem.  Find the runCaHgap.sh script in workfl
 
 ```
 source /opt/smrtanalysis/etc/setup.sh
-runCA -d /opt/smrtanalysis/common/jobs/017/017227/data -p celera-assembler -s /opt/smrtanalysis/common/jobs/017/017227/data/runCA.spec /opt/smrtanalysis/common/jobs/017/017227/data/cor
-rected.frg
+runCA -d /opt/smrtanalysis/common/jobs/017/017227/data -p celera-assembler -s /opt/smrtanalysis/common/jobs/017/017227/data/runCA.spec /opt/smrtanalysis/common/jobs/017/017227/data/corrected.frg
 ```
 
 Dig into the Celeara Assembler logs to find the error.  They are located in the <job_id>/data directory.
