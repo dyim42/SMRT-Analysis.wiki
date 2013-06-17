@@ -8,18 +8,39 @@ Exiting smrtpipe last error: SmrtExit Seed read filter failed, check cutoffs
 
 You do not have any reads that are longer than the minimumm Seed read length filter.  Look at the distribution of Subread lengths plotted in SMRT portal, and lower your "Minimum Seed Read Length parameter".  A good rule of thumb is to sets this equal to the mean subread length.
 
-#### Problem 1b:  Bad SPEC file (See step 3)
+#### Problem 1b:  Something failed when trying to write the SPEC file for celera assembler
 ```
 [ERROR] [pbpy.smrtpipe.engine.SmrtPipeTasks __run_task 806] task://017112/P_CeleraAssembler/writeRunCASpec returned non-zero exit status
 ```
 
-There is something wrong with your Celera Assembler SPEC file.  See step 3.
+If you have SGE, please see step 3.
 
-#### Problem 1x: Trying to resubmit job.sh (mj)
+If you do not have SGE, please see step 4.
+
+
+#### Problem 1d:  Something failed at the Celera Assembler step
+
+```
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks __run_task 806] task://017227/P_CeleraAssembler/runCaHgap returned non-zero exit status (1)
+```
+
+This is a pure Celera Assembler problem.  Find the runCaHgap.sh script in workflow/P_CeleraAssembler/runCaHgap.sh and execute it on the command-line:
+
+```
+source /opt/smrtanalysis/etc/setup.sh
+runCA -d /opt/smrtanalysis/common/jobs/017/017227/data -p celera-assembler -s /opt/smrtanalysis/common/jobs/017/017227/data/runCA.spec /opt/smrtanalysis/common/jobs/017/017227/data/cor
+rected.frg
+```
+
+Dig into the Celeara Assembler logs to find the error.  They are located in the <job_id>/data directory.
+
+#### Problem 1c: Resubmitting job.sh on the command-line does not work
 ```
 [ERROR] [pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > ERROR: Bank path already exists
 ```
-You cannot re-run HGAP jobs using job.sh.  You must re-run through the GUI.
+You cannot re-run HGAP jobs using job.sh.  You must re-run through the GUI. 
+
+
 
 ### Step 2.  Check the run parameters for your data set
 The assembly algorithms does not check that your data matches the parameters that are set.  The most critical parameters are "Estimated Genome size" and "Minimum Seed Read Length".  Look in the `smrtpipe.log` file and find the following lines:
