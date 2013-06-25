@@ -1,5 +1,5 @@
 ### Step 1:  Check smrtpipe.log
-When any SMRT Portal job fails, you can troubleshoot the errors by looking at the `$SEYMOUR_HOME/common/jobs/<job_id_prefix>/<job_id>/log/smrtpipe.log` file.  Some common errors related to HGAP are:
+When any SMRT Portal job fails, you can troubleshoot the errors by looking at the `$SEYMOUR_HOME/common/jobs/<job_id_prefix>/<job_id>/log/smrtpipe.log` file.  For more verbose logging, look at `$SEYMOUR_HOME/common/jobs/<job_id_prefix>/<job_id>/log/master.log`. Some common errors related to HGAP are:
 
 #### Problem 1a:  Not enough long reads
 ```
@@ -10,12 +10,36 @@ You do not have any reads that are longer than the minimumm Seed read length fil
 
 #### Problem 1b:  Something failed when trying to write the SPEC file for celera assembler
 ```
-[ERROR] [pbpy.smrtpipe.engine.SmrtPipeTasks __run_task 806] task://017112/P_CeleraAssembler/writeRunCASpec returned non-zero exit status
+TaskExecutionError: task://017112/P_CeleraAssembler/writeRunCASpec returned non-zero exit status (1)
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > #!/bin/bash
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] >
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > ########### TASK metadata #############
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > # Task        : writeRunCASpec
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > # Module      : P_CeleraAssembler
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > # TaskType    : None
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > # URL         : task://017112/P_CeleraAssembler/writeRunCASpec
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > # createdAt   : 2013-06-10 09:04:51.505276
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > # ncmds       : 1
 ```
 
-If you have SGE, please see step 3.
+If you do not have SGE, please see step 4.  The log outputs the contents of the `writeRunCASpec.sh` script with the `>` prefix, and you can generally find the error within these lines.  The script relies heavily on qstat and other SGE q-commands to configure Celera assembler, and assumes standard outputs for these commands.  If you have aliased or changed these q-commands on your system, the defaults must be restored.  If you do not have q-commands in your path, you can add them by following directions in [this article.](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/qsub%3A-command-not-found).
 
-If you do not have SGE, please see step 4.
+##### Example 1:  qstat is not defined
+```
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > raise Exception, res[2]
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > Exception: /bin/sh: qstat: command not found
+```
+
+##### Example 2:  qstat has been changed
+```
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > 2013-06-10 19:25:47,420 [INFO] QSTAT :
+[ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > ['queuename      
+qtype resv/used/tot. load_avg arch          states', '-------------------------
+--------------------------------------------------------', 'smrtanalysis.q@hostname.com BIP   0/27/170       ---      lx-amd64      ', '\thl:arch=lx-amd64', '\thl:num_proc=192', '\t?v:mem_
+total=0.000', '\t?v:swap_total=0.000', '\t?v:virtual_total=0.000', '\thl:m_topology=SCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSC
+CCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCCSCCCCCC', '\thl:m_socket=32', '\thl:m_core=192', '\thl:m_thread=192', '\t?v:load_
+avg=0.000000', '\t?v:load_short=0.000000', '\t?v:load_
+```
 
 
 #### Problem 1c:  Something failed at the Celera Assembler step
