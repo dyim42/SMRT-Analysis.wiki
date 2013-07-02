@@ -5,6 +5,8 @@ Go to Tools --> Preferences --> Global, and check "Always show memory usage in s
 Go to `$SEYMOUR_HOME/common/etc/` and edit the vis.jnlp.  Find the line that says:
 
 ```
+ <resources>
+        <j2se version="1.6+" java-vm-args="-Xms256m -Xmx1024m" href="http://java.sun.com/products/autodl/j2se"/>
 
 ```
 
