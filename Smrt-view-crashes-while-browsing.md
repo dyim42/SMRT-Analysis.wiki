@@ -10,4 +10,4 @@ Go to `$SEYMOUR_HOME/common/etc/` and edit the vis.jnlp.  Find the line that say
 
 ```
 
-And edit to -Xms and -Xmx paramters to allocate more memory to the process.
+And edit to -Xms and -Xmx paramters to allocate more memory to the process. The java `-Xms` variable stands for initial heap size and the `-Xmx` stands for maximum heap size.
