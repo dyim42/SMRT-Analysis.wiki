@@ -32,4 +32,4 @@ Perform a file system move or copy of the $SEYMOUR_HOME directory and all of its
 
 
 ## Step 4. Re-run configure_smrtanalysis.sh
-Re-run `$SEYMOUR_HOME/etc/postinstall/scripts/configure_smrtanalysis.sh` and enter the hostname of the new server to configure smrtanalysis on your new server.
+Re-run `$SEYMOUR_HOME/etc/postinstall/scripts/configure_smrtanalysis.sh` and enter the hostname of the new server to configure smrtanalysis on your new server.  Skip the database and distributed computing configuration steps.
