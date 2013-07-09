@@ -61,7 +61,6 @@
   * [Mark Job Complete Function] (#JOB_COmplete)
   * [List Jobs in Dropbox Function] (#JOB_inDrop)
   * [Import Job Function] (#JOB_Import)
-  * [Job Overview Function] (#JOB_OV)
   * [Job Last Heartbeat Function] (#JOB_Heart)
   * [Job Raw-Read Function] (#JOB_RR)
 * [Protocol Service] (#PRO_SVC)
@@ -1144,62 +1143,6 @@ curl -u administrator:administrator#1 -d 'paths=["/opt/smrtanalysis/common/jobs_
 [ {
 "idValue" : 16480,
 "idProperty" : "jobId"
-} ]
-```
-
-### <a name="JOB_OV"></a> Job Overview Function
-Use this function to obtain metrics and reports for a job. (These are displayed on the SMRT® Portal Overview page.)
-
-* **URL:**  ``/jobs/{id}/Overview``
-* **Method:** ``GET``
-* **Returns:** ``JSON object listing jobs attributes in the file metadata.rdf.``
-* **Example:**
-```
-curl -u administrator:administrator#1 http://pssc1:8080/smrtportal/api/jobs/16437/overview
-{
-"metrics" : {
-"Job ID" : 16437,
-"Job Name" : "2311084_0002",
-"# of SMRT Cells" : "1",
-"% Adapter Dimer (0-10bp)" : "0.34",
-"% Short Insert (11-100bp)" : "0.13",
-"# of Control Reads" : "208",
-"% Control Reads" : "0.33",
-"Mean Accuracy of Control Reads" : "76.07",
-"Mean Mapped Readlength of Control Reads" : "62",
-"95th Percentile Mapped Readlength of Control Reads" : "81",
-"Post-Filter # of Bases" : "264941458",
-"Post-Filter # of Reads" : "63280",
-"Post-Filter Mean Readlength" : "2793",
-"Post-Filter Mean Read Quality" : "0.834",
-"Mean Depth of Coverage" : "2556.35",
-"% Missing Bases" : "0.00",
-"Mean Mapped Subread Accuracy" : "83.24",
-"# of Mapped Reads" : "58774",
-"Mean Mapped Readlength" : "2675",
-"Mean Mapped Subread Readlength" : "668",
-"# of Movies" : "2"
-},
-"thumbnails" : [ {
-"report" : "Adapters",
-"title" : "Observed Insert Length Distribution Histogram",
-"link" : "results/filterReports_adapters.xml",
-"image" : "results/adapter_observed_insert_length_distribution_thumb.png"
-}, {
-"report" : "Coverage",
-"title" : "Depth of Coverage Across Reference",
-"link" : "results/coverage.xml",
-"image" : "results/coveragePlot_ref000001_thmb.png"
-}, {
-"report" : "Coverage",
-"title" : "Depth of Coverage Histogram",
-"link" : "results/coverage.xml",
-"image" : "results/coverageHistogram_thmb.png"
-}, {
-"report" : "Mapping",
-"title" : "Accuracy Histogram",
-"link" : "results/quality.xml",
-"image" : "results/accuracyHistogram_thmb.png"
 } ]
 ```
 
