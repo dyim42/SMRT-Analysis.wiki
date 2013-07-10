@@ -94,7 +94,7 @@ Celera Assembler requires that your compute hosts are also submit hosts because 
 
 Look at the `.tmpl` template files in `$SEYMOUR_HOME/analysis/etc/cluster/sge/` you will notice there are certain environment variables that are used in the qsub command.  These environment variables are set in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`, and the most important variable is `NPROC`.  NPROC stands for number of processes and dictates the number of slots to request when running Celera Assembler.  The default value is set to one less than the number of cores on the head-node.  If is set too high, your cluster may run out of resources and the jobs may hang.  Do the following a few times until you find an optimal value for NPROC:
 
-1. Edit `smrtpip.rc` such that `NPROC` is a low number (around 5).
+1. Edit `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc` such that `NPROC` is a low number (around 5).
 2. Researt tomcat
 3. Re-run the RS_HGAP_Assembly job using lambda.
 
