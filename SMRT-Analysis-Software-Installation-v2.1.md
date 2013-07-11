@@ -5,7 +5,7 @@
   * [Minimum Hardware Requirements] (#HardReq)
 * [Installation and Upgrade Summary] (#Summary)
 * [Bundled with SMRT® Analysis] (#Bundled)
-* [Changes from SMRT® Analysis v2.0.0] (#Changes)
+* [Changes from SMRT® Analysis v2.0.1] (#Changes)
 
 # <a name="SysReq"></a> System Requirements
 
@@ -23,7 +23,7 @@
 
 
 ## <a name="Cloud"></a> Running SMRT® Analysis in the Cloud ##
-Users who do **not** have access to a server with the supported OS can use the public Amazon Machine Image (AMI). For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.0.0/doc/Running SMRT Analysis on Amazon.pdf).
+Users who do **not** have access to a server with the supported OS can use the public Amazon Machine Image (AMI). For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.0.1/doc/Running SMRT Analysis on Amazon.pdf).
 
 ## <a name="SoftReq"></a> Software Requirement ##
 
@@ -52,7 +52,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * Minimum 250 GB of disk space per node
 * To perform _de novo_ assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
-**Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine (see the distributed computing section).  You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
+**Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
 
 ### Data storage: ###
@@ -63,9 +63,9 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 
 1. The **SMRT Analysis software directory** ``$SEYMOUR_HOME`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  Note the smrtanalysis user is specified during the installation and does not have to be "smrtanalysis".  
 
-2. The **SMRT Cell input directories** contain data from the PacBio RS. The `metadata.xml` and `bas.h5` files under this directory **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
+2. The **SMRT Cell input directories** contain data from the instrument. The `metadata.xml` and `bas.h5` files under this directory **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 
-3. The **SMRT Analysis output directory** ``$SEYMOUR_HOME/common/userdata`` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This directory is usually soft-linked to a large storage volume.
+3. The **SMRT Analysis output directory** ``$SEYMOUR_HOME/common/userdata`` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This directory is usually soft-linked to a large storage volume.
 
 4. The **local temporary directory** ``$TMP`` specified in smrtpipe.rc and default to `/tmp/` **must** be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
 
@@ -74,35 +74,35 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 
 # <a name="Summary"></a> Installation and Upgrade Summary
 
-Following are the steps for installing and upgrading SMRT Analysis v2.0.1. For further details, click the links.
+Following are the steps for installing and upgrading SMRT Analysis v2.1. For further details, click the links.
 
-**IMPORTANT**: The upgrade script works **only** from **v2.0.0 to v2.0.1**. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.3.0, v1.3.1, v1.3.3, v1.4, v2.0.0).  
+**IMPORTANT**: The upgrade script works **only** from **v2.0.1 to v2.1**. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.3.0, v1.3.1, v1.3.3, v1.4, v2.0.0).  
 
 
 1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environment variable. The default is ``/opt/smrtanalysis``. 
 
-2. Decide on a user who will perform the installation.  We recommend that a system administrator create a special user with sudo privileges. The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -lLd /opt/smrtanalysis``.  Although not recommended, it is possible to install SMRT Analysis as a non-sudo user.
+2. Decide on a user who will perform the installation. We recommend that a system administrator create a special user with sudo privileges. The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -lLd /opt/smrtanalysis``.  Although not recommended, it is possible to install SMRT Analysis as a non-sudo user.
 
 3. Extract the tarball and softlink the directories:
   ```
   tar -C /opt -xvvzf <tarball_name>.tgz
   rm /opt/smrtanalysis (if it already exists)
-  ln -s /opt/smrtanalysis-2.0.1 /opt/smrtanalysis
+  ln -s /opt/smrtanalysis-2.1.0 /opt/smrtanalysis
   ```
 
-4. Edit ``/opt/smrtanalysis-2.0.1/etc/setup.sh`` to match your installation location:
+4. Edit ``/opt/smrtanalysis-2.1.0/etc/setup.sh`` to match your installation location:
   ```
   SEYMOUR_HOME=/opt/smrtanalysis
   ```
 
-5. Run the appropriate script and start services.  Tomcat is the web server that allows SMRT Portal to function, and kodos is the automatic secondary analysis daemon that continually pings the instrument for SMRT cells to import.  If you do not have a PacBio RS at your institution, you will not need to turn on kodos: 
+5. Run the appropriate script and start services.  Tomcat is the web server that allows SMRT Portal to function, and kodos is the automatic secondary analysis daemon that continually pings the instrument for SMRT cells to import. If you do not have a PacBio RS at your institution, you will **not** need to turn on kodos: 
   * **Option 1**: If you are performing a **fresh** installation, run the [installation script] (#Step5Install) and start tomcat and kodos:
   ```
   /opt/smrtanalysis/etc/scripts/postinstall/configure_smrtanalysis.sh
   /opt/smrtanalysis/etc/scripts/tomcatd start
   /opt/smrtanalysis/etc/scripts/kodosd start
   ```
-  * **Option 2**: If you are **upgrading** and want to preserve SMRT Cells, jobs, and users from a previous installation: Turn off services in the previous installation, run the [upgrade script] (#Step5Upgrade), and turn on services in the current installation.  **Note:** Updating the references may take **several hours**.
+  * **Option 2**: If you are **upgrading** and want to preserve SMRT Cells, jobs, and users from a previous installation: Turn off services in the previous installation, run the [upgrade script] (#Step5Upgrade), and turn on services in the current installation. **Note:** Updating the references may take **several hours**.
   ```
   /opt/smrtanalysis-<old-version-number>/etc/scripts/kodosd stop
   /opt/smrtanalysis-<old-version-number>/etc/scripts/tomcatd stop
@@ -136,19 +136,9 @@ The following are bundled within the application and should **not** depend on wh
 * Python® 2.5.2
 * Tomcat™ 7.0.23
 
-## <a name="Changes"></a> Changes from SMRT® Analysis v2.0.0 ##
-###  New Features
-* Now includes Quiver training for DNA/Polymerase P4.
-* Now includes modification detection using the P4/C2 combination with an updated in silico control. 
-  * Modification identification of 6-methyladenine (6-mA) and 4-methylcytosine (4-mC) is also supported, and is expected to have equivalent performance to previous chemistry releases.
-  * Modification identification of 5-methylcytosine (5-mC) using TET-treated samples is also supported. However, due to a limited training dataset, this application is not yet optimized for the P4/C2 combination. Future releases of the software are expected to have improved TET-converted 5-mC identification as the in silico control is updated with additional training data. 
+## <a name="Changes"></a> Changes from SMRT® Analysis v2.0.1 ##
+***Point to new release notes**
 
-###  Fixed Issues
-
-* Fixed an Instrument Web Services problem with well status queries. (23191)
-* Removed a time limit to the Sun Grid Engine (SGE) that caused analysis jobs to stop after 12 hours. Any limits must now be placed by your IT department; SMRT® Pipe will **not** limit the run time. (23312)
-* Fixed an issue where sample barcodes were not working properly with multi-streamed data files (bax.h5), and most barcodes were not being recognized. (23136)
-* Modified HGAP defaults so that partial alignments are allowed and Celera® Assembler will run on a single node.
 
 ## <a name="Step5Install"></a> Step 5, Option 1 Details: Run the Installation script and turn on services
 
@@ -199,7 +189,7 @@ The upgrade script performs the following:
 
 ## <a name="Step6"></a> Step 6 Details: (New Installations Only) Set up Distributed Computing
 
-SMRT Analysis provides support for distributed computation using an existing job management system. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS.  You only need to configure the software once during initial install.  The upgrade process will port over any configuration settings from the previous version.  This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
+SMRT Analysis provides support for distributed computation using an existing job management system. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS. You only need to configure the software once during initial install. The upgrade process will port over any configuration settings from the previous version. This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
 
 **Note**: Celera® Assembler 7.0 will **only** work correctly with the SGE job management system. If you are **not** using SGE, you will need to **deactivate** the Celera® Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``:
 ```
@@ -248,7 +238,6 @@ Following are the options in the ``/opt/smrtanalysis/analysis/etc/smrtpipe.rc`` 
  * Determines the number of JMS ‘slots’ reserved by compute-intensive tasks.
  * Determines the number of cores that compute-intensive tasks will attempt to use.
  * In a distributed environment, NPROC should be at most (total slots - 1). This allows an I/O-heavy single process task to share a node with a CPU-intensive tasks that would not otherwise be using the I/O.
-
 
 
 * ``SHARED_DIR`` Default value: **$SEYMOUR_HOME/common/userdata/shared_dir/.**  A **shared writeable directory** visible to all nodes.  Used for sharing temporary files that can be used by more than one compute process. 
@@ -353,7 +342,7 @@ http://INSTRUMENT_PAP01:8081
 
 ## <a name="Step9"></a> Step 9: Verify the installation
 
-Create a test job in SMRT Portal using the provided lambda sequence data.  This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size.  If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
+Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
 Open your web browser and clear the browser cache:
 
