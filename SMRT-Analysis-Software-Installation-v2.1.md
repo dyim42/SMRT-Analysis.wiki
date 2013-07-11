@@ -137,7 +137,7 @@ The following are bundled within the application and should **not** depend on wh
 * Tomcat™ 7.0.23
 
 ## <a name="Changes"></a> Changes from SMRT® Analysis v2.0.1 ##
-***Point to new release notes**
+See [SMRT Analysis Release Notes v2.1](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.1) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
 
 
 ## <a name="Step5Install"></a> Step 5, Option 1 Details: Run the Installation script and turn on services
