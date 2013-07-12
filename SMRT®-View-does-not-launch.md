@@ -8,9 +8,9 @@ SMRT View is a client-server application.  Underlying problems can generally be 
 **Mac:** SMRT View has problems with Java 7 in Macs, but works in Java 6.  If you are running Java 7, please follow the instructions on [this apple support page](http://support.apple.com/kb/HT5559) to revert Java Webstart back to 6.
   
 
-### Read the Stacktrace
+####Read the Stacktrace
 
-#### Permissions problem:
+Example 1: Permissions problem
 ```
 Caused by: net.sourceforge.jnlp.LaunchException: Fatal: Application Error: Cannot grant permissions to unsigned jars. Application requested security permissions, but jars are not signed. 
 ```
