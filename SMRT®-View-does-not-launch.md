@@ -1,11 +1,25 @@
 SMRT View is a client-server application.  Underlying problems can generally be traced to issues with the server, client (your laptop), or the network connecting the two.  
 
+
 ## Check the client
 
 **Windows:** SMRT View needs Java 7 to execute the .jnlp file.  Check your java version by running `java -version` on a terminal or command-line prompt.  
 
 **Mac:** SMRT View has problems with Java 7 in Macs, but works in Java 6.  If you are running Java 7, please follow the instructions on [this apple support page](http://support.apple.com/kb/HT5559) to revert Java Webstart back to 6.
   
+
+### Read the Stacktrace
+
+#### Permissions problem:
+```
+Caused by: net.sourceforge.jnlp.LaunchException: Fatal: Application Error: Cannot grant permissions to unsigned jars. Application requested security permissions, but jars are not signed. 
+```
+
+To fix this :
+1. Open Control Panel => Security Tab => Certificates 
+2. Delete the certificates associated with SMRT Analysis. 
+3. Double-click on the .jnlp file to re-open SMRT View.
+
 
 
 ## Check the network
