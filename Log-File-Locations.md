@@ -115,7 +115,7 @@ Biosciences\RS Remote </code></td>
 <tr>
 <td><b> Distributed SMRT Pipe job </b></td>
 <td> SMRT Analysis Linux child node </td>
-<td> *Look for tmp directory in smrtpipe.log.<br>
+<td> Look for tmp directory in smrtpipe.log.<br>
 It should look something like<br>
 <code>/tmp/tmp6w8WPk/tmpdvRNDh/&lt;job&gt;_err </code><br>
 </td>
