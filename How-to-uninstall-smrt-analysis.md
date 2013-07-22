@@ -1,4 +1,4 @@
-## Step 1:  Turn off services and remove softlinks
+### Step 1:  Turn off services and remove softlinks
 ```
 sudo /etc/init.d/tomcatd stop
 sudo /etc/init.d/kodosd stop
