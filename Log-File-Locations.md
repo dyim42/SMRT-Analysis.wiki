@@ -25,37 +25,32 @@ issues. </i></td>
 <td><b> Homer-mono </b></td>
 <td> instrument: pap01 </td>
 <td><code> /pacbio/log/homer/homer-mono.&lt;date&gt; </code></td>
-<td><i> Records mono output. Mono allows .NET code to run on
-linux. </i></td>
+<td> Records mono output. Mono allows .NET code to run on linux.</td>
 </tr>
 <tr>
 <td><b> Otto </b></td>
 <td> instrument: NRT </td>
 <td><code> /pacbio/log/otto/ottolog-&lt;date&gt; </code></td>
-<td><i> Records file server and movie acquisition events and
-issues. </i></td>
+<td>Records file server and movie acquisition events and issues.</td>
 </tr>
 <tr>
 <td><b> Bart </b></td>
 <td> instrument: pap01 </td>
 <td><code>/pacbio/log/bart/Log_&lt;date&gt;</code></td>
-<td><i> Records any network connection events to the
-instrument such as calculator, secondary analysis pings,
-and instrument control web services requests. </i></td>
+<td>Records any network connection events to the instrument such as calculator, secondary analysis pings,
+and instrument control web services requests.</td>
 </tr>
 <tr>
 <td><b> Pipeline </b></td>
 <td> instrument: pap01 </td>
 <td><code>/data/imports/pap0*/spool/Analysis_Results/&lt;movie_context&gt;:.log</code></td>
-<td><i> Records primary analysis trc, pls, and bas file
-creation events and issues. </i></td>
+<td>Records primary analysis trc, pls, and bas file creation events and issues.</td>
 </tr>
 <tr>
 <td><b> Transfer </b></td>
 <td> instrument: pap02-04 </td>
 <td><code>/pacbio/log/oixfer/oixfer-&lt;date&gt;.log</code></td>
-<td><i> Records any data transfer attempts and the result of
-that attempt. </i></td>
+<td>Records any data transfer attempts and the result of that attempt.</td>
 </tr>
 <tr>
 <td><b> RS Touch </b></td>
