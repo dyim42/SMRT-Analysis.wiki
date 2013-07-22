@@ -31,5 +31,5 @@ Perform a file system move or copy of the `$SEYMOUR_HOME` directory and all of i
 3. SMRT Portal does **not** have the ability to automatically recognize the new primary analysis path. If the path to the primary analysis data directory has changed, you need to manually delete the SMRT Cells from the database using [these instructions](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/How-to-delete-smrt-cells), and then re-import all of them using the "import and manage" function in SMRT Portal. This allows the new paths on the new host to take effect.
 
 
-## #Step 4. Re-run `configure_smrtanalysis.sh`
+###Step 4. Re-run `configure_smrtanalysis.sh`
 Re-run `$SEYMOUR_HOME/etc/postinstall/scripts/configure_smrtanalysis.sh` and enter the hostname of the new server to configure smrtanalysis on your new server. Skip the database and distributed computing configuration steps.
