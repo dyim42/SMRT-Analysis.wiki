@@ -1,9 +1,9 @@
 This page provides general strategies for troubleshooting common SMRT<sup>&reg;</sup> Analysis issues and offers solutions to previously encountered problems.
 
 
-## SMRT Analysis Installs and Upgrades
+## SMRT Analysis Installations and Upgrades
 
-* SMRT Analysis Install
+* SMRT Analysis Installations
    * [[ The configure_smrtanalysis.sh script fails]]
    * [[ Cannot create a mysql database ]]
    * [[ Installation assumes local MySQL instance ]]
