@@ -1,8 +1,8 @@
-**Cause 1:  The hostname and/or port is incorrect.**  The hostname and port is designated when you installed smrtanalysis. For example, if your want your SMRT Portal URI to be `http://server1:8080/smrtportal/`, the hostname should be set as **server1** and the port should be set as **8080**. To reset these variables, re-run `configure_smrtanalysis.sh` and enter **server1** and **8080** when prompted by the script.
+**Cause 1:  The hostname and/or port is incorrect.**  The hostname and port is designated when you installed smrtanalysis. For example, if your want your SMRT Portal URI to be `http://server1:8080/smrtportal/`, the hostname should be set as **server1** and the port should be set as **8080**. To reset these variables, rerun `configure_smrtanalysis.sh` and enter **server1** and **8080** when prompted by the script.
 
-**Cause 2:  Networking issues**  The client computer/laptop cannot see the server. SMRT Portal is a client-server application - this means that the client computer (your laptop) must know that the server computer (server1) exists somewhere in its network. Some institutions require vpn to login to their network. Ask your network administrator for what "hostname" to assign to SMRT Portal such that client computers can recognize it.
+**Cause 2:  Networking issues.**  The client computer/laptop cannot see the server. SMRT Portal is a client-server application - this means that the client computer (your laptop) must know that the server computer (server1) exists somewhere in its network. Some institutions require vpn to login to their network. Ask your network administrator for what "hostname" to assign to SMRT Portal such that client computers can recognize it.
 
-**Cause 3:  Tomcat is not on**  Tomcat is the webserver that hosts SMRT Portal. It must be turned on for SMRT Portal to function. When it is **off**, the ps command below returns only a single line. When it is **on**, the ps command below returns an additional line detailing the path to the tomcatd process.
+**Cause 3:  Tomcat is not on.**  Tomcat is the webserver that hosts SMRT Portal. It must be turned on for SMRT Portal to function. When it is **off**, the ps command below returns only a single line. When it is **on**, the ps command below returns an additional line detailing the path to the tomcatd process.
 
 ```
 user@server1$ ps -ef | grep tomcat
