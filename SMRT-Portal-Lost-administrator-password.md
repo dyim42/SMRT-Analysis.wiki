@@ -23,11 +23,9 @@
 
   1. Login to mysql as root.
   2. Delete the administrator user: 
-
     ```
     USE smrtportal;
     DELETE FROM User WHERE name = 'administrator';
     ``` 
-
   3. Launch SMRT Portal.
   4. Register with the user name "administrator" and specify a password.
