@@ -1,6 +1,4 @@
-# Troubleshooting
-
-Have no fear, HELP is here!  This page provides general strategies for troubleshooting common SMRT<sup>&reg;</sup> Analysis issues and offers solutions to previously encountered problems.  Articles on this page will help you solve most SMRT Analysis issues.
+This page provides general strategies for troubleshooting common SMRT<sup>&reg;</sup> Analysis issues and offers solutions to previously encountered problems.
 
 
 ## SMRT Analysis Installs and Upgrades
@@ -59,7 +57,7 @@ Have no fear, HELP is here!  This page provides general strategies for troublesh
   * [[ SMRT View does not show reads in the details panel]]
   * [[ SMRT View crashes while browsing]]
  
-## Celera Assembler
+## Celera® Assembler
   * [[ Stopping Celera Assembler jobs ]]
   * [[ Job fails if a soft link resolves to 2 different paths ]]
   * [[ Timing problem with jobs ]]
