@@ -1,4 +1,4 @@
-The following error messages in smrtpipe.log:
+The following error messages display in the file `smrtpipe.log`:
 
 ```
 /bin/sh: qsub: command not found
@@ -8,7 +8,7 @@ The following error messages in smrtpipe.log:
 /bin/sh: qconf: command not found
 ```
 
-These messages in smrtpipe.log indicate that the SMRT Analysis user does not have the correct environment defined for the job management scheduler installed on the cluster (in this case, SGE).  More specifically, the user cannot find the `qsub`, `qstat`, or `qconf` commands in `$PATH`.
+These messages in `smrtpipe.log` indicate that the SMRT Analysis user does **not** have the correct environment defined for the job management scheduler installed on the cluster (in this case, SGE). More specifically, the user cannot find the `qsub`, `qstat`, or `qconf` commands in `$PATH`.
 
 To fix this problem, add the following lines to `$SEYMOUR_HOME/etc/setup.sh`:
 
