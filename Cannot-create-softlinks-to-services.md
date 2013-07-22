@@ -2,7 +2,7 @@ When installing or updating SMRT Analysis as a non-superuser, sometimes softlink
 
 ## Installation
 
-*sudo user required for installation steps*
+**sudo user required for installation steps**
 
 ### Link to the script from `/etc/init.d/`
 ```
