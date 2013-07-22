@@ -1,8 +1,6 @@
 # Troubleshooting
 
-HELP!
-
-This page provides general strategies for troubleshooting common SMRT<sup>&reg;</sup> Analysis issues and offers solutions to previously encountered problems.  Articles on this page will help you solve most SMRT Analysis issues.
+Have no fear, HELP is here!  This page provides general strategies for troubleshooting common SMRT<sup>&reg;</sup> Analysis issues and offers solutions to previously encountered problems.  Articles on this page will help you solve most SMRT Analysis issues.
 
 
 ## SMRT Analysis Installs and Upgrades
@@ -20,6 +18,8 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 * SMRT Analysis [Log Files](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Log-File-Locations)
 * SMRT Analysis Migration
    * [[How to migrate SMRT Analysis to a different server]]
+* SMRT Analysis Uninstalls
+   * [[How to uninstall SMRT Analysis]]
 
 ## SMRT Portal
 
