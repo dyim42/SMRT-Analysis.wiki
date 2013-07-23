@@ -16,7 +16,7 @@ Caused by: net.sourceforge.jnlp.LaunchException: Fatal: Application Error: Canno
 
 To fix this:
 
-1. Open Control Panel > Java > Security > Manage Certificates.
+1. Open **Control Panel > Java > Security > Manage Certificates**.
 
 2. Delete the certificates associated with SMRT Analysis. 
 
@@ -25,7 +25,7 @@ To fix this:
 
 ### Check the network
 
-Open your .jnlp file in a text editor, such as Notepad, and check to make sure the hostname is defined correctly.  he first line of your jnlp file should look like this:
+Open your .jnlp file in a text editor, such as Notepad, and check to make sure the hostname is defined correctly. The first line of your jnlp file should look like this:
 
 ```
 <jnlp spec="6.0+" version="1.3.3" codebase="http://localhost:8080/smrtview/axis2-web/app/bin" > 
