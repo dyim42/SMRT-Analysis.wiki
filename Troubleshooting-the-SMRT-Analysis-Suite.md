@@ -38,8 +38,8 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ KeyError: "unable to open object (Symbol table: Can't open object)" ]]
 * Distributed Computing
    * [[ The job is very slow ]]
-   * [[ SMRT Portal jobs are being submitted as root ]] - mj
-   * [[ Job fails at exactly 12 hour ]] - mj
+   * [[ SMRT Portal jobs are being submitted as root ]]
+   * [[ Job fails at exactly 12 hour ]]
    * [[ When using the sync option in SGE, you may see errors]]
    * [[ The head node is very slow when more than 20 jobs are running ]]
    * [[ Head node may run out of resources ]]
@@ -47,7 +47,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Cannot import new SMRT cells ]]
    * [[ Reference upgrades fail]]
    * [[ Automatic secondary analysis processing does not work]]
-   * [[ How to delete SMRT cells]]
+   * [[ How to delete SMRT Cells]]
 
 
 ## SMRT View
