@@ -1,4 +1,4 @@
-Only happens when users are not following all the steps of installation in the manual.
+This only happens when alol of the installation steps are not correctly followed.
 ```
 smrtanalysis@server$ qstat -u \*
 job-ID  prior   name       user         state submit/start at     queue                          slots ja-task-ID
