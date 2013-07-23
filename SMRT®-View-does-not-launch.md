@@ -15,7 +15,7 @@ Caused by: net.sourceforge.jnlp.LaunchException: Fatal: Application Error: Canno
 ```
 
 To fix this :
-1. Open Java Control Panel > Security Tab > Certificates.
+1. Open Control Panel > Java > Security > Manage Certificates.
 
 2. Delete the certificates associated with SMRT Analysis. 
 
