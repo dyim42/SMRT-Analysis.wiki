@@ -1,4 +1,4 @@
-This page provides general strategies for troubleshooting common SMRT<sup>&reg;</sup> Analysis issues and offers solutions to previously encountered problems.
+This page provides general strategies for troubleshooting common SMRT<sup>&reg;</sup> Analysis issues and offers solutions to common problems.
 
 
 ## SMRT Analysis Installations and Upgrades
