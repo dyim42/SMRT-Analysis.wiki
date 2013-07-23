@@ -22,7 +22,7 @@ TaskExecutionError: task://017112/P_CeleraAssembler/writeRunCASpec returned non-
 [ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > # ncmds       : 1
 ```
 
-If you do not have SGE, please see step 4. The log outputs the contents of the `writeRunCASpec.sh` script with the `>` prefix, and you can generally find the error within these lines. The script relies heavily on `qstat` and other SGE q-commands to configure Celera assembler, and assumes standard outputs for these commands. If you have aliased or changed these q-commands on your system, the defaults must be restored.  If you do **not** have q-commands in your path, you can add them by following directions in [this article.](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/qsub%3A-command-not-found).
+If you do not have SGE, please see step 4. The log outputs the contents of the `writeRunCASpec.sh` script with the `>` prefix, and you can generally find the error within these lines. The script relies heavily on `qstat` and other SGE q-commands to configure Celera assembler, and assumes standard outputs for these commands. If you have aliased or changed these q-commands on your system, the defaults must be restored.  If you do **not** have q-commands in your path, you can add them by following directions in [this article](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/qsub%3A-command-not-found).
 
 ##### Example 1:  qstat is not defined.
 ```
