@@ -91,4 +91,4 @@ qsub  ${NPROC} -S /bin/bash -V -q <your new_queue> -N ${JOB_ID} -o ${STDOUT_FILE
 
 2.  If `qstat -f` shows a node in `E` error status, disable the queue on the node `qmod -d <queue name>` and re-enable it `qmod -e <queue name>`.
 
-A good summary for troubleshooting Grid Engine issues was published by [bioteam in 2009](http://www.bioteam.net/wp-content/uploads/2009/09/07-SGE-6-Admin-Troubleshooting.pdf). This document describes troubleshooting at two levels:
+A good summary for troubleshooting Grid Engine issues was published by [bioteam in 2009](http://www.bioteam.net/wp-content/uploads/2009/09/07-SGE-6-Admin-Troubleshooting.pdf). This document describes troubleshooting at the Job level and at the Cluster level.
