@@ -32,6 +32,6 @@ B01_1
 
 In this example, you can see that the sample in well `A01` was sequenced using two SMRT Cells, and the results from each cell were placed in separate `A01_1` and `A01_2` directories. Each SMRT Cell was run with a single long movie as indicated by the `s1` suffix.
 
-By contrast, the sample in well `B01` was sequenced using two movies, producing two metadata.xml and bas.h5 files distinguished by `s1` and `s2` suffixes under the same `B01_1` top level directory. The digit before the `s1` suffix indicates the SMRT cell number in a given 8pack. The sample in A01 was sequenced using the first `(0_s1)` and second `(1_s1)` SMRT cell, and the sample in B01 was sequenced using the third `(2_s1)` SMRT cell in the 8-pack.
+By contrast, the sample in well `B01` was sequenced using two movies, producing two metadata.xml and bas.h5 files distinguished by `s1` and `s2` suffixes under the same `B01_1` top level directory. The digit before the `s1` suffix indicates the SMRT cell number in a given 8pack. The sample in A01 was sequenced using the first `(0_s1)` and second `(1_s1)` SMRT cell, and the sample in B01 was sequenced using the third `(2_s1)` SMRT cell in the 8pack.
 
 Make sure the directory uses this file structure, and execute `ls -l` to make sure that the smrtanalysis user has read permissions to the files and execute permissions to the directories.
