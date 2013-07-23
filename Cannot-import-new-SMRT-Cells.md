@@ -1,4 +1,4 @@
-The file structure needed to import SMRT Cells is a top-level directory that contains the `metadata.xml` file and an `Analysis_Results` directory that contains one `bas.h5` file, and three `bax.h5` files.  
+The file structure needed to import SMRT Cells is a top-level directory that contains the `metadata.xml` file, and an `Analysis_Results` directory that contains one `bas.h5` file, and three `bax.h5` files.  
 
 ```
 A01_1
