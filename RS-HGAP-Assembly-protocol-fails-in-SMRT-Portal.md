@@ -64,7 +64,6 @@ Look into the Celera Assembler logs to find the error - these are located in the
 You **cannot** rerun HGAP jobs using `job.sh`. You **must** rerun the jobs using the GUI. 
 
 
-
 ### Step 2.  Check the run parameters for your data set.
 The assembly algorithms does not check that your data matches the parameters that are set. The most critical parameters are `Estimated Genome size` and `Minimum Seed Read Length`.  Look in the `smrtpipe.log` file and find the following lines:
 ```
@@ -73,7 +72,7 @@ The assembly algorithms does not check that your data matches the parameters tha
 ```
 Make sure you have at least 15X of data that exceed the "Minimum Seed Read Length", and that your estimated genome size is correct for your organism.
 
-### Step 2. Run HGAP on lambda to establish a baseline.
+### Step 3. Run HGAP on lambda to establish a baseline.
 Run `RS_HGAP_Assembly` using the SMRT Cell in `$SEYMOUR_HOME/common/test/primary/lambda`, and the pre-packaged lambda reference in `$SEYMOUR_HOME/common/userdata/references/lambda`. Make sure you set the `Estimated Genome size` to 40,000 bp and `Minimum Seed Read Length` to 3500 bp. Set these parameters by clicking the box with three dots "..." next to the protocol drop-down menu:
 ``` 
             p_preassembler.minLongReadLength = 3500
@@ -83,31 +82,29 @@ Run `RS_HGAP_Assembly` using the SMRT Cell in `$SEYMOUR_HOME/common/test/primary
 
 If the lambda job also fails, then there is a problem with the software configuration that must be investigated.  
 
-### Step 3.  Check the run parameters for your hardware infrastructure.
+### Step 4.  Check the run parameters for your hardware infrastructure.
 This is the hardest part of the entire process. It requires knowing the hardware architecture of your system and the fix requires iterative and laborious fine-tuning.
  
-#### Step 3a. Check that your compute nodes can also submit jobs.
+#### Step 4a. Check that your compute nodes can also submit jobs.
 Celera Assembler requires that your compute hosts are also submit hosts because it submits array jobs. You can list all your compute hosts using `qconf -sc -q <queue_name>`, and list all your submit hosts by typing `qconf -ss -q <queue_name>`.  If these lists are **not** the same, you can add submit hosts by typing `qconf -as <hostname>`.
 
 
-#### Step 3b. Downtune `NPROC` in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`.
+#### Step 4b. Downtune `NPROC` in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`.
 
 Look at the `.tmpl` template files in `$SEYMOUR_HOME/analysis/etc/cluster/sge/` and you will notice that there are certain environment variables that are used in the qsub command. These environment variables are set in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`; and the most important variable is `NPROC`. NPROC stands for number of processes and dictates the number of slots to request when running Celera Assembler. The default value is set to one less than the number of cores on the head-node. If is set too high, your cluster may run out of resources and the jobs may hang. Do the following a few times until you find an optimal value for NPROC:
 
 1. Edit `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc` such that `NPROC` is a low number (around 5).
 2. Restart tomcat.
 3. Rerun the RS_HGAP_Assembly job using lambda.
-
  
-#### Step 3c. Fine tune the `runCA.spec` file.
+#### Step 4c. Fine tune the `runCA.spec` file.
 The parameters set in the `.tmpl` and `smrtpipe.rc` files are interpreted and written to a `runCA.spec` file found in `$SEYMOUR_HOME/common/jobs/<id_prefix>/<id>/data/runCA.spec`. If none of the NPROC values result in a successful run, you need to examine other parameters listed at the [Celera Assembler website.](http://sourceforge.net/apps/mediawiki/wgs-assembler/index.php?title=RunCA#Sun_Grid_Engine_Options). Pay particular attention to the `Overlap` parameters. Do the following a few times until you find an optimal spec file:
 
 1. Edit the `runCA.spec` file.
 2. Rerun the RS_HGAP_Assembly job using the using new SPEC file by specifying the full path in the assembly parameters dialog box (click the box with three dots "..." next to the protocol drop-down menu).
 3. Repeat.
 
-
-### Step 4.  Work around the problem.
+### Step 5.  Work around the problem.
 If none of the above steps solve your problem, and you generally only have a small (<10Mb) genome to assemble, then you may want to consider running HGAP in single-node mode. To do this, download the `runCA.spec` file from a failed RS_HGAP_Assembly job. You can find it in the "Data" panel on the bottom-left corner of the SMRT Portal Job view.  
 
 Edit the file to turn off distributed computing (Default in v2.0.1):
