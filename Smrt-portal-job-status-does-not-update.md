@@ -1,4 +1,4 @@
-SMRT Portal jobs are updated using a web services call. If the job fails to update, it may appear to be stuck in "filtering" or "mapping" status in SMRT Portal; when the job is in fact completed according to the `smrtpipe.log` file.  
+SMRT Portal jobs are updated using a web services call. If the job fails to update, it may appear to be stuck in "filtering" or "mapping" status in SMRT Portal; when, in fact, the job is completed according to the `smrtpipe.log` file.  
 
 ### Step 1:  Check that the web services are alive.
 Execute `curl http://<hostname>:<port>/smrtportal/api`.  You should get the following response: 
@@ -9,7 +9,7 @@ Execute `curl http://<hostname>:<port>/smrtportal/api`.  You should get the foll
 }
 ```
 
-Try this command from the head node as well as any child nodes. Most update issues are due to hostname mapping problems; such as the child node does not recognize the head node using the hostname provided.  You must examine your network configurations.  
+Try this command from the head node as well as any child nodes. Most update issues are due to hostname mapping problems; such as the child node does not recognizing the head node using the hostname provided.  You must examine your network configurations.  
 
 
 ### Step 2:  Reset the hostname.
