@@ -31,7 +31,7 @@ Open your .jnlp file in a text editor, such as Notepad, and check to make sure t
 <jnlp spec="6.0+" version="1.3.3" codebase="http://localhost:8080/smrtview/axis2-web/app/bin" > 
 ```
 
-In the above example, the hostname is incorrectly set to localhost, which means that only the server can see and open the jnlp file. For the client to also open the jnlp file and run SMRT View, it must be an externally facing name or ip address. You can reset the hostname by rerunning `$SEYMOUR_HOME/etc/scripts/postinstall/configure_smrtanalysis.sh` and typing it in when prompted.
+In the above example, the hostname is incorrectly set to `localhost`, which means that only the server can see and open the jnlp file. For the client to also open the jnlp file and run SMRT View, it must be an externally facing name or ip address. You can reset the hostname by rerunning `$SEYMOUR_HOME/etc/scripts/postinstall/configure_smrtanalysis.sh` and typing it in when prompted.
 
 
 
