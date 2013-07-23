@@ -1,6 +1,6 @@
 SMRT View is a client-server application.  Underlying problems can generally be traced to issues with the server, client (your laptop), or the network connecting the two.  
 
-## Check the client
+### Check the client
 
 **Windows:** SMRT View needs Java 7 to execute the .jnlp file. Check your Java version by running `java -version` on a terminal or command-line prompt.  
 
@@ -22,7 +22,7 @@ To fix this :
 3. Double-click on the .jnlp file to reopen SMRT View.
 
 
-## Check the network
+### Check the network
 
 Open your .jnlp file in a text editor, such as Notepad, and check to make sure the hostname is defined correctly.  he first line of your jnlp file should look like this:
 
@@ -34,7 +34,7 @@ In the above example, the hostname is incorrectly set to localhost, which means 
 
 
 
-## Check the server
+### Check the server
 
 Go to the SMRT View homepage in `http://<hostname>:8080/smrtview/`, and click the `Web Services Validation` link to check that all web services are on and that all library dependencies are installed.  Note any errors you see and correct them. Look for errors in the `$SEYMOUR_HOME/common/log/smrtview/` directory.  
 
