@@ -5,7 +5,7 @@ When a SMRT Portal job fails, you can troubleshoot the errors by looking at the 
 If the job fails **immediately**, no job directory is created, and the `smrtpipe.log` file is never created. Look for errors written to  `$SEYMOUR_HOME/common/log/smrtportal/smrtportal.0.log`.  
 
 ### Step 2. Isolate software vs. data errors
-If a `smrtpipe.log` file was created but you do not understand the error, you can check to see if the problem is with the **software** rather than with the data. Run the same protocol in SMRT Portal using the pre-packaged SMRT Cell in `$SEYMOUR_HOME/common/test/primary/lambda` and the pre-packaged reference lambda sequence in `$SEYMOUR_HOME/common/userdata/reference/lambda`. If the lambda job also fails, then there is a problem with the software that must be investigated. Look in the `smrtpipe.log` file and continue.
+If a `smrtpipe.log` file was created and you don't understand the error, you can check to see if the problem is with the **software** rather than with the data. Run the same protocol in SMRT Portal using the pre-packaged SMRT Cell in `$SEYMOUR_HOME/common/test/primary/lambda` and the pre-packaged reference lambda sequence in `$SEYMOUR_HOME/common/userdata/reference/lambda`. If the lambda job also fails, then there is a problem with the software that must be investigated. Look in the `smrtpipe.log` file and continue.
 
 ### Step 2. Get more verbose output
 It is sometimes necessary to rerun the `$SEYMOUR_HOME/common/jobs/<id_prefix>/<id>/job.sh` script manually because the error messages in `smrtpipe.log` are not informative. To do this, add the `--debug` flag to the `smrtpipe.py` call in `job.sh`:
