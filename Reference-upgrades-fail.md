@@ -1,11 +1,12 @@
-1. An old reference entry with headers only contain refNNNNNN| patterns, e.g.:
+1. An old reference entry with only headers contains `refNNNNNN|` patterns, such as:
 ```
 >ref000001|ref000001
 or
 >ref000001
 ```
-This still fails the upgrade script, check the upgrade log for the names of failed references.
-2. Users had directory structures inside the repository for previous version, e.g.:
+This still fails the upgrade script. Check the upgrade log for the names of failed references.
+
+2. Users had directory structures inside the repository for previous versions, such as:
 ```
 myrepository/foo/
 myrepository/foo/reference.info.xml
