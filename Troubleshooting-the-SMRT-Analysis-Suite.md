@@ -44,7 +44,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ The head node is very slow when more than 20 jobs are running ]]
    * [[ Head node may run out of resources ]]
 * Import and Manage Data
-   * [[ Cannot import new SMRT cells ]]
+   * [[ Cannot import new SMRT Cells ]]
    * [[ Reference upgrades fail]]
    * [[ Automatic secondary analysis processing does not work]]
    * [[ How to delete SMRT Cells]]
