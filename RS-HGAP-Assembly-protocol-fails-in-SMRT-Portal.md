@@ -6,7 +6,7 @@ When any SMRT Portal job fails, you can troubleshoot the errors by looking at th
 Exiting smrtpipe last error: SmrtExit Seed read filter failed, check cutoffs
 ```
 
-There are no reads longer than the minimum Seed read length filter. Look at the distribution of Subread lengths plotted in SMRT portal, and lower your "Minimum Seed Read Length parameter". A good rule of thumb is to sets this equal to the mean subread length.
+There are no reads longer than the minimum Seed read length filter. Look at the distribution of Subread lengths plotted in SMRT portal, and lower your `Minimum Seed Read Length` parameter. A good rule of thumb is to sets this equal to the mean subread length.
 
 #### Problem 1b:  Something failed when trying to write the SPEC file for Celera Assembler.
 ```
