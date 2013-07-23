@@ -14,7 +14,8 @@ Example 1: Permissions problem
 Caused by: net.sourceforge.jnlp.LaunchException: Fatal: Application Error: Cannot grant permissions to unsigned jars. Application requested security permissions, but jars are not signed. 
 ```
 
-To fix this :
+To fix this:
+
 1. Open Control Panel > Java > Security > Manage Certificates.
 
 2. Delete the certificates associated with SMRT Analysis. 
