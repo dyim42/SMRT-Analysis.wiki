@@ -1,17 +1,17 @@
-This troubleshooting page assumes you are able to open the SMRT View application itself, if not, please follow the steps in this article: [[ SMRT View does not launch ]].
+This procedure assumes you are able to open the SMRT View application itself. If not, please follow the steps in this article: [[ SMRT View does not launch ]].
 
 ## Step 1: Zoom in and turn on read view 
 
-Make sure you are zoomed in enough such that you can see the bases on the reference genome.  Click on the "View Reads" icon located in the shortcuts bar at the top of the SMRT View Window.
+Make sure you are zoomed in enough such that you can see the bases on the reference genome. Click on the "View Reads" icon located in the shortcuts bar at the top of the SMRT View Window.
 
 
 ## Step 2: Check that your coverage is less than 100,000
 
-SMRT View has a hard-cutoff of 100,000 reads to limit memory usage.  Your computer or the server would freeze if this limit was not imposed.  To make sure that you are not over the coverage limit, look at the coverage line plot in the "Regions Panel".  Check the Y-axis to make sure it is not greater than 100,000
+SMRT View has a hard-cutoff of 100,000 reads to limit memory usage. Your computer or the server would freeze if this limit was not imposed. To make sure that you are not over the coverage limit, look at the coverage line plot in the "Regions Panel". Check the Y-axis to make sure it is not greater than 100,000.
 
 ## Step 3: Check for errors in the SMRT View Experience Index
 
-Go to the SMRT Analysis home page at http://<your_hostname>:<your_port>/, and click on "SMRT View Home Page" --> "Experience Index".  Note any errors that show up.  
+Go to the SMRT Analysis home page at http://<your_hostname>:<your_port>/, and click on "SMRT View Home Page" --> "Experience Index". Note any errors that display.  
 
 ### Step 3.1: If the error is as follows:
 ```
