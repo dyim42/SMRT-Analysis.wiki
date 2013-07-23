@@ -1,8 +1,8 @@
 ### Step 1:  Show memory usage
-Go to Tools --> Preferences --> Global, and check "Always show memory usage in status bar".  Observe the memory usage to see if it has reached the maximum on either the client computer (your laptop) or the server (smrtanalysis host)
+Go to **Tools > Options > Global**, and check `Always show memory usage in status bar`. Observe the memory usage to see if it has reached the maximum on either the client computer (your laptop) or the server (smrtanalysis host).
 
 ### Step 2:  Edit vis.jnlp
-Go to `$SEYMOUR_HOME/common/etc/` and edit the vis.jnlp.  Find the line that says:
+Go to `$SEYMOUR_HOME/common/etc/` and edit the `vis.jnlp` file. Find the line that says:
 
 ```
  <resources>
@@ -10,4 +10,4 @@ Go to `$SEYMOUR_HOME/common/etc/` and edit the vis.jnlp.  Find the line that say
 
 ```
 
-And edit to -Xms and -Xmx paramters to allocate more memory to the process. The java `-Xms` variable stands for initial heap size and the `-Xmx` stands for maximum heap size.
+Edit the `-Xms` and `-Xmx` parameters to allocate more memory to the process. The java `-Xms` variable stands for initial heap size and the `-Xmx` stands for maximum heap size.
