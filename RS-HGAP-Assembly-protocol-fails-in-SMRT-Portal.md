@@ -98,10 +98,10 @@ Look at the `.tmpl` template files in `$SEYMOUR_HOME/analysis/etc/cluster/sge/` 
 3. Rerun the RS_HGAP_Assembly job using lambda.
  
 #### Step 4c. Fine tune the `runCA.spec` file.
-The parameters set in the `.tmpl` and `smrtpipe.rc` files are interpreted and written to a `runCA.spec` file found in `$SEYMOUR_HOME/common/jobs/<id_prefix>/<id>/data/runCA.spec`. If none of the NPROC values result in a successful run, you need to examine other parameters listed at the [Celera Assembler website.](http://sourceforge.net/apps/mediawiki/wgs-assembler/index.php?title=RunCA#Sun_Grid_Engine_Options). Pay particular attention to the `Overlap` parameters. Do the following a few times until you find an optimal spec file:
+The parameters set in the `.tmpl` and `smrtpipe.rc` files are interpreted and written to a `runCA.spec` file found in `$SEYMOUR_HOME/common/jobs/<id_prefix>/<id>/data/runCA.spec`. If none of the NPROC values result in a successful run, you need to examine other parameters listed at the [Celera Assembler website](http://sourceforge.net/apps/mediawiki/wgs-assembler/index.php?title=RunCA#Sun_Grid_Engine_Options). Pay particular attention to the `Overlap` parameters. Do the following a few times until you find an optimal spec file:
 
 1. Edit the `runCA.spec` file.
-2. Rerun the RS_HGAP_Assembly job using the using new SPEC file by specifying the full path in the assembly parameters dialog box (click the box with three dots "..." next to the protocol drop-down menu).
+2. Rerun the RS_HGAP_Assembly job using the using new SPEC file by specifying the full path in the assembly parameters dialog box. (To do this, click the box with three dots "..." next to the protocol drop-down menu.)
 3. Repeat.
 
 ### Step 5.  Work around the problem.
@@ -113,4 +113,4 @@ useGrid=0
 scriptOnGrid=0
 ```
 
-Now designate the new SPEC file by specifying the full path in the assembly parameters dialog box (click the box with three dots "..." next to the protocol drop-down menu).
+Now designate the new SPEC file by specifying the full path in the assembly parameters dialog box. (To do this, click the box with three dots "..." next to the protocol drop-down menu.)
