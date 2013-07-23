@@ -11,7 +11,7 @@ SMRT View has a hard-cutoff of 100,000 reads to limit memory usage. Your compute
 
 ## Step 3: Check for errors in the SMRT View Experience Index
 
-Go to the SMRT Analysis home page at http://<your_hostname>:<your_port>/, and click on "SMRT View Home Page" --> "Experience Index". Note any errors that display.  
+Go to the SMRT Analysis home page at `http://<your_hostname>:<your_port>/`, and click on "SMRT View Home Page" --> "Experience Index". Note any errors that display.  
 
 ### Step 3.1: If the error is as follows:
 ```
@@ -19,15 +19,12 @@ An error occurred reading data from test file: /mnt/ngswork/pacbio/smrtanalysis/
 Your system may not be properly configured or some files required for reading HDF data are missing.
 ```
 
-Check that HDF native library files are in $SEYMOUR_HOME/common/lib, e.g. libjhdf.so and libjhdf5.so for Linux, libjhdf.jnilib and libjhdf5.jnilib for Mac OS, jhdf.dll and jhdf5.dll for Windows.
+1. Check that HDF native library files are in `$SEYMOUR_HOME/common/lib`, e.g. `libjhdf.so` and `libjhdf5.so` for Linux, `libjhdf.jnilib` and `libjhdf5.jnilib` for Mac OS, `jhdf.dll` and `jhdf5.dll` for Windows.
 
 Execute: `ls $SEYMOUR_HOME/common/lib`
 
-Check that the script or command line argument used to start tomcat adds $SEYMOUR_HOME/common/lib to Java's native library path search, e.g. tomcatd includes -Djava.library.path=$SEYMOUR_HOME/common/lib 
+2. Check that the script or command line argument used to start tomcat adds `$SEYMOUR_HOME/common/lib` to Java's native library path search, e.g. tomcatd includes `-Djava.library.path=$SEYMOUR_HOME/common/lib`. 
 
 Execute: `ps -ef | grep tomcat`
 
-Restart tomcat:
-
-Execute: `$SEYMOUR_HOME/etc/scripts/tomcatd restart`   
-
+3. Restart tomcat: `$SEYMOUR_HOME/etc/scripts/tomcatd restart`   
