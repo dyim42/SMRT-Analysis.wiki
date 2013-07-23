@@ -22,7 +22,7 @@ TaskExecutionError: task://017112/P_CeleraAssembler/writeRunCASpec returned non-
 [ERROR][pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > # ncmds       : 1
 ```
 
-If you do not have SGE, please see step 4. The log outputs the contents of the `writeRunCASpec.sh` script with the `>` prefix, and you can generally find the error within these lines. The script relies heavily on `qstat` and other SGE q-commands to configure Celera assembler, and assumes standard outputs for these commands. If you have aliased or changed these q-commands on your system, the defaults must be restored.  If you do **not** have q-commands in your path, you can add them by following directions in [this article](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/qsub%3A-command-not-found).
+If you do not have SGE, please see Step 5. The log outputs the contents of the `writeRunCASpec.sh` script with the `>` prefix, and you can generally find the error within these lines. The script relies heavily on `qstat` and other SGE q-commands to configure Celera assembler, and assumes standard outputs for these commands. If you have aliased or changed these q-commands on your system, the defaults must be restored.  If you do **not** have q-commands in your path, you can add them by following directions in [this article](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/qsub%3A-command-not-found).
 
 ##### Example 1:  qstat is not defined.
 ```
@@ -70,7 +70,7 @@ The assembly algorithms does not check that your data matches the parameters tha
             p_preassembler.minLongReadLength = 6000   
             p_celeraassembler.genomeSize = 5000000 
 ```
-Make sure you have at least 15X of data that exceed the "Minimum Seed Read Length", and that your estimated genome size is correct for your organism.
+Make sure you have at least 15X of data that exceed the `Minimum Seed Read Length`, and that your estimated genome size is correct for your organism.
 
 ### Step 3. Run HGAP on lambda to establish a baseline.
 Run `RS_HGAP_Assembly` using the SMRT Cell in `$SEYMOUR_HOME/common/test/primary/lambda`, and the pre-packaged lambda reference in `$SEYMOUR_HOME/common/userdata/references/lambda`. Make sure you set the `Estimated Genome size` to 40,000 bp and `Minimum Seed Read Length` to 3500 bp. Set these parameters by clicking the box with three dots "..." next to the protocol drop-down menu:
@@ -86,7 +86,7 @@ If the lambda job also fails, then there is a problem with the software configur
 This is the hardest part of the entire process. It requires knowing the hardware architecture of your system and the fix requires iterative and laborious fine-tuning.
  
 #### Step 4a. Check that your compute nodes can also submit jobs.
-Celera Assembler requires that your compute hosts are also submit hosts because it submits array jobs. You can list all your compute hosts using `qconf -sc -q <queue_name>`, and list all your submit hosts by typing `qconf -ss -q <queue_name>`.  If these lists are **not** the same, you can add submit hosts by typing `qconf -as <hostname>`.
+Celera Assembler requires that your compute hosts are also submit hosts because it submits array jobs. You can list all your compute hosts using `qconf -sc -q <queue_name>`, and list all your submit hosts by using`qconf -ss -q <queue_name>`.  If these lists are **not** the same, you can add submit hosts by using `qconf -as <hostname>`.
 
 
 #### Step 4b. Downtune `NPROC` in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`.
