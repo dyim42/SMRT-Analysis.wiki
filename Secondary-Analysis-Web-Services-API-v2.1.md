@@ -929,6 +929,11 @@ curl http://pssc1:8080/smrtportal/api/jobss/16437/protocol
 <fileName>settings.xml</fileName>
 </smrtpipeSettings>
 ```
+You can also get a protocol as a json object by specifying a header item:
+```
+curl --verbose  -H "accept:application/json" 
+http://localhost:8080/smrtportal/api/jobs/16454/protocol
+```
 
 ### <a name="JOB_SetProt"></a> Set Job Protocol Function
 Use this function to **specify the protocol** used by a secondary analysis job.
@@ -937,6 +942,12 @@ Use this function to **specify the protocol** used by a secondary analysis job.
 * **Method:** ``POST``
 * **Parameters:**  ``id=int``, ``data=Xml(escaped)`` This is a function used for transmission from a web browser, such as the Javascript escape function.
 * **Returns:** ``A notice message object.``
+
+You can also get a protocol as a json object by specifying a header item:
+```
+curl --verbose  -H "accept:application/json" 
+http://localhost:8080/smrtportal/api/jobs/16454/protocol
+```
 
 ### <a name="JOB_Input"></a> Get Job Inputs Function
 Use this function to return information about the SMRT® Cell data used for a secondary analysis job.
