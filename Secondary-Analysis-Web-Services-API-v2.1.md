@@ -1213,6 +1213,12 @@ Use this function to obtain **details** about a protocol.
 * **Parameters:**  ``id=string``
 * **Returns:** ``An XML protocol file.``
 
+You can also get a protocol as a json object by specifying a header item:
+```
+curl --verbose  -H "accept:application/json" 
+http://localhost:8080/smrtportal/api/jobs/16454/protocol
+```
+
 ### <a name="PRO_CR"></a> Create Protocol Function
 Use this function to **add** a new protocol to the system.
 
@@ -1228,6 +1234,12 @@ Use this function to **update** a protocol.
 * **Method:** ``POST``, ``PUT``
 * **Parameters:**  ``id=string``, ``data=Xml``
 * **Returns:** ``A notice message object.``
+
+You can also get a protocol as a json object by specifying a header item:
+```
+curl --verbose  -H "accept:application/json" 
+http://localhost:8080/smrtportal/api/jobs/16454/protocol
+```
 
 ### <a name="PRO_Del"></a> Delete Protocol Function
 Use this function to **permanently delete** a protocol.
