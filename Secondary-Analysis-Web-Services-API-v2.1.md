@@ -929,7 +929,7 @@ curl http://pssc1:8080/smrtportal/api/jobss/16437/protocol
 <fileName>settings.xml</fileName>
 </smrtpipeSettings>
 ```
-You can also get a protocol as a json object by specifying a header item:
+You can also return a protocol as a `json` object by specifying a header item:
 ```
 curl --verbose  -H "accept:application/json" 
 http://localhost:8080/smrtportal/api/jobs/16454/protocol
@@ -943,7 +943,7 @@ Use this function to **specify the protocol** used by a secondary analysis job.
 * **Parameters:**  ``id=int``, ``data=Xml(escaped)`` This is a function used for transmission from a web browser, such as the Javascript escape function.
 * **Returns:** ``A notice message object.``
 
-You can also get a protocol as a json object by specifying a header item:
+You can also return a protocol as a `json` object by specifying a header item:
 ```
 curl --verbose  -H "accept:application/json" 
 http://localhost:8080/smrtportal/api/jobs/16454/protocol
