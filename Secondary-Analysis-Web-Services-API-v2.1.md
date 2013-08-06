@@ -1224,7 +1224,7 @@ Use this function to obtain **details** about a protocol.
 * **Parameters:**  ``id=string``
 * **Returns:** ``An XML protocol file.``
 
-You can also get a protocol as a json object by specifying a header item:
+You can also return a protocol as a `json` object by specifying a header item:
 ```
 curl --verbose  -H "accept:application/json" 
 http://localhost:8080/smrtportal/api/jobs/16454/protocol
@@ -1246,7 +1246,7 @@ Use this function to **update** a protocol.
 * **Parameters:**  ``id=string``, ``data=Xml``
 * **Returns:** ``A notice message object.``
 
-You can also get a protocol as a json object by specifying a header item:
+You can also update a protocol as a `json` object by specifying a header item:
 ```
 curl --verbose  -H "accept:application/json" 
 http://localhost:8080/smrtportal/api/jobs/16454/protocol
