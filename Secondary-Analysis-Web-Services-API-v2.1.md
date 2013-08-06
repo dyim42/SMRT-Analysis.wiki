@@ -48,7 +48,7 @@
   * [Archive Job Function] (#JOB_Arch)
   * [Restore Archived Job Function] (#JOB_RestArch)
   * [Get Job Metrics 2 Function] (#JOB_Metrics2)
-  * [Get Job Metrics Function] (#JOB_Metrics) (**Deprecated** in v2.1)
+  * [Get Job Metrics Function] (#JOB_Metrics) **(Deprecated in v2.1)**
   * [Get Job Protocol Function] (#JOB_Prot)
   * [Set Job Protocol Function] (#JOB_SetProt)
   * [Get Job Inputs Function] (#JOB_Input)
@@ -800,6 +800,7 @@ curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/s
 "message" : "Restored 2 jobs."
 }
 ```
+
 ### <a name="JOB_Metrics2"></a> Get Job Metrics 2 Function
 Use this function to retrieve **metrics** for one or more secondary analysis jobs.
 
@@ -815,7 +816,7 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
 ]
 ```
 
-### <a name="JOB_Metrics"></a> Get Job Metrics Function (**Deprecated** in v2.1)
+### <a name="JOB_Metrics"></a> Get Job Metrics Function **(Deprecated in v2.1)**
 Use this function to retrieve **metrics** for one or more secondary analysis jobs, in CSV format.
 
 * **URL:**  ``/jobs/{id}/metrics`` (Using GET), ``/jobs/metrics`` (Using POST)
