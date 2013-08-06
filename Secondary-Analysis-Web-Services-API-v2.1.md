@@ -804,9 +804,9 @@ curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/s
 ### <a name="JOB_Metrics2"></a> Get Job Metrics 2 Function
 Use this function to retrieve **metrics** for one or more secondary analysis jobs.
 
-* **URL:**  ``/jobs/{id}/metrics2`` (Using GET), ``/jobs/metrics`` (Using POST) (??)
-* **Method:** ``GET``, ``POST`` (??)
-* **Parameters:**  ??
+* **URL:**  ``/jobs/{id}/metrics2`` (Using GET), ``/jobs/metrics`` (Using POST)
+* **Method:** ``GET``, ``POST``
+* **Parameters:**  ``id=int``  (Using GET),  ``ids=int[]``  (Using POST)
 * **Returns:** ``A list of tuples`` in the following format:
 
 ```
