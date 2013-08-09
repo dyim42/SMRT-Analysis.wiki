@@ -16,38 +16,35 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="New"></a> New Features in v2.1
 
 ###SMRT® Portal###
-* Now includes the ``RS_HGAP_Assembly`` protocol to perform pre-assembly, assembly with Celera Assembler, and assembly polishing with Quiver, all in one integrated workflow.
+* Now includes ....
 
 
 ###SMRT® View###
-* Multiple UI enhancements: 
- * When run in stand-alone mode, uses the native file system browser.
- * The toolbar includes new, more intuitive icons for base modifications and showing/hiding bases. 
- * You can now **remove** tracks from the display without exiting SMRT View.
- * Now displays variant call tracks per barcode.
+* Multiple UI enhancements...
+
 
 ###SMRT® Pipe###
-* Many SMRT Pipe command-line tools now include improved documentation and command-line examples.
+* Many SMRT Pipe command-line tools....
 
 
 ###Installation###
-* The installation now checks for version mismatches on compute nodes.
+* The installation now ....
 
 
 ## <a name="Fixed"></a> Fixed Issues in v2.1
 
 ###SMRT® Pipe##
-* The minor and compound variant detection algorithm now allows adjustment of the minimum coverage requirement. (21474)
+* ...
 
 ###SMRT® Pipe - Assembly###
-* The Pre-Assembler protocol now outputs summary metrics for the pre-assembly. (22631)
+* The Pre-Assembler protocol ...
 
 
 ###SMRT® Pipe - Reference Uploader###
-* The reference import mechanism now rejects duplicate FASTA sequences. (21947)
+* The reference import mechanism ...
 
 ###Installation/Upgrades###
-* The ``conf_main.log`` file was moved to ``common/log/install``. (22612)
+* The ``conf_main.log`` file was moved to ...
 
 
 ###SMRT® Analysis System###
