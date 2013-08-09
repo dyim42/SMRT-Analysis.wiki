@@ -800,7 +800,7 @@ curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/s
 }
 ```
 
-### <a name="JOB_Metrics"></a> Get Job Metrics Function **(Deprecated in v2.1)**
+### <a name="JOB_Metrics"></a> Get Job Metrics Function
 Use this function to retrieve **metrics** for one or more secondary analysis jobs, in CSV format.
 
 * **URL:**  ``/jobs/{id}/metrics`` (Using GET), ``/jobs/metrics`` (Using POST)
