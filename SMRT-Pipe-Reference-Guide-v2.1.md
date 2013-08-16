@@ -307,7 +307,6 @@ ecoliK12_RS_Resequencing
 ```
 Epipro_Resequencing_beta
 ```
-
 * P_Filter
 * P_Mapping
 
@@ -328,7 +327,6 @@ RS_AHA_Scaffolding
 ```
 RS_cDNA_Mapping
 ```
-
 * P_Filter
 * P_GMAP
 
