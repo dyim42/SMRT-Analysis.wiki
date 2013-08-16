@@ -311,15 +311,14 @@ lambda_RS_Resequencing
 * P_Mapping
 * P_GenomicConcensus
 * P_AnalysisHook
-```
 
+```
 RS_AHA_Scaffolding
 ```
 * P_Filter
 * HybridAssembly
 
 ```
-
 RS_CeleraAssembler
 ```
 * P_PacBioToCA
