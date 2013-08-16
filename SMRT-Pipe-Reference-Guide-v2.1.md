@@ -305,6 +305,13 @@ ecoliK12_RS_Resequencing
 * P_AnalysisHook
 
 ```
+Epipro_Resequencing_beta
+```
+
+* P_Filter
+* P_Mapping
+
+```
 lambda_RS_Resequencing
 ```
 * P_Filter
