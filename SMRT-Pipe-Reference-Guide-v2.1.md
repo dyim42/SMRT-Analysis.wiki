@@ -375,7 +375,7 @@ RS_PreAssembler
 ```
 RS_ReadsOfInterest
 ```
-* P_ReadsOfInsterest (??)
+* P_ReadsOfInterest (??)
 * P_Barcode
 
 ```
