@@ -319,6 +319,12 @@ RS_AHA_Scaffolding
 * HybridAssembly
 
 ```
+RS_cDNA_Mapping
+```
+
+* P_Filter
+* P_GMAP
+```
 RS_CeleraAssembler
 ```
 * P_PacBioToCA
@@ -412,12 +418,6 @@ RS_Site_Acceptance_Test
 * P_Filter
 * P_Mapping
 * P_GenomicConsensus
-
-```
-RS_cDNA_Mapping
-```
-* P_Filter
-* P_GMAP
 
 
 ## <a name="Modules"></a>  SMRT Pipe Modules and their Parameters
