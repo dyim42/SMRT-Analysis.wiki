@@ -285,7 +285,7 @@ Following is a complete example of a settings file for running filtering, mappin
 
 ## <a name="PortalProtocols"></a> SMRT Portal Protocols
 
-Following are the secondary analysis protocols included in SMRT Analysis v2.0, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
+Following are the secondary analysis protocols included in SMRT Analysis v2.1, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
 
 ```
 RS_AHA_Scaffolding
@@ -294,18 +294,7 @@ RS_AHA_Scaffolding
 * HybridAssembly
 
 ```
-RS_ALLORA_Assembly
-```
-* AlloraSFilter
-* Assembly
 
-```
-RS_ALLORA_Assembly_EC
-```
-* AlloraSFIlter
-* Assembly
-
-```
 RS_CeleraAssembler
 ```
 * P_PacBioToCA
@@ -346,12 +335,6 @@ RS_PreAssembler
 * P_PreAssembler
 
 ```
-RS_PreAssembler_Allora
-```
-* PreAssemblerSFilter
-* AlloraWithPreAssembler
-
-```
 RS_Resequencing
 ```
 * P_Filter
@@ -366,13 +349,7 @@ RS_Resequencing_CCS
 * GenomicConcensus_Plurality
 
 ```
-RS_Resequencing_CCS_GATK
-```
-* P_Filter
-* BLASR_De_Novo_CCS
-* P_GATKVC
 
-```
 RS_Resequencing_GATK
 ```
 * P_Filter
