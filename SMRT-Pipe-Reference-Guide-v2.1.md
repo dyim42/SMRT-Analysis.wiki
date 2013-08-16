@@ -148,7 +148,7 @@ The script ``fofnToSmrtpipeInput.py`` is provided to convert a FOFN (a "file of 
 /mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.3.bax.h5
 /mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.1.bax.h5
 ```
-or, for SMRT Pipe versions <2.0.0:
+or, for SMRT Pipe versions before v2.0:
 ```
 /share/data/run_1/m100923_005722_00122_c15301919401091173_s0_p0.bas.h5
 /share/data/run_2/m100820_063008_00118_c04442556811011070_s0_p0.bas.h5
@@ -159,7 +159,7 @@ then it can be converted to a SMRT Pipe input XML file by entering:
 ```
 fofnToSmrtpipeInput.py my_inputs.fofn > my_inputs.xml
 ```
-Following is the resulting XML file for SMRT Pipe version 2.0.0:
+Following is the resulting XML file for SMRT Pipe v2.0:
 ```
 <?xml version="1.0"?>
 <pacbioAnalysisInputs>
@@ -174,7 +174,7 @@ Following is the resulting XML file for SMRT Pipe version 2.0.0:
 </pacbioAnalysisInputs>
 ```
 
-...and for SMRT Pipe versions <2.0.0:
+For SMRT Pipe versions before v2.0:
 ```
 <?xml version="1.0"?>
 <pacbioAnalysisInputs>
@@ -433,7 +433,7 @@ Developers interested in even finer control should look inside the ``validateSet
 
 ## <a name="Global"></a> Global Parameters
 
-Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace.  Following are some common global parameters:
+Global parameters are potentially used in multiple modules. In the SMRT Pipe internals, they are accessed in the “global” namespace. Following are some common global parameters:
 
 ```
 reference
