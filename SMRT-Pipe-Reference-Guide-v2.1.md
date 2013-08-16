@@ -288,6 +288,31 @@ Following is a complete example of a settings file for running filtering, mappin
 Following are the secondary analysis protocols included in SMRT Analysis v2.1, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
 
 ```
+11k_Unrolled_Resequencing
+```
+* P_Filter
+* BLASR_Unrolled
+* P_MotifFinder
+* P_Modification Detection
+* P_AnalysisHook
+
+```
+ecoliK12_RS_Resequencing
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConsensus
+* P_AnalysisHook
+
+```
+lambda_RS_Resequencing
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConcensus
+* P_AnalysisHook
+```
+
 RS_AHA_Scaffolding
 ```
 * P_Filter
@@ -304,6 +329,20 @@ RS_CeleraAssembler
 RS_Filter_Only
 ```
 * P_Filter
+
+```
+RS_HGAP_Assembly
+```
+* P_PreAssembler
+* P_CeleraAssembler
+* P_Mapping
+* P_Assembly_Polishing (??)
+
+```
+RS_LongAmpliconAnalysis
+```
+* P_LongAmpliconAnalysis (??)
+* P_Barcode
 
 ```
 RS_Minor_and_Compound_Variants
@@ -335,6 +374,12 @@ RS_PreAssembler
 * P_PreAssembler
 
 ```
+RS_ReadsOfInterest
+```
+* P_ReadsOfInsterest (??)
+* P_Barcode
+
+```
 RS_Resequencing
 ```
 * P_Filter
@@ -342,11 +387,10 @@ RS_Resequencing
 * P_GenomicConsensus
 
 ```
-RS_Resequencing_CCS
+RS_Resequencing_ReadsOfInterest   (???)
 ```
 * P_Filter
 * BLASR_De_Novo_CCS
-* GenomicConcensus_Plurality
 
 ```
 
@@ -376,30 +420,6 @@ RS_cDNA_Mapping
 * P_Filter
 * P_GMAP
 
-```
-11k_Unrolled_Resequencing
-```
-* P_Filter
-* BLASR_Unrolled
-* P_MotifFinder
-* P_Modification Detection
-* P_AnalysisHook
-
-```
-ecoliK12_RS_Resequencing
-```
-* P_Filter
-* P_Mapping
-* P_GenomicConsensus
-* P_AnalysisHook
-
-```
-lambda_RS_Resequencing
-```
-* P_Filter
-* P_Mapping
-* P_GenomicConcensus
-* P_AnalysisHook
 
 ## <a name="Modules"></a>  SMRT Pipe Modules and their Parameters
 Following is an overview of some of the common modules included in SMRT Pipe and their parameters. Not all modules or parameters are listed here. 
