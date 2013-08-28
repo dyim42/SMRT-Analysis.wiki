@@ -6,11 +6,13 @@
 * [Installation and Upgrade Summary] (#Summary)
   * [Step 1: Decide on the installation directory] (#Bookmark_DecideInstallDir)
   * [Step 2: Decide on the smrtanalysis user] (#Bookmark_DecideSmrtanalysisUser)
-  * [Step 3: Run the install or upgrade script] (#Bookmark_RunScript)
-  * [Step 4: Set up distributed computing] (#Bookmark_Distributed)
-  * [Step 5: Set up userdata directory] (#Bookmark_Userdata)
-  * [Step 6: Set up SMRT Portal] (#Bookmark_SMRTPortal)
-  * [Step 7: Validate install or upgrade] (#Bookmark_Validate)
+* [Installation and Upgrade Detail] (#Details)
+  * [Step 3 Option 1: Run the install script] (#Bookmark_InstallDetail)
+  * [Step 3 Option 2: Run the upgrade script] (#Bookmark_UpgradeDetail)
+  * [Step 4: Set up distributed computing] (#Bookmark_DistributedDetail)
+  * [Step 5: Set up userdata directory] (#Bookmark_UserdataDetail)
+  * [Step 6: Set up SMRT Portal] (#Bookmark_SMRTPortalDetail)
+  * [Step 7: Verify install or upgrade] (#Bookmark_VerifyDetail)
 * [Bundled with SMRT® Analysis] (#Bundled)
 * [Changes from SMRT® Analysis v2.0.1] (#Changes)
 
@@ -84,13 +86,15 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 
 **Please pay close attention as the upgrade procedure has changed.** 
 
-**The following instructions apply to fresh v2.1 installations and **v2.0.1 to v2.1** upgrades only. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.4, v2.0.0, v2.0.1).  
+**The following instructions apply to fresh v2.1 installations and v2.0.1 to v2.1 upgrades only.** If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.4, v2.0.0, v2.0.1).  
 
 <a name="Bookmark_DecideInstallDir"></a> 
-1. Decide on an installation directory for the SMRT Analysis software suite and place the installer in that directory.  This directory has historically been `/opt/`.
+### Step 1. Decide on an installation directory for the SMRT Analysis software suite.
+The SMRT Analysis install directory has historically been `/opt/`. All SMRT Analysis downloads should be placed in this directory.
 
 <a name="Bookmark_DecideSmrtanalysisUser"></a> 
-2. Decide on a user who will perform the installation. We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group.  You may have to temporarily grant the smrtanalysis user write permissions in `/opt`.
+### Step 2. Decide on a user who will perform the installation. 
+We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group.  You may have to temporarily grant the smrtanalysis user write permissions in `/opt`.
 
 ```
 sudo chmod 777 /opt/
@@ -98,10 +102,9 @@ sudo chmod 777 /opt/
 
 If you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory (e.g. `mkdir /home/user/smrtanalysis`), however you still must have root login credentials for the mysql database.
 
-<a name="Bookmark_RunScript"></a>
-3. Run the downloaded installer script and start services.  
+### Step 3. Run the installer or upgrade script and start services.  
 
-  * **Option 1**: If you are performing a **fresh** installation, run the installation script and start tomcat and kodos.  [See below for more details] (#Bookmark_InstallScriptDetails):
+  * **Option 1**: If you are performing a **fresh** installation, run the installation script and start tomcat and kodos.  [See below for more details.] (#Bookmark_InstallDetail)
   ```
   cd /opt/
   bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --new-installer
@@ -113,7 +116,7 @@ If you do not have sudo privileges, you can install SMRT Analysis as yourself in
 
   `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --new-installer --no-extract`
 
-  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called "smrtupdater" from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  The`/opt/smrtanalysis` softlink must be manually deleted this time only, and the script will automatically assign it to the $SMRT_ROOTDIR environment variable from this point forward. [See below for more details] (#Bookmark_UpgradeScriptDetails).  
+  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called "smrtupdater" from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  The`/opt/smrtanalysis` softlink must be manually deleted this time only, and the script will automatically assign it to the $SMRT_ROOTDIR environment variable from this point forward. [See below for more details.] (#Bookmark_UpgradeDetail)
   ```
   /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
   /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
@@ -127,24 +130,26 @@ If you do not have sudo privileges, you can install SMRT Analysis as yourself in
 
 You may now remove write permissions to the smrtanalysis user, for example: `sudo chmod 755 /opt/`
 
-<a name="Bookmark_Distributed"></a>
-4. **New Installations only:** Set up distributed computing by deciding on a job management system (JMS). [See below for more details](#Bookmark_DistributedDetails):
+### Step 4. **New Installations only:** Set up distributed computing 
 
-<a name="Bookmark_Userdata"></a>
-5. **New Installations only**: [Set up user data folders](#Bookmark_UserdataDetails) that point to external storage.
+Decide on a job management system (JMS). [See below for more details.](#Bookmark_DistributedDetail):
 
-<a name="Bookmark_SMRTPortal"></a>
-6. **New Installations only**: [Set up SMRT Portal] (#Bookmark_SMRTPortalSetUpDetails).
+### Step 5. **New Installations only**: Set up user data folders
 
-<a name="Bookmark_Validate"></a>
-7. [Verify] (#Bookmark_VerifyDetails) the installation.
+Userdata folders should be allowed to expand by pointing to external storage. [See below for more details.](#Bookmark_UserdataDetail)
 
+### Step 6. **New Installations only**: Set up SMRT Portal
 
-## <a name="Changes"></a> Changes from SMRT® Analysis v2.0.1 ##
-See [SMRT Analysis Release Notes v2.1](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.1) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
+Register the administrative user and set up the SMRT Portal GUI. [See below for more details.](#Bookmark_SMRTPortalDetail).
 
 
-## <a name="Bookmark_InstallScriptDetails"></a> Step 3, Option 1 Details: Run the Installation script and turn on services
+### Step 7. Verify the installation. 
+
+Run a sample SMRT Portal job to verify functionality. [See below for more details.] (#Bookmark_VerifyDetail)
+
+
+# <a name="Details"></a> Installation and Upgrade Details
+### <a name="Bookmark_InstallDetail"></a> Step 3, Option 1 Details: Run the Installation script and turn on services
 
   ```
   cd /opt/
@@ -166,7 +171,8 @@ The installation script performs the following:
 * Creates the SMRT Portal database. The mysql user performing the install **must** have permissions to alter or create databases. Otherwise, the installer will **reject** the user and prompt for another.
 
 
-## <a name="Bookmark_UpgradeScriptDetails"></a> Step 3, Option 2 Details: Run the Upgrade Script. This can take **several hours** if you have many references to upgrade.  **Please pay close attention as the upgrade procedure has changed.**  
+### <a name="Bookmark_UpgradeDetail"></a> Step 3, Option 2 Details: Run the Upgrade Script.
+This can take **several hours** if you have many references to upgrade.  **Please pay close attention as the upgrade procedure has changed.**  
   ```
   /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
   /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
@@ -185,11 +191,11 @@ The upgrade script performs the following:
 * The upgrade script does **not** port over protocols that were defined in previous versions. This is because protocol files can vary a great deal between versions due to rapid code development and change.  Please recreate any custom protocols you may have.
 
 
-## <a name="Bookmark_DistributedDetails"></a> Step 4 Details: (New Installations Only) Set up Distributed Computing
+### <a name="Bookmark_DistributedDetail"></a> Step 4 Details: Set up Distributed Computing
 
 Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), and provide job submission templates for LSF and PBS. You only need to configure the software once during initial install. 
 
-### Configuring Templates 
+#### Configuring Templates 
 
 The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). If you are using a non-SGE job managment system, you must create or edit the following files:
 ```
@@ -198,7 +204,7 @@ The central component for setting up distributed computing in SMRT Analysis are 
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
 ```
 
-### Specifying the PBS Job Management System
+#### Specifying the PBS Job Management System
 
 PBS does **not** have a ``–sync`` option, SO the interactive.tmpl file runs a script named qsw.py to simulate the functionality. You must edit **both** interactive.tmpl and start.tmpl. 
 
@@ -206,7 +212,7 @@ PBS does **not** have a ``–sync`` option, SO the interactive.tmpl file runs a 
 2. Change the parallel environment to one that exists on your system. (This is the ``-pe`` option.) 
 3. Make sure that ``interactive.tmpl`` calls the ``–PBS`` option.
 
-### Specifying the LSF Job Management System
+#### Specifying the LSF Job Management System
 
 The equivalent SGE -sync option in LSF is `-K` and this should be provided with the `bsub` command in the `interactive.tmpl` file.
 
@@ -215,14 +221,14 @@ The equivalent SGE -sync option in LSF is `-K` and this should be provided with 
 3. Make sure that ``interactive.tmpl`` calls the `–K` option.
 
 
-### Specifying other Job Management Systems
+#### Specifying other Job Management Systems
 
 1. Create a new directory `smrtanalysis/current/analysis/etc/cluster/NEW_JMS`.
 2. Edit `smrtanalysis/current/analysis/etcsmrtpipe.rc`, and change the `CLUSTER_MANAGER` variable to `NEW_JMS`
 3. Once you have a new JMS directory specified, create and edit the `interactive.tmpl`, `start.tmpl`, and `kill.tmpl` files for your particular setup.
 
 
-### Special configurations for running RS_HGAP_Assembly and Celera® Assembler in distributed mode
+#### Special configurations for running RS_HGAP_Assembly and Celera® Assembler in distributed mode
 Celera Assembler is set to run in single-node mode by default.  If you have SGE and wish to use Celera Assembler in distributed mode, several additional configurations must be made:
 
 1.  Edit the celera assembler run conditions in `smrtanalysis/analysis/etc/smrtpipe.rc` to be:
@@ -238,18 +244,16 @@ ca_distribute.hgap  = useGrid:1, scriptOnGrid:1, frgCorrOnGrid:1, ovlCorrOnGrid:
   /opt/smrtanalysis/current/etc/scripts/tomcatd start
   ```
 
-## <a name="Bookmark_UserdataDetails"></a> Step 5 Details: (New Installations Only) Set Up User Data Folders
+### <a name="Bookmark_UserdataDetails"></a> Step 5 Details: Set up Userdata folders
 
-SMRT Analysis saves references and results in its own hierarchy. Note that large amounts of data are generated and storage can get filled up. We suggest that you softlink to an **external** directory with more storage.
-
-All jobs and references, as well as drop boxes, are contained in ``/opt/smrtanalysis/common/userdata``. You can move this folder to another location, then soft link ``/opt/smrtanalysis/common/userdata`` to the new location. 
+The userdata folder, `/opt/smrtanalysis/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend softlinking this folder to an **external** directory with more storage: 
 
 ```
-mv /opt/smrtanalysis/common/userdata /my_offline_storage
+mv /opt/smrtanalysis/userdata /my_offline_storage
 ln -s /my_offline_storage/userdata /opt/smrtanalysis/common/userdata
 ```
 
-## <a name="Bookmark_SMRTPortalSetUpDetails"></a> Step 6 Details: (New Installations Only) Set Up SMRT® Portal
+### <a name="Bookmark_SMRTPortalDetail"></a> Step 6 Details: (New Installations Only) Set Up SMRT® Portal
 
 1. Use your web browser to start SMRT Portal: `http://hostname:port/smrtportal`
 2. Click **Register** at the top right.
@@ -270,7 +274,7 @@ http://INSTRUMENT_PAP01:8081
 10. Select the new URI, then click **Test** to check if SMRT Portal can communicate with the instrument service.
 11. (Optional) You can delete the pre-existing instrument entry by clicking **Remove**.
 
-## <a name="Bookmark_Verify"></a> Step 7: Verify the installation
+### <a name="Bookmark_Verify"></a> Step 7: Verify the installation
 
 Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
@@ -295,6 +299,16 @@ Open your web browser and clear the browser cache:
 14. Under **SMRT Cells Available**, select a lambda cell and click the right-arrow button.
 15. Click **Save** on the bottom right, then click **Start**. The job should complete successfully.
 16. Click the **SMRT View** button. SMRT View should open with tracks displayed, and the reads displayed in the Details panel.
+
+## <a name="Bundled"></a> Bundled with SMRT® Analysis ##
+The following are bundled within the application and should **not** depend on what is already deployed on the system.
+* Java® 1.6
+* Python® 2.5.2
+* Tomcat™ 7.0.23
+
+## <a name="Changes"></a> Changes from SMRT® Analysis v2.0.1 ##
+See [SMRT Analysis Release Notes v2.1](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.1) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
+
 
 ***
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
