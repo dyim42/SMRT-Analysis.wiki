@@ -158,17 +158,27 @@ Run a sample SMRT Portal job to verify functionality. [See below for more detail
   /opt/smrtanalysis/current/etc/scripts/kodosd start
   ```
 
-The installation script attempts to discover inputs when possible and requires the following inputs:
+The installation script attempts to discover inputs when possible, and performs the following: 
 
-* Part 1 of 7: The script will look for valid hostnames (DNS) and IP Addresses. You must choose one from the list.   
-* Part 2 of 7: The script will not check
-  * The **port number** that the services will run under. (Default: ``8080``)
-  * The Tomcat **shutdown port**. (Default: ``8005``)
-* The **mysql user name and password** to install the database. (Default: ``root:no password``)
-* The Job Management System for your distributed system (SGE)
-
-The installation script performs the following:
-* Creates the SMRT Portal database. The mysql user performing the install **must** have permissions to alter or create databases. Otherwise, the installer will **reject** the user and prompt for another.
+* The script will look for valid hostnames (DNS) and IP Addresses. You must choose one from the list.   
+* The script will assume the user running the script is the designated smrtanalysis user.
+* The script will install the Tomcat web server and you will be prompted for:
+  * the **port number** that the tomcat service will run under. (Default: ``8080``)
+  * the **port number** that the tomcat service will use to shutdown. (Default: ``8005``)
+* The script will create the smrtportal database in mysql and you will be prompted for:
+  * the mysql administrative user name. (Default: ``root``)
+  * the mysql password. (Default:  no password)
+  * the mysql port number. (Default: 3306)
+* The script will attempt configure the Job Management System (SGE, LSF, PBS, or NONE)
+  * The $SGE_ROOT directory
+  * The $SGE_CELL directory name
+  * The $SGE_BINDIR directory that contains all the q-commands
+  * The queue name
+  * The parallel environment
+* The script will create and configure special directories
+  * The $TMP directory
+  * The $SHARED_DIR directory
+  * The $USERDATA directory 
 
 
 ### <a name="Bookmark_UpgradeDetail"></a> Step 3, Option 2 Details: Run the Upgrade Script.
