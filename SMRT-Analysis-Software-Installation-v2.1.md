@@ -98,7 +98,7 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 
 1. The **SMRT Analysis software directory** (We recommend `$SMRT_ROOT=/opt/smrtanalysis`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 
-2. The **SMRT Cell input directory**  (We recommend `$SMRT_ROOT/pacbio_primarydata/`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.   This directory contains data from the instrument and can either be a directory configured by RS_Remote during instrument installation, or a directory you created when you received data from a core lab. 
+2. The **SMRT Cell input directory**  (We recommend `$SMRT_ROOT/pacbio_insrument_data/`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.   This directory contains data from the instrument and can either be a directory configured by RS_Remote during instrument installation, or a directory you created when you received data from a core lab. 
 
 3. The **SMRT Analysis output directory** (We recommend `$SMRT_ROOT/userdata`) **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This directory is usually soft-linked to a large storage volume.
 
