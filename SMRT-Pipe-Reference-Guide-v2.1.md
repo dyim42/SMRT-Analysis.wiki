@@ -15,7 +15,7 @@
  * [P_AnalysisHook Module] (#P_Hook)
  * [HybridAssembly (AHA Scaffolding) Module] (#P_AHA)
  * [P_GATKVC (GATK Unified Genotyper) Module] (#P_GATK)
- * [P_Modification Detection Module]  (#P_MOD)
+ * [P_ModificationDetection Module]  (#P_MOD)
  * [RS_CeleraAssembler Workflow] (#Celera)
  * [P_CorrelatedVariants (Minor and Compound Variants) Module] (#P_Cor)
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
@@ -292,7 +292,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_Filter
 * BLASR_Unrolled
 * P_MotifFinder
-* P_Modification Detection
+* P_ModificationDetection
 * P_AnalysisHook
 
 ```
@@ -367,7 +367,7 @@ RS_Modification_Detection
 * P_Filter
 * P_Mapping
 * P_GenomicConsensus
-* P_Modification Detection
+* P_ModificationDetection
 
 ```
 RS_Modification_and_Motif_Analysis
@@ -375,6 +375,7 @@ RS_Modification_and_Motif_Analysis
 * P_Filter
 * P_Mapping
 * P_GenomicConsensus
+* P_ModificationDetection
 * P_MotifFinder
 
 ```
@@ -866,7 +867,7 @@ We recommend that you use a dbSNP file as a prior for base quality score recalib
 
 **Note:** Indel calling and other options are **not** currently supported through SMRT Pipe.
 
-## <a name="P_MOD"></a> P_Modification Detection Module
+## <a name="P_MOD"></a> P_ModificationDetection Module
 
 This module uses the cmp.h5 output by the ``P_Mapping`` module to:
 
