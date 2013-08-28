@@ -244,7 +244,7 @@ ca_distribute.hgap  = useGrid:1, scriptOnGrid:1, frgCorrOnGrid:1, ovlCorrOnGrid:
   /opt/smrtanalysis/current/etc/scripts/tomcatd start
   ```
 
-### <a name="Bookmark_UserdataDetails"></a> Step 5 Details: Set up Userdata folders
+### <a name="Bookmark_UserdataDetail"></a> Step 5 Details: Set up Userdata folders
 
 The userdata folder, `/opt/smrtanalysis/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend softlinking this folder to an **external** directory with more storage: 
 
@@ -274,7 +274,7 @@ http://INSTRUMENT_PAP01:8081
 10. Select the new URI, then click **Test** to check if SMRT Portal can communicate with the instrument service.
 11. (Optional) You can delete the pre-existing instrument entry by clicking **Remove**.
 
-### <a name="Bookmark_Verify"></a> Step 7: Verify the installation
+### <a name="Bookmark_VerifyDetail"></a> Step 7: Verify the installation
 
 Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
