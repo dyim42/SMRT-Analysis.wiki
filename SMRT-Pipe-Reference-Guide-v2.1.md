@@ -350,9 +350,9 @@ RS_HGAP_Assembly
 * P_Assembly_Polishing (??)
 
 ```
-RS_LongAmpliconAnalysis
+RS_Long_Amplicon_Analysis
 ```
-* P_LongAmpliconAnalysis (??)
+* P_AmpliconAssembly
 * P_Barcode
 
 ```
