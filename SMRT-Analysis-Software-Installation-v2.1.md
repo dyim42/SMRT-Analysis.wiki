@@ -54,6 +54,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 **Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
+**Note:** The RS_ReadsOfInsert protocol can be compute-intensive.  If you plan to run it on many SMRT Cells, we recommend at least 4 GB of RAM per core.
 
 ### Data storage: ###
 * 10 TB (Actual storage depends on usage.)
@@ -61,7 +62,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 ### Network File System Requirement 
 Please refer to the IT Site Prep guide provided with your instrument purchase for more details.
 
-1. The **SMRT Analysis software directory** ``$SEYMOUR_HOME`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  Note the smrtanalysis user is specified during the installation and does not have to be "smrtanalysis".  
+1. The **SMRT Analysis software directory** ``$SMRT_ROOT`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  Note the smrtanalysis user is specified during the installation and does not have to be "smrtanalysis".  
 
 2. The **SMRT Cell input directories** contain data from the instrument. The `metadata.xml` and `bas.h5` files under this directory **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 
@@ -76,40 +77,48 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 
 Following are the steps for installing and upgrading SMRT Analysis v2.1. For further details, click the links.
 
-**IMPORTANT**: The upgrade script works **only** from **v2.0.1 to v2.1**. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.3.0, v1.3.1, v1.3.3, v1.4, v2.0.0).  
+**IMPORTANT**: The upgrade script works **only** from **v2.0.1 to v2.1**. If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.4, v2.0.0, v2.0.1).  
 
 
-1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environment variable. The default is ``/opt/smrtanalysis``. 
+1. Decide on an installation directory for the SMRT Analysis software suite and place the installer in that directory.  This directory has historically been `/opt/`.
 
-2. Decide on a user who will perform the installation. We recommend that a system administrator create a special user with sudo privileges. The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -lLd /opt/smrtanalysis``.  Although not recommended, it is possible to install SMRT Analysis as a non-sudo user.
+2. Decide on a user who will perform the installation. We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group.  You may have to temporarily grant the smrtanalysis user write permissions in `/opt`.
 
-3. Extract the tarball and softlink the directories:
-  ```
-  tar -C /opt -xvvzf <tarball_name>.tgz
-  rm /opt/smrtanalysis (if it already exists)
-  ln -s /opt/smrtanalysis-2.1.0 /opt/smrtanalysis
-  ```
+```
+sudo chmod 777 /opt/
+```
 
-4. Edit ``/opt/smrtanalysis-2.1.0/etc/setup.sh`` to match your installation location:
-  ```
-  SEYMOUR_HOME=/opt/smrtanalysis
-  ```
+If you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory (e.g. `mkdir /home/user/smrtanalysis`), however you still must have root login credentials for the mysql database.
 
-5. Run the appropriate script and start services.  Tomcat is the web server that allows SMRT Portal to function, and kodos is the automatic secondary analysis daemon that continually pings the instrument for SMRT cells to import. If you do not have a PacBio RS at your institution, you will **not** need to turn on kodos: 
+
+3. Run the downloaded installer script and start services.  
+
   * **Option 1**: If you are performing a **fresh** installation, run the [installation script] (#Step5Install) and start tomcat and kodos:
   ```
-  /opt/smrtanalysis/etc/scripts/postinstall/configure_smrtanalysis.sh
-  /opt/smrtanalysis/etc/scripts/tomcatd start
-  /opt/smrtanalysis/etc/scripts/kodosd start
+  cd /opt/
+  bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --new-installer
+  /opt/smrtanalysis/current/etc/scripts/tomcatd start
+  /opt/smrtanalysis/current/etc/scripts/kodosd start
   ```
-  * **Option 2**: If you are **upgrading** and want to preserve SMRT Cells, jobs, and users from a previous installation: Turn off services in the previous installation, run the [upgrade script] (#Step5Upgrade), and turn on services in the current installation. **Note:** Updating the references may take **several hours**.
+  
+  If you need to re-run the script and have already extracted the file, you can re-run using the `--no-extract` option:
+
+  `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --new-installer --no-extract`
+
+  * **Option 2**: Please pay close attention as the upgrade procedure has changed.  The new procedure requires running a script called "smrtupdater" from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  The`/opt/smrtanalysis` softlink must be manually deleted this time only, and the script will automatically assign it to the $SMRT_ROOTDIR environment variable from this point forward.  
   ```
-  /opt/smrtanalysis-<old-version-number>/etc/scripts/kodosd stop
-  /opt/smrtanalysis-<old-version-number>/etc/scripts/tomcatd stop
-  /opt/smrtanalysis/etc/scripts/postinstall/upgrade_and_configure_smrtanalysis.sh
-  /opt/smrtanalysis-<current-version-number>/etc/scripts/tomcatd start
-  /opt/smrtanalysis-<current-version-number>/etc/scripts/kodosd start
+  /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
+  /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
+
+  rm /opt/smrtanalysis
+  SMRT_PATH_ORIG=”$PATH” SMRT_ROOTDIR="/opt/smrtanalysis" bash /opt/smrtanalysis-2.0.1/admin/bin/smrtupdater /opt/smrtanalysis-2.1.0.Current_Ubuntu-8.04.run
+
+  /opt/smrtanalysis/current/etc/scripts/tomcatd start
+  /opt/smrtanalysis/current/etc/scripts/kodosd start
   ```
+
+
+You may now remove write permissions to the smrtanalysis user, for example: `sudo chmod 755 /opt/`
 
 6. **New Installations only:** Set up [distributed computing](#Step6) by deciding on a job management system (JMS), then edit the following files:
 ```
@@ -118,12 +127,7 @@ Following are the steps for installing and upgrading SMRT Analysis v2.1. For fur
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
 /opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml
 ```
-**Note:** If you are **not** using SGE, you will need to **deactivate** the Celera® Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``.  Rename the following files:
-```
-RS_CeleraAssembler.1.xml to RS_CeleraAssembler.1.bak
-filtering/CeleraAssemblerSFilter.1.xml to CeleraAssemblerSFilter.1.bak
-assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
-```
+
 7. **New Installations only**: [Set up user data folders](#Step7) that point to external storage.
 
 8. **New Installations only**: [Set up SMRT Portal] (#Step8).
