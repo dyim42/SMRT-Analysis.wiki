@@ -6,11 +6,11 @@
 * [Installation and Upgrade Summary] (#Summary)
   * [Step 1: Decide on the installation directory] (#Bookmark_DecideInstallDir)
   * [Step 2: Decide on the smrtanalysis user] (#Bookmark_DecideSmrtanalysisUser)
-  * [Step 3: Run the install/upgrade script] (#Bookmark_RunScript)
+  * [Step 3: Run the install or upgrade script] (#Bookmark_RunScript)
   * [Step 4: Set up distributed computing] (#Bookmark_Distributed)
   * [Step 5: Set up userdata directory] (#Bookmark_Userdata)
   * [Step 6: Set up SMRT Portal] (#Bookmark_SMRTPortal)
-  * [Step 7: Validate install/upgrade] (#Bookmark_Validate)
+  * [Step 7: Validate install or upgrade] (#Bookmark_Validate)
 * [Bundled with SMRT® Analysis] (#Bundled)
 * [Changes from SMRT® Analysis v2.0.1] (#Changes)
 
@@ -98,7 +98,7 @@ sudo chmod 777 /opt/
 
 If you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory (e.g. `mkdir /home/user/smrtanalysis`), however you still must have root login credentials for the mysql database.
 
-<a name="#Bookmark_RunScript"></a>
+<a name="Bookmark_RunScript"></a>
 3. Run the downloaded installer script and start services.  
 
   * **Option 1**: If you are performing a **fresh** installation, run the installation script and start tomcat and kodos.  [See below for more details] (#Bookmark_InstallScriptDetails):
@@ -127,16 +127,16 @@ If you do not have sudo privileges, you can install SMRT Analysis as yourself in
 
 You may now remove write permissions to the smrtanalysis user, for example: `sudo chmod 755 /opt/`
 
-<a name="#Bookmark_Distributed"></a>
+<a name="Bookmark_Distributed"></a>
 4. **New Installations only:** Set up distributed computing by deciding on a job management system (JMS). [See below for more details](#Bookmark_DistributedDetails):
 
-<a name="#Bookmark_Userdata"></a>
+<a name="Bookmark_Userdata"></a>
 5. **New Installations only**: [Set up user data folders](#Bookmark_UserdataDetails) that point to external storage.
 
-<a name="#Bookmark_SMRTPortal"></a>
+<a name="Bookmark_SMRTPortal"></a>
 6. **New Installations only**: [Set up SMRT Portal] (#Bookmark_SMRTPortalSetUpDetails).
 
-<a name="#Bookmark_Validate"></a>
+<a name="Bookmark_Validate"></a>
 7. [Verify] (#Bookmark_VerifyDetails) the installation.
 
 
