@@ -23,11 +23,11 @@
     * English-language **Ubuntu 10.04**
     * English-language **RedHat/CentOS 5.6**
     * English-language **Ubuntu 12.04**
-    * English-language **RedHat/CentOS 6.4**
+    * English-language **RedHat/CentOS 6.3**
 * Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. It may be possible to overcome these errors on alternate versions of English-language :
-    * **RedHat/CentOS 5.xxx** by doing `sudo yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb`
-    * **RedHat/CentOS 6.xxx** by doing `sudo yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb`
-    * **Ubuntu 10.xxx** by doing `sudo aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8`
+    * **RedHat/CentOS 5.xxx** by doing `sudo yum install mysql-server perl-XML-Parser openssl redhat-lsb`
+    * **RedHat/CentOS 6.xxx** by doing `sudo yum install mysql-server perl-XML-Parser openssl098e redhat-lsb`
+    * **Ubuntu 10.xxx** by doing `sudo aptitude install mysql-server libxml-parser-perl libssl0.9.8`
 * SMRT Analysis **cannot** be installed on the Mac OS or Windows.
 
 
@@ -36,7 +36,7 @@ Users who do **not** have access to a server with the supported OS can use the p
 
 ## <a name="SoftReq"></a> Software Requirement ##
 
-* MySQL 5
+* MySQL 5 (`yum install mysql-server`; `apt-get install mysql-server`)
 * bash
 * Perl (v5.8.8)
   * Statistics::Descriptive Perl module: `sudo cpan Statistics::Descriptive`
@@ -63,7 +63,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 **Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
-**Note:** The RS_ReadsOfInsert protocol can be compute-intensive.  If you plan to run it on many SMRT Cells, we recommend at least 4 GB of RAM per core.
+**Note:** The RS_ReadsOfInsert protocol can be compute-intensive.  If you plan to run it on every SMRT Cell, we recommend addint 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
 
 ### Data storage: ###
 * 10 TB (Actual storage depends on usage.)
@@ -239,12 +239,19 @@ The equivalent SGE -sync option in LSF is `-K` and this should be provided with 
 
 
 #### Special configurations for running RS_HGAP_Assembly and Celera® Assembler in distributed mode
-Celera Assembler is set to run in single-node mode by default.  If you have SGE and wish to use Celera Assembler in distributed mode, several additional configurations must be made:
+Celera Assembler for RS_HGAP_Assembly is set to run in single-node mode by default.  If you have SGE and wish to use Celera Assembler in distributed mode, several additional configurations must be made:
 
-1.  Edit the celera assembler run conditions in `smrtanalysis/analysis/etc/smrtpipe.rc` to be:
+1.  Set the `useGrid` Celera assembler run condition to 1 in `smrtanalysis/analysis/etc/smrtpipe.rc`:
 ```
 ca_distribute.hgap  = useGrid:1, scriptOnGrid:1, frgCorrOnGrid:1, ovlCorrOnGrid:1
 ```
+
+the default is:
+
+```
+ca_distribute.hgap  = useGrid:0, scriptOnGrid:1, frgCorrOnGrid:1, ovlCorrOnGrid:1
+```
+
 2.  Configure sge execute hosts (`qconf -sel`) to also be submit hosts (`qconf -ssl`).  
   Add submit hosts using `qconf -as <hostname>`.
   Add execute hosts using `qconf -ae <hostname>`.
