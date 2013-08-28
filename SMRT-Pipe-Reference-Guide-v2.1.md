@@ -1241,21 +1241,22 @@ This module finds de novo phased consensus sequences from a pooled set of (possi
 
 * bas.h5 files
 
+
 ###Output:###
 
-* ``data/amplicon_analysis.fasta``: A FASTA file containing the consensus sequences of each haplotype of each amplicon.
+* ``data/amplicon_analysis.fasta``:  A FASTA file containing the consensus sequences of each haplotype of each amplicon.
 
-* ``data/amplicon_analysis.fastq``: A FASTQ file containing the consensus sequences and base-confidence of each haplotype of each amplicon.
+* ``data/amplicon_analysis.fastq``:  A FASTQ file containing the consensus sequences and base-confidence of each haplotype of each amplicon.
 
-* ``data/amplicon_analysis.csv``: A .csv file containing one row per base in each consensus sequence, with extra metadata about base quality and coverage.
+* ``data/amplicon_analysis.csv``:  A .csv file containing one row per base in each consensus sequence, with extra metadata about base quality and coverage.
 
 ###Parameters:###
 
-* ``minLength`` Default value = ``1000`` Only use subreads longer than this threshold. Should be set to ~75% of the shortest amplicon length.
+* ``minLength`` Default value = ``1000``  Only use subreads longer than this threshold. Should be set to ~75% of the shortest amplicon length.
 
-* ``minReadScore`` Default value = ``0.78`` Only use reads with a ReadScore higher than this value.
+* ``minReadScore`` Default value = ``0.78``  Only use reads with a ReadScore higher than this value.
 
-* ``maxReads`` Default value = ``2000`` Use at most this number of reads to find results. Values greater than 10000 may cause long run times.
+* ``maxReads`` Default value = ``2000``  Use at most this number of reads to find results. Values greater than 10000 may cause long run times.
 
 
 
@@ -1267,19 +1268,20 @@ This module computes Read of Insert/CCS sequences from single-molecule reads.
 
 * bas.h5 files
 
+
 ###Output:###
 
-* ``data/<movie_name>.fasta``: A FASTA file containing the consensus sequences of each molecule passing quality filtering.
+* ``data/<movie_name>.fasta``:  A FASTA file containing the consensus sequences of each molecule passing quality filtering.
 
-* ``data/<movie_name>.fastq``: A FASTQ file containing the consensus sequences and base quality of each molecule passing quality filtering.
+* ``data/<movie_name>.fastq``:  A FASTQ file containing the consensus sequences and base quality of each molecule passing quality filtering.
 
-* ``data/<movie_name>.ccs.h5``: A ccs.h5 (similar to a bas.h5) file containing a representation of the CCS sequences and quality values.
+* ``data/<movie_name>.ccs.h5``:  A ccs.h5 (similar to a bas.h5) file containing a representation of the CCS sequences and quality values.
 
 ###Parameters:###
 
-* ``minFullPasses`` Default value = ``2`` The raw sequence must make at least this number of passes over the insert seqeunce to emit a CCS read for this ZMW.
+* ``minFullPasses`` Default value = ``2``  The raw sequence must make at least this number of passes over the insert seqeunce to emit a CCS read for this ZMW.
 
-* ``minPredictedAccuracy`` Default value = ``0.9`` The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
+* ``minPredictedAccuracy`` Default value = ``0.9``  The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
 
 ## <a name="Tools"></a> SMRT Pipe Tools
 
