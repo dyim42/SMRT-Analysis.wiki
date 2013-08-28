@@ -21,6 +21,7 @@
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
  * [P_GMAP Module] (#P_GMAP)
  * [P_Barcode Module]  (#P_BAR)
+ * [P_AmpliconAssembly Module]  (#P_AMP)
 * [SMRT Pipe Tools] (#Tools)
 * [Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos] (#Build_SPTools)
 * [SMRT Pipe File Structure] (#Files)
@@ -1228,6 +1229,32 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 * ``/data/barcode.fofn``: Contains a list of files.
 
 * ``/data/aligned_reads.cmp.h5``
+
+
+## <a name="P_AMP"></a> P_AmpliconAssembly (Amplicon Analysis) Module
+
+This module finds de-novo phased consensus sequences from a pooled set of (possibly diploid) amplicons.
+
+###Input:###
+
+* bas.h5 files
+
+###Output:###
+
+* ``data/amplicon_analysis.fasta``: A fasta file containing the consensus sequences of each haplotype of each amplicon.
+
+* ``data/amplicon_analysis.fastq``: A fastq file containing the consensus sequences and base-confidence of each haplotype of each amplicon.
+
+* ``data/amplicon_analysis.csv``: A csv file containing one row per base in each consensus sequence giving extra metadata about base quality and coverage
+
+###Parameters:###
+
+* ``minLength`` Default value = ``1000`` Only use subreads longer than this threshold. Should be set to ~75% of the shortest amplicon length
+
+* ``minReadScore`` Default value = ``0.78`` Only use reads with a ReadScore higher than this value.
+
+* ``maxReads`` Default value = ``2000`` Use at most this number of reads to find results. Values greater than 10000 may cause long run times.
+
 
 ## <a name="Tools"></a> SMRT Pipe Tools
 
