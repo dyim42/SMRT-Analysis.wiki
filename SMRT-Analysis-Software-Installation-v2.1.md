@@ -116,7 +116,7 @@ If you do not have sudo privileges, you can install SMRT Analysis as yourself in
 
   `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --new-installer --no-extract`
 
-  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called "smrtupdater" from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  The`/opt/smrtanalysis` softlink must be manually deleted this time only, and the script will automatically assign it to the $SMRT_ROOTDIR environment variable from this point forward. [See below for more details.] (#Bookmark_UpgradeDetail)
+  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called "smrtupdater" from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  **IMPORTANT: The`/opt/smrtanalysis` softlink must be manually deleted this time only**, and the script will automatically assign it to the $SMRT_ROOTDIR environment variable from this point forward. [See below for more details.] (#Bookmark_UpgradeDetail)
   ```
   /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
   /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
@@ -237,29 +237,6 @@ The equivalent SGE -sync option in LSF is `-K` and this should be provided with 
 2. Edit `smrtanalysis/current/analysis/etcsmrtpipe.rc`, and change the `CLUSTER_MANAGER` variable to `NEW_JMS`
 3. Once you have a new JMS directory specified, create and edit the `interactive.tmpl`, `start.tmpl`, and `kill.tmpl` files for your particular setup.
 
-
-#### Special configurations for running RS_HGAP_Assembly and Celera® Assembler in distributed mode
-Celera Assembler for RS_HGAP_Assembly is set to run in single-node mode by default.  If you have SGE and wish to use Celera Assembler in distributed mode, several additional configurations must be made:
-
-1.  Set the `useGrid` Celera assembler run condition to 1 in `smrtanalysis/analysis/etc/smrtpipe.rc`:
-```
-ca_distribute.hgap  = useGrid:1, scriptOnGrid:1, frgCorrOnGrid:1, ovlCorrOnGrid:1
-```
-
-the default is:
-
-```
-ca_distribute.hgap  = useGrid:0, scriptOnGrid:1, frgCorrOnGrid:1, ovlCorrOnGrid:1
-```
-
-2.  Configure sge execute hosts (`qconf -sel`) to also be submit hosts (`qconf -ssl`).  
-  Add submit hosts using `qconf -as <hostname>`.
-  Add execute hosts using `qconf -ae <hostname>`.
-3.  Restart tomcat 
-  ```
-  /opt/smrtanalysis/current/etc/scripts/tomcatd stop
-  /opt/smrtanalysis/current/etc/scripts/tomcatd start
-  ```
 
 ### <a name="Bookmark_UserdataDetail"></a> Step 5 Details: Set up Userdata folders
 
