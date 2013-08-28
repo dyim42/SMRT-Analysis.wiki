@@ -1235,7 +1235,7 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 
 ## <a name="P_AMP"></a> P_AmpliconAssembly (Amplicon Analysis) Module
 
-This module finds de-novo phased consensus sequences from a pooled set of (possibly diploid) amplicons.
+This module finds de novo phased consensus sequences from a pooled set of (possibly diploid) amplicons.
 
 ###Input:###
 
@@ -1243,15 +1243,15 @@ This module finds de-novo phased consensus sequences from a pooled set of (possi
 
 ###Output:###
 
-* ``data/amplicon_analysis.fasta``: A fasta file containing the consensus sequences of each haplotype of each amplicon.
+* ``data/amplicon_analysis.fasta``: A FASTA file containing the consensus sequences of each haplotype of each amplicon.
 
-* ``data/amplicon_analysis.fastq``: A fastq file containing the consensus sequences and base-confidence of each haplotype of each amplicon.
+* ``data/amplicon_analysis.fastq``: A FASTQ file containing the consensus sequences and base-confidence of each haplotype of each amplicon.
 
-* ``data/amplicon_analysis.csv``: A csv file containing one row per base in each consensus sequence giving extra metadata about base quality and coverage
+* ``data/amplicon_analysis.csv``: A .csv file containing one row per base in each consensus sequence, with extra metadata about base quality and coverage.
 
 ###Parameters:###
 
-* ``minLength`` Default value = ``1000`` Only use subreads longer than this threshold. Should be set to ~75% of the shortest amplicon length
+* ``minLength`` Default value = ``1000`` Only use subreads longer than this threshold. Should be set to ~75% of the shortest amplicon length.
 
 * ``minReadScore`` Default value = ``0.78`` Only use reads with a ReadScore higher than this value.
 
@@ -1261,7 +1261,7 @@ This module finds de-novo phased consensus sequences from a pooled set of (possi
 
 ## <a name="P_CCS"></a> P_CCS (Reads of Insert) Module
 
-This module computes Read of Insert / CCS sequences from single-molecule reads
+This module computes Read of Insert/CCS sequences from single-molecule reads.
 
 ###Input:###
 
@@ -1269,11 +1269,11 @@ This module computes Read of Insert / CCS sequences from single-molecule reads
 
 ###Output:###
 
-* ``data/<movie_name>.fasta``: A fasta file containing the consensus sequences of each molecule passing quality filtering
+* ``data/<movie_name>.fasta``: A FASTA file containing the consensus sequences of each molecule passing quality filtering.
 
-* ``data/<movie_name>.fastq``: A fasta file containing the consensus sequences and base quality of each molecule passing quality filtering
+* ``data/<movie_name>.fastq``: A FASTQ file containing the consensus sequences and base quality of each molecule passing quality filtering.
 
-* ``data/<movie_name>.ccs.h5``: A ccs.h5 (similar to a bas.h5) file containing a representation of the CCS sequences and quality values
+* ``data/<movie_name>.ccs.h5``: A ccs.h5 (similar to a bas.h5) file containing a representation of the CCS sequences and quality values.
 
 ###Parameters:###
 
