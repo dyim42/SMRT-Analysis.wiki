@@ -32,7 +32,7 @@ SMRT Analysis is migrating to a completely new directory structure starting in v
                               admin/ 
                               analysis/
                               common/
-                              userdata --> ../../userdata
+                                   userdata --> ../../userdata
                               doc/
                               etc/
                               licenses/
@@ -88,7 +88,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 **Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
-**Note:** The RS_ReadsOfInsert protocol can be compute-intensive.  If you plan to run it on every SMRT Cell, we recommend addint 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
+**Note:** The RS_ReadsOfInsert protocol can be compute-intensive.  If you plan to run it on every SMRT Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
 
 ### Data storage: ###
 * 10 TB (Actual storage depends on usage.)
@@ -96,15 +96,15 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 ### Network File System Requirement 
 Please refer to the IT Site Prep guide provided with your instrument purchase for more details.
 
-1. The **SMRT Analysis software directory** ``$SMRT_ROOT=/opt/`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
+1. The **SMRT Analysis software directory** (We recommend `$SMRT_ROOT=/opt/smrtanalysis`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 
-2. The **SMRT Cell input directory** `/opt/pacbio_primarydata/` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.   This directory contains data from the instrument and can either be a directory configured by RS_Remote during instrument installation, or a directory you created when you received data from a core lab. 
+2. The **SMRT Cell input directory**  (We recommend `$SMRT_ROOT/pacbio_primarydata/`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.   This directory contains data from the instrument and can either be a directory configured by RS_Remote during instrument installation, or a directory you created when you received data from a core lab. 
 
-3. The **SMRT Analysis output directory** `/opt/smrtanalysis/userdata`` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This directory is usually soft-linked to a large storage volume.
+3. The **SMRT Analysis output directory** (We recommend `$SMRT_ROOT/userdata`) **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This directory is usually soft-linked to a large storage volume.
 
-4. The **local temporary directory** ``$TMP`` is specified in smrtpipe.rc and defaults to `/tmp/` **must** be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
+4. The **local temporary directory** for fast I/O operations during runtime (We recommend `$TMP=/tmp` and can be changed in smrtpipe.rc) **must** be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
 
-5. The **shared temporary directory** ``$SHARED_DIR`` is specified in smrtpipe.rc and defaults to `/opt/smrtanalysis/userdata/shared_dir` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This functionality is enabled by (3), but is listed again here to provide guidance to users who want to change the location of this directory.
+5. The **shared temporary directory** for sharing data among nodes (We recommend `$SHARED_DIR=$SMRT_ROOT/userdata/shared_dir and can be changed in smrtpipe.rc) **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This functionality is enabled by (3), but is listed again here to provide guidance to users who want to change the location of this directory.
 
 
 # <a name="Summary"></a> Installation and Upgrade Summary
