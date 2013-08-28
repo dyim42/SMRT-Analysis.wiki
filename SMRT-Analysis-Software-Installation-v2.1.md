@@ -1,3 +1,4 @@
+* [Important Changes] (#ImportantChanges)
 * [System Requirements] (#SysReq)
   * [Operating System] (#OS)
   * [Running SMRT® Analysis in the Cloud] (#Cloud)
@@ -15,6 +16,30 @@
   * [Step 7: Verify install or upgrade] (#Bookmark_VerifyDetail)
 * [Bundled with SMRT® Analysis] (#Bundled)
 * [Changes from SMRT® Analysis v2.0.1] (#Changes)
+
+
+#<a name="ImportantChanges"></a> Important Changes
+
+SMRT Analysis is migrating to a completely new directory structure starting in v2.1.  What was $SEYMOUR_HOME is now $SMRT_ROOT.  We still recommend $SMRT_ROOT be `/opt/smrtanalysis/`, but the underlying folders will be as follows:
+
+```
+/opt/smrtanalysis/
+          install
+          userdata
+          current --> smrtanalysis-2.1.0
+          smrtanalysis-<other versions>
+          smrtanalysis-2.1.0
+               admin 
+               analysis
+               common
+                  userdata --> ../../userdata
+               doc
+               etc
+               licenses
+               redist
+```
+
+
 
 # <a name="SysReq"></a> System Requirements
 
