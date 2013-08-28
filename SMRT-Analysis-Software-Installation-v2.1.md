@@ -15,15 +15,15 @@
     * English-language **RedHat/CentOS 5.6**
     * English-language **Ubuntu 12.04**
     * English-language **RedHat/CentOS 6.4**
-* Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. It may be possible to overcome these errors on:
-    * Alternate versions of English-language **RedHat/CentOS 5.xxx** by doing `sudo yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb`
-    * Alternate versions of English-language **RedHat/CentOS 6.xxx** by doing `sudo yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb`
-    * Alternate versions of **Ubuntu 10.xxx** by doing `sudo aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8`
+* Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. It may be possible to overcome these errors on alternate versions of English-language :
+    * **RedHat/CentOS 5.xxx** by doing `sudo yum install mysql-server perl-XML-Parser libgfortran libgfortran44 openssl redhat-lsb`
+    * **RedHat/CentOS 6.xxx** by doing `sudo yum install mysql-server perl-XML-Parser compat-libgfortran-41 openssl098e redhat-lsb`
+    * **Ubuntu 10.xxx** by doing `sudo aptitude install mysql-server libxml-parser-perl liblapack3gf libssl0.9.8`
 * SMRT Analysis **cannot** be installed on the Mac OS or Windows.
 
 
 ## <a name="Cloud"></a> Running SMRT® Analysis in the Cloud ##
-Users who do **not** have access to a server with the supported OS can use the public Amazon Machine Image (AMI). For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.0.1/doc/Running SMRT Analysis on Amazon.pdf).
+Users who do **not** have access to a server with the supported OS can use the public Amazon Machine Image (AMI). For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.1/doc/Running SMRT Analysis on Amazon.pdf).
 
 ## <a name="SoftReq"></a> Software Requirement ##
 
@@ -34,7 +34,7 @@ Users who do **not** have access to a server with the supported OS can use the p
 
 
 ### Client web browser: ###
-We recommend using Firefox® 15 or Google Chrome® 21 web browsers to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
+We recommend using Google Chrome® 21 web browsers to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
 
 ### Client Java: ###
 To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users with 64 bit OS), and Java 6 for the Mac OS.
@@ -62,15 +62,15 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 ### Network File System Requirement 
 Please refer to the IT Site Prep guide provided with your instrument purchase for more details.
 
-1. The **SMRT Analysis software directory** ``$SMRT_ROOT`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  Note the smrtanalysis user is specified during the installation and does not have to be "smrtanalysis".  
+1. The **SMRT Analysis software directory** ``$SMRT_ROOT=/opt/`` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 
-2. The **SMRT Cell input directories** contain data from the instrument. The `metadata.xml` and `bas.h5` files under this directory **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
+2. The **SMRT Cell input directory** `/opt/pacbio_primarydata/` **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.   This directory contains data from the instrument and can either be a directory configured by RS_Remote during instrument installation, or a directory you created when you received data from a core lab. 
 
-3. The **SMRT Analysis output directory** ``$SEYMOUR_HOME/common/userdata`` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This directory is usually soft-linked to a large storage volume.
+3. The **SMRT Analysis output directory** `/opt/smrtanalysis/userdata`` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This directory is usually soft-linked to a large storage volume.
 
-4. The **local temporary directory** ``$TMP`` specified in smrtpipe.rc and default to `/tmp/` **must** be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
+4. The **local temporary directory** ``$TMP`` is specified in smrtpipe.rc and defaults to `/tmp/` **must** be **writable** by the smrtanalysis user and exist as independent directories on **all** compute nodes.
 
-5. The **shared temporary directory** ``$SHARED_DIR`` specified in smrtpipe.rc and default to `$SEYMOUR_HOME/common/userdata/shared_dir/` **must** be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This functionality is enabled by (3), but is listed again here to provide guidance to users who want to change the location of this directory.
+5. The **shared temporary directory** ``$SHARED_DIR`` is specified in smrtpipe.rc and defaults to `/opt/smrtanalysis/userdata/shared_dir` **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This functionality is enabled by (3), but is listed again here to provide guidance to users who want to change the location of this directory.
 
 
 # <a name="Summary"></a> Installation and Upgrade Summary
@@ -93,7 +93,7 @@ If you do not have sudo privileges, you can install SMRT Analysis as yourself in
 
 3. Run the downloaded installer script and start services.  
 
-  * **Option 1**: If you are performing a **fresh** installation, run the [installation script] (#Step5Install) and start tomcat and kodos:
+  * **Option 1**: If you are performing a **fresh** installation, run the installation script and start tomcat and kodos.  [See below for more details] (#Bookmark_InstallScript):
   ```
   cd /opt/
   bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --new-installer
@@ -105,7 +105,7 @@ If you do not have sudo privileges, you can install SMRT Analysis as yourself in
 
   `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --new-installer --no-extract`
 
-  * **Option 2**: Please pay close attention as the upgrade procedure has changed.  The new procedure requires running a script called "smrtupdater" from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  The`/opt/smrtanalysis` softlink must be manually deleted this time only, and the script will automatically assign it to the $SMRT_ROOTDIR environment variable from this point forward.  
+  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called "smrtupdater" from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  The`/opt/smrtanalysis` softlink must be manually deleted this time only, and the script will automatically assign it to the $SMRT_ROOTDIR environment variable from this point forward. [See below for more details] (#Bookmark_UpgradeScript).  
   ```
   /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
   /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
@@ -117,170 +117,78 @@ If you do not have sudo privileges, you can install SMRT Analysis as yourself in
   /opt/smrtanalysis/current/etc/scripts/kodosd start
   ```
 
-
 You may now remove write permissions to the smrtanalysis user, for example: `sudo chmod 755 /opt/`
 
-6. **New Installations only:** Set up [distributed computing](#Step6) by deciding on a job management system (JMS), then edit the following files:
-```
-/opt/smrtanalysis/analysis/etc/cluster/<JMS>/start.tmpl
-/opt/smrtanalysis/analysis/etc/cluster/<JMS>/interactive.tmpl
-/opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
-/opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml
-```
+4. **New Installations only:** Set up distributed computing by deciding on a job management system (JMS). [See below for more details](#Bookmark_Distributed):
 
-7. **New Installations only**: [Set up user data folders](#Step7) that point to external storage.
+5. **New Installations only**: [Set up user data folders](#Bookmark_Userdata) that point to external storage.
 
-8. **New Installations only**: [Set up SMRT Portal] (#Step8).
+6. **New Installations only**: [Set up SMRT Portal] (#Bookmark_SMRTPortalSetUp).
 
-10. [Verify] (#Step9) the installation.
+7. [Verify] (#Bookmark_Verify) the installation.
 
-## <a name="Bundled"></a> Bundled with SMRT® Analysis ##
-The following are bundled within the application and should **not** depend on what is already deployed on the system.
-* Java® 1.6
-* Python® 2.5.2
-* Tomcat™ 7.0.23
 
 ## <a name="Changes"></a> Changes from SMRT® Analysis v2.0.1 ##
 See [SMRT Analysis Release Notes v2.1](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.1) for changes and known issues. The latest version of the document resides on the Pacific Biosciences DevNet site; you can link to it from the main SMRT Analysis web page.
 
 
-## <a name="Step5Install"></a> Step 5, Option 1 Details: Run the Installation script and turn on services
+## <a name="Bookmark_InstallScript"></a> Step 3, Option 1 Details: Run the Installation script and turn on services
 
-```
-cd /opt/smrtanalysis/etc/scripts/postinstall
-./configure_smrtanalysis.sh
-/opt/smrtanalysis-<current-version-number>/etc/scripts/tomcatd start
-/opt/smrtanalysis-<current-version-number>/etc/scripts/kodosd start
-```
+  ```
+  cd /opt/
+  bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --new-installer
+  /opt/smrtanalysis/current/etc/scripts/tomcatd start
+  /opt/smrtanalysis/current/etc/scripts/kodosd start
+  ```
 
-The installation script requires the following input:
-* The **system name**. (Default: ``hostname -a``)
-* The **port number** that the services will run under. (Default: ``8080``)
-* The Tomcat **shutdown port**. (Default: ``8005``)
-* The **user/group** to run the services and set permissions for the files. (Default: ``smrtanalysis:smrtanalysis``)
+The installation script attempts to discover inputs when possible and requires the following inputs:
+
+* Part 1 of 7: The script will look for valid hostnames (DNS) and IP Addresses. You must choose one from the list.   
+* Part 2 of 7: The script will not check
+  * The **port number** that the services will run under. (Default: ``8080``)
+  * The Tomcat **shutdown port**. (Default: ``8005``)
 * The **mysql user name and password** to install the database. (Default: ``root:no password``)
 * The Job Management System for your distributed system (SGE)
-  * The **queue name**. (Default: ``secondary``)
-  * The **Parallel environment**. (Default: ``smp``)
 
 The installation script performs the following:
 * Creates the SMRT Portal database. The mysql user performing the install **must** have permissions to alter or create databases. Otherwise, the installer will **reject** the user and prompt for another.
-* Sets the host and port names for various configuration files.
-* Sets the Tomcat/kodos user. The services will run as the specified user.
-* Sets the user and group permissions and ownership of the application to the Tomcat user.
-* Adds links in ``/etc/init.d`` to the tomcat and kodos services if invoked as `root`. (The defaults are: ``/etc/init.d/kodosd`` and ``/etc/init.d/tomcatd``.) These are soft links to the actual service files within the application. If a file is already present (for example, tomcatd is already installed), the link can be created with a different name. The permissions of the underlying scripts are limited to the user running the services.
-* Installs the services. The services will automatically restart if the system restarts. (On CentOS, the installer will run ``chkconfig`` to install the services, rather than ``update-rc.d``.)
 
 
-## <a name="Step5Upgrade"></a> Step 5, Option 2 Details: Run the Upgrade Script
-
-Run ``upgrade_and_configure_smrtanalysis.sh`` script. This may take **several hours** if you have many references to upgrade:
+## <a name="Bookmark_UpgradeScript"></a> Step 3, Option 2 Details: Run the Upgrade Script. This can take **several hours** if you have many references to upgrade.  **Please pay close attention as the upgrade procedure has changed.**  
   ```
-  /opt/smrtanalysis-<old-version-number>/etc/scripts/kodosd stop
-  /opt/smrtanalysis-<old-version-number>/etc/scripts/tomcatd stop
-  cd /opt/smrtanalysis/etc/scripts/postinstall/
-  ./upgrade_and_configure_smrtanalysis.sh
-  /opt/smrtanalysis-<current-version-number>/etc/scripts/tomcatd start
-  /opt/smrtanalysis-<current-version-number>/etc/scripts/kodosd start
+  /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
+  /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
+
+  rm /opt/smrtanalysis
+  SMRT_PATH_ORIG=”$PATH” SMRT_ROOTDIR="/opt/smrtanalysis" bash /opt/smrtanalysis-2.0.1/admin/bin/smrtupdater /opt/smrtanalysis-2.1.0.Current_Ubuntu-8.04.run
+
+  /opt/smrtanalysis/current/etc/scripts/tomcatd start
+  /opt/smrtanalysis/current/etc/scripts/kodosd start
   ```
 
 The upgrade script performs the following:
 * Preserves SMRT Cells, jobs, and users from a previous installation by updating any smrtportal database schema changes.  
 * Preserves SMRT Cells, jobs, and users from a previous installation by updating the softlink to the ``userdata`` directory
-* Preserves computing configurations from a previous installation such that steps 6-8 do not need to be repeated.  
+* Preserves computing configurations from a previous installation
 * The upgrade script does **not** port over protocols that were defined in previous versions. This is because protocol files can vary a great deal between versions due to rapid code development and change.  Please recreate any custom protocols you may have.
 
 
-## <a name="Step6"></a> Step 6 Details: (New Installations Only) Set up Distributed Computing
+## <a name="Bookmark_Distributed"></a> Step 4 Details: (New Installations Only) Set up Distributed Computing
 
-SMRT Analysis provides support for distributed computation using an existing job management system. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS. You only need to configure the software once during initial install. The upgrade process will port over any configuration settings from the previous version. This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
-
-**Note**: Celera® Assembler 7.0 will **only** work correctly with the SGE job management system. If you are **not** using SGE, you will need to **deactivate** the Celera® Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``:
-```
-RS_CeleraAssembler.1.xml to RS_CeleraAssembler.1.bak
-filtering/CeleraAssemblerSFilter.1.xml to CeleraAssemblerSFilter.1.bak
-assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
-```
-
-
-### Configuring SMRT Portal
-
-Running jobs in distributed mode is **disabled by default** in SMRT Portal. To enable distributed processing, set the `jobsAreDistributed` value in `/opt/smrtanalysis/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml` to ``true``, and then restart Tomcat: 
-
-```
-<context-param>
-<param-name>jobsAreDistributed</param-name>
-<param-value>true</param-value>
-</context-param>
-```
-
-
-
-
-### Smrtpipe.rc Configuration
-Following are the options in the ``/opt/smrtanalysis/analysis/etc/smrtpipe.rc`` file that you can set to execute distributed SMRT Pipe runs.
-
-* ``CLUSTER_MANAGER`` Default value: **SGE**   Text string that points to template files in ``/opt/smrtanalysis/analysis/etc/cluster/``. These files communicate with the Job Management System. SGE is officially supported, but adding new JMSs is straightforward.
-
-
-* ``EXIT_ON_FAILURE`` Default value: **False**   The default behavior is to continue executing tasks as long as possible. Set to ``True`` to specify that smrtpipe.py **not** submit any additional tasks after a failure.
-
-
-* ``MAX_CHUNKS`` Default value: **64**   SMRT Pipe splits inputs into ‘chunks’ during distributed computing. Different tasks use different chunking mechanisms, but ``MAX_CHUNKS`` sets the maximum number of chunks any file or task will be split into. This also affects the maximum number of tasks, and the size of the graph for a job.
-
-
-* ``MAX_THREADS`` Default value: **8**   SMRT Pipe uses one thread per active task to launch, block, and monitor return status for each task. This option limits the number of active threads for a single job. Additional tasks will wait until a thread is freed up before launching.
-
-
-* ``MAX_SLOTS`` Default value: **256**   SMRT Pipe cluster resource management is controlled by the ‘slots’ mechanism. ``MAX_SLOTS`` limits the total number of concurrent slots used by a single job. In a non-distributed environment, this roughly determines the total number of cores to be used at once.
-
-
-* ``NJOBS`` Default value: **64**   Specifies the number of jobs to submit for a distributed job. This applies only to assembly workflows (S_* modules).
-
-
-* ``NPROC`` Default value: **15**
- * Determines the number of JMS ‘slots’ reserved by compute-intensive tasks.
- * Determines the number of cores that compute-intensive tasks will attempt to use.
- * In a distributed environment, NPROC should be at most (total slots - 1). This allows an I/O-heavy single process task to share a node with a CPU-intensive tasks that would not otherwise be using the I/O.
-
-
-* ``SHARED_DIR`` Default value: **$SEYMOUR_HOME/common/userdata/shared_dir/.**  A **shared writeable directory** visible to all nodes.  Used for sharing temporary files that can be used by more than one compute process. 
-
-* ``TMP`` Default value: **/tmp/**   Specifies the **local** temporary storage location for creation of temporary files and directories used for fast read/write access. For optimal performance, this should have at least 100 GB of free space. **Important:** Make sure to change this to an **actual** temporary location on the head node and compute nodes. Your jobs will **fail** if the path does not exist.
-
+Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), and provide job submission templates for LSF and PBS. You only need to configure the software once during initial install. 
 
 ### Configuring Templates 
 
-The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates** (JMTs). JMTs provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). There are **two** templates which must be modified for your system:
-
-* ``start.tmpl`` is the legacy template used for assembly algorithms.
-* ``interactive.tmpl`` is the new template used for resequencing algorithms. The difference between the two is the additional requirement of a sync option in ``interactive.tmpl``. (``kill.tmpl`` is not used.)
-
-**Note**: We are in the process of converting **all** protocols to use only interactive.tmpl.
-
-To customize a JMS for a particular environment, edit or create ``start.tmpl`` and ``interactive.tmpl``. For example, the installation includes the following sample start.tmpl and interactive.tmpl (respectively) for SGE:
+The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). If you are using a non-SGE job managment system, you must create or edit the following files:
 ```
-qsub -pe smp ${NPROC} -S /bin/bash -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
-qsub -S /bin/bash -sync y -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} -pe smp ${NPROC} ${CMD}
+/opt/smrtanalysis/analysis/etc/cluster/<JMS>/start.tmpl
+/opt/smrtanalysis/analysis/etc/cluster/<JMS>/interactive.tmpl
+/opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
 ```
-### To support a new JMS:
-
-1. Create a new directory in ``etc/cluster/`` under ``NEW_NAME``.
-2. In ``smrtpipe.rc``, change the ``CLUSTER_MANAGER`` variable to ``NEW_NAME``, as described in “Smrtpipe.rc Configuration”.
-3. Once you have a new JMS directory specified, edit the ``interactive.tmpl`` and ``start.tmpl`` files for your particular setup.
-
-Sample SGE, LSF and PBS templates are included with the installation in ``/opt/smrtanalysis/analysis/etc/cluster``.
-
-### Specifying the SGE Job Management System:
-
-For this version (v2.0.1), you must still edit **both** ``interactive.tmpl`` and ``start.tmpl`` as follows:
-
-1. Change ``secondary`` to the queue name on your system. (This is the ``–q`` option.) 
-2. Change ``smp`` to the parallel environment on your system. (This is the ``-pe`` option.) 
 
 ### Specifying the PBS Job Management System
 
-PBS does **not** have a ``–sync`` option, so the interactive.tmpl file runs a script named qsw.py to simulate the functionality. You must edit **both** interactive.tmpl and start.tmpl. 
+PBS does **not** have a ``–sync`` option, SO the interactive.tmpl file runs a script named qsw.py to simulate the functionality. You must edit **both** interactive.tmpl and start.tmpl. 
 
 1. Change the queue name to one that exists on your system. (This is the ``–q`` option.) 
 2. Change the parallel environment to one that exists on your system. (This is the ``-pe`` option.) 
@@ -288,31 +196,37 @@ PBS does **not** have a ``–sync`` option, so the interactive.tmpl file runs a 
 
 ### Specifying the LSF Job Management System
 
-Create an ``interactive.tmpl`` file by copying the ``start.tmpl`` file and adding the ``–K`` functionality in the ``bsub`` call. Or, you can also edit the sample LSF templates.
+The equivalent SGE -sync option in LSF is `-K` and this should be provided with the `bsub` command in the `interactive.tmpl` file.
+
+1. Change the queue name to one that exists on your system. (This is the `–q` option.) 
+2. Change the parallel environment to one that exists on your system. (This is the `-pe` option.) 
+3. Make sure that ``interactive.tmpl`` calls the `–K` option.
+
 
 ### Specifying other Job Management Systems
 
-We have **not** tested the ``–sync`` functionally on other systems. Find the equivalent to the ``–sync`` option for your JMS and create an ``interactive.tmpl`` file. If there is **no** ``-sync`` option available, you may need to edit the ``qsw.py`` script in ``/opt/smrtanalysis/analysis/lib/python2.7/pbpy-0.1-py2.7.egg/EGG-INFO/scripts/qsw.py`` to add additional options for wrapping jobs on your system. 
+1. Create a new directory `smrtanalysis/current/analysis/etc/cluster/NEW_JMS`.
+2. Edit `smrtanalysis/current/analysis/etcsmrtpipe.rc`, and change the `CLUSTER_MANAGER` variable to `NEW_JMS`
+3. Once you have a new JMS directory specified, create and edit the `interactive.tmpl`, `start.tmpl`, and `kill.tmpl` files for your particular setup.
 
-The code for PBS and SGE looks like the following: 
+
+### Special configurations for running RS_HGAP_Assembly and Celera® Assembler in distributed mode
+Celera Assembler is set to run in single-node mode by default.  If you have SGE and wish to use Celera Assembler in distributed mode, several additional configurations must be made:
+
+1.  Edit the celera assembler run conditions in `smrtanalysis/analysis/etc/smrtpipe.rc` to be:
 ```
-if '-PBS' in args:
-            args.remove('-PBS')
-            self.jobIdDecoder   = PBS_JOB_ID_DECODER
-            self.noJobFoundCode = PBS_NO_JOB_FOUND_CODE
-            self.successCode    = PBS_SUCCESS_CODE
-            self.qstatCmd       = "qstat"
-        else:
-            self.jobIdDecoder   = SGE_JOB_ID_DECODER
-            self.noJobFoundCode = SGE_NO_JOB_FOUND_CODE
-            self.successCode    = SGE_SUCCESS_CODE
-            self.qstatCmd       = "qstat -j"
+ca_distribute.hgap  = useGrid:1, scriptOnGrid:1, frgCorrOnGrid:1, ovlCorrOnGrid:1
 ```
-### Configuring Submit hosts for Celera® Assembler
-To run Celera® Assembler on a distributed infrastructure, **all** the execute hosts in your queue must also be submit hosts. You can add submit hosts by executing `qconf -as <hostname>` in SGE.
+2.  Configure sge execute hosts (`qconf -sel`) to also be submit hosts (`qconf -ssl`).  
+  Add submit hosts using `qconf -as <hostname>`.
+  Add execute hosts using `qconf -ae <hostname>`.
+3.  Restart tomcat 
+  ```
+  /opt/smrtanalysis/current/etc/scripts/tomcatd stop
+  /opt/smrtanalysis/current/etc/scripts/tomcatd start
+  ```
 
-
-## <a name="Step7"></a> Step 7 Details: (New Installations Only) Set Up User Data Folders
+## <a name="Bookmark_Userdata"></a> Step 5 Details: (New Installations Only) Set Up User Data Folders
 
 SMRT Analysis saves references and results in its own hierarchy. Note that large amounts of data are generated and storage can get filled up. We suggest that you softlink to an **external** directory with more storage.
 
@@ -323,9 +237,9 @@ mv /opt/smrtanalysis/common/userdata /my_offline_storage
 ln -s /my_offline_storage/userdata /opt/smrtanalysis/common/userdata
 ```
 
-## <a name="Step8"></a> Step 8 Details: (New Installations Only) Set Up SMRT® Portal
+## <a name="Bookmark_SMRTPortalSetUp"></a> Step 6 Details: (New Installations Only) Set Up SMRT® Portal
 
-1. Use your web browser to start SMRT Portal: ``http://HOST:PORT/smrtportal``
+1. Use your web browser to start SMRT Portal: `http://hostname:port/smrtportal`
 2. Click **Register** at the top right.
 3. Create a user named ``administrator`` (all lowercase). This user is special, as it is the only user that does not require activation on creation.
 4. Enter the user name ``administrator``.
@@ -344,7 +258,7 @@ http://INSTRUMENT_PAP01:8081
 10. Select the new URI, then click **Test** to check if SMRT Portal can communicate with the instrument service.
 11. (Optional) You can delete the pre-existing instrument entry by clicking **Remove**.
 
-## <a name="Step9"></a> Step 9: Verify the installation
+## <a name="Bookmark_Verify"></a> Step 7: Verify the installation
 
 Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
