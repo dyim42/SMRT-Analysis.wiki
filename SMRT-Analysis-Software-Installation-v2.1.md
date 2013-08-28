@@ -207,7 +207,7 @@ The installation script attempts to discover inputs when possible, and performs 
 
 
 ### <a name="Bookmark_UpgradeDetail"></a> Step 3, Option 2 Details: Run the Upgrade Script.
-This can take **several hours** if you have many references to upgrade.  **Please pay close attention as the upgrade procedure has changed.**  
+This can take **several hours** if you have many references to upgrade.  **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called "smrtupdater" from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  **IMPORTANT: The`/opt/smrtanalysis` softlink must be manually deleted this time only**, and the script will automatically assign it to the $SMRT_ROOTDIR environment variable from this point forward.
   ```
   /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
   /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
