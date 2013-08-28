@@ -22,6 +22,7 @@
  * [P_GMAP Module] (#P_GMAP)
  * [P_Barcode Module]  (#P_BAR)
  * [P_AmpliconAssembly Module]  (#P_AMP)
+ * [P_CCS Module]  (#P_CCS)
 * [SMRT Pipe Tools] (#Tools)
 * [Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos] (#Build_SPTools)
 * [SMRT Pipe File Structure] (#Files)
@@ -386,9 +387,9 @@ RS_PreAssembler
 * P_PreAssembler
 
 ```
-RS_ReadsOfInterest
+RS_ReadsOfInsert
 ```
-* P_ReadsOfInterest (??)
+* P_CCS
 * P_Barcode
 
 ```
@@ -399,9 +400,10 @@ RS_Resequencing
 * P_GenomicConsensus
 
 ```
-RS_Resequencing_ReadsOfInterest   (???)
+RS_Resequencing_ReadsOfInsert
 ```
 * P_Filter
+* P_CCS
 * BLASR_De_Novo_CCS
 
 ```
@@ -1255,6 +1257,29 @@ This module finds de-novo phased consensus sequences from a pooled set of (possi
 
 * ``maxReads`` Default value = ``2000`` Use at most this number of reads to find results. Values greater than 10000 may cause long run times.
 
+
+
+## <a name="P_CCS"></a> P_CCS (Reads of Insert) Module
+
+This module computes Read of Insert / CCS sequences from single-molecule reads
+
+###Input:###
+
+* bas.h5 files
+
+###Output:###
+
+* ``data/<movie_name>.fasta``: A fasta file containing the consensus sequences of each molecule passing quality filtering
+
+* ``data/<movie_name>.fastq``: A fasta file containing the consensus sequences and base quality of each molecule passing quality filtering
+
+* ``data/<movie_name>.ccs.h5``: A ccs.h5 (similar to a bas.h5) file containing a representation of the CCS sequences and quality values
+
+###Parameters:###
+
+* ``minFullPasses`` Default value = ``2`` The raw sequence must make at least this number of passes over the insert seqeunce to emit a CCS read for this ZMW.
+
+* ``minPredictedAccuracy`` Default value = ``0.9`` The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
 
 ## <a name="Tools"></a> SMRT Pipe Tools
 
