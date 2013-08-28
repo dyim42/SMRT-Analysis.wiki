@@ -29,14 +29,14 @@ SMRT Analysis is migrating to a completely new directory structure starting in v
               current --> smrtanalysis-2.1.0
               smrtanalysis-<other versions>/
               smrtanalysis-2.1.0/
-               admin/ 
-               analysis/
-               common/
-                    userdata --> ../../userdata
-               doc/
-               etc/
-               licenses/
-               redist/
+                              admin/ 
+                              analysis/
+                              common/
+                              userdata --> ../../userdata
+                              doc/
+                              etc/
+                              licenses/
+                              redist/
 ```
 
 
