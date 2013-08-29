@@ -141,7 +141,7 @@ If you do not have sudo privileges, you can install SMRT Analysis as yourself in
 
   `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --new-installer --no-extract`
 
-  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called "smrtupdater" from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  **IMPORTANT: The`/opt/smrtanalysis` softlink must be manually deleted this time only**, and the script will automatically assign it to the $SMRT_ROOTDIR environment variable from this point forward. [See below for more details.] (#Bookmark_UpgradeDetail)
+  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  **IMPORTANT: The`/opt/smrtanalysis` softlink must be manually deleted this time only**, and the script will automatically assign it to the ``$SMRT_ROOTDIR`` environment variable from this point forward. [See below for more details.] (#Bookmark_UpgradeDetail)
   ```
   /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
   /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
@@ -161,7 +161,7 @@ Decide on a job management system (JMS). [See below for more details.](#Bookmark
 
 ### Step 5. **New Installations only**: Set up user data folders
 
-Userdata folders should be allowed to expand by pointing to external storage. [See below for more details.](#Bookmark_UserdataDetail)
+User data folders should be allowed to expand by pointing to external storage. [See below for more details.](#Bookmark_UserdataDetail)
 
 ### Step 6. **New Installations only**: Set up SMRT Portal
 
@@ -185,22 +185,22 @@ Run a sample SMRT Portal job to verify functionality. [See below for more detail
 
 The installation script attempts to discover inputs when possible, and performs the following: 
 
-* The script will look for valid hostnames (DNS) and IP Addresses. You must choose one from the list.   
-* The script will assume the user running the script is the designated smrtanalysis user.
-* The script will install the Tomcat web server and you will be prompted for:
+* Looks for valid hostnames (DNS) and IP Addresses. You must choose one from the list.   
+* Assumes that the user running the script is the designated smrtanalysis user.
+* Installs the Tomcat web server - you will be prompted for:
   * the **port number** that the tomcat service will run under. (Default: ``8080``)
   * the **port number** that the tomcat service will use to shutdown. (Default: ``8005``)
-* The script will create the smrtportal database in mysql and you will be prompted for:
+* Creates the smrtportal database in mysql. You will be prompted for:
   * the mysql administrative user name. (Default: ``root``)
   * the mysql password. (Default:  no password)
   * the mysql port number. (Default: 3306)
-* The script will attempt configure the Job Management System (SGE, LSF, PBS, or NONE)
+* Attempts to configure the Job Management System (SGE, LSF, PBS, or NONE)
   * The $SGE_ROOT directory
   * The $SGE_CELL directory name
   * The $SGE_BINDIR directory that contains all the q-commands
   * The queue name
   * The parallel environment
-* The script will create and configure special directories
+* Creates and configures special directories:
   * The $TMP directory
   * The $SHARED_DIR directory
   * The $USERDATA directory 
