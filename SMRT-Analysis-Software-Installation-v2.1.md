@@ -20,7 +20,7 @@
 
 #<a name="ImportantChanges"></a> Important Changes
 
-SMRT Analysis is migrating to a completely new directory structure starting in v2.1.  What was $SEYMOUR_HOME is now $SMRT_ROOT.  We still recommend $SMRT_ROOT be `/opt/smrtanalysis/`, but the underlying folders will be as follows:
+SMRT Analysis is migrating to a completely new directory structure starting with v2.1. What was ``$SEYMOUR_HOME`` is now ``$SMRT_ROOT``. We still recommend that $SMRT_ROOT be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows:
 
 ```
 /opt/smrtanalysis/
@@ -86,9 +86,9 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * Minimum 250 GB of disk space per node
 * To perform _de novo_ assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
-**Note:** It is possible, but not advisable to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
+**Note:** It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
-**Note:** The RS_ReadsOfInsert protocol can be compute-intensive.  If you plan to run it on every SMRT Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
+**Note:** The ``RS_ReadsOfInsert`` protocol can be compute-intensive. If you plan to run it on every SMRT Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
 
 ### Data storage: ###
 * 10 TB (Actual storage depends on usage.)
