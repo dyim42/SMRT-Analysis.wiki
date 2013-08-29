@@ -25,14 +25,14 @@ SMRT Analysis is migrating to a completely new directory structure starting with
 ```
 /opt/smrtanalysis/
               install/
-              userdata/
-              current --> smrtanalysis-2.1.0
-              smrtanalysis-<other versions>/
-              smrtanalysis-2.1.0/
-                              admin/ 
-                              analysis/
-                              common/
-                                   userdata --> ../../userdata
+    | ------> userdata/
+    |         current --> smrtanalysis-2.1.0
+    |         smrtanalysis-<other versions>/
+    |         smrtanalysis-2.1.0/
+    |                         admin/ 
+    |                         analysis/
+    |                         common/
+    - -- -- -- -- -- -- -- -- userdata
                               doc/
                               etc/
                               licenses/
