@@ -187,23 +187,23 @@ The installation script attempts to discover inputs when possible, and performs 
 
 * Looks for valid hostnames (DNS) and IP Addresses. You must choose one from the list.   
 * Assumes that the user running the script is the designated smrtanalysis user.
-* Installs the Tomcat web server - you will be prompted for:
-  * the **port number** that the tomcat service will run under. (Default: ``8080``)
-  * the **port number** that the tomcat service will use to shutdown. (Default: ``8005``)
+* Installs the Tomcat web server. You will be prompted for:
+  * The **port number** that the tomcat service will run under. (Default: ``8080``)
+  * The **port number** that the tomcat service will use to shutdown. (Default: ``8005``)
 * Creates the smrtportal database in mysql. You will be prompted for:
-  * the mysql administrative user name. (Default: ``root``)
-  * the mysql password. (Default:  no password)
-  * the mysql port number. (Default: 3306)
+  * The mysql administrative user name. (Default: ``root``)
+  * The mysql password. (Default:  no password)
+  * The mysql port number. (Default: 3306)
 * Attempts to configure the Job Management System (SGE, LSF, PBS, or NONE)
-  * The $SGE_ROOT directory
-  * The $SGE_CELL directory name
-  * The $SGE_BINDIR directory that contains all the q-commands
+  * The ``$SGE_ROOT`` directory
+  * The ``$SGE_CELL`` directory name
+  * The ``$SGE_BINDIR`` directory that contains all the q-commands
   * The queue name
   * The parallel environment
 * Creates and configures special directories:
-  * The $TMP directory
-  * The $SHARED_DIR directory
-  * The $USERDATA directory 
+  * The ``$TMP`` directory
+  * The ``$SHARED_DIR`` directory
+  * The ``$USERDATA`` directory 
 
 
 ### <a name="Bookmark_UpgradeDetail"></a> Step 3, Option 2 Details: Run the Upgrade Script.
