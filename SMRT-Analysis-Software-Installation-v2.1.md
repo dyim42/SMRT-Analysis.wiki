@@ -241,7 +241,7 @@ The central component for setting up distributed computing in SMRT Analysis are 
 
 #### Specifying the PBS Job Management System
 
-PBS does **not** have a ``–sync`` option, SO the interactive.tmpl file runs a script named qsw.py to simulate the functionality. You must edit **both** interactive.tmpl and start.tmpl. 
+PBS does **not** have a ``–sync`` option, so the ``interactive.tmpl`` file runs a script named ``qsw.py`` to simulate the functionality. You must edit **both** ``interactive.tmpl`` and ``start.tmpl``. 
 
 1. Change the queue name to one that exists on your system. (This is the ``–q`` option.) 
 2. Change the parallel environment to one that exists on your system. (This is the ``-pe`` option.) 
