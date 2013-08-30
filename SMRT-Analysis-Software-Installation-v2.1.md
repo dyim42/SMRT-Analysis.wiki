@@ -20,7 +20,7 @@
 
 #<a name="ImportantChanges"></a> Important Changes
 
-SMRT Analysis is migrating to a completely new directory structure starting with v2.1. What was ``$SEYMOUR_HOME`` is now ``$SMRT_ROOT``. We still recommend that $SMRT_ROOT be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows:
+SMRT Analysis is migrating to a completely new directory structure starting with v2.1. What was ``$SEYMOUR_HOME`` is now ``$SMRT_ROOT``. We still recommend that ``$SMRT_ROOT`` be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows:
 
 ```
 /opt/smrtanalysis/
@@ -50,9 +50,9 @@ SMRT Analysis is migrating to a completely new directory structure starting with
     * English-language **Ubuntu 12.04**
     * English-language **RedHat/CentOS 6.3**
 * Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. It may be possible to overcome these errors on alternate versions of English-language :
-    * **RedHat/CentOS 5.xxx** by doing `sudo yum install mysql-server perl-XML-Parser openssl redhat-lsb`
-    * **RedHat/CentOS 6.xxx** by doing `sudo yum install mysql-server perl-XML-Parser openssl098e redhat-lsb`
-    * **Ubuntu 10.xxx** by doing `sudo aptitude install mysql-server libxml-parser-perl libssl0.9.8`
+    * **RedHat/CentOS 5.xxx** by entering `sudo yum install mysql-server perl-XML-Parser openssl redhat-lsb`
+    * **RedHat/CentOS 6.xxx** by entering `sudo yum install mysql-server perl-XML-Parser openssl098e redhat-lsb`
+    * **Ubuntu 10.xxx** by entering `sudo aptitude install mysql-server libxml-parser-perl libssl0.9.8`
 * SMRT Analysis **cannot** be installed on the Mac OS or Windows.
 
 
