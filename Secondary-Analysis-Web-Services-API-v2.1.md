@@ -84,7 +84,7 @@
   * [Get Input Paths Function] (#SET_GetPath)
   * [Add Input Paths Function] (#SET_AddPath)
   * [Remove Input Paths Function] (#SET_AddPath)
-  * [Validate Path for use in pbids Function] (#SET_ValPath)
+  * [Validate Path for Use in pbids Function] (#SET_ValPath)
   * [Get Instrument URIs Function] (#SET_GetURI)
   * [Add Instrument URIs Function] (#SET_SetURI)
   * [Remove Instrument URIs Function] (#SET_DelURI)
@@ -614,7 +614,7 @@ Use this function to add group information to secondary analysis input.
 
 ### <a name="SA_Clean"></a> Cleanup Function
 Use this function to delete any input that is **unassociated** with a job and has an invalid
-or empty collectionPathUri. This is useful for cleaning up duplicate SMRT Cells located at different paths. When you scan and import SMRT Cells from SMRT Portal and the same SMRT Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created. **(Scientists and administrators only)**
+or empty collectionPathUri. This is useful for cleaning up duplicate SMRT® Cells located at different paths. When you scan and import SMRT® Cells from SMRT® Portal and the same SMRT® Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created. **(Scientists and administrators only)**
 
 * **URL:**  ``/inputs/{INPUT_ID}/cleanup``
 * **Method:** ``DELETE``
@@ -808,9 +808,9 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
 * **Parameters:**  ``id=int``  (Using GET),  ``ids=int[]``  (Using POST)
 * **Returns:** ``A notice message object`` containing the following fields:
  * **Job ID:** Numeric ID for the job.
- * **Job Name:** Name given to the job when created in SMRT Portal.
- * **Adapter Dimers (%):** The % of pre-filter ZMWs which have observed inserts of 0-10bp. These are likely adapter dimers.
- * **Short Inserts (%):** The % of pre-filter ZMWs which have observed inserts of 11-100bp. These are likely short fragment contamination.
+ * **Job Name:** Name given to the job when created in SMRT® Portal.
+ * **Adapter Dimers (%):** The % of pre-filter ZMWs which have observed inserts of 0-10 bp. These are likely adapter dimers.
+ * **Short Inserts (%):** The % of pre-filter ZMWs which have observed inserts of 11-100 bp. These are likely short fragment contamination.
  * **Medium Insert (%):**
  * **Pre-Filter Polymerase Read Bases:** The number of bases in the polymerase reads before filtering, including adaptors.
  * **Post-Filter Polymerase Read Bases:** The number of bases in the polymerase reads after filtering, including adaptors.
@@ -841,7 +841,7 @@ Use this function to retrieve **metrics** for one or more secondary analysis job
  * **Bases Called (%):** The percentage of reference sequence that has ≥ 1x coverage. % Bases Called + % Missing Bases should equal 100.
  * **Consensus Accuracy:** The accuracy of the consensus sequence compared to the reference.
  * **Coverage:** The mean depth of coverage across the reference sequence.
- * **SMRT Cells:** The number of SMRT Cells used in the job.
+ * **SMRT Cells:** The number of SMRT® Cells used in the job.
  * **Movies:** The number of movies generated in the job.
 * **Example Notice Message Object returned:**
 ```
@@ -1436,7 +1436,7 @@ Use this function to **set** the path to the directory used to store archived jo
 The Group Service includes functions that you use to manage groups of SMRT® Portal users.
 
 ### <a name="GR_CR"></a> Create Group Function
-Use this function to **create** a new group of users. **(Administrators only)**.
+Use this function to **create** a new group of users. **(Administrators only)**
 
 * **URL:**  ``/groups/create`` (Using POST), ``/groups`` (Using PUT)
 * **Method:** ``POST`` or ``PUT``
@@ -1444,7 +1444,7 @@ Use this function to **create** a new group of users. **(Administrators only)**.
 * **Returns:** ``PrimaryKey``
 
 ### <a name="GR_Save"></a> Save Group Function
-Use this function to **save** a specified group of users. **(Administrators only)**.
+Use this function to **save** a specified group of users. **(Administrators only)**
 
 * **URL:**  ``/groups/{id}``
 * **Method:** ``POST`` or ``PUT``
@@ -1452,7 +1452,7 @@ Use this function to **save** a specified group of users. **(Administrators only
 * **Returns:** ``A notice message object.``
 
 ### <a name="GR_Del"></a> Delete Group Function
-Use this function to **delete** a specified group of users. **(Administrators only)**.
+Use this function to **delete** a specified group of users. **(Administrators only)**
 
 * **URL:**  ``/groups/{id}``
 * **Method:** ``DELETE``
@@ -1460,14 +1460,14 @@ Use this function to **delete** a specified group of users. **(Administrators on
 * **Returns:** ``A notice message object.``
 
 ### <a name="GR_ListNames"></a> List Group Names Function
-Use this function to get a list of the names of groups of users on the system. **(Administrators only)**.
+Use this function to get a list of the names of groups of users on the system. **(Administrators only)**
 
 * **URL:**  ``/groups/names``
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
 
 ### <a name="GR_List"></a> List Groups Function
-Use this function to return information about the groups of users available on the system.  **(Administrators only)**.
+Use this function to return information about the groups of users available on the system.  **(Administrators only)**
 
 * **URL:**  ``/groups``
 * **Method:** ``GET``, ``POST``
