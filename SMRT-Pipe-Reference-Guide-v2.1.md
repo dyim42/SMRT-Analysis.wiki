@@ -322,6 +322,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_AnalysisHook
 
 ```
+
 ###BridgeMapper_beta:###
 
 * Used for whole-genome or targeted resequencing.
@@ -330,6 +331,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 ```
 * P_Filter
 * P_Mapping
+
 ```
 
 ###RS_AHA_Scaffolding:###
