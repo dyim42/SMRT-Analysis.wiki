@@ -333,30 +333,50 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ```
 
-RS_AHA_Scaffolding
+###RS_AHA_Scaffolding:###
+
+* Used for hybrid assembly of genomes up to 10 Mbp.
+* Improve existing assemblies up to 200 Mb in size by scaffolding with PacBio long reads to join contigs. 
+* Reads are filtered and assembled with high confidence contigs into scaffolds using a combination of algorithms developed by Pacific Biosciences and the AMOS open-source project.
 ```
 * P_Filter
 * HybridAssembly
 
 ```
-RS_cDNA_Mapping
+
+###RS_cDNA_Mapping:###
+
+* Aligns reads from cDNA to a genomic DNA reference using the third-party software tool GMAP.
+* Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
 ```
 * P_Filter
 * P_GMAP
 
 ```
-RS_CeleraAssembler
+
+###RS_CeleraAssembler:###
+
+* Performs de novo assembly of genomes up to 200 Mbp using pacBioToCA for error correction and Celera® Assembler 7.0 for assembly.
+* Combines long reads (ideally from a 10 kb or longer insert library) with shorter high accuracy reads (CCS reads or reads from another sequencing technology).
 ```
 * P_PacBioToCA
 * P_CeleraAssembler
 
 ```
-RS_Filter_Only
+
+###RS_Filter_Only:###
+
+* Filters reads based on the minimum read length and read quality specified. No additional analysis is performed.
 ```
 * P_Filter
 
 ```
-RS_HGAP_Assembly
+
+###RS_HGAP_Assembly.1, RS_HGAP_Assembly.2:###
+
+* HGAP (Hierarchical Genome Assembly Process) performs high quality de novo assembly using a single PacBio library prep. 
+* HGAP consists of pre-assembly, de novo assembly with Celera® Assembler, and assembly polishing with Quiver.
+* .2 protocol scales to larger genomes.
 ```
 * P_PreAssembler
 * P_CeleraAssembler
