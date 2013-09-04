@@ -288,7 +288,7 @@ Following is a complete example of a settings file for running filtering, mappin
 
 Following are the secondary analysis protocols included in SMRT Analysis v2.1, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
 
-###11k_Unrolled_Resequencing###:
+###11k_Unrolled_Resequencing:###
 
 * Used for 11k plasmidbell resequencing against an unrolled reference.
 * Designed for troubleshooting the performance of 120 minute movies to get a more accurate estimate of the full polymerase read length.
@@ -300,23 +300,31 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_AnalysisHook
 ```
 
+###ecoliK12_RS_Resequencing:###
 
-```
-ecoliK12_RS_Resequencing
+* Used for E. coli whole genome resequencing.  
+* Reads are filtered, mapped to the E. coli reference sequence, and consensus and variants are identified versus this reference.
 ```
 * P_Filter
 * P_Mapping
 * P_GenomicConsensus
 * P_AnalysisHook
-
 ```
-Epipro_Resequencing_beta
+
+###BridgeMapper_beta:###
+
+* Used for whole-genome or targeted resequencing.
+* Returns split alignments of PacBio reads using BLASR. 
+* Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified versus this reference using the Quiver algorithm.
 ```
 * P_Filter
 * P_Mapping
-
 ```
-lambda_RS_Resequencing
+
+###lambda_RS_Resequencing:###
+
+* Used for lambda resequencing.  
+* Reads are filtered, mapped to the lambda reference sequence, and consensus and variants are identified versus this reference.
 ```
 * P_Filter
 * P_Mapping
@@ -324,6 +332,7 @@ lambda_RS_Resequencing
 * P_AnalysisHook
 
 ```
+
 RS_AHA_Scaffolding
 ```
 * P_Filter
