@@ -497,6 +497,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_Mapping
 * P_GenomicConsensus
 
+```
 
 ## <a name="Modules"></a>  SMRT Pipe Modules and their Parameters
 Following is an overview of some of the common modules included in SMRT Pipe and their parameters. Not all modules or parameters are listed here. 
