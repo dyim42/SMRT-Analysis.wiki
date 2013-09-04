@@ -288,8 +288,7 @@ Following is a complete example of a settings file for running filtering, mappin
 
 Following are the secondary analysis protocols included in SMRT Analysis v2.1, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
 
-```
-**11k_Unrolled_Resequencing**:
+###11k_Unrolled_Resequencing###:
 
 * Used for 11k plasmidbell resequencing against an unrolled reference.
 * Designed for troubleshooting the performance of 120 minute movies to get a more accurate estimate of the full polymerase read length.
@@ -299,6 +298,8 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_MotifFinder
 * P_ModificationDetection
 * P_AnalysisHook
+```
+
 
 ```
 ecoliK12_RS_Resequencing
