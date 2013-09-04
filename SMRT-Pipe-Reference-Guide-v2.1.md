@@ -311,6 +311,17 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_AnalysisHook
 ```
 
+###lambda_RS_Resequencing:###
+
+* Used for lambda resequencing.  
+* Reads are filtered, mapped to the lambda reference sequence, and consensus and variants are identified versus this reference.
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConcensus
+* P_AnalysisHook
+
+```
 ###BridgeMapper_beta:###
 
 * Used for whole-genome or targeted resequencing.
@@ -319,18 +330,6 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 ```
 * P_Filter
 * P_Mapping
-```
-
-###lambda_RS_Resequencing:###
-
-* Used for lambda resequencing.  
-* Reads are filtered, mapped to the lambda reference sequence, and consensus and variants are identified versus this reference.
-```
-* P_Filter
-* P_Mapping
-* P_GenomicConcensus
-* P_AnalysisHook
-
 ```
 
 ###RS_AHA_Scaffolding:###
@@ -384,20 +383,32 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_Assembly_Polishing (??)
 
 ```
-RS_Long_Amplicon_Analysis
+
+###RS_Long_Amplicon_Analysis:###
+
+* Used to determine phased consensus sequences for pooled amplicon data. 
+* Up to 20 distinct amplicons can pooled. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
+* Optionally splits reads by barcode if the sample is barcoded.
 ```
 * P_AmpliconAssembly
 * P_Barcode
 
 ```
-RS_Minor_and_Compound_Variants
+
+###RS_Minor_and_Compound_Variants:###
+
+* (BETA) A single-molecule analysis workflow for detection of minor variants and compound mutations relative to a reference using CCS data. Suitable for cancer amplicons and low-divergence viral samples.
 ```
 * P_Filter
 * BLASR_Minor_and_Compound_Variants
 * P_CorrelatedVariants
 
 ```
-RS_Modification_Detection
+
+###RS_Modification_Detection:###
+
+* A resequencing analysis that performs base modification identification for 6-mA, 4-mC, and optionally TET-converted 5-mC. Also performs variant detection.
+* Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified.
 ```
 * P_Filter
 * P_Mapping
@@ -405,7 +416,11 @@ RS_Modification_Detection
 * P_ModificationDetection
 
 ```
-RS_Modification_and_Motif_Analysis
+
+###RS_Modification_and_Motif_Analysis:###
+
+* A resequencing analysis that identifies common bacterial base modifications (6-mA, 4-mC, and optionally TET-converted 5-mC), and then analyzes the methyltransferase recognition motifs. 
+* Reads are filtered by length and quality, mapped against a specified reference sequence, and then variants are called.
 ```
 * P_Filter
 * P_Mapping
@@ -414,26 +429,45 @@ RS_Modification_and_Motif_Analysis
 * P_MotifFinder
 
 ```
-RS_PreAssembler
+
+
+###RS_PreAssembler:###
+
+* Used to constructs a set of highly accurate long reads for use in de novo assembly, using the hierarchical genome assembly process (HGAP).
+* Takes each read exceeding a minimum length, aligns all reads against it, trims the edges, and then takes the consensus.
 ```
 * PreAssemblerSFilter
 * P_PreAssembler
 
 ```
-RS_ReadsOfInsert
+
+###RS_ReadsOfInsert:###
+
+* Generates reads from the insert sequence of single molecules, optionally splitting by barcode.
 ```
 * P_CCS
 * P_Barcode
 
 ```
-RS_Resequencing
+
+###RS_Resequencing:###
+
+* Used for whole-genome or targeted resequencing.
+* Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
+* Haploid variants and small indels, but **not** diploid variants, are called during consensus.
 ```
 * P_Filter
 * P_Mapping
 * P_GenomicConsensus
 
 ```
-RS_Resequencing_ReadsOfInsert
+
+###RS_Resequencing_ReadsOfInsert:###
+
+* Used for whole-genome or targeted resequencing.
+* Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
+* Haploid variants and small indels, but **not** diploid variants, are called during consensus.
+* Uses de novo CCS (circular consensus sequencing) data during mapping.
 ```
 * P_Filter
 * P_CCS
@@ -441,21 +475,21 @@ RS_Resequencing_ReadsOfInsert
 
 ```
 
-RS_Resequencing_GATK
-```
-* P_Filter
-* P_Mapping
-* P_GATKVC
+###RS_Resequencing_GATK_Barcode:###
 
-```
-RS_Resequencing_GATK_Barcode
+* Used for heterozygous and homozygous SNP calling of targeted regions and whole genomes.
+* Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified versus the reference using the GATK Unified Genotyper.
 ```
 * P_Filter
 * BLASR_Barcode
 * P_GATKVC
 
 ```
-RS_Site_Acceptance_Test
+
+###RS_Site_Acceptance_Test:###
+
+* Site acceptance test workflow for lambda resequencing. 
+* Generates a report displaying site acceptance test metrics.
 ```
 * P_Filter
 * P_Mapping
