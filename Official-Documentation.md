@@ -6,8 +6,8 @@ This page is a work in progress.
 * [[SMRT Analysis Release Notes v2.0.1]]
 * [[SMRT Analysis Software Installation v2.0.1]]
 * [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.0.1/doc/Running SMRT Analysis on Amazon.pdf)  **(PDF)**
-
 * [[Secondary Analysis Web Services API v2.0]]
+* [[SMRT Pipe Reference Guide v2.0]] 
 
 ## Release Documentation - Release v2.0.1
 * [[SMRT Analysis Release Notes v2.0.1]]
