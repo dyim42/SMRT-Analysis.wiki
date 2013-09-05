@@ -49,7 +49,9 @@ SMRT Analysis is migrating to a completely new directory structure starting with
     * English-language **RedHat/CentOS 5.6**
     * English-language **Ubuntu 12.04**
     * English-language **RedHat/CentOS 6.3**
-* Users with alternate versions of Ubuntu or CentOS will likely encounter library errors when running an initial analysis job. It may be possible to overcome these errors on alternate versions of English-language :
+* If you are using alternate versions of Ubuntu or CentOS, you should download and install the SMRT Analysis executable that is older than the OS installed on your system.  (E.g. If you are running CentOS 6.4, you should run the CentOS 6.3 executable).  The software assumes a uniform environment and operating system across all compute nodes as all compute nodes will be running SMRT Analysis from the same location.
+
+* Check for any library errors when running an initial RS_resequencing analysis job on lambda.  Here are some common packages that need to be installed:
     * **RedHat/CentOS 5.xxx** by entering `sudo yum install mysql-server perl-XML-Parser openssl redhat-lsb`
     * **RedHat/CentOS 6.xxx** by entering `sudo yum install mysql-server perl-XML-Parser openssl098e redhat-lsb`
     * **Ubuntu 10.xxx** by entering `sudo aptitude install mysql-server libxml-parser-perl libssl0.9.8`
@@ -323,8 +325,8 @@ Open your web browser and clear the browser cache:
 
 ## <a name="Bundled"></a> Bundled with SMRT® Analysis ##
 The following are bundled within the application and should **not** depend on what is already deployed on the system.
-* Java® 1.6
-* Python® 2.5.2
+* Java® 1.7
+* Python® 2.7
 * Tomcat™ 7.0.23
 
 ## <a name="Changes"></a> Changes from SMRT® Analysis v2.0.1 ##
