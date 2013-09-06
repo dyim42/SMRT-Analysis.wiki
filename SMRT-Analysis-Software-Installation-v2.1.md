@@ -109,7 +109,8 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 
 **Please pay close attention as the upgrade procedure has changed.** 
 
-**The following instructions apply to fresh v2.1 installations and v2.0.1 to v2.1 upgrades only.** If you are using an older version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.4, v2.0.0, v2.0.1).  
+**The following instructions apply to fresh v2.1 installations and v2.0.1 to v2.1 upgrades only.** 
+* If you are using an **older** version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.4, v2.0.0, v2.0.1).  
 
 <a name="Bookmark_DecideInstallDir"></a> 
 ### Step 1. Decide on a user and an installation directory for the SMRT Analysis software suite.
