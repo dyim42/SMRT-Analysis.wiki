@@ -5,15 +5,16 @@
   * [Software Requirement] (#SoftReq)
   * [Minimum Hardware Requirements] (#HardReq)
 * [Installation and Upgrade Summary] (#Summary)
-  * [Step 1: Decide on the installation directory] (#Bookmark_DecideInstallDir)
-  * [Step 2: Decide on the smrtanalysis user] (#Bookmark_DecideSmrtanalysisUser)
+  * [Step 1: Decide on a user and an installation directory] (#Bookmark_DecideInstallDir)
+  * [Step 2: Create and set the installation directory $SMRT_ROOT] (#Bookmark_CreateInstallDir)
 * [Installation and Upgrade Detail] (#Details)
   * [Step 3 Option 1: Run the install script] (#Bookmark_InstallDetail)
   * [Step 3 Option 2: Run the upgrade script] (#Bookmark_UpgradeDetail)
   * [Step 4: Set up distributed computing] (#Bookmark_DistributedDetail)
-  * [Step 5: Set up userdata directory] (#Bookmark_UserdataDetail)
-  * [Step 6: Set up SMRT Portal] (#Bookmark_SMRTPortalDetail)
-  * [Step 7: Verify install or upgrade] (#Bookmark_VerifyDetail)
+  * [Step 5: Set up SMRT Portal] (#Bookmark_SMRTPortalDetail)
+  * [Step 6: Verify install or upgrade] (#Bookmark_VerifyDetail)
+* [Optional Configurations] (#Optional)
+  * [Set up userdata directory] (#Bookmark_UserdataDetail)
 * [Bundled with SMRT® Analysis] (#Bundled)
 * [Changes from SMRT® Analysis v2.0.1] (#Changes)
 
@@ -120,7 +121,7 @@ The SMRT Analysis install directory, `$SMRT_ROOT`, can be any directory as long 
 We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own all SMRT Analysis files, daemon processes, and smrtpipe jobs.   
 
 
-<a name="Bookmark_DecideSmrtanalysisUser"></a> 
+<a name="Bookmark_CreateInstsallDir"></a> 
 ### Step 2. Create and set the installation directory $SMRT_ROOT.
 If the parent directory `$SMRT_ROOT` is not writable by the SMRT Analysis user, the `$SMRT_ROOT` directory must be pre-created with read/write/execute permissions for the SMRT Analysis user.  
 
@@ -172,16 +173,11 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 
 Decide on a job management system (JMS). [See below for more details.](#Bookmark_DistributedDetail):
 
-### Step 5. **New Installations only**: Set up user data folders
-
-User data folders should be allowed to expand by pointing to external storage. [See below for more details.](#Bookmark_UserdataDetail)
-
-### Step 6. **New Installations only**: Set up SMRT Portal
+### Step 5. **New Installations only**: Set up SMRT Portal
 
 Register the administrative user and set up the SMRT Portal GUI. [See below for more details.](#Bookmark_SMRTPortalDetail).
 
-
-### Step 7. Verify the installation. 
+### Step 6. Verify the installation. 
 
 Run a sample SMRT Portal job to verify functionality. [See below for more details.] (#Bookmark_VerifyDetail)
 
@@ -262,17 +258,7 @@ The equivalent SGE -sync option in LSF is `-K` and this should be provided with 
 2. Edit `smrtanalysis/current/analysis/etcsmrtpipe.rc`, and change the `CLUSTER_MANAGER` variable to `NEW_JMS`
 3. Once you have a new JMS directory specified, create and edit the `interactive.tmpl`, `start.tmpl`, and `kill.tmpl` files for your particular setup.
 
-
-### <a name="Bookmark_UserdataDetail"></a> Step 5 Details: Set up Userdata folders
-
-The userdata folder, `/opt/smrtanalysis/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend softlinking this folder to an **external** directory with more storage: 
-
-```
-mv /opt/smrtanalysis/userdata /my_offline_storage
-ln -s /my_offline_storage/userdata /opt/smrtanalysis/common/userdata
-```
-
-### <a name="Bookmark_SMRTPortalDetail"></a> Step 6 Details: (New Installations Only) Set Up SMRT® Portal
+### <a name="Bookmark_SMRTPortalDetail"></a> Step 5 Details: (New Installations Only) Set Up SMRT® Portal
 
 1. Use your web browser to start SMRT Portal: `http://hostname:port/smrtportal`
 2. Click **Register** at the top right.
@@ -293,7 +279,7 @@ http://INSTRUMENT_PAP01:8081
 10. Select the new URI, then click **Test** to check if SMRT Portal can communicate with the instrument service.
 11. (Optional) You can delete the pre-existing instrument entry by clicking **Remove**.
 
-### <a name="Bookmark_VerifyDetail"></a> Step 7: Verify the installation
+### <a name="Bookmark_VerifyDetail"></a> Step 6: Verify the installation
 
 Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
@@ -318,6 +304,17 @@ Open your web browser and clear the browser cache:
 14. Under **SMRT Cells Available**, select a lambda cell and click the right-arrow button.
 15. Click **Save** on the bottom right, then click **Start**. The job should complete successfully.
 16. Click the **SMRT View** button. SMRT View should open with tracks displayed, and the reads displayed in the Details panel.
+
+## <a name="Optional"></a> Bundled with SMRT® Analysis ##
+### Set up Userdata folders ###
+
+The userdata folder, `$SMRT_ROOT/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend softlinking this folder to an **external** directory with more storage: 
+
+
+```
+mv /opt/smrtanalysis/userdata /path/to/NFS/mounted/offline_storage
+ln -s /path/to/NFS/mounted/offline_storage /opt/smrtanalysis/common/userdata
+```
 
 ## <a name="Bundled"></a> Bundled with SMRT® Analysis ##
 The following are bundled within the application and should **not** depend on what is already deployed on the system.
