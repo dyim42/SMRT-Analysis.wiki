@@ -121,7 +121,7 @@ The SMRT Analysis install directory, `$SMRT_ROOT`, can be any directory as long 
 We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own all SMRT Analysis files, daemon processes, and smrtpipe jobs.   
 
 
-<a name="Bookmark_CreateInstsallDir"></a> 
+<a name="Bookmark_CreateInstallDir"></a> 
 ### Step 2. Create and set the installation directory $SMRT_ROOT.
 If the parent directory `$SMRT_ROOT` is not writable by the SMRT Analysis user, the `$SMRT_ROOT` directory must be pre-created with read/write/execute permissions for the SMRT Analysis user.  
 
