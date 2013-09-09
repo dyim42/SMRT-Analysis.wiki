@@ -27,15 +27,15 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 
 ###SMRT® View###
-* Multiple UI enhancements...
+* ...
 
 
 ###SMRT® Pipe###
-* Many SMRT Pipe command-line tools....
+* ....
 
 
 ###Installation###
-* The installation now ....
+* ....
 
 
 ## <a name="Fixed"></a> Fixed Issues in v2.1
@@ -44,30 +44,30 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * ...
 
 ###SMRT® Pipe - Assembly###
-* The Pre-Assembler protocol ...
+* ...
 
 
 ###SMRT® Pipe - Reference Uploader###
-* The reference import mechanism ...
+* ...
 
 ###Installation/Upgrades###
-* The ``conf_main.log`` file was moved to ...
+* ...
 
 
 ###SMRT® Analysis System###
-* The sample data sets were updated. (22839)
+* ...
 
 ## <a name="Known"></a> Known Issues in v2.1
 
 ###SMRT® Portal###
-* In the **Create New** and **View Data** pages, Advanced search may not display the calendar on some browsers. (17275)
+* ...
 
 ###SMRT® Pipe - Mapping###
-* BLASR does **not** process renamed files correctly. (21439)
+* ...
 
 
 ###SMRT® Pipe - System###
-* MySQL passwords containing ``&`` (ampersand) characters are not handled correctly. (22761)
+* ...
 
 ***
 
