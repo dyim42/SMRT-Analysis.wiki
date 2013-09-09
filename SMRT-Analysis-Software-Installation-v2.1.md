@@ -307,7 +307,7 @@ Open your web browser and clear the browser cache:
 15. Click **Save** on the bottom right, then click **Start**. The job should complete successfully.
 16. Click the **SMRT View** button. SMRT View should open with tracks displayed, and the reads displayed in the Details panel.
 
-## <a name="Optional"></a> Bundled with SMRT® Analysis ##
+## <a name="Optional"></a> Optional Configurations ##
 ### Set up Userdata folders ###
 
 The userdata folder, `$SMRT_ROOT/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend softlinking this folder to an **external** directory with more storage: 
