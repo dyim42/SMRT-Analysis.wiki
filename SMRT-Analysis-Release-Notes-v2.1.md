@@ -15,6 +15,14 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ## <a name="New"></a> New Features in v2.1
 
+1) the new Reads of Insert protocol in SMRT Analysis which replaces on-instrument CCS. CCS will no longer be done on the instrument.
+2) HGAP 2 "beta"
+3) Amplicon analysis protocol; intended for HLA
+4) barcoding improvements
+5) BridgeMapper
+
+
+
 ###SMRT® Portal###
 * Now includes ....
 
