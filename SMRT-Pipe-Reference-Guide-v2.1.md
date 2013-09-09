@@ -1029,7 +1029,7 @@ To use a FASTQ file, set the value of ``shortReadFastqA`` to the full path.
   </param>
 ```
 
-The ``shortReadTechnology`` option selects the platform the reads were generated on. This sets library feature flags to enable different correction, trimming and unitagging algorithms. The default is ``illumina``.
+The ``shortReadTechnology`` option selects the platform the reads were generated on. This sets library feature flags to enable different correction, trimming and untagging algorithms. The default is ``illumina``.
 
 ```
   <param name="shortReadTechnology" label="FASTQ Read Type">
