@@ -169,7 +169,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   ```
 
 
-**Note:** for future upgrades beyond 2.1, we expect the upgrade command to be `$SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.1.0.Current_Ubuntu-8.04.run` 
+**Note:** For future upgrades beyond v2.1, we expect the upgrade command to be `$SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.1.0.Current_Ubuntu-8.04.run` 
 
 
 ### Step 4. **New Installations only:** Set up distributed computing 
