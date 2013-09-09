@@ -1029,7 +1029,7 @@ To use a FASTQ file, set the value of ``shortReadFastqA`` to the full path.
   </param>
 ```
 
-To use a FASTQ file, set the value of ``shortReadTechnology`` to the correct quality encoding value: ``sanger``, ``454``, or ``illumina``. (Illumina® encoding is shown in the example.)
+The ``shortReadTechnology`` option selects the platform the reads were generated on. This sets library feature flags to enable different correction, trimming and unitagging algorithms. The default is ``illumina``.
 
 ```
   <param name="shortReadTechnology" label="FASTQ Read Type">
@@ -1043,7 +1043,7 @@ To use a FASTQ file, set the value of ``shortReadTechnology`` to the correct qua
   </param>
 ```
 
-To use a FASTQ file, set the value of ``shortReadType`` to the correct quality encoding value: ``sanger``, ``solexa``, or ``illumina``. (Illumina® encoding is shown in the example.)
+The ``shortReadType`` option selects the type of QV encoding (``sanger``, ``solexa``, or ``illumina``) in the FASTQ file. 
 
 ```
   <param name="shortReadType" label="FASTQ Quality Value Encoding">
