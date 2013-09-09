@@ -1267,13 +1267,11 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 </param>
 ```
 
-* Barcode scoring method: This directly relates to the particular sample preparation used to construct the molecules. Valid options are:
+* Barcode scoring method: This directly relates to the particular sample preparation used to construct the molecules. Depending on the scoring mode,the barcodes are grouped together in different ways. Valid options are:
 
-  *  ``symmetric``: Supports barcode designs with two identical barcodes on both sides of a SMRTbell™ template. Example: For barcodes (A, B), molecules are labeled as A--A or B--B.
+  *  ``symmetric``: Supports barcode designs with two identical barcodes on both sides of a SMRTbell™ template. The number of possible barcodes is the number of barcodes in the FASTA file plus an additional ``NULL`` barcode, indicating that no barcode could be evaluated. Example: For barcodes (A, B), molecules are labeled as A--A or B--B.
 
-  * ``asymmetric``: Supports barcode designs with **different** barcodes on each side of a molecule, with no constraints on which barcodes must appear together. Example: For barcodes (A,B,C), the following barcode sets are checked, A--B, A--C, and B--C. There is no orientation, hence there is no difference between A--B and B--A; A--B is arbitrarily chosen because A appears before B in the barcode list.
-
-  * ``paired``: Each set of two barcodes, (1,2; 3,4, ... (2n-1, n)) are considered as pairs. In contrast, the barcodes, (1,2,3,4,5, ..., n) are considered separate and aligned alone yielding a n*(n-1)/2 possible barcode labels.
+  * ``paired``: Supports barcode designs with two distinct barcodes on each side of the molecule, with neither barcode appearing without its mate. The number of possible barcodes is half the number of the sequences in the FASTA file plus the ``NULL`` barcode. The ``NULL`` barcode indicates that no attempt was made to score the molecule or it was filtered out by the user's criteria. Minimum example: (ALeft, ARight, BLeft, BRight), where the following barcode sets are checked: ALeft--ARight, BLeft--BRight.
 
 **Example:**
 ```
