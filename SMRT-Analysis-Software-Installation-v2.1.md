@@ -219,9 +219,9 @@ The upgrade script performs the following:
 * Upgrades any references as necessary
 * Preserves SMRT Cells, jobs, and users from a previous installation by updating smrtportal database schema changes as necessary
 * Preserves special directories settings
-  * update the `$SMRT_ROOT/tmpdir` softlink 
-  * update the `$SMRT_ROOT/userdata` softlink
-* The upgrade script does **not** port over protocols that were defined in previous versions. This is because protocol files can vary a great deal between versions due to rapid code development and change.  Please recreate any custom protocols you may have.
+  * updates the `$SMRT_ROOT/tmpdir` softlink 
+  * updates the `$SMRT_ROOT/userdata` softlink
+* The upgrade script does **not** port over protocols that were defined in previous versions. This is because protocol files can vary a great deal between versions due to rapid code development and change.  Please **recreate** any custom protocols you may have.
 
 
 ### <a name="Bookmark_DistributedDetail"></a> Step 4 Details: Set up Distributed Computing
