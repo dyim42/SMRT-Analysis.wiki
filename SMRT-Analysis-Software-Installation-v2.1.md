@@ -21,7 +21,7 @@
 
 #<a name="ImportantChanges"></a> Important Changes
 
-SMRT Analysis is migrating to a completely new directory structure starting with v2.1. Instead of $SEYMOUR_HOME, we are now using $SMRT_ROOT and you will not need to specify it explicitly.  We still recommend that ``$SMRT_ROOT`` be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows:
+SMRT Analysis is migrating to a completely new directory structure starting with v2.1. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``, and you will **not** need to specify it explicitly.  We still recommend that ``$SMRT_ROOT`` be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows:
 
 ```
 /opt/smrtanalysis/
@@ -48,9 +48,9 @@ SMRT Analysis is migrating to a completely new directory structure starting with
 * SMRT® Analysis is **only** supported on:
     * English-language **Ubuntu 12.04, Ubuntu 10.04, Ubuntu 8.04** 
     * English-language **RedHat/CentOS 6.3, RedHat/CentOS 5.6, RedHat/CentOS 5.3**
-* If you are using alternate versions of Ubuntu or CentOS, you should download and install the SMRT Analysis executable that is older than the OS installed on your system.  (E.g. If you are running CentOS 6.4, you should run the CentOS 6.3 executable).  The software assumes a uniform environment and operating system across all compute nodes as all compute nodes will be running SMRT Analysis from the same location.
+* If you are using alternate versions of Ubuntu or CentOS, you should download and install the SMRT Analysis executable that is **older** than the OS installed on your system. (For example, if you are running CentOS 6.4, you should run the CentOS 6.3 executable). The software assumes a uniform environment and operating system across all compute nodes as all compute nodes will be running SMRT Analysis from the same location.
 
-* Check for any library errors when running an initial RS_resequencing analysis job on lambda.  Here are some common packages that need to be installed:
+* Check for any library errors when running an initial ``RS_resequencing`` analysis job on lambda. Here are some common packages that need to be installed:
     * **RedHat/CentOS 5.xxx** by entering `sudo yum install mysql-server perl-XML-Parser openssl redhat-lsb`
     * **RedHat/CentOS 6.xxx** by entering `sudo yum install mysql-server perl-XML-Parser openssl098e redhat-lsb`
     * **Ubuntu 10.xxx** by entering `sudo aptitude install mysql-server libxml-parser-perl libssl0.9.8`
@@ -87,9 +87,10 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * Minimum 250 GB of disk space per node
 * To perform _de novo_ assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
-**Note:** It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
+**Notes:** 
+* It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
-**Note:** The ``RS_ReadsOfInsert`` protocol can be compute-intensive. If you plan to run it on every SMRT Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
+* The ``RS_ReadsOfInsert`` protocol can be **compute-intensive**. If you plan to run it on every SMRT Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
 
 ### Data storage: ###
 * 10 TB (Actual storage depends on usage.)
