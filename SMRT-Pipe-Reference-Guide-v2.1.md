@@ -1267,11 +1267,11 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 </param>
 ```
 
-* Barcode scoring method: This directly relates to the particular sample preparation used to construct the molecules. Depending on the scoring mode,the barcodes are grouped together in different ways. Valid options are:
+* Barcode scoring method: This directly relates to the particular sample preparation used to construct the molecules. Depending on the scoring mode, the barcodes are grouped together in different ways. Valid options are:
 
-  *  ``symmetric``: Supports barcode designs with two identical barcodes on both sides of a SMRTbell™ template. The number of possible barcodes is the number of barcodes in the FASTA file plus an additional ``NULL`` barcode, indicating that no barcode could be evaluated. Example: For barcodes (A, B), molecules are labeled as A--A or B--B.
+  *  ``symmetric``: Supports barcode designs with two identical barcodes on both sides of a SMRTbell™ template. Example: For barcodes (A, B), molecules are labeled as A--A or B--B.
 
-  * ``paired``: Supports barcode designs with two distinct barcodes on each side of the molecule, with neither barcode appearing without its mate. The number of possible barcodes is half the number of the sequences in the FASTA file plus the ``NULL`` barcode. The ``NULL`` barcode indicates that no attempt was made to score the molecule or it was filtered out by the user's criteria. Minimum example: (ALeft, ARight, BLeft, BRight), where the following barcode sets are checked: ALeft--ARight, BLeft--BRight.
+  * ``paired``: Supports barcode designs with two distinct barcodes on each side of the molecule, with neither barcode appearing without its mate. Minimum example: (ALeft, ARight, BLeft, BRight), where the following barcode sets are checked: ALeft--ARight, BLeft--BRight.
 
 **Example:**
 ```
