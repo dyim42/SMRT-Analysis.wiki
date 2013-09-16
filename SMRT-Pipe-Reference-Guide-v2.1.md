@@ -1344,6 +1344,29 @@ This module computes Read of Insert/CCS sequences from single-molecule reads.
 
 * ``minPredictedAccuracy`` Default value = ``0.9``  The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
 
+## <a name="P_Bridge"></a> P_BridgeMapper) Module
+
+This module creates split alignments of PacBio reads for viewing with SMRT View. The split alignments can be used to infer the presence of assembly errors or structural variation. ``P_BridgeMapper`` works by first using BLASR to get primary alignments for filtered subreads. Then, ``P_BridgeMapper`` calls BLASR again, mapping any portions of those subreads not contained in the primary alignments.
+
+###Input:###
+
+* bas.h5 files
+
+
+###Output:###
+
+* ``data/<movie_name>.fasta``:  A FASTA file containing the consensus sequences of each molecule passing quality filtering.
+
+* ``data/<movie_name>.fastq``:  A FASTQ file containing the consensus sequences and base quality of each molecule passing quality filtering.
+
+* ``data/<movie_name>.ccs.h5``:  A ccs.h5 (similar to a bas.h5) file containing a representation of the CCS sequences and quality values.
+
+###Parameters:###
+
+* ``minFullPasses`` Default value = ``2``  The raw sequence must make at least this number of passes over the insert seqeunce to emit a CCS read for this ZMW.
+
+* ``minPredictedAccuracy`` Default value = ``0.9``  The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
+
 ## <a name="Tools"></a> SMRT Pipe Tools
 
 **Tools** are programs that run as part of SMRT Pipe. A module, such as P_Mapping, can call several tools (such as the mapping tools summarizeCoverage.py or compareSequences.py) to actually perform the underlying processing. 
