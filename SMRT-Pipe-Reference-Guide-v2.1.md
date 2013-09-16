@@ -826,7 +826,7 @@ This module scaffolds high-confidence contigs, such as those from Illumina® dat
 
 * A FASTA file of high-confidence sequences to be scaffolded. These are typically contigs assembled from Illumina® short-read sequence data. They are passed to AHA as a reference sequence in the ``settings.xml`` input file.
 
-* Pacific Biosciences’ long reads, in HDF5 format. These are used to join the high-confidence contigs into a scaffold. Note that versions of the AHA Scaffolding algorithm prior to 2.1 accepted reads in FASTA format. After 2.1, users with FASTA formatted reads should use the underlying executable ``pbaha.py``.
+* Pacific Biosciences’ long reads, in HDF5 format. These are used to join the high-confidence contigs into a scaffold. Note that versions of the AHA Scaffolding algorithm prior to v2.1 accepted reads in FASTA format. After v2.1, users with FASTA formatted reads should use the underlying executable ``pbaha.py``.
 
 ###Sample settings.xml file for long reads, with only customer-facing parameters:###
 
@@ -876,7 +876,7 @@ This module scaffolds high-confidence contigs, such as those from Illumina® dat
 
 ###Output:###
 
-* ``data/scaffold.gml``: A GraphML file that contains the final scaffold. This file can be readily parsed in python using the networkx package.
+* ``data/scaffold.gml``: A GraphML file that contains the final scaffold. This file can be readily parsed in python using the ``networkx`` package.
 
 * ``data/scaffold.fasta``: A FASTA file with a single entry for each scaffold.
 
@@ -1337,7 +1337,7 @@ This module computes Read of Insert/CCS sequences from single-molecule reads.
 
 ## <a name="P_Bridge"></a> P_BridgeMapper) Module
 
-This module creates split alignments of PacBio reads for viewing with SMRT View. The split alignments can be used to infer the presence of assembly errors or structural variation. ``P_BridgeMapper`` works by first using BLASR to get primary alignments for filtered subreads. Then, ``P_BridgeMapper`` calls BLASR again, mapping any portions of those subreads not contained in the primary alignments.
+This module creates split alignments of Pacific Biosciences' reads for viewing with SMRT View. The split alignments can be used to infer the presence of assembly errors or structural variation. ``P_BridgeMapper`` works by first using BLASR to get primary alignments for filtered subreads. Then, ``P_BridgeMapper`` calls BLASR again, mapping any portions of those subreads not contained in the primary alignments.
 
 ###Input:###
 
