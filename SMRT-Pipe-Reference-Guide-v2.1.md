@@ -1350,16 +1350,11 @@ This module creates split alignments of PacBio reads for viewing with SMRT View.
 
 ###Input:###
 
-* bas.h5 files
-
+* ``Filtered_subreads.fastq``: A FASTQ file containing subreads that passed quality filters.
 
 ###Output:###
 
-* ``data/<movie_name>.fasta``:  A FASTA file containing the consensus sequences of each molecule passing quality filtering.
-
-* ``data/<movie_name>.fastq``:  A FASTQ file containing the consensus sequences and base quality of each molecule passing quality filtering.
-
-* ``data/<movie_name>.ccs.h5``:  A ccs.h5 (similar to a bas.h5) file containing a representation of the CCS sequences and quality values.
+* ``data/split_reads.bridgemapper.gz``: A gzipped, tab-separated file of split alignments. This file is consumed by SMRT View.
 
 ###Parameters:###
 
