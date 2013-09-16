@@ -13,7 +13,7 @@
  * [P_Mapping (BLASR) Module] (#P_Map)
  * [P_GenomicConsensus (Quiver) Module] (#P_Quiver)
  * [P_AnalysisHook Module] (#P_Hook)
- * [HybridAssembly (AHA Scaffolding) Module] (#P_AHA)
+ * [P_AHA (AHA Scaffolding) Module] (#P_AHA)
  * [P_GATKVC (GATK Unified Genotyper) Module] (#P_GATK)
  * [P_ModificationDetection Module]  (#P_MOD)
  * [RS_CeleraAssembler Workflow] (#Celera)
