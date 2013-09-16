@@ -1349,9 +1349,9 @@ This module creates split alignments of PacBio reads for viewing with SMRT View.
 
 ###Parameters:###
 
-* ``minFullPasses`` Default value = ``2``  The raw sequence must make at least this number of passes over the insert seqeunce to emit a CCS read for this ZMW.
+* ``minRootLength`` Default value = ``250``  Only consider subreads with primary alignments longer than this threshold.
 
-* ``minPredictedAccuracy`` Default value = ``0.9``  The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
+* ``minAffixLength`` Default value = ``50``  Only report split alignments with secondary alignments longer than this threshold.
 
 ## <a name="Tools"></a> SMRT Pipe Tools
 
