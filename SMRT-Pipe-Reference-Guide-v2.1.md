@@ -880,11 +880,6 @@ This module scaffolds high-confidence contigs, such as those from Illumina® dat
 
 * ``data/scaffold.fasta``: A FASTA file with a single entry for each scaffold.
 
-To run ``P_AHA.py``, enter the following:
-
-```
-smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
-```
 
 ###Parameters:###
 
@@ -895,19 +890,26 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
   * Minimum subread length to participate in alignment.
   * Minimum contig length to participate in alignment.
 
-* ``fillin``: Default value = ``False``, Specifies whether to use long reads.
+* ``fillin``: Default value = ``False``  Specifies whether to use long reads.
 
-* ``blasrOpts``: Default value = ``-minMatch 10 -minPctIdentity 60 -bestn 10 -noSplitSubreads``, Options passed directly to BLASR for aligning reads to contigs.
+* ``blasrOpts``: Default value = ``-minMatch 10 -minPctIdentity 60 -bestn 10 -noSplitSubreads``  Options passed directly to BLASR for aligning reads to contigs.
 
-* ``maxIterations``: Default value = ``6``, Specifies the maximum number of iterations to use from paramSchedule. If ``paramSchedule`` has more than ``maxIterations``, it will be truncated at ``maxIterations``. If ``paramSchedule`` has less than ``maxIterations``, the last iteration of ``paramSchedule`` is repeated.
+* ``maxIterations``: Default value = ``6``  Specifies the maximum number of iterations to use from paramSchedule. If ``paramSchedule`` has more than ``maxIterations``, it will be truncated at ``maxIterations``. If ``paramSchedule`` has less than ``maxIterations``, the last iteration of ``paramSchedule`` is repeated.
 
-* ``cleanup``: Default value = ``True``, Specifies whether to clean up intermediate files. This can be useful for debugging purposes.
+* ``cleanup``: Default value = ``True``  Specifies whether to clean up intermediate files. This can be useful for debugging purposes.
 
-* ``runNucmer``: Default value = ``True``, Specifies whether to use ``Nucmer`` to detect repeat locations. This can improve assemblies, but can be very slow on large highly repetitive genomes.
+* ``runNucmer``: Default value = ``True``  Specifies whether to use ``Nucmer`` to detect repeat locations. This can improve assemblies, but can be very slow on large highly repetitive genomes.
 
-* ``gapFillOpts``: Default value = ``“”``, Options to be passed directly to ``gapFiller.py``.
+* ``gapFillOpts``: Default value = ``“”``  Options to be passed directly to ``gapFiller.py``.
 
-* ``noScaffoldImages``: Default value = ``True``, Specifies ``not`` producing SVG files of the scaffolds. Creating these files can be expensive for large assemblies, but is recommended for small assemblies.
+* ``noScaffoldImages``: Default value = ``True``  Specifies **not** producing SVG files of the scaffolds. Creating these files can be expensive for large assemblies, but is recommended for small assemblies.
+
+
+To run ``P_AHA.py``, enter the following:
+
+```
+smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
+```
 
 ###Known Issues###
 
