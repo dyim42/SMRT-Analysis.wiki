@@ -341,7 +341,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * Reads are filtered and assembled with high confidence contigs into scaffolds using a combination of algorithms developed by Pacific Biosciences and the AMOS open-source project.
 ```
 * P_Filter
-* HybridAssembly
+* P_AHA
 
 ```
 
@@ -815,68 +815,60 @@ This module allows you to call executable code as part of a SMRT Pipe analysis. 
 
 * ``script``: Default value = ``None``, Path to an executable called with the command line ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
 
-## <a name="P_AHA"></a> HybridAssembly (AHA Scaffolding) Module
+## <a name="P_AHA"></a> P_AHA (AHA Scaffolding) Module
 
 This module scaffolds high-confidence contigs, such as those from Illumina® data, using Pacific Biosciences’ long reads.
 
 ###Input:###
 
-* ``settings.xml``: Specifies the parameters to run.
-* ``input.xml``: Specifies the inputs.
+``P_AHA.py`` uses two kinds of input instead of one:
 
-``HybridAssembly.py`` uses two kinds of input instead of one:
+* A FASTA file of high-confidence sequences to be scaffolded. These are typically contigs assembled from Illumina® short-read sequence data. They are passed to AHA as a reference sequence in the ``settings.xml`` input file.
 
-* A FASTA file of high-confidence sequences to be scaffolded. These are typically contigs assembled from Illumina® short-read sequence data.
-
-* Pacific Biosciences’ long reads, in HDF5 or FASTA format. These are used to join the high-confidence contigs into a scaffold.
-
-###Sample input.xml file:###
-
-```
-<?xml version="1.0"?>
-<pacbioAnalysisInputs>
-<dataReferences>
-<!-- High-confidence sequences fasta file -->
-<url ref="assembled_contigs:test_contigs.fsta"/>
-<!-- PacBio reads, either in fasta or in bas.h5 format. -->
-<url ref="file:test_reads.fsta" />
-</dataReferences>
-</pacbioAnalysisInputs>
-```
+* Pacific Biosciences’ long reads, in HDF5 format. These are used to join the high-confidence contigs into a scaffold. Note that versions of the AHA Scaffolding algorithm prior to 2.1 accepted reads in FASTA format. After 2.1, users with FASTA formatted reads should use the underlying executable ``pbaha.py``.
 
 ###Sample settings.xml file for long reads, with only customer-facing parameters:###
 
 ```
 <?xml version="1.0"?>
 <smrtpipeSettings>
-
-  <!-- HybridAssembly 1.2.0 parameter file for long reads -->
-  <module name="HybridAssembly">
-
-  <!-- General options -->
-  <!-- Parameter schedules are used for iterative hybrid assembly. 
-They are given in comma delimited tuples separate by semicolons. The fields in order are:
-- Minimum alignment score (aka Z-score). Higher is more stringent.
-- Minimum number of reads needed to link two contigs. (Redundancy)
-- Minimum subread length to participate in alignment.
-- Minimum contig length to participate in alignment.
-If a tuple contains less than 4 fields, defaults will be used for the remaining fields. -->
-
-  <paramSchedule>6,3,75;6,3,75;6,2,75;6,2,75</paramSchedule>
-
-<!-- Untangling occurs after the main scaffolding step. 
-Valid values are "bambus" and "pacbio" (recommended and the default). -->
-  <untangler>pacbio</untangler>
-
-<!-- Gap fillin can be turned on by setting to True or off by setting to False -->
-  <fillin>False</fillin>
-
-<!-- These options allow long reads -->
-  <longReadsAsStrobe>True</longReadsAsStrobe>
-  <blasrOpts>-minMatch 10 -minPctIdentity 70 -bestn 10 -noSplitSubreads</blasrOpts>
-
-<!-- Parallelization options -->
-  <numberProcesses>16</numberProcesses>
+  <global>
+    <param name="reference">
+        <value>/mnt/secondary-siv/references/ecoli_contig</value>
+    </param>
+  </global>
+  <module name="P_Fetch"/>
+  <module name="P_Filter">
+    <param name="minLength">
+        <value>50</value>
+    </param>
+    <param name="minSubReadLength">
+        <value>50</value>
+    </param>
+    <param name="readScore">
+        <value>0.75</value>
+    </param>
+  </module>
+  <module name="P_FilterReports"/>
+  <module name="P_AHA">
+    <param name="fillin">
+        <value>False</value>
+    </param>
+    <param name="blasrOpts">
+        <value>-minMatch 10 -minPctIdentity 70 -bestn 10 -noSplitSubreads</value>
+    </param>
+    <param name="instrumentModel">
+        <value>RS</value>
+    </param>
+    <param name="paramSchedule">
+        <value>6,3,75,100;6,3,75,100;5,3,75,100;6,2,75,100;6,2,75,100;5,2,75,100</value>
+    </param>
+    <param name="maxIterations">
+        <value>6</value>
+    </param>
+    <param name="description">
+        <value>AHA ("A Hybrid Assembler") is the PacBio hybrid assembly algorithm. It is based on the open source assembly software package AMOS, with additional software components tailored to PacBio's long reads and error profile.</value>
+    </param>
   </module>
 </smrtpipeSettings>
 ```
@@ -887,7 +879,7 @@ Valid values are "bambus" and "pacbio" (recommended and the default). -->
 
 * ``data/scaffold.fasta``: A FASTA file with a single entry for each scaffold.
 
-To run ``HybridAssembly.py``, enter the following:
+To run ``P_AHA.py``, enter the following:
 
 ```
 smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
