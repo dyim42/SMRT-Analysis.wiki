@@ -895,9 +895,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
   * Minimum subread length to participate in alignment.
   * Minimum contig length to participate in alignment.
 
-
-* ``untangler``: Default value = ``pacbio``, Untangling occurs **after** the main scaffolding step. Valid values are bambus and pacbio. **(Recommended)**
-
 * ``fillin``: Default value = ``False``, Specifies whether to use long reads.
 
 * ``blasrOpts``: Default value = ``-minMatch 10 -minPctIdentity 60 -bestn 10 -noSplitSubreads``, Options passed directly to BLASR for aligning reads to contigs.
@@ -907,12 +904,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * ``cleanup``: Default value = ``True``, Specifies whether to clean up intermediate files. This can be useful for debugging purposes.
 
 * ``runNucmer``: Default value = ``True``, Specifies whether to use ``Nucmer`` to detect repeat locations. This can improve assemblies, but can be very slow on large highly repetitive genomes.
-
-* ``maxContigsLength``: Default value = ``170000000``, Specifies the **maximum** total length of contigs. **Note:** Overriding this value could be risky.
-
-* ``maxNumContigs``: Default value = ``20000``, Specifies the **maximum** number of contigs. **Note:** Overriding this value could be risky.
-
-* ``maxNumReads``: Default value = ``2000000``, Specifies the **maximum** number of reads. **Note:** Overriding this value could be risky.
 
 * ``gapFillOpts``: Default value = ``“”``, Options to be passed directly to ``gapFiller.py``.
 
