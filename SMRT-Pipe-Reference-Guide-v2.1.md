@@ -23,6 +23,7 @@
  * [P_Barcode Module]  (#P_BAR)
  * [P_AmpliconAssembly Module]  (#P_AMP)
  * [P_CCS Module]  (#P_CCS)
+ * [P_BridgeMapper Module]  (#P_Bridge)
 * [SMRT Pipe Tools] (#Tools)
 * [Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos] (#Build_SPTools)
 * [SMRT Pipe File Structure] (#Files)
