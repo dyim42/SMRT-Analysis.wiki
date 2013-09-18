@@ -21,7 +21,7 @@
 
 #<a name="ImportantChanges"></a> Important Changes
 
-SMRT Analysis is migrating to a completely new directory structure starting with v2.1. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``, and you will **not** need to specify it explicitly.  We still recommend that ``$SMRT_ROOT`` be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows:
+SMRT Analysis migrated to a completely new directory structure starting with v2.1. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``, and you will **not** need to specify it explicitly.  We still recommend that ``$SMRT_ROOT`` be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows:
 
 ```
 /opt/smrtanalysis/
