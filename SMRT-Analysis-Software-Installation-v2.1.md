@@ -146,7 +146,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   $SMRT_ROOT/admin/bin/kodosd start
   ```
   
-  If you need to re-run the script and have already extracted the file, you can re-run using the `--no-extract` option:
+  If you need to rerun the script and have already extracted the file, you can rerun using the `--no-extract` option:
 
   `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --root-dir $SMRT_ROOT --no-extract`
 
@@ -174,7 +174,7 @@ Decide on a job management system (JMS). [See below for more details.](#Bookmark
 
 ### Step 5. **New Installations only**: Set up SMRT Portal
 
-Register the administrative user and set up the SMRT Portal GUI. [See below for more details.](#Bookmark_SMRTPortalDetail).
+Register the administrative user and set up the SMRT Portal GUI. [See below for more details.](#Bookmark_SMRTPortalDetail)
 
 ### Step 6. Verify the installation. 
 
