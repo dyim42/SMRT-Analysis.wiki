@@ -218,7 +218,7 @@ The upgrade script performs the following:
 * Preserves special directories settings
   * Updates the `$SMRT_ROOT/tmpdir` softlink 
   * Updates the `$SMRT_ROOT/userdata` softlink
-* The upgrade script does **not** port over protocols that were defined in previous versions. This is because protocol files can vary a great deal between versions due to rapid code development and change.  Please **recreate** any custom protocols you may have.
+* The upgrade script does **not** port over protocols that were defined in previous versions of SMRT Analysis. This is because protocol files can vary a great deal between versions due to rapid code development and change. Please **recreate** any custom protocols you may have.
 
 
 ### <a name="Bookmark_DistributedDetail"></a> Step 4 Details: Set up Distributed Computing
