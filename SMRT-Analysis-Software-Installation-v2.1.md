@@ -75,14 +75,14 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 
 ### 1 head node:###
-* Minimum 8 cores, with 2 GB RAM per core. We recommend 16 cores with 4 GB RAM per core for _de novo_ assemblies and larger references such as human
-* Minimum 250 GB of disk space
+* Minimum 8 cores, with 2 GB RAM per core. We recommend 16 cores with 4 GB RAM per core for _de novo_ assemblies and larger references such as human.
+* Minimum 250 GB of disk space.
 
 ### Compute nodes:###
-* Minimum 3 compute nodes. We recommend 5 nodes for high utilization focused on _de novo_ assemblies
-* Minimum 8 cores per node, with 2 GB RAM per core. We recommend 16 cores per node with 4 GB RAM per core
-* Minimum 250 GB of disk space per node
-* To perform _de novo_ assembly of large genomes using the Celera® Assembler, one of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
+* Minimum 3 compute nodes. We recommend 5 nodes for high utilization focused on _de novo_ assemblies.
+* Minimum 8 cores per node, with 2 GB RAM per core. We recommend 16 cores per node with 4 GB RAM per core.
+* Minimum 250 GB of disk space per node.
+* To perform _de novo_ assembly of large genomes using the Celera® Assembler, **one** of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
 **Notes:** 
 * It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
@@ -216,8 +216,8 @@ The upgrade script performs the following:
 * Upgrades any references as necessary
 * Preserves SMRT Cells, jobs, and users from a previous installation by updating smrtportal database schema changes as necessary
 * Preserves special directories settings
-  * updates the `$SMRT_ROOT/tmpdir` softlink 
-  * updates the `$SMRT_ROOT/userdata` softlink
+  * Updates the `$SMRT_ROOT/tmpdir` softlink 
+  * Updates the `$SMRT_ROOT/userdata` softlink
 * The upgrade script does **not** port over protocols that were defined in previous versions. This is because protocol files can vary a great deal between versions due to rapid code development and change.  Please **recreate** any custom protocols you may have.
 
 
