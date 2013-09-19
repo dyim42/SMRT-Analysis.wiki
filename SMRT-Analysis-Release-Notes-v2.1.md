@@ -43,6 +43,7 @@ A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the l
 ###SMRT® Portal###
 * Added a "Forgot your password?" link in the login screen to reset your password.
 * When a job is created, the SMRT Analysis version is now stored. SMRT Portal displays this version number in the **View Data** tab.
+* Added a new Barcoding report that is generated when running jobs that include barcoding. You can also now specify a score threshold for calling barcodes when setting up a barcoding job.
 
 ###SMRT® View###
 * Now displays **BridgeMapper** visualizations, used to find sequences that map to multiple parts of a genome assembly. This can help with assembly QC and other tasks. See the SMRT View online help for details.
