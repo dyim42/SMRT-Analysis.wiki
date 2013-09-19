@@ -47,7 +47,6 @@ A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the l
 ###SMRT® View###
 * Now displays **BridgeMapper** visualizations, used to find sequences that map to multiple parts of a genome assembly. This can help with assembly QC and other tasks. See the SMRT View online help for details.
 
-
 ###Bioinformatics Tools###
 * ``pbalign`` is a tool which aligns Pacific Biosciences' reads in various formats (e.g., bax.h5/plx.h5/ccs.h5/FASTA/fofn) to reference sequences, and produces alignments in SAM or CMP.H5 format. It is designed to help customers align Pacific Biosciences' reads and generate alignments in convenient formats for downstream analysis **without** access to SMRT Portal. For example, you can use ``pbalign`` with the ``--forQuiver`` option to produce alignments in a CMP.H5 file, which has all the pulse information loaded and can be consumed by Quiver directly. ``pbalign`` is available <github link here.>
 
@@ -62,11 +61,11 @@ A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the l
 
 ## <a name="Fixed"></a> Fixed Issues in v2.1
 
-###SMRT® Pipe##
-* ...
+###SMRT® Portal##
+* Fixed an issue where only 10 groups were visible in the **Add User** dialog’s Groups select box. Now all available groups display. (23591)
 
 ###SMRT® Pipe - Assembly###
-* ...
+* The AHA algorithm was refactored to provide the ``pbaha.py`` executable. The ``pbaha.py`` executable allows use of the AHA scaffolding and gapfilling algorithms outside of ``smrtpipe.py``. In SMRT Analysis v2.1.0, ``pbaha.pyis`` the **only** way to execute AHA on Pacific Biosciences' reads in FASTA files. (18912)
 
 
 ###SMRT® Pipe - Reference Uploader###
