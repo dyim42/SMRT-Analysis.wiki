@@ -15,12 +15,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ## <a name="New"></a> New Features in v2.1
 
-1. The new Reads of Insert protocol replaces on-instrument CCS. CCS will no longer be done on the instrument.
-2. HGAP 2 "beta"
-3. Amplicon analysis protocol; intended for HLA
-4. barcoding improvements
-5. BridgeMapper
+###Important Note:###
+Circular consensus sequencing (CCS) is **no longer** performed on the Blade Center. Instead, you must run the ``RS_ReadsOfInsert`` protocol. That protocol provides more options to determine the highest quality single molecule reads, and includes built-in DNA barcoding support. The Blade Center now processes base calls in real-time, and data is available immediately after a run regardless of insert size and movie time.
 
+###Protocols###
+
+* Use the new **BridgeMapper** protocol to find sequences that map to multiple parts of a genome assembly, to help with assembly QC and other tasks. For information on BridgeMapper and its specialized SMRT View visualization mode, see the SMRT View online help.
 
 ###SMRT® Portal###
 * Now includes ....
