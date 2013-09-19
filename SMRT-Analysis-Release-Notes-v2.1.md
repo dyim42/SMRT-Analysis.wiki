@@ -26,6 +26,13 @@ Circular consensus sequencing (CCS) is **no longer** performed on the Blade Cent
 
 Note that ``RS_Resequencing_GATK_Barcode`` protocol **remains** for this release, but we intend to remove it in the next version of SMRT® Analysis.
 
+###SMRT® Pipe - Mapping###
+A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the longest full pass subread of this ZMW has aligned to. This option is now **turned on** by default in the following SMRT Pipe  protocols: 
+
+* RS_Resequencing
+* RS_Modification_and_motif_Analysis
+* RS_Modification_Detection
+
 ###SMRT® Portal###
 * Now includes ....
 
