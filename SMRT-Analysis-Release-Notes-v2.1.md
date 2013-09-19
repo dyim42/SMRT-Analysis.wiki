@@ -17,9 +17,10 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###Important Note:###
 Circular consensus sequencing (CCS) is **no longer** performed on the Blade Center. Instead, you must run the ``RS_ReadsOfInsert`` protocol. That protocol provides more options to determine the highest quality single molecule reads, and includes built-in DNA barcoding support. The Blade Center now processes base calls in real-time, and data is available immediately after a run regardless of insert size and movie time.
 
-###Protocols###
+###BridgeMapper Protocol###
 * Use the new **BridgeMapper** protocol to find sequences that map to multiple parts of a genome assembly, to help with assembly QC and other tasks. For information on BridgeMapper and its specialized SMRT View visualization mode, see the SMRT View online help.
 
+###SMRT® Pipe - Consensus###
 * Quiver was upgraded to handle diploid variant calling. As a result, the ``RS_Resequencing_CCS_GATK`` and ``RS_Resequencing_GATK`` protocols were **removed** in favor of the diploid Quiver option in the ``RS_Resequencing`` and ``RS_ReadsOfInsert_Resequencing`` protocols.  Note that the ``RS_Resequencing_GATK_Barcode`` protocol **remains** for this release, but we intend to remove it in the next version of SMRT® Analysis.
 
 ###SMRT® Pipe - Mapping###
