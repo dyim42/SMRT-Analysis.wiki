@@ -19,12 +19,9 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 Circular consensus sequencing (CCS) is **no longer** performed on the Blade Center. Instead, you must run the ``RS_ReadsOfInsert`` protocol. That protocol provides more options to determine the highest quality single molecule reads, and includes built-in DNA barcoding support. The Blade Center now processes base calls in real-time, and data is available immediately after a run regardless of insert size and movie time.
 
 ###Protocols###
-
 * Use the new **BridgeMapper** protocol to find sequences that map to multiple parts of a genome assembly, to help with assembly QC and other tasks. For information on BridgeMapper and its specialized SMRT View visualization mode, see the SMRT View online help.
 
-* Quiver was upgraded to handle diploid variant calling. As a result, the ``RS_Resequencing_CCS_GATK`` and ``RS_Resequencing_GATK`` protocols were **removed** in favor of the diploid Quiver option in the ``RS_Resequencing`` and ``RS_ReadsOfInsert_Resequencing`` protocols. 
-
-Note that ``RS_Resequencing_GATK_Barcode`` protocol **remains** for this release, but we intend to remove it in the next version of SMRT® Analysis.
+* Quiver was upgraded to handle diploid variant calling. As a result, the ``RS_Resequencing_CCS_GATK`` and ``RS_Resequencing_GATK`` protocols were **removed** in favor of the diploid Quiver option in the ``RS_Resequencing`` and ``RS_ReadsOfInsert_Resequencing`` protocols.  Note that ``RS_Resequencing_GATK_Barcode`` protocol **remains** for this release, but we intend to remove it in the next version of SMRT® Analysis.
 
 ###SMRT® Pipe - Mapping###
 A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the longest full pass subread of this ZMW has aligned to. This option is now **turned on** by default in the following SMRT Pipe  protocols: 
@@ -34,20 +31,24 @@ A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the l
 * ``RS_Modification_Detection``
 
 ###SMRT® Pipe - Assembly###
-
 * The new **HGAP 2** protocol has significantly increased performance. Assembly time and the memory footprint are dramatically reduced; in some cases, this may be 50- or even 100-fold improvement. CPU-hours and gigabytes of memory may be reduced to tens of megabytes. Assembly output is also improved with some new chimera detection and sequencing filtering. To help you compare the differences in assembly results, we include both the original HGAP and the new HGAP 2 protocols in SMRT Portal (``RS_HGAP_Assembly.1`` and ``RS_HGAP_Assembly.2``).
 
 * As CCS is no longer performed on the instrument, we **removed** options to use CCS reads for pre-assembly and alignment. To use CCS or Reads of Insert for pre-assembly, please use a FASTQ file of reads. To make sure that subreads all align to the same location, resequencing analysis now uses the alignment of the longest subread from a ZMW to constrain the mapping of all other subreads. (See the BLASR ``-concordant`` option.)
 
 * The Allora algorithm and ``RS_Allora_Assembly`` protocols were **retired** in v2.1. Please use the RS_HGAP_Assembly protocol instead.
 
+###SMRT® Pipe - Barcoding###
+
+* Analysis jobs with barcoding (such as those using the ``RS_ReadsOfInsert`` protocol) now provide a simple barcoding report with the number of reads for each barcode in a table. To help improve this table (or any other features), please send us your feedback at PBFeedback@pacificbiosciences.com.
 
 ###SMRT® Portal###
-* Now includes ....
+* Added a "Forgot your password?" link in the login screen to reset your password.
+
+* When a job is created, the SMRT Analysis version is now stored. SMRT Portal displays this version number in the **View Data** tab.
 
 
 ###SMRT® View###
-* ...
+* Now displays **BridgeMapper** visualizations, used to find sequences that map to multiple parts of a genome assembly. This can help with assembly QC and other tasks. See the SMRT View online help for details.
 
 
 ###SMRT® Pipe###
