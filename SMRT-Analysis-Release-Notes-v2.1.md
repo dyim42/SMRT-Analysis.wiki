@@ -60,17 +60,17 @@ A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the l
 
 ## <a name="Fixed"></a> Fixed Issues in v2.1
 
-###SMRT® Portal##
-* Fixed an issue where only 10 groups were visible in the **Add User** dialog’s Groups select box. Now all available groups display. (23591)
-
 ###SMRT® Pipe - Assembly###
 * The AHA algorithm was refactored to provide the ``pbaha.py`` executable. The ``pbaha.py`` executable allows use of the AHA scaffolding and gapfilling algorithms outside of ``smrtpipe.py``. In SMRT Analysis v2.1.0, ``pbaha.pyis`` the **only** way to execute AHA on Pacific Biosciences' reads in FASTA files. (18912)
+
+###SMRT® Pipe - Reference Uploader###
+* Reference creation now terminates with an error if duplicate sequences exist in any of the input FASTA files. (21947)
 
 ###SMRT® Analysis Web Services API###
 * The **Create Job** function accepts data via an HTTP POST request. Previously, the job was always saved with the reference embedded in the protocol xml, even if a different reference was specified in the POST data. This issue was fixed so that the reference specified in the POST data takes precedence. (22797)
 
-###SMRT® Pipe - Reference Uploader###
-* Reference creation now terminates with an error if duplicate sequences exist in any of the input FASTA files. (21947)
+###SMRT® Portal##
+* Fixed an issue where only 10 groups were visible in the **Add User** dialog’s Groups select box. Now all available groups display. (23591)
 
 ## <a name="Known"></a> Known Issues in v2.1
 
