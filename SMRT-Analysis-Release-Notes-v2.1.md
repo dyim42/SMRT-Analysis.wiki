@@ -29,9 +29,18 @@ Note that ``RS_Resequencing_GATK_Barcode`` protocol **remains** for this release
 ###SMRT® Pipe - Mapping###
 A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the longest full pass subread of this ZMW has aligned to. This option is now **turned on** by default in the following SMRT Pipe  protocols: 
 
-* RS_Resequencing
-* RS_Modification_and_motif_Analysis
-* RS_Modification_Detection
+* ``RS_Resequencing``
+* ``RS_Modification_and_motif_Analysis``
+* ``RS_Modification_Detection``
+
+###SMRT® Pipe - Assembly###
+
+* The new **HGAP 2** protocol has significantly increased performance. Assembly time and the memory footprint are dramatically reduced; in some cases, this may be 50- or even 100-fold improvement. CPU-hours and gigabytes of memory may be reduced to tens of megabytes. Assembly output is also improved with some new chimera detection and sequencing filtering. To help you compare the differences in assembly results, we include both the original HGAP and the new HGAP 2 protocols in SMRT Portal (``RS_HGAP_Assembly.1`` and ``RS_HGAP_Assembly.2``).
+
+* As CCS is no longer performed on the instrument, we **removed** options to use CCS reads for pre-assembly and alignment. To use CCS or Reads of Insert for pre-assembly, please use a FASTQ file of reads. To make sure that subreads all align to the same location, resequencing analysis now uses the alignment of the longest subread from a ZMW to constrain the mapping of all other subreads. (See the BLASR ``-concordant`` option.)
+
+* The Allora algorithm and ``RS_Allora_Assembly`` protocols were **retired** in v2.1. Please use the RS_HGAP_Assembly protocol instead.
+
 
 ###SMRT® Portal###
 * Now includes ....
