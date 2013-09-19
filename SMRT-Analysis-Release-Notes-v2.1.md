@@ -22,6 +22,10 @@ Circular consensus sequencing (CCS) is **no longer** performed on the Blade Cent
 
 * Use the new **BridgeMapper** protocol to find sequences that map to multiple parts of a genome assembly, to help with assembly QC and other tasks. For information on BridgeMapper and its specialized SMRT View visualization mode, see the SMRT View online help.
 
+* Quiver was upgraded to handle diploid variant calling. As a result, the ``RS_Resequencing_CCS_GATK`` and ``RS_Resequencing_GATK`` protocols were **removed** in favor of the diploid Quiver option in the ``RS_Resequencing`` and ``RS_ReadsOfInsert_Resequencing`` protocols. 
+
+Note that ``RS_Resequencing_GATK_Barcode`` protocol **remains** for this release, but we intend to remove it in the next version of SMRT® Analysis.
+
 ###SMRT® Portal###
 * Now includes ....
 
