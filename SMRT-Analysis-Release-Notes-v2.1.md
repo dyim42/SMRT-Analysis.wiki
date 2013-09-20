@@ -52,7 +52,10 @@ A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the l
 * ``pbalign`` is a tool which aligns Pacific Biosciences' reads in various formats (e.g., bax.h5/plx.h5/ccs.h5/FASTA/fofn) to reference sequences, and produces alignments in SAM or CMP.H5 format. It is designed to help customers align Pacific Biosciences' reads and generate alignments in convenient formats for downstream analysis **without** access to SMRT Portal. For example, you can use ``pbalign`` with the ``--forQuiver`` option to produce alignments in a CMP.H5 file, which has all the pulse information loaded and can be consumed by Quiver directly. ``pbalign`` is available <github link here.>
 
 ###Base Modifications###
-* SMRT Analysis includes base modification support for P5-C3 (P5 polymerase with C3 sequencing chemistry). The same three types of modification are still supported in identification: N6-methyladenine, N4-methylcytosine, and Tet-converted 5-methylcytosine (5-carboxylcytosine).
+SMRT® Analysis includes base modification support for P5-C3 (P5 polymerase with C3 sequencing chemistry). The same three types of modification are still supported in identification: 
+* N6-methyladenine
+* N4-methylcytosine
+* Tet-converted 5-methylcytosine (5-carboxylcytosine)
 
 ###Installation/Upgrade###
 * Streamlined the directory structure: All administrative scripts are now in the ``$SMRT_ROOT/admin/bin`` directory.
