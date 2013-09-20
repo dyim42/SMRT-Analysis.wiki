@@ -31,7 +31,7 @@ A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the l
 * ``RS_Modification_Detection``
 
 ###SMRT® Pipe - Assembly###
-* The new **HGAP 2** protocol has significantly increased performance. Assembly time and the memory footprint are dramatically reduced; in some cases, this may be 50- or even 100-fold improvement. CPU-hours and gigabytes of memory may be reduced to tens of megabytes. Assembly output is also improved with some new chimera detection and sequencing filtering. To help you compare the differences in assembly results, we include both the original HGAP and the new HGAP 2 protocols in SMRT Portal (``RS_HGAP_Assembly.1`` and ``RS_HGAP_Assembly.2``).
+* The new **HGAP 2** protocol has significantly increased performance - assembly time and the memory footprint are dramatically reduced. CPU hours are reduced up to 100-fold, and memory is reduced from gigabytes to tens of megabytes. Assembly output is also improved with some new chimera detection and sequencing filtering. To help you compare the differences in assembly results, we include both the original HGAP and the new HGAP 2 protocols in SMRT Portal (``RS_HGAP_Assembly.1`` and ``RS_HGAP_Assembly.2``).
 
 * As CCS is no longer performed on the instrument, we **removed** options to use CCS reads for pre-assembly and alignment. To use CCS or Reads of Insert for pre-assembly, please use a FASTQ file of reads. To make sure that subreads all align to the same location, resequencing analysis now uses the alignment of the longest subread from a ZMW to constrain the mapping of all other subreads. (See the BLASR ``-concordant`` option.)
 
@@ -52,7 +52,7 @@ A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the l
 * ``pbalign`` is a tool which aligns Pacific Biosciences' reads in various formats (e.g., bax.h5/plx.h5/ccs.h5/FASTA/fofn) to reference sequences, and produces alignments in SAM or CMP.H5 format. It is designed to help customers align Pacific Biosciences' reads and generate alignments in convenient formats for downstream analysis **without** access to SMRT Portal. For example, you can use ``pbalign`` with the ``--forQuiver`` option to produce alignments in a CMP.H5 file, which has all the pulse information loaded and can be consumed by Quiver directly. ``pbalign`` is available <github link here.>
 
 ###Base Modifications###
-* Performed base modification algorithm training to support P5 polymerase with C3 sequencing chemistry.
+* SMRT Analysis includes base modification support for P5-C3 (P5 polymerase with C3 sequencing chemistry). The same three types of modification are still supported in identification: N6-methyladenine, N4-methylcytosine, and Tet-converted 5-methylcytosine (5-carboxylcytosine).
 
 ###Installation/Upgrade###
 * Streamlined the directory structure: All administrative scripts are now in the ``$SMRT_ROOT/admin/bin`` directory.
