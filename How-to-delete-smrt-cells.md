@@ -8,5 +8,8 @@ While SMRT Portal jobs can be deleted through the user interface, SMRT Cells can
 
      `mysql -u <user> -p<password> -D smrtportal -e"SELECT inputId from Input"`
 
+    Use mysql login credentials e.g. user = `root`.
+
 2.  Execute the command to delete the cell.
-`curl -u "administrator:password"  -X DELETE http://localhost:8080/smrtportal/api/inputs/<inputID>`
+`curl -u "<user>:<password>"  -X DELETE http://localhost:8080/smrtportal/api/inputs/<inputID>`
+    Use smrtportal login credentials e.g. user = `administrator`.
