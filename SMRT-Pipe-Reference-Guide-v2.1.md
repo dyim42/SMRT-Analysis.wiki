@@ -748,10 +748,9 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 
 ## <a name="P_PreDag"></a> P_PreAssemblerDagcon Module (beta)
 
-The primary difference in HGAP 2. P_PreAssemblerDagcon was designed as a drop-in replacement for the 
-correction step in HGAP 1, executing the same functionality much faster and more efficiently than P_PreAssembler.
- Due to its complete redesign, new workflow and amount of new code the HGAP 2 implementation is labeled as "beta" 
-for this release.  
+This module provides the primary difference in HGAP 2. ``P_PreAssemblerDagcon`` was designed as a drop-in replacement for the correction step in HGAP 1, executing the same functionality much faster and more efficiently than the ``P_PreAssembler`` module
+.
+Due to a complete redesign, new workflow and amount of new code, the HGAP 2 implementation is labeled as "beta" for this release.  
 
 ###Input:###
 
@@ -759,16 +758,16 @@ for this release.
 * ``params.xml``
 * ``input.xml``
 
-The module is also a much simpler design and can only be run via smrtpipe in combination with the
-filtered subreads module.  Auto-seed cutoff still targets 30x seed reads.
+The module is a much simpler design and can **only** be run using smrtpipe in combination with the
+filtered subreads module. Auto-seed cutoff still targets 30x seed reads.
 
 ###Parameters:###
 
-* ``targetChunks`` How many chunks to split the seed reads (target) into.  In the example below
-the value is set to 6, which generates approximately 5x (30x/6) worth of sequence per split file,
- or chunk. If set to 1, then set ``splitBestn`` to the same value as ``totalBestn``.
+* ``targetChunks`` How many chunks to split the seed reads (target) into. In the example below
+the value is set to ``6``, which generates approximately 5x (30x/6) worth of sequence per split file,
+ or chunk. If set to ``1``, then set ``splitBestn`` to the same value as ``totalBestn``.
 
-* ``splitBestn`` Must be adjusted based on targetChunk.  Roughly 1.5 - 2 the coverage found in a 
+* ``splitBestn`` Must be adjusted based on ``targetChunk``.  Roughly 1.5 - 2 the coverage found in a 
 given split file, though may produce false positives in some cases, affecting correction so be 
 careful. 
 
