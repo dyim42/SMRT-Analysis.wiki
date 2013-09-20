@@ -904,7 +904,7 @@ This module is used in HGAP to polish draft assemblies using Quiver.
 
 ###Parameters:###
 
-* ``enableMapQVFilter`` Default value = "True"
+* ``enableMapQVFilter`` Default value = ``True``
 
 ## <a name="P_Hook"></a> P_AnalysisHook Module
 
