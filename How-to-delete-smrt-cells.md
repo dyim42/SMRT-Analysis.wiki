@@ -6,9 +6,7 @@ While SMRT Portal jobs can be deleted through the user interface, SMRT Cells can
     
     Or
 
-     `mysql -u <user> -p<password> -D smrtportal -e"SELECT inputId from Input"`
-
-     `mysql -u <user> -p<password> -D smrtportal -e"SELECT inputId from Input where cellId='00045755255990000150000011231150."`
+     `mysql -u <user> -p<password> -D smrtportal -e"SELECT inputId, cellId from Input"`
 
 
     Use mysql login credentials e.g. user = `root`.
