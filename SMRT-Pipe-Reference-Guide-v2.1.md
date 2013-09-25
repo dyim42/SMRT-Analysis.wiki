@@ -748,8 +748,11 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 
 ## <a name="P_PreDag"></a> P_PreAssemblerDagcon Module (beta)
 
-This module provides the primary difference in HGAP 2. ``P_PreAssemblerDagcon`` was designed as a drop-in replacement for the correction step in HGAP 1, executing the same functionality much faster and more efficiently than the ``P_PreAssembler`` module
-.
+This module provides the primary difference in HGAP 2. ``P_PreAssemblerDagcon`` was designed as a drop-in 
+replacement for the correction step in HGAP 1, executing the same functionality much faster and more 
+efficiently than the ``P_PreAssembler`` module.  It includes a simple, alignment-based chimera filter 
+that reduces effects caused by missing SMRTBell adapters, e.g., spurious contigs in assemblies.
+
 Due to a complete redesign, new workflow and amount of new code, the HGAP 2 implementation is labeled as "beta" for this release.  
 
 ###Input:###
