@@ -294,7 +294,7 @@ Open your web browser and clear the browser cache:
 5. Click **Import and Manage**.
 6. Click **Import SMRT Cells**.
 7. Click **Add**.
-8. Enter ``/opt/smrtanalysis/common/test/primary/lambda``, then click **OK**.
+8. Enter ``/opt/smrtanalysis/common/test/primary``, then click **OK**.
 9. Select the new path and click **Scan**. You should get a dialog saying “One input was scanned." 
 10. Click **Design Job**.
 11. Click **Create New**.
