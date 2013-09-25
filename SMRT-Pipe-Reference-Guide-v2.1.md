@@ -2,6 +2,7 @@
 * [Installation] (#Install)
 * [Using the Command Line] (#CommandLine)
  * [Command-Line Options] (#CommandLineOptions)
+ * [Utility Scripts] (#Utility Scripts)
  * [Specifying SMRT Pipe Inputs] (#PipeInputs)
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
@@ -52,24 +53,16 @@ SMRT Pipe is installed as part of the SMRT Analysis software installation. For d
 
 ## <a name="CommandLine"></a> Using the Command Line
 
-In a typical SMRT Analysis installation, SMRT Pipe is in your path after sourcing the ``setup.sh file``. To do so, enter the following:
+In a typical SMRT Analysis installation, SMRT Pipe is in your path after sourcing the ``setup.sh`` file.  This file declares the ``$SEYMOUR_HOME`` environment variable and also sources two subsequent files, $SEYMOUR_HOME/analysis/etc/setup.sh and $SEYMOUR_HOME/common/etc/setup.sh.  Do not declare `$SEYMOUR_HOME` in `~/.bashrc` or any other environment setting file because it will cause conflicts.
+
+
+Invoke the ``smrtpipe.py`` script in by executing:
+
 ```
-. /opt/smrtanalysis/etc/setup.sh
+. /path/to/smrtanalysis/etc/setup.sh && smrtpipe.py [--help] [options] --params=settings.xml xml:input.xml
 ```
 
-**Note**: Make sure to replace ``/opt/smrtanalysis`` with the path to your SMRT Analysis installation.
-
-To check that SMRT Pipe is available, enter the following:
-```
-smrtpipe.py --help
-```
-
-This displays a help message describing how to run smrtpipe.py and all of the available command-line options.
-
-You invoke SMRT Pipe with the following command:
-```
-smrtpipe.py [--help] [options] --params=settings.xml xml:inputFile
-```
+Replace ``/path/to/smrtanalysis/`` with the path to your SMRT Analysis installation. The is the same way smrtpipe.py is invoked in SMRT Portal using the `job.sh` script.
 
 Logging messages are printed to stderr as well as a log file (``log/smrtpipe.log``). It is standard practice to pipe the stderr messages to a file using redirection in your shell, for example appending 
 ``&> smrtpipe.err`` to the command line if running under bash.
@@ -139,6 +132,34 @@ params=params.xml
 --kill
 ```
 * Kills a SMRT Pipe job running in the current directory. This works with ``output``.
+
+
+### <a name="UtilityScripts"></a> Utility Scripts
+
+For convenience, you can create several utility scripts:
+
+**run_smrtpipe_singlenode.sh**
+
+```
+$SMRT_ROOT=/path/to/smrtanalysis/
+.  $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --params=settings.xml   xml:input.xml
+```
+
+
+**run_smrtpipe_distribute.sh**
+
+```
+$SMRT_ROOT=/path/to/smrtanalysis/
+.   $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --distribute --params=settings.xml   xml:input.xml
+```
+
+**run_smrtpipe_debug.sh**
+```
+$SMRT_ROOT=/path/to/smrtanalysis/
+.   $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --debug --params=settings.xml   xml:input.xml
+```
+
+
 
 ### <a name="PipeInputs"></a> Specifying SMRT Pipe Inputs
 
@@ -1469,65 +1490,8 @@ Use the ``--help`` option to see usage information for each tool. (Some tools ar
 
 ## <a name="Build_SPTools"></a> Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos
 
-###Requirements:###
 
-BOOST C++ Libraries (http://www.boost.org/); usually located at ``/usr/include`` if it came with the Operating System. For this procedure, we assume that the BOOST Library is located here: ``/usr/local/boost_1_47_0``:
-
-```
-$ export BOOST=/usr/local/boost_1_47_0
-```
-
-###To prepare the source files:###
-
-Assume that the user saved the source tarball at ``$HOME/Downloads/smrtpipe-sources-2.0.0.tar.gz``:
-```
-$ tar zxf $HOME/Downloads/smrtpipe-sources-2.0.0.tar.gz -C $HOME
-```
-The file structure should look like this before starting to build the software:
-
-```
-├── assembly
-│   ├── build
-│   ├── cpp
-│   ├── java
-│   ├── papers
-│   ├── pbpy
-│   ├── seymour
-│   ├── smrtpipe-doc
-│   └── third-party
-├── bioinformatics
-│   ├── doc
-│   ├── lib
-│   ├── release-utils
-│   ├── third-party
-│   └── tools
-└── common
-    └── ConsensusCore
-```
-
-###To determine where to install smrtpipe.py, and set the environment variable SEYMOUR_HOME to this location:###
-
-```
-$ mkdir $HOME/smrtpipe-build
-$ export SEYMOUR_HOME=$HOME/smrtpipe-build/
-```
-
-###To build the software:###
-```
-
-$ cd $HOME/smrtpipe-sources-2.0.0/assembly
-$ make
-$ make install
-```
-
-###To test the smrtpipe build:###
-
-```
-$ . $SEYMOUR_HOME/etc/setup.sh
-$ smrtpipe.py –h
-```
-
-This should display the man page for ``smrtpipe.py``.
+It is currently not possible to build the SMRT Pipe tools without SMRT Portal, SMRT View, or Kodos.
 
 
 ## <a name="Files"></a> SMRT Pipe File Structure
