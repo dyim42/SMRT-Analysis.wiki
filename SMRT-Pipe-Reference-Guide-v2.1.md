@@ -141,7 +141,7 @@ For convenience, you can create several utility scripts:
 **run_smrtpipe_singlenode.sh**
 
 ```
-$SMRT_ROOT=/path/to/smrtanalysis/
+SMRT_ROOT=/path/to/smrtanalysis/
 .  $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --params=settings.xml   xml:input.xml
 ```
 
@@ -149,13 +149,13 @@ $SMRT_ROOT=/path/to/smrtanalysis/
 **run_smrtpipe_distribute.sh**
 
 ```
-$SMRT_ROOT=/path/to/smrtanalysis/
+SMRT_ROOT=/path/to/smrtanalysis/
 .   $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --distribute --params=settings.xml   xml:input.xml
 ```
 
 **run_smrtpipe_debug.sh**
 ```
-$SMRT_ROOT=/path/to/smrtanalysis/
+SMRT_ROOT=/path/to/smrtanalysis/
 .   $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --debug --params=settings.xml   xml:input.xml
 ```
 
