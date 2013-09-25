@@ -2,7 +2,7 @@
 * [Installation] (#Install)
 * [Using the Command Line] (#CommandLine)
  * [Command-Line Options] (#CommandLineOptions)
- * [Utility Scripts] (#Utility Scripts)
+ * [Utility Scripts] (#UtilityScripts)
  * [Specifying SMRT Pipe Inputs] (#PipeInputs)
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
