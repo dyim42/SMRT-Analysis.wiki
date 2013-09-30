@@ -21,20 +21,22 @@
 
 #<a name="ImportantChanges"></a> Important Changes
 
-SMRT Analysis migrated to a completely new directory structure starting with v2.1. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``, and you will **not** need to specify it explicitly.  We still recommend that ``$SMRT_ROOT`` be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows:
+SMRT Analysis migrated to a completely new directory structure starting with v2.1. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``, and you will **not** need to specify it explicitly.  We still recommend that ``$SMRT_ROOT`` be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows (arrows indicate softlinks):
 
 ```
 /opt/smrtanalysis/
               admin/
+                   bin/
                    log/
+
+              current --> softlink to ../install/smrtanalysis-2.1.0
+
               install/
-    | ------> userdata/
-    |         current --> smrtanalysis-2.1.0
-    |         smrtanalysis-<other versions>/
-    |         smrtanalysis-2.1.0/
-    |                         analysis/
-    |                         common/
-    - -- -- -- -- -- -- -- -- -- -- userdata/
+                 smrtanalysis-<other versions>/
+                 smrtanalysis-2.1.0/
+
+              userdata/  --> softlink to offline storage location
+              
 ```
 
 
