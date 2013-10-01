@@ -63,6 +63,11 @@ SMRT® Analysis includes base modification support for P5-C3 (P5 polymerase with
 * Install and upgrade procedures now attempt to automatically detect and propagate system configurations, including SGE environment variables.
 * The software tarball is now a “.run” self-extracting executable. 
 
+## <a name="Protocols"></a> New Protocols in v2.1
+###SMRT® Pipe - Barcoding###
+* Analysis jobs with barcoding (such as those using the ``RS_ReadsOfInsert`` protocol) now provide a simple barcoding report with the number of reads for each barcode in a table.
+
+
 ## <a name="Fixed"></a> Fixed Issues in v2.1
 
 ###SMRT® Pipe - Assembly###
