@@ -64,9 +64,15 @@ SMRT® Analysis includes base modification support for P5-C3 (P5 polymerase with
 * The software tarball is now a “.run” self-extracting executable. 
 
 ## <a name="Protocols"></a> New Protocols in v2.1
-###SMRT® Pipe - Barcoding###
-* Analysis jobs with barcoding (such as those using the ``RS_ReadsOfInsert`` protocol) now provide a simple barcoding report with the number of reads for each barcode in a table.
 
+###RS_ReadsOfInsert###
+* This protocol extracts the biologically meaningful portion of the sequenced read. It replaces CCS on the instrument and produces “reads_of_insert” fasta and fastq files containing reads from the insert sequence of single molecules, optionally splitting by barcode.  
+
+###RS_LongAmpliconAnalysis###
+* This protocol enables haplotype analysis by detecting phased variants in consensus sequences for pooled amplicon data, optionally splitting by barcode.
+
+###RS_cDNA_Mapping###
+* This protocol now produces a report and summary statistics on the alignment of cDNA transcripts to a genomic DNA reference using the third-party software tool GMAP. Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
 
 ## <a name="Fixed"></a> Fixed Issues in v2.1
 
