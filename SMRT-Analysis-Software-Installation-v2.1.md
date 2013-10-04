@@ -172,7 +172,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 
 ### Step 4. **New Installations only:** Set up distributed computing 
 
-Decide on a job management system (JMS). [See below for more details.](#Bookmark_DistributedDetail):
+Decide on a job management system (JMS). [See below for more details.](#Bookmark_DistributedDetail)
 
 ### Step 5. **New Installations only**: Set up SMRT Portal
 
