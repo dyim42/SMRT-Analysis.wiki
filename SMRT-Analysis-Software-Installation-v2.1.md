@@ -132,7 +132,7 @@ For example, if `$SMRT_ROOT` is `/opt/smrtanalysis`, `/opt` is only writable by 
   sudo mkdir $SMRT_ROOT
   sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
   ```
-* **Option 2:** The SMRT Analysis user does not have sudo privileges.
+* **Option 2:** The SMRT Analysis user does **not** have sudo privileges.
 For example, if you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory, however you still must have root login credentials for the mysql database.
   ```
   SMRT_ROOT=/home/<your_username>/smrtanalysis
