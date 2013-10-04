@@ -208,7 +208,7 @@ The installation script attempts to discover inputs when possible, and performs 
   * The ``$USERDATA`` directory 
 
 
-### <a name="Bookmark_UpgradeDetail"></a> Step 3, Option 2 Details: Run the Upgrade Script.
+### <a name="Bookmark_UpgradeDetail"></a> Step 3, Option 2 Details: Run the Upgrade Script
 
 The upgrade script performs the following:
 * Checks that the same user is running the upgrade script
