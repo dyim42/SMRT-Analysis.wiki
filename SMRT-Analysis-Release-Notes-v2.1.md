@@ -1,6 +1,7 @@
 * [Introduction] (#Intro)
 * [Installation] (#Install)
 * [New Features in v2.1] (#New)
+* [New Protocols in v2.1] (#Protocols)
 * [Fixed Issues in v2.1] (#Fixed)
 * [Known Issues in v2.1] (#Known)
 
