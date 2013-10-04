@@ -229,7 +229,7 @@ Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), and provide 
 
 #### Configuring Templates 
 
-The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). If you are using a non-SGE job managment system, you must create or edit the following files:
+The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). If you are using a non-SGE job managment system, you **must** create or edit the following files:
 ```
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/start.tmpl
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/interactive.tmpl
