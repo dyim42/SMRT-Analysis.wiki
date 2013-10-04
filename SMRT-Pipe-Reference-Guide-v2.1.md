@@ -774,6 +774,10 @@ replacement for the correction step in HGAP 1, executing the same functionality 
 efficiently than the ``P_PreAssembler`` module.  It includes a simple, alignment-based chimera filter 
 that reduces effects caused by missing SMRTBell adapters, e.g., spurious contigs in assemblies.
 
+Note that the quality values in the FASTQ file for the corrected reads are a uniformly set to QV24. This is based
+heuristics determined by mapping corrected reads to a know reference and appears to work well on a broad set of
+data.  Deriving QV values from the data directly is being considered for a future release.
+
 Due to a complete redesign, new workflow and amount of new code, the HGAP 2 implementation is labeled as "beta" for this release.  
 
 ###Input:###
