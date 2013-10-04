@@ -35,7 +35,7 @@ A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the l
 
 * As CCS is no longer performed on the instrument, we **removed** options to use CCS reads for pre-assembly and alignment. To use CCS or Reads of Insert for pre-assembly, please use a FASTQ file of reads. To make sure that subreads all align to the same location, resequencing analysis now uses the alignment of the longest subread from a ZMW to constrain the mapping of all other subreads. (See the BLASR ``-concordant`` option.)
 
-* The Allora algorithm and ``RS_Allora_Assembly`` protocols were **retired** in v2.1. Please use the RS_HGAP_Assembly protocol instead.
+* The Allora algorithm and ``RS_Allora_Assembly`` protocols were **retired** in v2.1. Please use the ``RS_HGAP_Assembly`` protocol instead.
 
 ###SMRT® Pipe - Barcoding###
 * Analysis jobs with barcoding (such as those using the ``RS_ReadsOfInsert`` protocol) now provide a simple barcoding report with the number of reads for each barcode in a table. To help improve this table (or any other features), please send us your feedback at PBFeedback@pacificbiosciences.com.
