@@ -381,7 +381,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ###RS_CeleraAssembler:###
 
-* Performs de novo assembly of genomes up to 200 Mbp using pacBioToCA for error correction and Celera® Assembler 7.0 for assembly.
+* Performs _de novo_ assembly of genomes up to 200 Mbp using ``pacBioToCA`` for error correction and Celera® Assembler 7.0 for assembly.
 * Combines long reads (ideally from a 10 kb or longer insert library) with shorter high accuracy reads (CCS reads or reads from another sequencing technology).
 ```
 * P_PacBioToCA
