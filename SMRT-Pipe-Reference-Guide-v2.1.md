@@ -36,7 +36,7 @@
 
 This document describes the underlying command-line interface to SMRT Pipe, and is for use by bioinformaticians working with secondary analysis results.
 
-**SMRT Pipe** is Pacific Biosciences’ underlying analysis framework for secondary analysis functions. SMRT Pipe is a python-based general-purpose workflow engine. It is easily extensible, and supports logging, distributed computation, error handling, analysis parameters, and temporary files.
+**SMRT Pipe** is Pacific Biosciences’ underlying analysis framework for secondary analysis functions.  SMRT Pipe is a python-based general-purpose workflow engine. It is easily extensible, and supports logging, distributed computation, error handling, analysis parameters, and temporary files.
 
 In a typical installation of the SMRT Analysis Software, the SMRT Portal web application calls SMRT Pipe when a job is started. SMRT Portal provides a convenient and user-friendly way to analyze Pacific Biosciences’ sequencing data through SMRT Pipe. Power users will find that there is more flexibility and customization available by instead running SMRT Pipe analyses from the command line.
 
@@ -106,7 +106,7 @@ Following are some of the available options for invoking ``smrtpipe.py``:
 --output=outputDir
 ```
 
-* Specifies a root directory to use for all SMRT Pipe outputs for this analysis. SMRT Pipe places outputs in this directory, as well as in data, results, and log subdirectories.
+* Specifies a root directory to use for all SMRT Pipe outputs for this analysis.  SMRT Pipe places outputs in this directory, as well as in data, results, and log subdirectories.
 
 ```
 params=params.xml
@@ -272,7 +272,7 @@ For example, to set the parameter named ``reference``, you specify:
 </param>
 ```
 
-**Note**: To reference a parameter value in other parameters, use the notation ``${variable}`` when specifying a value. For example, to reference a global parameter named home, use it in other parameters as ``${home}``. SMRT Pipe supports arbitrary parameters in the settings XML file, so the use of temporary variables like this can help readability and maintainability.
+**Note**: To reference a parameter value in other parameters, use the notation ``${variable}`` when specifying a value. For example, to reference a global parameter named home, use it in other parameters as ``${home}``.  SMRT Pipe supports arbitrary parameters in the settings XML file, so the use of temporary variables like this can help readability and maintainability.
 
 Following is a complete example of a settings file for running filtering, mapping, and consensus steps against the E coli reference genome:
 ```
