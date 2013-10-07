@@ -399,8 +399,8 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ###RS_HGAP_Assembly.1, RS_HGAP_Assembly.2:###
 
-* HGAP (Hierarchical Genome Assembly Process) performs high quality de novo assembly using a single PacBio library prep. 
-* HGAP consists of pre-assembly, de novo assembly with Celera® Assembler, and assembly polishing with Quiver.
+* HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
+* HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
 * HGAP.2 protocol is designed to position the software to scale against larger genomes.
 ```
 * P_PreAssembler (HGAP.1)
@@ -460,7 +460,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ###RS_PreAssembler:###
 
-* Used to constructs a set of highly accurate long reads for use in de novo assembly, using the hierarchical genome assembly process (HGAP).
+* Used to constructs a set of highly accurate long reads for use in _de novo_ assembly, using the hierarchical genome assembly process (HGAP).
 * Takes each read exceeding a minimum length, aligns all reads against it, trims the edges, and then takes the consensus.
 ```
 * PreAssemblerSFilter
@@ -494,7 +494,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * Used for whole-genome or targeted resequencing.
 * Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
 * Haploid variants and small indels, but **not** diploid variants, are called during consensus.
-* Uses de novo CCS (circular consensus sequencing) data during mapping.
+* Uses _de novo_ CCS (circular consensus sequencing) data during mapping.
 ```
 * P_Filter
 * P_CCS
