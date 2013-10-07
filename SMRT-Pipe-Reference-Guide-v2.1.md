@@ -842,8 +842,8 @@ in most cases.
 ###Output:###
 
 * ``data/corrected.fasta``,``data/corrected.fastq``: FASTQ and FASTA file of corrected long reads.
-* ``preassembler_report.json``: JSON-formated pre-assembly report
-* ``preassembler_report.html``: HTML-formated pre-assembly report
+* ``preassembler_report.json``: JSON-formated pre-assembly report.
+* ``preassembler_report.html``: HTML-formated pre-assembly report.
 
 ## <a name="P_Map"></a> P_Mapping (BLASR) Module
 
