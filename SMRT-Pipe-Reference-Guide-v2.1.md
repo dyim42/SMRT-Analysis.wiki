@@ -1086,7 +1086,7 @@ The module also provides a pre-calibrated **Predicted Kinetic Background Control
 
 * ``modifications.csv``: Contains one row for each (reference position, strand) pair that appeared in the dataset with coverage of at least x. (x defaults to 3, but is configurable using the ``ipdSummary.py –minCoverage`` flag.) The reference position index is 1-based for compatibility with the GFF file in the R environment.
 
-* ``modifications.gff``: Each template position/strand pair whose p-value exceeds the p-value threshold displays as a row. (The default threshold is ``p=0.01`` or ``score=20``.) The file is compliant with the GFF version 3 specification, and the template position is 1-based, per the GFF specification. The strand column refers to the strand carrying the detected modification, which is the opposite strand from those used to detect the modification.
+* ``modifications.gff``: Each template position/strand pair whose p-value exceeds the p-value threshold displays as a row. (The default threshold is ``p=0.01`` or ``score=20``.) The file is compliant with the GFF version 3 specification, and the template position is 1-based, per the GFF specification. The strand column refers to the strand carrying the detected modification, which is the **opposite** strand from those used to detect the modification.
 
 The auxiliary data column of the GFF file contains other statistics useful for downstream analysis or filtering. This includes the coverage level of the reads used to make the call, and +/- 20 bp sequence context surrounding the site.
 
