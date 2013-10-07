@@ -173,7 +173,7 @@ The script ``fofnToSmrtpipeInput.py`` is provided to convert a FOFN (a "file of 
 /mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.3.bax.h5
 /mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.1.bax.h5
 ```
-or, for SMRT Pipe versions before v2.0:
+or, for SMRT Pipe versions **before** v2.1:
 ```
 /share/data/run_1/m100923_005722_00122_c15301919401091173_s0_p0.bas.h5
 /share/data/run_2/m100820_063008_00118_c04442556811011070_s0_p0.bas.h5
@@ -184,7 +184,7 @@ then it can be converted to a SMRT Pipe input XML file by entering:
 ```
 fofnToSmrtpipeInput.py my_inputs.fofn > my_inputs.xml
 ```
-Following is the resulting XML file for SMRT Pipe v2.0:
+Following is the resulting XML file for SMRT Pipe v2.1:
 ```
 <?xml version="1.0"?>
 <pacbioAnalysisInputs>
@@ -199,7 +199,7 @@ Following is the resulting XML file for SMRT Pipe v2.0:
 </pacbioAnalysisInputs>
 ```
 
-For SMRT Pipe versions before v2.0:
+For SMRT Pipe versions **before** v2.1:
 ```
 <?xml version="1.0"?>
 <pacbioAnalysisInputs>
@@ -219,7 +219,7 @@ smrtpipe.py --params=settings.xml xml:my_inputs.xml
 
 The SMRT Pipe input format lets you specify annotations, such as job IDs, job names, and job comments, in a job-management environment. The ``fofnToSmrtpipeInput.py`` application has command-line options for setting these optional attributes.
 
-**Note**: To get help for a script, execute the script with the ``--help`` option and no additional arguments. For example:
+**Note**: To get help for a script, run the script with the ``--help`` option and no additional arguments. For example:
 ```
 fofnToSmrtpipeInput.py --help
 ```
