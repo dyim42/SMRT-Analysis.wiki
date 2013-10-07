@@ -1526,11 +1526,6 @@ It is currently not possible to build the SMRT Pipe tools without SMRT Portal, S
 * Used to specify the input files to be analyzed in a job, and is passed on to the command line.
 
 ```
-<jobID>/vis.jnlp
-```
-* **Deprecated** - no longer generated in v1.4.0. To visualize data, install SMRT View and choose **File > Open Data from Server**.
-
-```
 log/smrtpipe.log
 ```
 * Contains debugging output from SMRT Pipe modules. This is typically shown by way of the **View Log** button in SMRT Portal.
