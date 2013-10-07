@@ -563,7 +563,7 @@ This module fetches the input data and generates a file of the file names of the
 
 ###Output:###
 
-* ``pls.fofn`` (file of file names of the input .pls files)
+* ``pls.fofn`` (File containing file names of the input .pls files)
 
 ## <a name="P_Filter"></a> P_Filter Module
 
@@ -1335,7 +1335,7 @@ GMAP is a third-party tool, and requires that we build a GMAP-type database befo
 
 ###Input:###
 
-* ``input.fofn``(base files): Names of the raw input files used for the analysis.
+* ``input.fofn``(base files): File containing the names of the raw input files used for the analysis.
 
 * ``data/filtered_regions.fofn``
 
@@ -1516,7 +1516,7 @@ It is currently not possible to build the SMRT Pipe tools without SMRT Portal, S
 * Contains all important metadata associated with the job. This includes metadata propagated from primary results, links to all reports and data files exposed to users, and high-level summary metrics computed during the job. The file is an entry point to the job by tools such as SMRT Portal and SMRT View. ``metadata.rdf`` is formatted as an RDF-XML file using OWL ontologies. See http://www.w3.org/standards/semanticweb/ for an introduction to Semantic Web technologies.
 
 ```
-<jobID>/input.fofn
+<jobID>/input.fofn:  File containing the file names of the raw input files used for the analysis.
 ```
 * This file (“file of file names”) is generated early during a job and contains the file names of the raw input files used for the analysis.
 
