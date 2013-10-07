@@ -537,25 +537,25 @@ Global parameters are potentially used in multiple modules. In the SMRT Pipe int
 reference
 ```
 * Specifies the name of a reference repository entry or FASTA file for mapping reads. **Required** for resequencing workflows.
-* Default value: ``None``
+* Default value = ``None``
 
 ```
 control
 ```
 * Specifies the name of a reference repository entry or FASTA file for mapping spike-in control reads. **(Optional)**
-* Default value: ``None``
+* Default value = ``None``
 
 ```
 use_subreads
 ```
 * Specifies whether to divide reads into subreads using the adapter region boundaries found by the primary analysis software. **(Optional)**
-* Default value: ``True``
+* Default value = ``True``
 
 ```
 num_stats_regions
 ```
 * Specifies how many regions to use when reporting region statistics such as depth of coverage and variant density. **(Optional)**
-* Default value: ``500``
+* Default value = ``500``
 
 ## <a name="P_Fetch"></a> P_Fetch Module
 
@@ -1278,8 +1278,8 @@ Variants may not only coexist on the same molecule, but they may also be coselec
 
 * A cmp.h5 alignment file aligned without quality, and with a minimum accuracy of 95%.
 
-* **(Optional)** ``score``: Include the mutual information score in the output. (Default value: ``Don't include``)
-* **(Optional)**``out``: The output file name. (Default value: ``Output to screen``)
+* **(Optional)** ``score``: Include the mutual information score in the output. (Default value = ``Don't include``)
+* **(Optional)**``out``: The output file name. (Default value = ``Output to screen``)
 
 ###Output:###
 
@@ -1415,7 +1415,7 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 
 ## <a name="P_AMP"></a> P_AmpliconAssembly (Amplicon Analysis) Module
 
-This module finds de novo phased consensus sequences from a pooled set of (possibly diploid) amplicons.
+This module finds _de novo_ phased consensus sequences from a pooled set of (possibly diploid) amplicons.
 
 ###Input:###
 
