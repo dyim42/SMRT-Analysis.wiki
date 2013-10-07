@@ -1274,12 +1274,12 @@ Variants may not only coexist on the same molecule, but they may also be coselec
 
 ###Input:###
 
-* A GFF file containing CCS-based variant calls at each position including read information: ID, start, and stop. (start and stop are in (+) strand genomic coordinates.)
+* A GFF file containing CCS-based variant calls at each position including read information: ID, start, and stop. (Start and stop are in (+) strand genomic coordinates.)
 
 * A cmp.h5 alignment file aligned without quality, and with a minimum accuracy of 95%.
 
-* **(Optional)** ``score``: Include the mutual information score in the output. (Default: Don't include.)
-* **(Optional)**``out``: The output file name. (Default: Output to screen)
+* **(Optional)** ``score``: Include the mutual information score in the output. (Default value: ``Don't include``)
+* **(Optional)**``out``: The output file name. (Default value: ``Output to screen``)
 
 ###Output:###
 
