@@ -765,7 +765,7 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 ###Output:###
 
 * ``corrected.fasta``,`` corrected.fastq``: FASTQ or FASTA file of corrected long reads.
-* ``idmap.csv``: csv file mapping corrected long read ids to original read ids
+* ``idmap.csv``: csv file mapping corrected long read ids to original read ids.
 
 ## <a name="P_PreDag"></a> P_PreAssemblerDagcon Module (beta)
 
