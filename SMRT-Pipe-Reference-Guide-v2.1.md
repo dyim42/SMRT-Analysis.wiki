@@ -542,19 +542,19 @@ reference
 ```
 control
 ```
-* Specifies the name of a reference repository entry or FASTA file for mapping spike-in control reads. **Optional**
+* Specifies the name of a reference repository entry or FASTA file for mapping spike-in control reads. **(Optional)**
 * Default value: ``None``
 
 ```
 use_subreads
 ```
-* Specifies whether to divide reads into subreads using the adapter region boundaries found by the primary analysis software. **Optional**
+* Specifies whether to divide reads into subreads using the adapter region boundaries found by the primary analysis software. **(Optional)**
 * Default value: ``True``
 
 ```
 num_stats_regions
 ```
-* Specifies how many regions to use when reporting region statistics such as depth of coverage and variant density. **Optional**
+* Specifies how many regions to use when reporting region statistics such as depth of coverage and variant density. **(Optional)**
 * Default value: ``500``
 
 ## <a name="P_Fetch"></a> P_Fetch Module
