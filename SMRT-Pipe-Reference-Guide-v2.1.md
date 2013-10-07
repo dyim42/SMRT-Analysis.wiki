@@ -563,7 +563,7 @@ This module fetches the input data and generates a file of the file names of the
 
 ###Output:###
 
-* pls.fofn (file of file names of the input .pls files)
+* ``pls.fofn`` (file of file names of the input .pls files)
 
 ## <a name="P_Filter"></a> P_Filter Module
 
