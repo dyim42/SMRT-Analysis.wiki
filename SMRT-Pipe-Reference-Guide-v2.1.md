@@ -25,7 +25,7 @@
  * [P_GMAP Module] (#P_GMAP)
  * [P_Barcode Module]  (#P_BAR)
  * [P_AmpliconAssembly Module]  (#P_AMP)
- * [P_CCS Module]  (#P_CCS)
+ * [P_CCS (Reads of Insert) Module]  (#P_CCS)
  * [P_BridgeMapper Module]  (#P_Bridge)
 * [SMRT Pipe Tools] (#Tools)
 * [Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos] (#Build_SPTools)
@@ -471,6 +471,10 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 ###RS_ReadsOfInsert:###
 
 * Generates reads from the insert sequence of single molecules, optionally splitting by barcode.
+* Used to estimate the length of the insert sequence loaded onto a SMRT® Cell. 
+* Replaces the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument. 
+* To obtain the closest approximation of CCS as it existed on-instrument, specify ``MinCompletePasses = 2`` and ``MinPredictedAccuracy = 0.9`` in the SMRT® Portal Reads of Insert protocol dialog box.
+
 ```
 * P_CCS
 * P_Barcode
@@ -1442,7 +1446,7 @@ This module finds _de novo_ phased consensus sequences from a pooled set of (pos
 
 ## <a name="P_CCS"></a> P_CCS (Reads of Insert) Module
 
-This module computes Read of Insert/CCS sequences from single-molecule reads.
+This module computes Read of Insert/CCS sequences from single-molecule reads. It is used to estimate the length of the insert sequence loaded onto a SMRT® Cell. Reads of Insert **replaces** the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument. 
 
 ###Input:###
 
@@ -1462,6 +1466,7 @@ This module computes Read of Insert/CCS sequences from single-molecule reads.
 * ``minFullPasses`` Default value = ``2``  The raw sequence must make at least this number of passes over the insert sequence to emit a CCS read for this ZMW.
 
 * ``minPredictedAccuracy`` Default value = ``0.9``  The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
+
 
 ## <a name="P_Bridge"></a> P_BridgeMapper) Module
 
