@@ -6,6 +6,16 @@
  * [Specifying SMRT Pipe Inputs] (#PipeInputs)
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
+ * [11k_Unrolled_Resequencing] (#PRO_11k)
+ * [ecoliK12_RS_Resequencing] (#PRO_Ecoli)
+ * [lambda_RS_Resequencing] (#PRO_LAM)
+ * [BridgeMapper_beta] (#PRO_BM)
+ * [RS_AHA_Scaffolding] (#PRO_AHA)
+ * [RS_cDNA_Mapping] (#PRO_CDNA)
+ * [RS_CeleraAssembler] (#PRO_CEL)
+ * [RS_Filter_Only] (#PRO_FIL)
+
+
 * [SMRT Pipe Modules and Their Parameters] (#Modules)
  * [Global Parameters] (#Global)
  * [P_Fetch Module] (#P_Fetch)
