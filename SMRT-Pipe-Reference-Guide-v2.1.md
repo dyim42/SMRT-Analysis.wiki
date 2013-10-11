@@ -413,8 +413,8 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ###RS_Long_Amplicon_Analysis:###
 
-* Used to determine phased consensus sequences for pooled amplicon data. 
-* Up to 20 distinct amplicons can pooled. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
+* (BETA) Used to determine phased consensus sequences for pooled amplicon data. 
+* Up to 20 distinct amplicons can be pooled. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
 * Optionally splits reads by barcode if the sample is barcoded.
 ```
 * P_AmpliconAssembly
@@ -609,7 +609,6 @@ This module takes as input long reads and short reads in standard formats, align
 
 * **Long reads ("seed reads")**: PacBio pls.h5/bas.h5 file(s) and optionally associated rgn.h5 file(s).
 * **Short reads**: Can be one of the following:
- * PacBio CCS pls.h5/bas.h5 file(s), without associated rgn.h5 file(s).
  * Arbitrary high-quality reads in FASTQ format, such as Illumina reads, without Ns.
  * PacBio pls.h5/bas.h5 file(s): The same reads as used for the long reads. This mode is the first step of HGAP (Hierarchical Genome Assembly Procedure.)
 * ``params.xml``
@@ -677,35 +676,6 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
      <value> --qvCut=59.5 --minSeqLen=500 </value>
    </param>
 </module>
-```
-
-###Sample params.xml (bas.h5-only input mode, CCS)###
-
-```
-<?xml version="1.0" ?>
-<smrtpipeSettings>
-  <module name="P_Fetch"/>
-  <module name="P_PreAssembler">
-   <param name="useFastqAsShortReads">
-     <value>False</value>
-   </param>
-   <param name="useFastaAsLongReads">
-     <value>False</value>
-   </param>
-   <param name="useLongReadsInConsensus">
-     <value>False</value>
-   </param>
-   <param name="useUnalignedReadsInConsensus">
-     <value>False</value>
-   </param>
-   <param name="blasrOpts">
-     <value>-advanceHalf -noSplitSubreads -ignoreQuality -minMatch 10 -minPctIdentity 70 -bestn 20</value>
-   </param>
-   <param name="layoutOpts">
-     <value>--overlapTolerance=25</value>
-   </param>
-</module>
-</smrtpipeSettings>
 ```
 
 ###Sample input.xml (FASTQ and bas.h5 input mode)###
@@ -1469,9 +1439,9 @@ This module computes Read of Insert/CCS sequences from single-molecule reads. It
 
 * ``minPredictedAccuracy`` Default value = ``0.9``  The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
 
-## <a name="P_Bridge"></a> P_BridgeMapper) Module
+## <a name="P_Bridge"></a> P_BridgeMapper Module
 
-This module creates split alignments of Pacific Biosciences' reads for viewing with SMRT View. The split alignments can be used to infer the presence of assembly errors or structural variation. ``P_BridgeMapper`` works by first using BLASR to get primary alignments for filtered subreads. Then, ``P_BridgeMapper`` calls BLASR again, mapping any portions of those subreads not contained in the primary alignments.
+(BETA) This module creates split alignments of Pacific Biosciences' reads for viewing with SMRT View. The split alignments can be used to infer the presence of assembly errors or structural variation. ``P_BridgeMapper`` works by first using BLASR to get primary alignments for filtered subreads. Then, ``P_BridgeMapper`` calls BLASR again, mapping any portions of those subreads not contained in the primary alignments.
 
 ###Input:###
 
