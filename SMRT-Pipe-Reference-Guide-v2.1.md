@@ -396,7 +396,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ```
 
-### <a name="PRO_CELERA"></a> RS_CeleraAssembler:
+### <a name="PRO_CEL"></a> RS_CeleraAssembler:
 
 * Performs _de novo_ assembly of genomes up to 200 Mbp using ``pacBioToCA`` for error correction and Celera® Assembler 7.0 for assembly.
 * Combines long reads (ideally from a 10 kb or longer insert library) with shorter high accuracy reads (Reads of Insert reads or reads from another sequencing technology).
@@ -547,7 +547,7 @@ To run the error correction and assembly modules, enter the following:
 smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 
-###RS_Filter_Only:###
+### <a name="PRO_FILTER"></a> RS_Filter_Only:
 
 * Filters reads based on the minimum read length and read quality specified. No additional analysis is performed.
 ```
@@ -555,7 +555,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-###RS_HGAP_Assembly.1, RS_HGAP_Assembly.2:###
+### <a name="PRO_HGAP"></a> RS_HGAP_Assembly.1, RS_HGAP_Assembly.2:
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
 * HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
@@ -569,7 +569,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-###RS_Long_Amplicon_Analysis (BETA):###
+### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (BETA):
 
 * Used to determine phased consensus sequences for pooled amplicon data. 
 * Up to 20 distinct amplicons can be pooled. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
@@ -580,7 +580,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-###RS_Minor_and_Compound_Variants (BETA):###
+### <a name="PRO_MINOR"></a> RS_Minor_and_Compound_Variants (BETA):
 
 * A single-molecule analysis workflow for detection of minor variants and compound mutations relative to a reference using Reads of Insert data. Suitable for cancer amplicons and low-divergence viral samples.
 ```
@@ -590,7 +590,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-###RS_Modification_Detection:###
+### <a name="PRO_MOD"></a> RS_Modification_Detection:
 
 * A resequencing analysis that performs base modification identification for 6-mA, 4-mC, and optionally TET-converted 5-mC. Also performs variant detection.
 * Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified.
@@ -602,7 +602,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-###RS_Modification_and_Motif_Analysis:###
+### <a name="PRO_MODM"></a> RS_Modification_and_Motif_Analysis:
 
 * A resequencing analysis that identifies common bacterial base modifications (6-mA, 4-mC, and optionally TET-converted 5-mC), and then analyzes the methyltransferase recognition motifs. 
 * Reads are filtered by length and quality, mapped against a specified reference sequence, and then variants are called.
@@ -615,8 +615,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-
-###RS_PreAssembler:###
+### <a name="PRO_PRE"></a> RS_PreAssembler:
 
 * Used to constructs a set of highly accurate long reads for use in _de novo_ assembly, using the hierarchical genome assembly process (HGAP).
 * Takes each read exceeding a minimum length, aligns all reads against it, trims the edges, and then takes the consensus.
@@ -626,7 +625,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-###RS_ReadsOfInsert:###
+### <a name="PRO_ROI"></a> RS_ReadsOfInsert:
 
 * Generates reads from the insert sequence of single molecules, optionally splitting by barcode.
 * Used to estimate the length of the insert sequence loaded onto a SMRT® Cell. 
@@ -639,7 +638,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-###RS_Resequencing:###
+### <a name="PRO_RESEQ"></a> RS_Resequencing:
 
 * Used for whole-genome or targeted resequencing.
 * Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
@@ -651,7 +650,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-###RS_Resequencing_ReadsOfInsert:###
+### <a name="PRO_RESEQ_ROI"></a> RS_Resequencing_ReadsOfInsert:
 
 * Used for whole-genome or targeted resequencing.
 * Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
@@ -664,7 +663,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-###RS_Resequencing_GATK_Barcode:###
+### <a name="PRO_RESEQ_GATK"></a> RS_Resequencing_GATK_Barcode:
 
 * Used for heterozygous and homozygous SNP calling of targeted regions and whole genomes.
 * Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified versus the reference using the GATK Unified Genotyper.
@@ -675,7 +674,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-###RS_Site_Acceptance_Test:###
+### <a name="PRO_SITE"></a> RS_Site_Acceptance_Test:
 
 * Site acceptance test workflow for lambda resequencing. 
 * Generates a report displaying site acceptance test metrics.
