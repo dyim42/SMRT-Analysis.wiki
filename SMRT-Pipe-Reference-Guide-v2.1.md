@@ -341,7 +341,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_AnalysisHook
 ```
 
-###ecoliK12_RS_Resequencing:###
+### <a name="PRO_ECOLI"></a> ecoliK12_RS_Resequencing:
 
 * Used for E. coli whole genome resequencing.  
 * Reads are filtered, mapped to the E. coli reference sequence, and consensus and variants are identified versus this reference.
@@ -352,7 +352,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_AnalysisHook
 ```
 
-###lambda_RS_Resequencing:###
+### <a name="PRO_LAMB"></a> lambda_RS_Resequencing:
 
 * Used for lambda resequencing.  
 * Reads are filtered, mapped to the lambda reference sequence, and consensus and variants are identified versus this reference.
@@ -364,7 +364,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ```
 
-###BridgeMapper_beta:###
+### <a name="PRO_BM"></a> BridgeMapper_beta:
 
 * Used for whole-genome or targeted resequencing.
 * Returns split alignments of PacBio reads using BLASR. 
@@ -375,7 +375,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ```
 
-###RS_AHA_Scaffolding:###
+### <a name="PRO_AHA"></a> RS_AHA_Scaffolding:
 
 * Used for hybrid assembly of genomes up to 10 Mbp.
 * Improve existing assemblies up to 200 Mb in size by scaffolding with PacBio long reads to join contigs. 
@@ -386,7 +386,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ```
 
-###RS_cDNA_Mapping:###
+### <a name="PRO_CDNA"></a> RS_cDNA_Mapping:
 
 * Aligns reads from cDNA to a genomic DNA reference using the third-party software tool GMAP.
 * Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
@@ -396,7 +396,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ```
 
-###RS_CeleraAssembler:###
+### <a name="PRO_CELERA"></a> RS_CeleraAssembler:
 
 * Performs _de novo_ assembly of genomes up to 200 Mbp using ``pacBioToCA`` for error correction and Celera® Assembler 7.0 for assembly.
 * Combines long reads (ideally from a 10 kb or longer insert library) with shorter high accuracy reads (Reads of Insert reads or reads from another sequencing technology).
