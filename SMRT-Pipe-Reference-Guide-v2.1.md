@@ -382,7 +382,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 ###RS_CeleraAssembler:###
 
 * Performs _de novo_ assembly of genomes up to 200 Mbp using ``pacBioToCA`` for error correction and Celera® Assembler 7.0 for assembly.
-* Combines long reads (ideally from a 10 kb or longer insert library) with shorter high accuracy reads (CCS reads or reads from another sequencing technology).
+* Combines long reads (ideally from a 10 kb or longer insert library) with shorter high accuracy reads (Reads of Insert reads or reads from another sequencing technology).
 ```
 * P_PacBioToCA
 * P_CeleraAssembler
@@ -424,7 +424,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ###RS_Minor_and_Compound_Variants (BETA):###
 
-* A single-molecule analysis workflow for detection of minor variants and compound mutations relative to a reference using CCS data. Suitable for cancer amplicons and low-divergence viral samples.
+* A single-molecule analysis workflow for detection of minor variants and compound mutations relative to a reference using Reads of Insert data. Suitable for cancer amplicons and low-divergence viral samples.
 ```
 * P_Filter
 * BLASR_Minor_and_Compound_Variants
@@ -498,7 +498,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * Used for whole-genome or targeted resequencing.
 * Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
 * Haploid variants and small indels, but **not** diploid variants, are called during consensus.
-* Uses _de novo_ CCS (circular consensus sequencing) data during mapping.
+* Uses Reads of Insert (formerly known as CCS) data during mapping.
 ```
 * P_Filter
 * P_CCS
@@ -1079,7 +1079,7 @@ This workflow (comprised of the ``P_PacBioToCA`` and ``P_CeleraAssembler`` modul
 For full documentation of pacBioToCA and the Celera Assembler, see
 http://sourceforge.net/apps/mediawiki/wgs-assembler/index.php?title=Main_Page.
 
-The error correction may be run with external high confidence reads, such as those from Illumina® data, or from internally generated CCS reads.
+The error correction may be run with external high confidence reads, such as those from Illumina® data, or from internally generated Reads of Insert reads.
 
 ###Input:###
 
@@ -1229,9 +1229,9 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 This module calls and correlates rare variants from a sample and provides support for determining whether or not sets of mutations are co-located. **Note:** This only includes SNPs, not indels.
 
-The module takes high-coverage CCS reads that are aligned without quality scores to a similar reference. The module requires the following:
+The module takes high-coverage Reads of Insert reads that are aligned without quality scores to a similar reference. The module requires the following:
 
-* CCS reads **only**.
+* Reads of Insert reads **only**.
 * High coverage (at least 500x).
 * Alignment to reference without using quality scores.
 * The sample **cannot** be highly divergent from the reference.
