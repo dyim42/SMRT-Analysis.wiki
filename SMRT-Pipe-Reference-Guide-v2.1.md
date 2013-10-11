@@ -19,7 +19,6 @@
  * [P_AHA (AHA Scaffolding) Module] (#P_AHA)
  * [P_GATKVC (GATK Unified Genotyper) Module] (#P_GATK)
  * [P_ModificationDetection Module]  (#P_MOD)
- * [RS_CeleraAssembler Workflow] (#Celera)
  * [P_CorrelatedVariants (Minor and Compound Variants) Module] (#P_Cor)
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
  * [P_GMAP Module] (#P_GMAP)
@@ -387,6 +386,153 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_PacBioToCA
 * P_CeleraAssembler
 
+```
+This workflow (comprised of the ``P_PacBioToCA`` and ``P_CeleraAssembler`` modules) wraps the Celera® Assembler’s error correction and assembly programs. For full documentation of pacBioToCA and the Celera Assembler, see http://sourceforge.net/apps/mediawiki/wgs-assembler/index.php?title=Main_Page.
+
+The error correction may be run with external high confidence reads, such as those from Illumina® data, or from internally generated Reads of Insert reads.
+
+###Input:###
+
+* ``settings.xml``: Specifies the parameters.
+
+* ``input.xml``: Specifies the inputs.
+
+###Sample settings.xml file:###
+
+```
+<module id="P_PacBioToCA" label="PacBioToCA v1" editableInJob="true">
+  <description>This module wraps pacBioToCA, the error correction pipeline of Celera Assembler v7.0</description>
+```
+
+If ``useCCSFastq`` is set to ``True``, CSS reads are used as the high-confidence reads:
+
+```
+  <param name="useCCSFastq" label="Correct With CCS">
+     <title>Use CCS reads to correct long reads</title>
+     <value>True</value>
+     <input type="checkbox" />
+  </param>
+```
+
+To use a FASTQ file, set the value of ``shortReadFastqA`` to the full path.
+
+```
+  <param name="shortReadFastqA" label="FASTQ to Correct With">
+     <title>(Optional) FASTQ file of reads to correct long reads with </title>
+     <input type="text" />
+     <value></value>
+     <rule remote="api/protocols/resource-exists?paramName=shortReadFastqA" required="false" message="File does not exist" />
+  </param>
+```
+
+The ``shortReadTechnology`` option selects the platform the reads were generated on. This sets library feature flags to enable different correction, trimming and untagging algorithms. The default is ``illumina``.
+
+```
+  <param name="shortReadTechnology" label="FASTQ Read Type">
+     <title>Sequencing platform used to generate the FASTQ file, if specified</title>
+     <value>illumina</value>
+     <select>
+       <option value="sanger">~1kb (e.g., Sanger and PacBio CCS)</option>
+       <option value="454">~600bp (e.g., 454)</option>
+       <option value="illumina">~100bp (e.g., Illumina)</option>
+     </select>
+  </param>
+```
+
+The ``shortReadType`` option selects the type of QV encoding (``sanger``, ``solexa``, or ``illumina``) in the FASTQ file. 
+
+```
+  <param name="shortReadType" label="FASTQ Quality Value Encoding">
+     <title>ASCII encoding of the quality values in the FASTQ file, if specified</title>
+     <value>illumina</value>
+     <select>
+       <option value="sanger">Phred+33 (e.g., Sanger and PacBio fastq)
+       </option>
+       <option value="solexa">Solexa+64 (e.g., Solexa fastq)</option>
+       <option value="illumina">Phred+64 (e.g., Illumina fastq)</option>
+     </select>
+  </param>
+
+  <param name="pbReadMinLength" label="Min fragment length">
+     <title>Minimum length of PacBio RS fragment to keep.</title>
+     <input type="text" />
+     <value>1000</value>
+     <rule type="digits" message="Value must be an integer" required="true" />
+  </param>
+
+  <param name="specInPacBioToCA" label="Pre-defined spec file">
+    <title>Enter the server path to an existing spec file</title>
+    <input type="text" />
+    <rule remote="api/protocols/resource-exists?paramName=specInPacBioToCA" required="false" message="File does not exist" />
+  </param>
+</Module>
+
+<module id="P_CeleraAssembler" label="CeleraAssembler v1" editableInJob="true">
+   <description>This module wraps the Celera Assembler v7.0</description>
+
+  <param name="genomeSize" label="Genome Size (bp)">
+     <title>Approximate genome size in base pairs</title>
+     <value>5000000</value>
+     <input type="text" />
+     <rule type="digits" message="Must be a value between 1 and 200000000" min="1"
+     required="true" max="200000000" />
+  </param>
+
+  <param name="defaultFrgMinLen" hidden="true">
+    <input type="text" />
+    <value>1000</value>
+  </param>
+
+  <param name="xCoverage" label="Target Coverage">
+    <title>Fold coverage to target when picking frgMinLen for assembly. Typically 15 to 25.</title>
+    <input type="text" />
+    <value>15</value>
+    <rule type="digits" message="Value must be an integer between 10 and 30, inclusive” min="10" max="30" />
+  </param>
+
+  <param name="ovlErrorRate" label="Overlapper error rate">
+    <title>Overlapper error rate</title>
+    <input type="text" />
+    <value>0.015</value>
+    <rule type="number" message="Value must be numeric" />
+  </param>
+
+  <param name="ovlMinLen" label="Overlapper min length">
+    <title>Overlaps shorter than this length are not computed.</title>
+    <input type="text" />
+    <value>40</value>
+    <rule type="digits" message="Value must be an integer" />
+  </param>
+
+  <param name="specInRunCA" label="Pre-defined spec file">
+    <title>Enter the server path to an existing spec file</title>
+    <input type="text" />
+    <rule remote="api/protocols/resource-exists?paramName=specInRunCA" required="false" message="File does not exist" />
+  </param>
+
+ </module>
+</smrtpipeSettings>
+```
+
+###Output:###
+
+**Note:** Some of the worklflow outputs are produced by the Celera Assembler, and some by Pacific Biosciences’ software.
+
+* ``data/runCa.spec``: The specification file used to run the assembly program. The ``P_CeleraAssembler`` module auto-generates the specification file based on the input data and selected parameters. Alternatively, you can provide an explicit specification file.
+
+* ``data/pacBioToCA.spec``: The specification file used to run the error correction program. The ``P_PacBioToCA`` module auto-generates the specification file based on the input data and selected parameters. Alternatively, you can provide an explicit specification file.
+
+* ``data/celera-assembler.asm``: The official output of Celera Assembler’s assembly program.
+
+* ``data/assembled_reads.cmp.h5``: The pairwise alignment for each read against its assembled contig consensus.
+
+* ``data/assembled_summary.gff.gz``: Summary information about each of the contigs.
+
+* ``data/castats.txt``: Assembly statistics report.
+
+To run the error correction and assembly modules, enter the following:
+```
+smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 
 ###RS_Filter_Only:###
@@ -1071,159 +1217,6 @@ Results are generally indexed by reference position and reference strand. In all
 * ``identifyModifications``: Default value = ``False``, Specifies whether to use a multi-site model to identify the modification type.
 
 * ``tetTreated``: Default value = ``False``, Specifies whether the sample was TET-treated to amplify the signal of m5C modifications.
-
-## <a name="Celera"></a> RS_Celera Assembler Workflow
-
-This workflow (comprised of the ``P_PacBioToCA`` and ``P_CeleraAssembler`` modules) wraps the Celera® Assembler’s error correction and assembly programs.
-
-For full documentation of pacBioToCA and the Celera Assembler, see
-http://sourceforge.net/apps/mediawiki/wgs-assembler/index.php?title=Main_Page.
-
-The error correction may be run with external high confidence reads, such as those from Illumina® data, or from internally generated Reads of Insert reads.
-
-###Input:###
-
-* ``settings.xml``: Specifies the parameters.
-
-* ``input.xml``: Specifies the inputs.
-
-###Sample settings.xml file:###
-
-```
-<module id="P_PacBioToCA" label="PacBioToCA v1" editableInJob="true">
-  <description>This module wraps pacBioToCA, the error correction pipeline of Celera Assembler v7.0</description>
-```
-
-If ``useCCSFastq`` is set to ``True``, CSS reads are used as the high-confidence reads:
-
-```
-  <param name="useCCSFastq" label="Correct With CCS">
-     <title>Use CCS reads to correct long reads</title>
-     <value>True</value>
-     <input type="checkbox" />
-  </param>
-```
-
-To use a FASTQ file, set the value of ``shortReadFastqA`` to the full path.
-
-```
-  <param name="shortReadFastqA" label="FASTQ to Correct With">
-     <title>(Optional) FASTQ file of reads to correct long reads with </title>
-     <input type="text" />
-     <value></value>
-     <rule remote="api/protocols/resource-exists?paramName=shortReadFastqA" required="false" message="File does not exist" />
-  </param>
-```
-
-The ``shortReadTechnology`` option selects the platform the reads were generated on. This sets library feature flags to enable different correction, trimming and untagging algorithms. The default is ``illumina``.
-
-```
-  <param name="shortReadTechnology" label="FASTQ Read Type">
-     <title>Sequencing platform used to generate the FASTQ file, if specified</title>
-     <value>illumina</value>
-     <select>
-       <option value="sanger">~1kb (e.g., Sanger and PacBio CCS)</option>
-       <option value="454">~600bp (e.g., 454)</option>
-       <option value="illumina">~100bp (e.g., Illumina)</option>
-     </select>
-  </param>
-```
-
-The ``shortReadType`` option selects the type of QV encoding (``sanger``, ``solexa``, or ``illumina``) in the FASTQ file. 
-
-```
-  <param name="shortReadType" label="FASTQ Quality Value Encoding">
-     <title>ASCII encoding of the quality values in the FASTQ file, if specified</title>
-     <value>illumina</value>
-     <select>
-       <option value="sanger">Phred+33 (e.g., Sanger and PacBio fastq)
-       </option>
-       <option value="solexa">Solexa+64 (e.g., Solexa fastq)</option>
-       <option value="illumina">Phred+64 (e.g., Illumina fastq)</option>
-     </select>
-  </param>
-
-  <param name="pbReadMinLength" label="Min fragment length">
-     <title>Minimum length of PacBio RS fragment to keep.</title>
-     <input type="text" />
-     <value>1000</value>
-     <rule type="digits" message="Value must be an integer" required="true" />
-  </param>
-
-  <param name="specInPacBioToCA" label="Pre-defined spec file">
-    <title>Enter the server path to an existing spec file</title>
-    <input type="text" />
-    <rule remote="api/protocols/resource-exists?paramName=specInPacBioToCA" required="false" message="File does not exist" />
-  </param>
-</Module>
-
-<module id="P_CeleraAssembler" label="CeleraAssembler v1" editableInJob="true">
-   <description>This module wraps the Celera Assembler v7.0</description>
-
-  <param name="genomeSize" label="Genome Size (bp)">
-     <title>Approximate genome size in base pairs</title>
-     <value>5000000</value>
-     <input type="text" />
-     <rule type="digits" message="Must be a value between 1 and 200000000" min="1"
-     required="true" max="200000000" />
-  </param>
-
-  <param name="defaultFrgMinLen" hidden="true">
-    <input type="text" />
-    <value>1000</value>
-  </param>
-
-  <param name="xCoverage" label="Target Coverage">
-    <title>Fold coverage to target when picking frgMinLen for assembly. Typically 15 to 25.</title>
-    <input type="text" />
-    <value>15</value>
-    <rule type="digits" message="Value must be an integer between 10 and 30, inclusive” min="10" max="30" />
-  </param>
-
-  <param name="ovlErrorRate" label="Overlapper error rate">
-    <title>Overlapper error rate</title>
-    <input type="text" />
-    <value>0.015</value>
-    <rule type="number" message="Value must be numeric" />
-  </param>
-
-  <param name="ovlMinLen" label="Overlapper min length">
-    <title>Overlaps shorter than this length are not computed.</title>
-    <input type="text" />
-    <value>40</value>
-    <rule type="digits" message="Value must be an integer" />
-  </param>
-
-  <param name="specInRunCA" label="Pre-defined spec file">
-    <title>Enter the server path to an existing spec file</title>
-    <input type="text" />
-    <rule remote="api/protocols/resource-exists?paramName=specInRunCA" required="false" message="File does not exist" />
-  </param>
-
- </module>
-</smrtpipeSettings>
-```
-
-###Output:###
-
-**Note:** Some of the worklflow outputs are produced by the Celera Assembler, and some by Pacific Biosciences’ software.
-
-* ``data/runCa.spec``: The specification file used to run the assembly program. The ``P_CeleraAssembler`` module auto-generates the specification file based on the input data and selected parameters. Alternatively, you can provide an explicit specification file.
-
-* ``data/pacBioToCA.spec``: The specification file used to run the error correction program. The ``P_PacBioToCA`` module auto-generates the specification file based on the input data and selected parameters. Alternatively, you can provide an explicit specification file.
-
-* ``data/celera-assembler.asm``: The official output of Celera Assembler’s assembly program.
-
-* ``data/assembled_reads.cmp.h5``: The pairwise alignment for each read against its assembled contig consensus.
-
-* ``data/assembled_summary.gff.gz``: Summary information about each of the contigs.
-
-* ``data/castats.txt``: Assembly statistics report.
-
-To run the error correction and assembly modules, enter the following:
-```
-smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
-```
 
 ## <a name="P_Cor"></a> P_CorrelatedVariants (Minor and Compound Variants) Module
 
