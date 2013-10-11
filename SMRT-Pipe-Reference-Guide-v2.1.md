@@ -422,9 +422,9 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ```
 
-###RS_Minor_and_Compound_Variants:###
+###RS_Minor_and_Compound_Variants (BETA):###
 
-* (BETA) A single-molecule analysis workflow for detection of minor variants and compound mutations relative to a reference using CCS data. Suitable for cancer amplicons and low-divergence viral samples.
+* A single-molecule analysis workflow for detection of minor variants and compound mutations relative to a reference using CCS data. Suitable for cancer amplicons and low-divergence viral samples.
 ```
 * P_Filter
 * BLASR_Minor_and_Compound_Variants
