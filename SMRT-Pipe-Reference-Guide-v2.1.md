@@ -21,8 +21,9 @@
  * [RS_PreAssembler] (#PRO_PRE)
  * [RS_ReadsOfInsert] (#PRO_ROI)
  * [RS_Resequencing] (#PRO_RESEQ)
-
-
+ * [RS_Resequencing_ReadsOfInsert] (#PRO_RESEQ_ROI)
+ * [RS_Resequencing_GATK_Barcode] (#PRO_RESEQ_GATK)
+ * [RS_Site_Acceptance_Test] (#PRO_SITE)
 * [SMRT Pipe Modules and Their Parameters] (#Modules)
  * [Global Parameters] (#Global)
  * [P_Fetch Module] (#P_Fetch)
