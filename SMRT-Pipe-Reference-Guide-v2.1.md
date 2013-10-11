@@ -13,7 +13,14 @@
  * [RS_AHA_Scaffolding] (#PRO_AHA)
  * [RS_cDNA_Mapping] (#PRO_CDNA)
  * [RS_CeleraAssembler] (#PRO_CEL)
- * [RS_Filter_Only] (#PRO_FIL)
+ * [RS_HGAP_Assembly.1, RS_HGAP_Assembly.2] (#PRO_HGAP)
+ * [RS_Long_Amplicon_Analysis (BETA)] (#PRO_LAMP)
+ * [RS_Minor_and_Compound_Variants (BETA)] (#PRO_MINOR)
+ * [RS_Modification_Detection] (#PRO_MOD)
+ * [RS_Modification_and_Motif_Analysis] (#PRO_MODM)
+ * [RS_PreAssembler] (#PRO_PRE)
+ * [RS_ReadsOfInsert] (#PRO_ROI)
+ * [RS_Resequencing] (#PRO_RESEQ)
 
 
 * [SMRT Pipe Modules and Their Parameters] (#Modules)
