@@ -7,7 +7,7 @@
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
  * [11k_Unrolled_Resequencing] (#PRO_11K)
- * [ecoliK12_RS_Resequencing] (#PRO_Ecoli)
+ * [ecoliK12_RS_Resequencing] (#PRO_ECOLI)
  * [lambda_RS_Resequencing] (#PRO_LAM)
  * [BridgeMapper_beta] (#PRO_BM)
  * [RS_AHA_Scaffolding] (#PRO_AHA)
@@ -352,7 +352,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 * P_AnalysisHook
 ```
 
-### <a name="PRO_LAMB"></a> lambda_RS_Resequencing:
+### <a name="PRO_LAM"></a> lambda_RS_Resequencing:
 
 * Used for lambda resequencing.  
 * Reads are filtered, mapped to the lambda reference sequence, and consensus and variants are identified versus this reference.
