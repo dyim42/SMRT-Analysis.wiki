@@ -143,14 +143,14 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 
   * **Option 1**: If you are performing a **fresh** installation, run the installation script and start tomcat and kodos.  [See below for more details.] (#Bookmark_InstallDetail)
   ```
-  bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --root-dir $SMRT_ROOT
+  bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT
   $SMRT_ROOT/admin/bin/tomcatd start
   $SMRT_ROOT/admin/bin/kodosd start
   ```
   
   If you need to rerun the script and have already extracted the file, you can rerun using the `--no-extract` option:
 
-  `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --root-dir $SMRT_ROOT --no-extract`
+  `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT --no-extract`
 
   * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  
 **IMPORTANT: If `$SMRT_ROOT` is a pre-existing symbolic link (e.g. `/opt/smrtanalysis`--> `/opt/smrtanalysis-2.0.1`), you must manually delete the softlink and create a new directory this time only.** [See below for more details.] (#Bookmark_UpgradeDetail)
