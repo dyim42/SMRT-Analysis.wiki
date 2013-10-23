@@ -12,26 +12,13 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ## <a name="Fixed"></a> Fixed Issues in v2.1.1
 
-* Fixed an issue that caused the ``RS_HGAP.1`` and ``RS_PreAssemble``r protocols to fail when processing v2.1 data. (24154)
+* Fixed an issue that caused the ``RS_HGAP.1`` and ``RS_PreAssembler`` protocols to fail when processing v2.1 data. (24154)
 
-* Fixed an issue that caused the ``RS_AHA_Scaffolding`` to fail in ``gapFill`` mode. (24140) 
+* Fixed an issue that caused the ``RS_AHA_Scaffolding`` protocol to fail when the ``gapFill`` option is set to ``True``. (24140) 
 
 * Fixed an issue in SMRT® Portal which caused the wrong reference to be used after a job was saved. (24146) 
 
-* Fixed a minor installation issue where a directory was not properly created. (24135)
-
-
-###SMRT® Pipe - Assembly###
-* The AHA algorithm was refactored to provide the ``pbaha.py`` executable. The ``pbaha.py`` executable allows use of the AHA scaffolding and gapfilling algorithms outside of ``smrtpipe.py``. In SMRT Analysis v2.1.0, ``pbaha.pyis`` the **only** way to execute AHA on Pacific Biosciences' reads in FASTA files. (18912). **Note**: AHA ("A Hybrid Assembler") is the Pacific Biosciences hybrid assembly algorithm. It is based on the open source assembly software package AMOS, with additional software components tailored to Pacific Biosciences' long reads and error profile.
-
-###SMRT® Pipe - Reference Uploader###
-* Reference creation now terminates with an error if duplicate sequences exist in any of the input FASTA files. (21947)
-
-###SMRT® Analysis Web Services API###
-* The **Create Job** function accepts data via an HTTP POST request. Previously, the job was always saved with the reference embedded in the protocol xml, even if a different reference was specified in the POST data. This issue was fixed so that the reference specified in the POST data takes precedence. (22797)
-
-###SMRT® Portal##
-* Fixed an issue where only 10 groups were visible in the **Add User** dialog’s Groups select box. Now all available groups display. (23591)
+* Fixed an installation issue where a directory was not properly created. (24135)
 
 ***
 
