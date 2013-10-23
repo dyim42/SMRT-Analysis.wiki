@@ -13,12 +13,9 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="Fixed"></a> Fixed Issues in v2.1.1
 
 * Fixed an issue that caused the ``RS_HGAP.1`` and ``RS_PreAssembler`` protocols to fail when processing v2.1 data. (24154)
-
 * Fixed an issue that caused the ``RS_AHA_Scaffolding`` protocol to fail when the ``gapFill`` option is set to ``True``. (24140) 
-
 * Fixed an issue in SMRT® Portal which caused the wrong reference to be used after a job was saved. (24146) 
-
-* Fixed an installation issue where a directory was not properly created. (24135)
+* Fixed an installation issue where a directory was not correctly created. (24135)
 
 ***
 
