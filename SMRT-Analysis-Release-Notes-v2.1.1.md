@@ -10,7 +10,16 @@ The SMRT® Analysis software suite performs assembly and variant detection analy
 
 For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.1).
 
-## <a name="Fixed"></a> Fixed Issues in v2.1
+## <a name="Fixed"></a> Fixed Issues in v2.1.1
+
+* Fixed an issue that caused the ``RS_HGAP.1`` and ``RS_PreAssemble``r protocols to fail when processing v2.1 data. (24154)
+
+* Fixed an issue that caused the ``RS_AHA_Scaffolding`` to fail in ``gapFill`` mode. (24140) 
+
+* Fixed an issue in SMRT® Portal which caused the wrong reference to be used after a job was saved. (24146) 
+
+* Fixed a minor installation issue where a directory was not properly created. (24135)
+
 
 ###SMRT® Pipe - Assembly###
 * The AHA algorithm was refactored to provide the ``pbaha.py`` executable. The ``pbaha.py`` executable allows use of the AHA scaffolding and gapfilling algorithms outside of ``smrtpipe.py``. In SMRT Analysis v2.1.0, ``pbaha.pyis`` the **only** way to execute AHA on Pacific Biosciences' reads in FASTA files. (18912). **Note**: AHA ("A Hybrid Assembler") is the Pacific Biosciences hybrid assembly algorithm. It is based on the open source assembly software package AMOS, with additional software components tailored to Pacific Biosciences' long reads and error profile.
