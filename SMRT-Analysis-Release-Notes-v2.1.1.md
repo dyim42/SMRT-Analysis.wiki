@@ -1,7 +1,6 @@
 * [Introduction] (#Intro)
 * [Installation] (#Install)
-* [Fixed Issues in v2.1] (#Fixed)
-* [Known Issues in v2.1] (#Known)
+* [Fixed Issues in v2.1.1] (#Fixed)
 
 ## <a name="Intro"></a> Introduction
 
@@ -25,13 +24,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###SMRT® Portal##
 * Fixed an issue where only 10 groups were visible in the **Add User** dialog’s Groups select box. Now all available groups display. (23591)
 
-## <a name="Known"></a> Known Issues in v2.1
-
-###SMRT® Pipe - Mapping###
-* BLASR does not process renamed files correctly. (21439)
-
-
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
-**P/N 100-262-000**
+**P/N xxx-xxx-xxx**
