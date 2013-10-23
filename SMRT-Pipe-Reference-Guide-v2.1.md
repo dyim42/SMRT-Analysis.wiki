@@ -291,7 +291,7 @@ For example, to set the parameter named ``reference``, you specify:
 
 **Note**: To reference a parameter value in other parameters, use the notation ``${variable}`` when specifying a value. For example, to reference a global parameter named home, use it in other parameters as ``${home}``.  SMRT Pipe supports arbitrary parameters in the settings XML file, so the use of temporary variables like this can help readability and maintainability.
 
-Following is a complete example of a settings file for running filtering, mapping, and consensus steps against the E coli reference genome:
+Following is a complete example of a settings file for running filtering, mapping, and consensus steps against the E. coli reference genome:
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <smrtpipeSettings>
@@ -399,7 +399,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 ### <a name="PRO_CEL"></a> RS_CeleraAssembler:
 
 * Performs _de novo_ assembly of genomes up to 200 Mbp using ``pacBioToCA`` for error correction and Celera® Assembler 7.0 for assembly.
-* Combines long reads (ideally from a 10 kb or longer insert library) with shorter high accuracy reads (Reads of Insert reads or reads from another sequencing technology).
+* Combines long reads (ideally from a 10 kb or longer insert library) with shorter, high-accuracy reads (Reads of Insert reads or reads from another sequencing technology).
 * This workflow (comprised of the ``P_PacBioToCA`` and ``P_CeleraAssembler`` modules) wraps the Celera® Assembler’s error correction and assembly programs. For full documentation of pacBioToCA and the Celera Assembler, see http://sourceforge.net/apps/mediawiki/wgs-assembler/index.php?title=Main_Page.
 * The error correction may be run with external high confidence reads, such as those from Illumina® data, or from internally generated Reads of Insert reads.
 
@@ -437,7 +437,7 @@ To use a FASTQ file, set the value of ``shortReadFastqA`` to the full path.
   </param>
 ```
 
-The ``shortReadTechnology`` option selects the platform the reads were generated on. This sets library feature flags to enable different correction, trimming and untagging algorithms. The default is ``illumina``.
+The ``shortReadTechnology`` option selects the platform on which the reads were generated. This sets library feature flags to enable different correction, trimming and untagging algorithms. The default is ``illumina``.
 
 ```
   <param name="shortReadTechnology" label="FASTQ Read Type">
@@ -592,7 +592,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ### <a name="PRO_MOD"></a> RS_Modification_Detection:
 
-* A resequencing analysis that performs base modification identification for 6-mA, 4-mC, and optionally TET-converted 5-mC. Also performs variant detection.
+* A resequencing analysis that performs base-modification identification for 6-mA, 4-mC, and optionally TET-converted 5-mC. Also performs variant detection.
 * Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified.
 ```
 * P_Filter
@@ -617,7 +617,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ### <a name="PRO_PRE"></a> RS_PreAssembler:
 
-* Used to constructs a set of highly accurate long reads for use in _de novo_ assembly, using the hierarchical genome assembly process (HGAP).
+* Used to construct a set of highly accurate long reads for use in _de novo_ assembly, using the hierarchical genome assembly process (HGAP).
 * Takes each read exceeding a minimum length, aligns all reads against it, trims the edges, and then takes the consensus.
 ```
 * PreAssemblerSFilter
@@ -766,7 +766,7 @@ This module takes as input long reads and short reads in standard formats, align
 
 * **Long reads ("seed reads")**: PacBio pls.h5/bas.h5 file(s) and optionally associated rgn.h5 file(s).
 * **Short reads**: Can be one of the following:
- * Arbitrary high-quality reads in FASTQ format, such as Illumina reads, without Ns.
+ * Arbitrary high-quality reads in FASTQ format, such as Illumina® reads, without Ns.
  * PacBio pls.h5/bas.h5 file(s): The same reads as used for the long reads. This mode is the first step of HGAP (Hierarchical Genome Assembly Procedure.)
 * ``params.xml``
 * ``input.xml``
@@ -837,7 +837,7 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 
 ###Sample input.xml (FASTQ and bas.h5 input mode)###
 
-* This parameter XML file was tested on 50X 100bp Illumina® reads correcting 15X PacBio long reads.
+* This parameter XML file was tested on 50X 100 bp Illumina® reads correcting 15X PacBio long reads.
 
 ```
 <?xml version="1.0"?>
@@ -903,7 +903,7 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 This module provides the primary difference in HGAP 2. ``P_PreAssemblerDagcon`` was designed as a drop-in 
 replacement for the correction step in HGAP 1, providing the same functionality much faster and more 
 efficiently than the ``P_PreAssembler`` module.  It includes a simple, alignment-based chimera filter 
-that reduces effects caused by missing SMRTBell™ adapters, such as spurious contigs in assemblies.
+that reduces effects caused by missing SMRTbell™ adapters, such as spurious contigs in assemblies.
 
 Note that the quality values in the FASTQ file for the corrected reads are a uniformly set to ``QV24``. This is determined by mapping corrected reads to a known reference and appears to work well on a broad set of data.  We are considering deriving QV values directly from the data for a future release.
 
@@ -1240,7 +1240,7 @@ The module takes high-coverage Reads of Insert reads that are aligned without qu
 * Alignment to reference without using quality scores.
 * The sample **cannot** be highly divergent from the reference.
 
-The algorithm uses simple column counting and a plurality call. While it work well with higher depths (> 500x), it does suffer from reference bias, systematic alignment error and sizeable divergence from the reference.
+The algorithm uses simple column counting and a plurality call. While it works well with higher depths (> 500x), it does suffer from reference bias, systematic alignment error and sizeable divergence from the reference.
 
 Variants may not only coexist on the same molecule, but they may also be coselected for; that is, inherited together. This algorithm attempts to define a measurable relationship between a set of co-located variants found with some significance on a set of reads.
 
@@ -1536,7 +1536,7 @@ toc.xml
 
 ### Results/Reports Files ###
 
-Modules with **Reports** in their name produce HTML reports with static PNG images using XML+XSLT. These reports are located in the ``results`` subdirectory. The underlying XML document for each report is preserved there as well; these can be useful files for data-mining the outputs of SMRT Pipe.
+Modules with **Reports** in their name produce HTML reports with static PNG images using XML+XSLT. These reports are located in the ``results`` subdirectory. The underlying XML document for each report is also preserved there; these can be useful files for data-mining the outputs of SMRT Pipe.
 
 
 ## <a name="RefRep"></a> The Reference Repository
