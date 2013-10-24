@@ -29,11 +29,11 @@ SMRT Analysis migrated to a completely new directory structure starting with v2.
                    bin/
                    log/
 
-              current --> softlink to ../install/smrtanalysis-2.1.0
+              current --> softlink to ../install/smrtanalysis-2.1.1
 
               install/
                  smrtanalysis-<other versions>/
-                 smrtanalysis-2.1.0/
+                 smrtanalysis-2.1.1/
 
               userdata/  --> softlink to offline storage location
               
