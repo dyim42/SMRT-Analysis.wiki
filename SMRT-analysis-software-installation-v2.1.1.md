@@ -110,7 +110,7 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 
 **Please pay close attention as the upgrade procedure has changed.** 
 
-The following instructions apply to **fresh v2.1 installations** and **v2.0.1 to v2.1 upgrades only**.
+The following instructions apply to **fresh v2.1.1 installations** and **v2.0.1 to v2.1.1 upgrades only**.
 * If you are using an **older** version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.4, v2.0.0, v2.0.1).  
 
 <a name="Bookmark_DecideInstallDir"></a> 
@@ -152,7 +152,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 
   `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT --no-extract`
 
-  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  
+  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1.1 installer as an argument.  
 **IMPORTANT: If `$SMRT_ROOT` is a pre-existing symbolic link (e.g. `/opt/smrtanalysis`--> `/opt/smrtanalysis-2.0.1`), you must manually delete the softlink and create a new directory this time only.** [See below for more details.] (#Bookmark_UpgradeDetail)
   ```
   /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
@@ -167,7 +167,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   ```
 
 
-**Note:** For future upgrades beyond v2.1, we expect the upgrade command to be `$SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.1.0.Current_Ubuntu-8.04.run` 
+**Note:** For future upgrades beyond v2.1.1, we expect the upgrade command to be `$SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.1.0.Current_Ubuntu-8.04.run` 
 
 
 ### Step 4. **New Installations only:** Set up distributed computing 
@@ -324,9 +324,9 @@ The following are bundled within the application and should **not** depend on wh
 * Tomcat™ 7.0.23
 
 ## <a name="Changes"></a> Changes from SMRT® Analysis v2.0.1 ##
-See [SMRT Analysis Release Notes v2.1](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.1) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
+See [SMRT Analysis Release Notes v2.1.1](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.1.1) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
 
 ***
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
-**P/N 100-262-100**
+**P/N xxx-xxx-xxx**
