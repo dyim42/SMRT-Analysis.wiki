@@ -63,7 +63,7 @@ Users who do **not** have access to a server with the supported OS can use the p
 
 * MySQL 5 (`yum install mysql-server`; `apt-get install mysql-server`)
 * bash
-* Perl (v5.8.8)
+* Perl (v5.10.1)
   * Statistics::Descriptive Perl module: `sudo cpan Statistics::Descriptive`
 
 
