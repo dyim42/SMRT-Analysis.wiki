@@ -128,18 +128,19 @@ We recommend that a system administrator create a special user called `smrtanaly
 
   ```  
   cd /opt
-  wget 'http://path/to/smrtanalysis-os-version.run'
+  wget http://path/to/smrtanalysis-os-version.run
 
   SMRT_ROOT=/opt/smrtanalysis
   sudo mkdir $SMRT_ROOT
   sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
-```
+  ```
 
 * **Option 2:** The SMRT Analysis user does **not** have sudo privileges.
 If you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory or any other directory you wish to use.  However, you still must have root login credentials for the mysql database.
+
   ```
-  cd ~
-  wget '<http://path/to/smrtanalysis-os-version.run>'
+  cd /home/<your_username>
+  wget <http://path/to/smrtanalysis-os-version.run>
 
   SMRT_ROOT=/home/<your_username>/smrtanalysis
   mkdir $SMRT_ROOT
