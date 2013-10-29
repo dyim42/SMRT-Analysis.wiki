@@ -122,19 +122,25 @@ We recommend that a system administrator create a special user called `smrtanaly
 
 
 <a name="Bookmark_CreateInstallDir"></a> 
-### Step 2. Create and set the installation directory $SMRT_ROOT.
-If the parent directory `$SMRT_ROOT` is not writable by the SMRT Analysis user, the `$SMRT_ROOT` directory must be pre-created with read/write/execute permissions for the SMRT Analysis user.  
+### Step 2. Download the .run executable to the same level as $SMRT_ROOT and create $SMRT_ROOT.  
 
 * **Option 1:** The SMRT Analysis user has sudo privileges.
-For example, if `$SMRT_ROOT` is `/opt/smrtanalysis`, `/opt` is only writable by root, and the SMRT Analysis user is `smrtanalysis` belonging to the group `smrtanalysis`.  
-  ```
+
+  ```  
+  cd /opt
+  wget 'http://path/to/smrtanalysis-os-version.run'
+
   SMRT_ROOT=/opt/smrtanalysis
   sudo mkdir $SMRT_ROOT
   sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
-  ```
+```
+
 * **Option 2:** The SMRT Analysis user does **not** have sudo privileges.
-For example, if you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory, however you still must have root login credentials for the mysql database.
+If you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory or any other directory you wish to use.  However, you still must have root login credentials for the mysql database.
   ```
+  cd ~
+  wget '<http://path/to/smrtanalysis-os-version.run>'
+
   SMRT_ROOT=/home/<your_username>/smrtanalysis
   mkdir $SMRT_ROOT
   ```
@@ -143,17 +149,24 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 
   * **Option 1**: If you are performing a **fresh** installation, run the installation script and start tomcat and kodos.  [See below for more details.] (#Bookmark_InstallDetail)
   ```
+  cd /opt/
   bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT
   $SMRT_ROOT/admin/bin/tomcatd start
   $SMRT_ROOT/admin/bin/kodosd start
   ```
   
-  If you need to rerun the script and have already extracted the file, you can rerun using the `--no-extract` option:
+If you need to rerun the script and have already extracted the file, you can rerun using the `--no-extract` option:
 
   `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT --no-extract`
 
-  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  
-**IMPORTANT: If `$SMRT_ROOT` is a pre-existing symbolic link (e.g. `/opt/smrtanalysis`--> `/opt/smrtanalysis-2.0.1`), you must manually delete the softlink and create a new directory this time only.** [See below for more details.] (#Bookmark_UpgradeDetail)
+You can see all other options by invoking the --help option:
+
+  `bash smrtanalysis-2.1.0.Current_Ubuntu-8.04.run --help`
+
+
+  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1 installer as an argument.  [See below for more details.](#Bookmark_UpgradeDetail)
+**IMPORTANT: If `$SMRT_ROOT` is a pre-existing symbolic link (e.g. `/opt/smrtanalysis`--> `/opt/smrtanalysis-2.0.1`), you must manually delete the softlink and create a new directory this time only.**
+**IMPORTANT: Make sure you type `SMRT_PATH_ORIG="$PATH"` exactly as shown in the command below and do not replace it with a real path.  Otherwise, the script will error out because it cannot find bash. 
   ```
   /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
   /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
