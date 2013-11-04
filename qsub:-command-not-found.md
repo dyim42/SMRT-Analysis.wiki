@@ -43,3 +43,12 @@ CONFIG_FILES=(
   "${SEYMOUR_HOME/analysis/etc/jms.setup.sh"  <-- add this line without the quotes to the CONFIG_FILES definition
 )
 ```
+
+
+4.  Source the main setup.sh `$SMRT_ROOT/current/etc/setup.sh` file in the smrtanalysis user's .bashrc file.
+
+For reasons we do not understand yet, SMRT Portal jobs will fail at the initial distribution stage on  certain systems.  In particular, we have noticed that this occurs most often on CentOS systems where the SGE install location is somewhere other than the default.  i.e. SGE was installed and configured from source.  To workaround the job failures, add the following line to the SMRT Analysis user's .bashrc file.
+
+```
+. /path/to/smrtanalysis/current/etc/setup.sh
+```
