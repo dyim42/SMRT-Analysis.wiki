@@ -27,14 +27,13 @@ $ which qsub
 ```
 
 2.  Create a jms.setup.sh script in `$SMRT_ROOT/current/analysis/etc/jms.setup.sh` and put the following lines in the script:
-
 ```
 export SGE_ROOT=<root_name>
 export SGE_CELL=<cell_name>
 PATH=$PATH:<path_to_qcommads>;
 ```
+Where `<root_name>` is usually `/usr/share/gridengine` in CentOS, or `/var/lib/gridengine` in Ubuntu, and `<cell_name>` is usually `default` if you installed SGE using yum or apt (recommended).   The `<path_to_qcommands>` is the return from step 1.
 
-Where `<root_name>` is usually `/usr/share/gridengine` in CentOS, or `/var/lib/gridengine` in Ubuntu, and `<cell_name>` is usually `default` if you installed SGE using yum or apt (recommended).  `<path_to_qcommands>` is the return from step 1.
 
 3.  Add the jms.setup.sh to the main setup.sh file in `$SMRT_ROOT/current/etc/setup.sh`
 ```
