@@ -1,6 +1,6 @@
 # Common ERRORS in v2.1.1
 
-# Common ERRORS due to data issues
+# Common data-related ERRORS in all versions
 
 ## Corrupted SMRT Cells
 SMRT Portal only checks that a metadata.xml, bas.h5, and bax.h5 exist.  It does not check that these files are valid and in the correct format.  If they are in fact corrupted, the smrtpipe job will fail immediately with this error in the first module after P_Fetch, which is usually P_Filter:
