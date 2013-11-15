@@ -43,3 +43,5 @@ GROUP "/" {
          (1,0): 1, 1,
          (2,0): 2, 1,
 ```
+
+Unfortunately, if the data is in fact corrupted, SMRT Portal will not be able to use it for any analysis.
