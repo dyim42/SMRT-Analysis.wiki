@@ -14,10 +14,11 @@ SMRT Portal only checks that a metadata.xml, bas.h5, and bax.h5 exist.  It does 
 [ERROR] 2013-11-14 09:27:31,033 [pbpy.smrtpipe.engine.SmrtPipeTasks __run_task 806] task://016615/P_Filter/filter_003of006 returned non-zero exit status (1)
 ```
 
-
 You can verify the validity of your bax.h5 file by doing the following:
-1.  Verify that the fie is the correct size by comparing the size with other bax.h5 files using `ls -l`.
-2.  Check that the h5 file is valid using any linux h5 commands such as `h5ls`.  The output should look like this if it is valid:
+
+1. Verify that the fie is the correct size by comparing the size with other bax.h5 files using `ls -l`.
+
+2. Check that the h5 file is valid using any linux h5 commands such as `h5ls`.  The output should look like this if it is valid:
 ```
 Analysis_Results$ h5ls m130929_174907_42175_c100588662550000001823089804281484_s1_p0.1.bax.h5
 PulseData                Group
