@@ -667,6 +667,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 * Used for heterozygous and homozygous SNP calling of targeted regions and whole genomes.
 * Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified versus the reference using the GATK Unified Genotyper.
+* **Note:** This protocol is deprecated, and will be removed in the next release of SMRT Pipe.
 ```
 * P_Filter
 * BLASR_Barcode
@@ -1178,6 +1179,8 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ## <a name="P_GATK"></a> P_GATKVC (GATK Unified Genotyper) Module
 
 This module wraps the Broad Institute's GATK Unified Genotyper for Bayesian diploid and haploid SNP calling, using base quality score recalibration and default settings. The module calls both homozygous and heterozygous SNPs.
+
+**Note:** This module is deprecated, and will be removed in the next release of SMRT Pipe.
 
 We recommend that you use a dbSNP file as a prior for base quality score recalibration. By default, the P_GATKVC (GATK Unified Genotyper) module uses a null prior. To use a prior, see the script ``vcfUploader.py``, included with the SMRT Analysis installation.
 
