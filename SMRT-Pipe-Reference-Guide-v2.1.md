@@ -667,7 +667,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 * Used for heterozygous and homozygous SNP calling of targeted regions and whole genomes.
 * Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified versus the reference using the GATK Unified Genotyper.
-* **Note:** This protocol is deprecated, and will be removed in the next release of SMRT Pipe.
+* **Note:** This protocol is deprecated, and will be removed in a future release of SMRT Pipe.
 ```
 * P_Filter
 * BLASR_Barcode
@@ -1180,7 +1180,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 This module wraps the Broad Institute's GATK Unified Genotyper for Bayesian diploid and haploid SNP calling, using base quality score recalibration and default settings. The module calls both homozygous and heterozygous SNPs.
 
-**Note:** This module is deprecated, and will be removed in the next release of SMRT Pipe.
+**Note:** This module is deprecated, and will be removed in a future release of SMRT Pipe.
 
 We recommend that you use a dbSNP file as a prior for base quality score recalibration. By default, the P_GATKVC (GATK Unified Genotyper) module uses a null prior. To use a prior, see the script ``vcfUploader.py``, included with the SMRT Analysis installation.
 
@@ -1577,4 +1577,4 @@ To learn more about what is being stored in the reference entries, look at the d
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
-**P/N 001-353-082-04**
+**P/N 001-353-082-05**
