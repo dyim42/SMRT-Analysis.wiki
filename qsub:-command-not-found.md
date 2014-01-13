@@ -20,7 +20,18 @@ These messages indicate that the SMRT Analysis user does **not** have the approp
 
 To fix this problem, do the following:
 
-1.  Find out where the q-commands are:
+
+1.  Download the v2.1.1 patch:
+http://files.pacb.com/software/smrtanalysis/2.1.1/smrtanalysis-2.1.1-patch-0.1.run
+
+2.  Run the smrtupdater script and point it to the .run file:
+
+`bash /path/to/smrtanalysis/admin/bin/smrtupdater   smrtanalysis-2.1.1-patch-0.1.run`
+
+
+## OR
+
+1.  To fix this manually, find out where the q-commands are:
 ```
 $ which qsub
 <path_to_qcommads>/qsub
@@ -44,11 +55,3 @@ CONFIG_FILES=(
 )
 ```
 
-
-4.  Source the main setup.sh `$SMRT_ROOT/current/etc/setup.sh` file in the smrtanalysis user's .bashrc file.
-
-For reasons we do not understand yet, SMRT Portal jobs will fail at the initial distribution stage on  certain systems.  In particular, we have noticed that this occurs most often on CentOS systems where the SGE install location is somewhere other than the default.  i.e. SGE was installed and configured from source.  To workaround the job failures, add the following line to the SMRT Analysis user's .bashrc file.
-
-```
-. /path/to/smrtanalysis/current/etc/setup.sh
-```
