@@ -13,7 +13,7 @@ The SMRT® Analysis software suite performs assembly and variant detection analy
 
 For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2).
 
-## <a name="New"></a> New Features in v2.1
+## <a name="New"></a> New Features in v2.2
 
 ###Important Note:###
 Circular consensus sequencing (CCS) is **no longer** performed on the Blade Center. Instead, you must run the ``RS_ReadsOfInsert`` protocol. That protocol provides more options to determine the highest quality single molecule reads, and includes built-in DNA barcoding support. The Blade Center now processes base calls in real-time, and data is available immediately after a run regardless of insert size and movie time.
