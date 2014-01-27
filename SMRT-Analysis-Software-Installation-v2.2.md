@@ -47,7 +47,9 @@ SMRT Analysis migrated to a completely new directory structure starting with v2.
 * SMRT® Analysis is **only** supported on:
     * English-language **Ubuntu 12.04, Ubuntu 10.04, Ubuntu 8.04** 
     * English-language **RedHat/CentOS 6.3, RedHat/CentOS 5.6, RedHat/CentOS 5.3**
+
 * SMRT Analysis **cannot** be installed on the Mac OS or Windows.
+
 * If you are using alternate versions of Ubuntu or CentOS (not recommended), you should download and install the SMRT Analysis executable that is **older** than the OS installed on your system. (For example, if you are running CentOS 6.4, you should run the CentOS 6.3 executable). The software assumes a uniform operating system across **all** compute nodes.  If you have **different** OS versions on your cluster (not recommended), choose an executable that matches the **oldest** OS on your compute nodes.
 
 * Check for any library errors when running an initial ``RS_resequencing`` analysis job on lambda. Here are some common packages that need to be installed:
