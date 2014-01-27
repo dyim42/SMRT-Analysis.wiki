@@ -1,9 +1,9 @@
 * [Introduction] (#Intro)
 * [Installation] (#Install)
-* [New Features in v2.1] (#New)
-* [New Protocols in v2.1] (#Protocols)
-* [Fixed Issues in v2.1] (#Fixed)
-* [Known Issues in v2.1] (#Known)
+* [New Features in v2.2] (#New)
+* [New Protocols in v2.2] (#Protocols)
+* [Fixed Issues in v2.2] (#Fixed)
+* [Known Issues in v2.2] (#Known)
 
 ## <a name="Intro"></a> Introduction
 
@@ -11,7 +11,7 @@ The SMRT® Analysis software suite performs assembly and variant detection analy
 
 ## <a name="Install"></a> Installation
 
-For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.1).
+For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2).
 
 ## <a name="New"></a> New Features in v2.1
 
@@ -64,7 +64,7 @@ SMRT® Analysis includes base modification support for P5-C3 (P5 polymerase with
 * Install and upgrade procedures now attempt to automatically detect and propagate system configurations, including SGE environment variables.
 * The software tarball is now a “.run” self-extracting executable. 
 
-## <a name="Protocols"></a> New Protocols in v2.1
+## <a name="Protocols"></a> New Protocols in v2.2
 
 ###RS_ReadsOfInsert###
 * This protocol extracts the biologically meaningful portion of the sequenced read. It replaces CCS on the instrument and produces “reads_of_insert” fasta and fastq files containing reads from the insert sequence of single molecules, optionally splitting by barcode.  
@@ -75,7 +75,7 @@ SMRT® Analysis includes base modification support for P5-C3 (P5 polymerase with
 ###RS_cDNA_Mapping###
 * This protocol now produces a report and summary statistics on the alignment of cDNA transcripts to a genomic DNA reference using the third-party software tool GMAP. Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
 
-## <a name="Fixed"></a> Fixed Issues in v2.1
+## <a name="Fixed"></a> Fixed Issues in v2.2
 
 ###SMRT® Pipe - Assembly###
 * The AHA algorithm was refactored to provide the ``pbaha.py`` executable. The ``pbaha.py`` executable allows use of the AHA scaffolding and gapfilling algorithms outside of ``smrtpipe.py``. In SMRT Analysis v2.1.0, ``pbaha.pyis`` the **only** way to execute AHA on Pacific Biosciences' reads in FASTA files. (18912). **Note**: AHA ("A Hybrid Assembler") is the Pacific Biosciences hybrid assembly algorithm. It is based on the open source assembly software package AMOS, with additional software components tailored to Pacific Biosciences' long reads and error profile.
@@ -89,7 +89,7 @@ SMRT® Analysis includes base modification support for P5-C3 (P5 polymerase with
 ###SMRT® Portal##
 * Fixed an issue where only 10 groups were visible in the **Add User** dialog’s Groups select box. Now all available groups display. (23591)
 
-## <a name="Known"></a> Known Issues in v2.1
+## <a name="Known"></a> Known Issues in v2.2
 
 ###SMRT® Pipe - Mapping###
 * BLASR does not process renamed files correctly. (21439)
@@ -97,5 +97,5 @@ SMRT® Analysis includes base modification support for P5-C3 (P5 polymerase with
 
 ***
 
-For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
-**P/N 100-262-000**
+For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
+**P/N xxx-xxx-xxx**
