@@ -16,7 +16,7 @@
 * [Optional Configurations] (#Optional)
   * [Set up userdata directory] (#Bookmark_UserdataDetail)
 * [Bundled with SMRT® Analysis] (#Bundled)
-* [Changes from SMRT® Analysis v2.0.1] (#Changes)
+* [Changes from SMRT® Analysis v2.1.1] (#Changes)
 
 
 #<a name="ImportantChanges"></a> Important Changes
@@ -29,11 +29,11 @@ SMRT Analysis migrated to a completely new directory structure starting with v2.
                    bin/
                    log/
 
-              current --> softlink to ../install/smrtanalysis-2.1.1
+              current --> softlink to ../install/smrtanalysis-2.2.0
 
               install/
                  smrtanalysis-<other versions>/
-                 smrtanalysis-2.1.1/
+                 smrtanalysis-2.2.0/
 
               userdata/  --> softlink to offline storage location
               
@@ -110,7 +110,7 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 
 **Please pay close attention as the upgrade procedure has changed.** 
 
-The following instructions apply to **fresh v2.1.1 installations** and **v2.0.1 to v2.1.1 upgrades only**.
+The following instructions apply to **fresh v2.2.0 installations** and **v2.1.1 to v2.2.0 upgrades only**.
 * If you are using an **older** version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.4, v2.0.0, v2.0.1).  
 
 <a name="Bookmark_DecideInstallDir"></a> 
