@@ -34,7 +34,7 @@ http://files.pacb.com/software/smrtanalysis/2.1.1/smrtanalysis-2.1.1-patch-0.1.r
 1.  To fix this manually, find out where the q-commands are:
 ```
 $ which qsub
-<path_to_qcommads>/qsub
+<path_to_qcommands>/qsub
 ```
 
 2.  Create a jms.setup.sh script in `$SMRT_ROOT/current/analysis/etc/jms.setup.sh` and put the following lines in the script:
