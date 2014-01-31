@@ -1,7 +1,3 @@
-# Official Documentation
-
-This page is a work in progress.
-
 ## Release Documentation - Release v2.1
 * [[SMRT Analysis Release Notes v2.1]]
 * [[SMRT Analysis Software Installation v2.1]]
