@@ -18,6 +18,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###Important Note:###
 Circular consensus sequencing (CCS) is **no longer** performed on the Blade Center. Instead, you must run the ``RS_ReadsOfInsert`` protocol. That protocol provides more options to determine the highest quality single molecule reads, and includes built-in DNA barcoding support. The Blade Center now processes base calls in real-time, and data is available immediately after a run regardless of insert size and movie time.
 
+Several protocols deprecated:
+
+* RS_HGAP_Assembly_1
+* RS_Minor_and_COmpound_Variants
+* RS_Resequencing_GATK_Barcode
+
 ###SMRT® Pipe - Mapping###
 A new BLASR option.....
 
@@ -41,7 +47,10 @@ A new BLASR option.....
 
 ## <a name="Protocols"></a> New Protocols in v2.2
 
-###RS_ReadsOfInsert###
+###RS_HGAP_Assembly_3###
+* ....  
+
+###RS_Viral_Minor_Variant###
 * ....  
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2
