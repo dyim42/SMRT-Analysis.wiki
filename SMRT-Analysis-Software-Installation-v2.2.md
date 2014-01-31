@@ -325,7 +325,7 @@ The following are bundled within the application and should **not** depend on wh
 * Tomcat™ 7.0.23
 
 ## <a name="Changes"></a> Changes from SMRT® Analysis v2.1.1 ##
-See [SMRT Analysis Release Notes v2.2.0](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.2) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
+See [SMRT Analysis Release Notes v2.2](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.2) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
 
 ***
