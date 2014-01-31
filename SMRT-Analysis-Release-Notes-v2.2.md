@@ -19,20 +19,16 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 Circular consensus sequencing (CCS) is **no longer** performed on the Blade Center. Instead, you must run the ``RS_ReadsOfInsert`` protocol. That protocol provides more options to determine the highest quality single molecule reads, and includes built-in DNA barcoding support. The Blade Center now processes base calls in real-time, and data is available immediately after a run regardless of insert size and movie time.
 
 ###SMRT® Pipe - Mapping###
-A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the longest full pass subread of this ZMW has aligned to. This option is now **turned on** by default in the following SMRT Pipe  protocols: 
-
-* ``RS_Resequencing``
-* ``RS_Modification_and_motif_Analysis``
-* ``RS_Modification_Detection``
+A new BLASR option.....
 
 ###SMRT® Pipe - Barcoding###
-* Analysis jobs with barcoding (such as those using the ``RS_ReadsOfInsert`` protocol) now provide a simple barcoding report with the number of reads for each barcode in a table. To help improve this table (or any other features), please send us your feedback at PBFeedback@pacificbiosciences.com.
+* Analysis jobs with barcoding... To help improve this table (or any other features), please send us your feedback at PBFeedback@pacificbiosciences.com.
 
 ###SMRT® Portal###
 * Added a .....
 
 ###Bioinformatics Tools###
-* ``pbalign`` is a tool which aligns Pacific Biosciences' reads in various formats (e.g., bax.h5/plx.h5/ccs.h5/FASTA/fofn) to reference sequences, and produces alignments in SAM or CMP.H5 format. It is designed to help you align Pacific Biosciences' reads and generate alignments in convenient formats for downstream analysis **without** access to SMRT Portal. For example, you can use ``pbalign`` with the ``--forQuiver`` option to produce alignments in a CMP.H5 file, which has all the pulse information loaded and can be consumed by Quiver directly. ``pbalign`` is available [here.] (https://github.com/PacificBiosciences/pbalign)
+* .....
 
 ###Base Modifications###
 
@@ -46,12 +42,12 @@ A new BLASR option, ``-concordant``, aligns all subreads of a ZMW to where the l
 ## <a name="Protocols"></a> New Protocols in v2.2
 
 ###RS_ReadsOfInsert###
-* This protocol extracts the biologically meaningful portion of the sequenced read. It replaces CCS on the instrument and produces “reads_of_insert” fasta and fastq files containing reads from the insert sequence of single molecules, optionally splitting by barcode.  
+* ....  
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2
 
 ###SMRT® Pipe - Assembly###
-* The AHA algorithm was refactored to provide the ``pbaha.py`` executable. The ``pbaha.py`` executable allows use of the AHA scaffolding and gapfilling algorithms outside of ``smrtpipe.py``. In SMRT Analysis v2.1.0, ``pbaha.pyis`` the **only** way to execute AHA on Pacific Biosciences' reads in FASTA files. (18912). **Note**: AHA ("A Hybrid Assembler") is the Pacific Biosciences hybrid assembly algorithm. It is based on the open source assembly software package AMOS, with additional software components tailored to Pacific Biosciences' long reads and error profile.
+* ...
 
 ###SMRT® Pipe - Reference Uploader###
 * ....
