@@ -129,13 +129,16 @@ If the parent directory `$SMRT_ROOT` is not writable by the SMRT Analysis user, 
 
 * **Option 1:** The SMRT Analysis user has sudo privileges.
 For example, if `$SMRT_ROOT` is `/opt/smrtanalysis`, `/opt` is only writable by root, and the SMRT Analysis user is `smrtanalysis` belonging to the group `smrtanalysis`.  
+
   ```
   SMRT_ROOT=/opt/smrtanalysis
   sudo mkdir $SMRT_ROOT
   sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
   ```
+
 * **Option 2:** The SMRT Analysis user does **not** have sudo privileges.
 For example, if you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory, however you still must have root login credentials for the mysql database.
+
   ```
   SMRT_ROOT=/home/<your_username>/smrtanalysis
   mkdir $SMRT_ROOT
