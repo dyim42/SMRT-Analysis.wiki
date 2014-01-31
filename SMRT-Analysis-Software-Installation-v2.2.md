@@ -154,23 +154,19 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 
   `bash smrtanalysis-2.2.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT --no-extract`
 
-  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1.1 installer as an argument.  
-**IMPORTANT: If `$SMRT_ROOT` is a pre-existing symbolic link (e.g. `/opt/smrtanalysis`--> `/opt/smrtanalysis-2.0.1`), you must manually delete the softlink and create a new directory this time only.** [See below for more details.] (#Bookmark_UpgradeDetail)
+  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1.1 installer as an argument. [See below for more details.] (#Bookmark_UpgradeDetail)
+
   ```
   /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
   /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
 
   rm /opt/smrtanalysis
   mkdir /opt/smrtanalysis
-  SMRT_PATH_ORIG=”$PATH” SMRT_ROOTDIR="/opt/smrtanalysis" bash /opt/smrtanalysis-2.0.1/admin/bin/smrtupdater /opt/smrtanalysis-2.1.1.Current_Ubuntu-8.04.run
+  bash /opt/smrtanalysis-2.0.1/admin/bin/smrtupdater /opt/smrtanalysis-2.1.1.Current_Ubuntu-8.04.run
 
   /opt/smrtanalysis/admin/bin/tomcatd start
   /opt/smrtanalysis/admin/bin/kodosd start
   ```
-
-
-**Note:** For future upgrades beyond v2.2.0, we expect the upgrade command to be `$SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.2.0.Current_Ubuntu-8.04.run`  (??)
-
 
 ### Step 4. **New Installations only:** Set up distributed computing 
 
