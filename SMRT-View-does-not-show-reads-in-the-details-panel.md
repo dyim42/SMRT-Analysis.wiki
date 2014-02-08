@@ -23,4 +23,8 @@ Your system may not be properly configured or some files required for reading HD
 
 2. Check that the script or command line argument used to start tomcat adds `$SEYMOUR_HOME/common/lib` to Java's native library path search, e.g. tomcatd includes `-Djava.library.path=$SEYMOUR_HOME/common/lib`. Execute: `ps -ef | grep tomcat`
 
-3. Restart tomcat: `$SEYMOUR_HOME/etc/scripts/tomcatd restart`   
+3. Restart tomcat: `$SEYMOUR_HOME/etc/scripts/tomcatd restart` 
+Make sure you restart tomcat as the SMRT Analysis user and not 'root' or some other linux user.  You can determine the SMRT Analysis user by checking the ownership of the tomcatd script.  
+```
+ls -l /opt/smrtanalysis/admin/bin/tomcatd
+```
