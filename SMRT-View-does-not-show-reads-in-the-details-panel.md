@@ -25,6 +25,6 @@ Your system may not be properly configured or some files required for reading HD
 
 3. Restart tomcat: `$SEYMOUR_HOME/etc/scripts/tomcatd restart` 
 Make sure you restart tomcat as the SMRT Analysis user and not 'root' or some other linux user.  You can determine the SMRT Analysis user by checking the ownership of the tomcatd script.  
-```
-ls -l /opt/smrtanalysis/admin/bin/tomcatd
-```
+  ```
+  ls -l /opt/smrtanalysis/admin/bin/tomcatd
+  ```
