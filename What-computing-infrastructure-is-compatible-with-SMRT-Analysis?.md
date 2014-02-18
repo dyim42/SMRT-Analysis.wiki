@@ -4,17 +4,16 @@ SMRT Analysis can generally be deployed on four different computing infrastructu
 For production-level processing of multiple SMRT Cells and analyses per day, a multi-node cluster is necessary.  SMRT Analysis can be configured to use SGE, PBS, or LSF job-management systems. SGE is preferred and most extensively tested.  UGE is similar enough to SGE such that it can be configured exactly the same way as SGE, though we do not do any testing on UGE.  If you are interested in large genome (> 200 Mb) assemblies, you must use SGE and provide a custom `.spec` file to to use with Celera Assembler.
 
 ###Data storage considerations
-By default, SMRT Analysis will only occupy three directories on your file system:
-**1. Install directory** The installation script runs only once on the head-node.  The script places all executables and files under the `$SMRT_ROOT` installation directory (default is `/opt/smrtanalysis`), which should be cross-mounted on all compute nodes.
+By default, All PacBio Data will only occupy four directories on your file system:
 
-**2. TMP directory** Create a local temporary directory on each compute node (default is `/tmp/smrtanalysis`).  This directory should be local to the nodes and not cross-mounted because is used for fast I/O operations.
+**1. Install directory** The installation script runs only once on the head-node.  The script places all executables and files under an installation directory that must be cross-mounted on all compute nodes.  We recommend that you install SMRT Analysis under `/opt`.
 
-**3. Userdata directory** Create a cross-mounted directory to store all analysis data.  This directory should be allowed to grow as more analysis is run.  For example, a typical directory structure is to place all PacBio related data under a cross-mounted directory called `/data/pacbio` that has more than 10 Tb of storage capacity:
-```
-/data/pacbio/smrtanalysis_userdata
-/data/pacbio/rawdata
-```
-The `smrtanalysis_userdata` directory is softlinked from `/opt/smrtanalysis/userdata` and the `rawdata` directory is configured from RS_Remote when setting up a run on the PacBio RS.
+**2. TMP directory** SMRT Analysis uses a temporary directory that is local to all nodes and not cross-mounted, which allows for fast I/O operations.  We recommend that you create a local directory on each compute node named `/tmp/smrtanalysis`.
+
+**3. Userdata directory** SMRT Analysis stores all analysis data under a userdata directory that expands as more jobs are executed.  We recommend that you create a cross-mounted directory at `/data/pacbio/smrtanalysis_userdata`.
+
+**4. PacBio raw data directory** SMRT Analysis can import raw data from the PacBio RS from anywhere on the filesystem, however only one directory can be specified in RS_Remote when setting up a run on the PacBio RS.  We recommend designate this directory to be a cross-mounted directory at `/data/pacbio/rawdata`.
+
 
 ###Hardware considerations
 CPU and memory requirements are detailed in the [SMRT Analysis installation guide](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.1#-minimum-hardware-requirements).
