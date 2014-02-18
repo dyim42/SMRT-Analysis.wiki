@@ -3,7 +3,8 @@ SMRT Analysis can generally be deployed on four different computing infrastructu
 ## 1. Multi-node clusters
 For production-level processing of multiple SMRT Cells and analyses per day, a multi-node cluster is necessary.  SMRT Analysis can be configured to use SGE, PBS, or LSF job-management systems. SGE is preferred and most extensively tested.  UGE is similar enough to SGE such that it can be configured exactly the same way as SGE, though we do not do any testing on UGE.  If you are interested in large genome (> 200 Mb) assemblies, you must use SGE and provide a custom `.spec` file to to use with Celera Assembler.
 
-###File system Considerations
+###Data storage considerations
+By default, SMRT Analysis will only occupy three directories on your file system:
 **1. Install directory** The installation script runs only once on the head-node.  The script places all executables and files under the `$SMRT_ROOT` installation directory (default is `/opt/smrtanalysis`), which should be cross-mounted on all compute nodes.
 
 **2. TMP directory** Create a local temporary directory on each compute node (default is `/tmp/smrtanalysis`).  This directory should be local to the nodes and not cross-mounted because is used for fast I/O operations.
