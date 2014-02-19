@@ -1,3 +1,6 @@
+This article describes data storage considerations when installing SMRT Analysis, especially after purchasing a PacBio RS instrument. See the article on [operating system and computational infrastructure considerations] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/What-data-storage-is-compatible-with-SMRT-Analysis%3F) for additional considerations.
+
+
 ## Disk usage
 We recommend 10 Tb of storage for all PacBio related analyses.  Each SMRT Cell generates roughly 5-8 Gb of data, and the PacBio RS can sequence roughly 8 SMRT Cells per day.  This means that disk space occupied by raw data alone can expand to ~7.3 Tb if continuously sequencing for 6 months.  Each SMRT Portal job may also add ~1Gb to disk space, and one SMRT Cell can be analyzed multiple times.  Looking forward, we do anticipate increases in instrument throughput, which also increases the disk usage overall.
 
@@ -15,3 +18,6 @@ By default, All PacBio Data will only occupy four directories on your file syste
 
 **4. PacBio raw data directory** SMRT Analysis can import raw data from the PacBio RS from anywhere on the filesystem, however only one directory can be specified in RS_Remote when setting up a run on the PacBio RS.  We recommend designate this directory to be a cross-mounted directory at `/data/pacbio/rawdata`.
 
+
+##Network Connectivity considerations
+See the network diagram provided in the "computer requirements" section of the PacBio RS Site preparation document.  The PacBio RS requires four IP addresses and data can be transferred to the SMRT Analysis Server via three methods.  Please open the port required for the data transfer method of your choice.   
