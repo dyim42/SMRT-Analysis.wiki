@@ -1,4 +1,4 @@
-SMRT Analysis can generally be deployed on four different computing infrastructure types.  We recommend and support deployment on a multi-node cluster computing environment, though it is possible, but unsupported to install SMRT Analysis on other computing environments as well.  Considerations for typical deployment scenarios are described below:
+This article describes computing infrastructure considerations when installing SMRT Analysis, see the article on [data storage considerations] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/What-data-storage-is-compatible-with-SMRT-Analysis%3F) for additional considerations. SMRT Analysis can generally be deployed on four different computing infrastructure types.  We recommend and support deployment on a multi-node cluster computing environment, though it is possible, but unsupported to install SMRT Analysis on other computing environments as well.  Considerations for typical deployment scenarios are described below:
 
 ## 1. Multi-node clusters
 For production-level processing of multiple SMRT Cells and analyses per day, a multi-node cluster is necessary.  SMRT Analysis can be configured to use SGE, PBS, or LSF job-management systems. SGE is preferred and most extensively tested.  UGE is similar enough to SGE such that it can be configured exactly the same way as SGE, though we do not do any testing on UGE.  If you are interested in large genome (> 200 Mb) assemblies, you must use SGE and provide a custom `.spec` file to to use with Celera Assembler.
@@ -11,4 +11,3 @@ It is possible but not recommended to install SMRT Analysis on a commodity Lapto
 
 ## 4. Amazon Machine Instance
 If you do not have any computing resources available, you may consider running SMRT Analysis on the Amazon Elastic Compute Cloud (EC2) infrastructure.  We provide a publically accessible and SMRT-Analysis-specific Amazon Machine Image (AMI)for every SMRT Analysis release.  Detailed install instructions are provided [here] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.1.0/Doc/Running%20SMRT%20Analysis%20on%20Amazon.pdf)
-
