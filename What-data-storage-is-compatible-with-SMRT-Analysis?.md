@@ -1,4 +1,4 @@
-This article describes data storage considerations when installing SMRT Analysis, especially after purchasing a PacBio RS II instrument. See the article on [operating system and computational infrastructure considerations] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/What-data-storage-is-compatible-with-SMRT-Analysis%3F) for additional considerations.
+This article describes data storage considerations when installing SMRT Analysis, especially after purchasing a PacBio RS II instrument. See the article on [operating system and computational infrastructure considerations] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/What-computing-infrastructure-is-compatible-with-SMRT-Analysis%3F) for additional considerations.
 
 
 ## Disk usage
