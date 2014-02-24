@@ -1,7 +1,8 @@
-## 1.  Check that the mysql database daemon is turned on:
-SMRT Portal depends on a mysql database backend.
+## 1.  Check the mysql database daemon:
+SMRT Portal depends on a mysql database backend.  It must be turned on.
 ```
 service mysql status
+service mysql start
 ```
 
 ## 2. Check the mysql bind address:
