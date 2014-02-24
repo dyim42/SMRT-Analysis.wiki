@@ -57,7 +57,7 @@ runCA -d /opt/smrtanalysis/common/jobs/017/017227/data -p celera-assembler -s /o
 
 Look into the Celera Assembler logs to find the error - these are located in the `<job_id>/data` directory.
 
-#### Problem 1d: cannot find runCA due to path issue
+#### Problem 1d: Cannot find runCA due to path issue
 Celera Assembler will fail the runCA script is not in the $PATH:  
 ```
 Cannot find /opt/smrtanalysis-2.0.1/analysis/bin/sgs-7.0/$syst-$arch/bin/runCA
@@ -73,7 +73,16 @@ node1 /node1/ca/bin
 ```
 and it would try to runCA and other binaries from /node1/ca/bin rather than whatever $FindBin::RealBin had returned on the head node.
 
-#### Problem 1e: Resubmitting `job.sh` on the command-line does not work.
+
+#### Problem 1e: Celera Assembler step deadlocks
+If you have a lot of CA jobs that are running but not consuming any CPU, that is often a sign of deadlock. 
+Technically it is caused by a queue being filled with jobs that all depend on a job that is waiting to execute on that same queue. Running many large Celera Assembler jobs at once can cause deadlock.  One solution is to specify a different/dedicated queue for the Celera Assembler step itself.  To do this, edit the following file:
+```
+/path/to/smrtanalysis/current/analysis/etc/celeraAssembler/template.spec
+```
+The other parts of SMRT Analysis will still use the settings defined in `/path/to/smrtanalysis/current/analysis/etc/cluster/SGE/interactive.tmpl`
+
+#### Problem 1f: Resubmitting `job.sh` on the command-line does not work.
 ```
 [ERROR] [pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > ERROR: Bank path already exists
 ```
