@@ -57,7 +57,23 @@ runCA -d /opt/smrtanalysis/common/jobs/017/017227/data -p celera-assembler -s /o
 
 Look into the Celera Assembler logs to find the error - these are located in the `<job_id>/data` directory.
 
-#### Problem 1d: Resubmitting `job.sh` on the command-line does not work.
+#### Problem 1d: cannot find runCA due to path issue
+Celera Assembler will fail the runCA script is not in the $PATH:  
+```
+Cannot find /opt/smrtanalysis-2.0.1/analysis/bin/sgs-7.0/$syst-$arch/bin/runCA
+```
+This will happen if the SMRT Analysis install directory resolves to different paths in the head- and child- nodes.  To fix the problem, make sure the SMRT Analysis install directory (in this case /opt/smrtanalysis) appears to be in the same path on all nodes by doing the following on all nodes:
+```
+ls /opt/smrtanalysis/
+```
+If this is not possible, you can edit the runCA script itself.  The way CA figures out what the binary path is by using $FindBin::RealBin from runCA (or from pacBioToCA, depending on which you ran). Whatever that returns is what it will try to use. It does this on your head node so it assumes that your head node on the grid has the same file structure that your nodes do. If this is not the case, there is a pathMap option to runCA which takes a file name with a hostname to path translation. In this file you could say something
+like:
+```
+node1 /node1/ca/bin
+```
+and it would try to runCA and other binaries from /node1/ca/bin rather than whatever $FindBin::RealBin had returned on the head node.
+
+#### Problem 1e: Resubmitting `job.sh` on the command-line does not work.
 ```
 [ERROR] [pbpy.smrtpipe.engine.SmrtPipeTasks run 660] > ERROR: Bank path already exists
 ```
