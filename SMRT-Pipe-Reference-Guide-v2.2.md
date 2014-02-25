@@ -385,15 +385,6 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2, w
 * P_Mapping
 
 ```
-### <a name="PRO_ISO"></a> RS_IsoSeq:
-
-* Aligns reads from cDNA to a genomic DNA reference using the third-party software tool GMAP.
-* Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
-```
-* P_Filter
-* P_GMAP
-
-```
 
 ### <a name="PRO_CEL"></a> RS_CeleraAssembler:
 
@@ -565,6 +556,16 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_CeleraAssembler
 * P_Mapping
 * P_AssemblyPolishing 
+
+```
+
+### <a name="PRO_ISO"></a> RS_IsoSeq:
+
+* Aligns reads from cDNA to a genomic DNA reference using the third-party software tool GMAP.
+* Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
+```
+* P_Filter
+* P_GMAP
 
 ```
 
