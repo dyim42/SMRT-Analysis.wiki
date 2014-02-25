@@ -23,6 +23,7 @@
  * [RS_ReadsOfInsert_Mapping] (#PRO_ROI_MAP)
  * [RS_Resequencing_GATK_Barcode] (#PRO_RESEQ_GATK)
  * [RS_Site_Acceptance_Test] (#PRO_SITE)
+ * [RS_Subreads] (#PRO SUB}
 * [SMRT Pipe Modules and Their Parameters] (#Modules)
  * [Global Parameters] (#Global)
  * [P_Fetch Module] (#P_Fetch)
@@ -546,7 +547,7 @@ To run the error correction and assembly modules, enter the following:
 smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 
-### <a name="PRO_FILTER"></a> RS_Filter_Only:
+### <a name="PRO_SUB"></a> RS_Subreads:
 
 * Filters reads based on the minimum read length and read quality specified. No additional analysis is performed.
 ```
