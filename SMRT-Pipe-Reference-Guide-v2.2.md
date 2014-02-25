@@ -102,7 +102,7 @@ Following are some of the available options for invoking ``smrtpipe.py``:
 ```
 --distribute
 ```
-* Distributes the computation across a compute cluster. For information on onfiguring SMRT Pipe for a distributed computation environment, see [SMRT Analysis Software Installation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.1).
+* Distributes the computation across a compute cluster. For information on onfiguring SMRT Pipe for a distributed computation environment, see [SMRT Analysis Software Installation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2).
 
 ```
 --help
@@ -327,7 +327,7 @@ Following is a complete example of a settings file for running filtering, mappin
 
 ## <a name="PortalProtocols"></a> SMRT Portal Protocols
 
-Following are the secondary analysis protocols included in SMRT Analysis v2.1, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
+Following are the secondary analysis protocols included in SMRT Analysis v2.2, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
 
 ### <a name="PRO_11K"></a> 11k_Unrolled_Resequencing
 
