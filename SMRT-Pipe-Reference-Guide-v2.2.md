@@ -9,11 +9,11 @@
  * [11k_Unrolled_Resequencing] (#PRO_11K)
  * [ecoliK12_RS_Resequencing] (#PRO_ECOLI)
  * [lambda_RS_Resequencing] (#PRO_LAM)
- * [BridgeMapper_beta] (#PRO_BM)
  * [RS_AHA_Scaffolding] (#PRO_AHA)
+ * [RS_BridgeMapper] (#PRO_BM)
  * [RS_cDNA_Mapping] (#PRO_CDNA)
  * [RS_CeleraAssembler] (#PRO_CEL)
- * [RS_HGAP_Assembly.1, RS_HGAP_Assembly.2] (#PRO_HGAP)
+ * [RS_HGAP_Assembly.2, RS_HGAP_Assembly.3] (#PRO_HGAP)
  * [RS_Long_Amplicon_Analysis (BETA)] (#PRO_LAMP)
  * [RS_Minor_and_Compound_Variants (BETA)] (#PRO_MINOR)
  * [RS_Modification_Detection] (#PRO_MOD)
@@ -364,7 +364,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.1, w
 
 ```
 
-### <a name="PRO_BM"></a> BridgeMapper_beta:
+### <a name="PRO_BM"></a> RS_BridgeMapper:
 
 * Used for whole-genome or targeted resequencing.
 * Returns split alignments of PacBio reads using BLASR. 
@@ -555,14 +555,14 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-### <a name="PRO_HGAP"></a> RS_HGAP_Assembly.1, RS_HGAP_Assembly.2:
+### <a name="PRO_HGAP"></a> RS_HGAP_Assembly.2, RS_HGAP_Assembly.3:
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
 * HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
-* HGAP.2 protocol is designed to position the software to scale against larger genomes.
+* HGAP.2 protocol is much faster during assembly.
 ```
-* P_PreAssembler (HGAP.1)
-* P_PreAssemblerDagcon (HGAP.2)
+* P_PreAssembler (HGAP.2)
+* P_PreAssemblerDagcon (HGAP.3)
 * P_CeleraAssembler
 * P_Mapping
 * P_AssemblyPolishing 
