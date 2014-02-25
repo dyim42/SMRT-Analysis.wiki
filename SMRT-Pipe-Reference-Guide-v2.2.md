@@ -23,7 +23,7 @@
  * [RS_ReadsOfInsert_Mapping] (#PRO_ROI_MAP)
  * [RS_Resequencing_GATK_Barcode] (#PRO_RESEQ_GATK)
  * [RS_Site_Acceptance_Test] (#PRO_SITE)
- * [RS_Subreads] (#PRO SUB}
+ * [RS_Subreads] (#PRO_SUB}
 * [SMRT Pipe Modules and Their Parameters] (#Modules)
  * [Global Parameters] (#Global)
  * [P_Fetch Module] (#P_Fetch)
