@@ -14,7 +14,7 @@
  * [RS_CeleraAssembler] (#PRO_CEL)
  * [RS_HGAP_Assembly.2, RS_HGAP_Assembly.3] (#PRO_HGAP)
  * [RS_IsoSeq] (#PRO_ISO)
- * [RS_Long_Amplicon_Analysis (BETA)] (#PRO_LAMP)
+ * [RS_Long_Amplicon_Analysis] (#PRO_LAMP)
  * [RS_Modification_Detection] (#PRO_MOD)
  * [RS_Modification_and_Motif_Analysis] (#PRO_MODM)
  * [RS_PreAssembler] (#PRO_PRE)
@@ -41,7 +41,7 @@
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
  * [P_GMAP Module] (#P_GMAP)
  * [P_Barcode Module]  (#P_BAR)
- * [P_AmpliconAssembly Module (Beta)]  (#P_AMP)
+ * [P_AmpliconAssembly Module]  (#P_AMP)
  * [P_CCS (Reads of Insert) Module]  (#P_CCS)
  * [P_BridgeMapper Module]  (#P_Bridge)
 * [SMRT Pipe Tools] (#Tools)
@@ -562,7 +562,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (BETA):
+### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis:
 
 * Used to determine phased consensus sequences for pooled amplicon data. 
 * Up to 20 distinct amplicons can be pooled. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
@@ -890,9 +890,9 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 * ``corrected.fasta``,`` corrected.fastq``: FASTQ or FASTA file of corrected long reads.
 * ``idmap.csv``: csv file mapping corrected long read ids to original read ids.
 
-## <a name="P_PreDag"></a> P_PreAssemblerDagcon Module (Beta)
+## <a name="P_PreDag"></a> P_PreAssemblerDagcon Module
 
-This module provides the primary difference in HGAP 2. ``P_PreAssemblerDagcon`` was designed as a drop-in 
+This module provides the primary difference in HGAP 3. ``P_PreAssemblerDagcon`` was designed as a drop-in 
 replacement for the correction step in HGAP 1, providing the same functionality much faster and more 
 efficiently than the ``P_PreAssembler`` module.  It includes a simple, alignment-based chimera filter 
 that reduces effects caused by missing SMRTbell™ adapters, such as spurious contigs in assemblies.
@@ -1437,7 +1437,7 @@ This module computes Read of Insert/CCS sequences from single-molecule reads. It
 
 * ``minPredictedAccuracy`` Default value = ``0.9``  The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
 
-## <a name="P_Bridge"></a> P_BridgeMapper Module (Beta)
+## <a name="P_Bridge"></a> P_BridgeMapper Module
 
 This module creates split alignments of Pacific Biosciences' reads for viewing with SMRT View. The split alignments can be used to infer the presence of assembly errors or structural variation. ``P_BridgeMapper`` works by first using BLASR to get primary alignments for filtered subreads. Then, ``P_BridgeMapper`` calls BLASR again, mapping any portions of those subreads not contained in the primary alignments.
 
