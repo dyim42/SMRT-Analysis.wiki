@@ -43,7 +43,7 @@
  * [P_Barcode Module]  (#P_BAR)
  * [P_AmpliconAssembly Module (Beta)]  (#P_AMP)
  * [P_CCS (Reads of Insert) Module]  (#P_CCS)
- * [P_BridgeMapper Module (Beta)]  (#P_Bridge)
+ * [P_BridgeMapper Module]  (#P_Bridge)
 * [SMRT Pipe Tools] (#Tools)
 * [Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos] (#Build_SPTools)
 * [SMRT Pipe File Structure] (#Files)
@@ -364,17 +364,6 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2, w
 
 ```
 
-### <a name="PRO_BM"></a> RS_BridgeMapper:
-
-* Used for whole-genome or targeted resequencing.
-* Returns split alignments of PacBio reads using BLASR. 
-* Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified versus this reference using the Quiver algorithm.
-```
-* P_Filter
-* P_Mapping
-
-```
-
 ### <a name="PRO_AHA"></a> RS_AHA_Scaffolding:
 
 * Used for hybrid assembly of genomes up to 10 Mbp.
@@ -386,6 +375,16 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2, w
 
 ```
 
+### <a name="PRO_BM"></a> RS_BridgeMapper:
+
+* Used for whole-genome or targeted resequencing.
+* Returns split alignments of PacBio reads using BLASR. 
+* Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified versus this reference using the Quiver algorithm.
+```
+* P_Filter
+* P_Mapping
+
+```
 ### <a name="PRO_ISO"></a> RS_IsoSeq:
 
 * Aligns reads from cDNA to a genomic DNA reference using the third-party software tool GMAP.
