@@ -11,17 +11,16 @@
  * [lambda_RS_Resequencing] (#PRO_LAM)
  * [RS_AHA_Scaffolding] (#PRO_AHA)
  * [RS_BridgeMapper] (#PRO_BM)
- * [RS_cDNA_Mapping] (#PRO_CDNA)
  * [RS_CeleraAssembler] (#PRO_CEL)
  * [RS_HGAP_Assembly.2, RS_HGAP_Assembly.3] (#PRO_HGAP)
+ * [RS_IsoSeq] (#PRO_ISO)
  * [RS_Long_Amplicon_Analysis (BETA)] (#PRO_LAMP)
- * [RS_Minor_and_Compound_Variants (BETA)] (#PRO_MINOR)
  * [RS_Modification_Detection] (#PRO_MOD)
  * [RS_Modification_and_Motif_Analysis] (#PRO_MODM)
  * [RS_PreAssembler] (#PRO_PRE)
  * [RS_ReadsOfInsert] (#PRO_ROI)
  * [RS_Resequencing] (#PRO_RESEQ)
- * [RS_Resequencing_ReadsOfInsert] (#PRO_RESEQ_ROI)
+ * [RS_ReadsOfInsert_Mapping] (#PRO_ROI_MAP)
  * [RS_Resequencing_GATK_Barcode] (#PRO_RESEQ_GATK)
  * [RS_Site_Acceptance_Test] (#PRO_SITE)
 * [SMRT Pipe Modules and Their Parameters] (#Modules)
@@ -386,7 +385,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2, w
 
 ```
 
-### <a name="PRO_CDNA"></a> RS_cDNA_Mapping:
+### <a name="PRO_ISO"></a> RS_IsoSeq:
 
 * Aligns reads from cDNA to a genomic DNA reference using the third-party software tool GMAP.
 * Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
@@ -580,16 +579,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-### <a name="PRO_MINOR"></a> RS_Minor_and_Compound_Variants (BETA):
-
-* A single-molecule analysis workflow for detection of minor variants and compound mutations relative to a reference using Reads of Insert data. Suitable for cancer amplicons and low-divergence viral samples.
-```
-* P_Filter
-* BLASR_Minor_and_Compound_Variants
-* P_CorrelatedVariants
-
-```
-
 ### <a name="PRO_MOD"></a> RS_Modification_Detection:
 
 * A resequencing analysis that performs base-modification identification for 6-mA, 4-mC, and optionally TET-converted 5-mC. Also performs variant detection.
@@ -650,7 +639,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-### <a name="PRO_RESEQ_ROI"></a> RS_Resequencing_ReadsOfInsert:
+### <a name="PRO_ROI_MAP"></a> RS_ReadsOfInsert_Mapping:
 
 * Used for whole-genome or targeted resequencing.
 * Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
