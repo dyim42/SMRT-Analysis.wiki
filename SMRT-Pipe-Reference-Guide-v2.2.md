@@ -537,13 +537,6 @@ To run the error correction and assembly modules, enter the following:
 smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 
-### <a name="PRO_SUB"></a> RS_Subreads:
-
-* Filters reads based on the minimum read length and read quality specified. No additional analysis is performed.
-```
-* P_Filter
-
-```
 
 ### <a name="PRO_HGAP"></a> RS_HGAP_Assembly.2, RS_HGAP_Assembly.3:
 
@@ -628,18 +621,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-### <a name="PRO_RESEQ"></a> RS_Resequencing:
-
-* Used for whole-genome or targeted resequencing.
-* Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
-* Haploid variants and small indels, but **not** diploid variants, are called during consensus.
-```
-* P_Filter
-* P_Mapping
-* P_GenomicConsensus
-
-```
-
 ### <a name="PRO_ROI_MAP"></a> RS_ReadsOfInsert_Mapping:
 
 * Used for whole-genome or targeted resequencing.
@@ -650,6 +631,18 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_Filter
 * P_CCS
 * BLASR_De_Novo_CCS
+
+```
+
+### <a name="PRO_RESEQ"></a> RS_Resequencing:
+
+* Used for whole-genome or targeted resequencing.
+* Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
+* Haploid variants and small indels, but **not** diploid variants, are called during consensus.
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConsensus
 
 ```
 
@@ -673,6 +666,14 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_Filter
 * P_Mapping
 * P_GenomicConsensus
+
+```
+
+### <a name="PRO_SUB"></a> RS_Subreads:
+
+* Filters reads based on the minimum read length and read quality specified. No additional analysis is performed.
+```
+* P_Filter
 
 ```
 
