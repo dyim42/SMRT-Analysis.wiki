@@ -139,6 +139,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   ```
   SMRT_ROOT=/home/<your_username>/smrtanalysis
   mkdir $SMRT_ROOT
+  chown smrtanalysis:smrtanalysis $SMRT_ROOT
   ```
 
 ### Step 3. Run the installer or upgrade script and start services.  
@@ -146,7 +147,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   * **Option 1**: If you are performing a **fresh** installation, run the installation script and start tomcat and kodos.  [See below for more details.] (#Bookmark_InstallDetail)
   ```
   bash smrtanalysis-2.2.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT
-  $SMRT_ROOT/admin/bin/tomcatd start
+  $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
   ```
   
