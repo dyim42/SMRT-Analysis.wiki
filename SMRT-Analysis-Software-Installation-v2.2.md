@@ -41,8 +41,8 @@ SMRT Analysis migrated to a completely new directory structure starting with v2.
 ##<a name="OS"></a>Operating System##
 
 * SMRT® Analysis is supported on:
-    * English-language **Ubuntu 12.04, Ubuntu 10.04, Ubuntu 8.04** 
-    * English-language **RedHat/CentOS 6.3, RedHat/CentOS 5.6, RedHat/CentOS 5.3**
+    * English-language **Ubuntu: versions 12.04, 10.04, 8.04** 
+    * English-language **RedHat/CentOS: versions 6.3, 5.6, 5.3**
 
 * SMRT Analysis **cannot** be installed on Mac OS or Windows.
 
@@ -105,7 +105,10 @@ The following instructions apply to **fresh v2.2.0 installations** and **v2.1.1 
 
 ##Upgrading from SMRT Analysis v2.0.1 or earlier##
 SMRT Analysis does not support skip-level version upgrades.
-The recommended upgrade path is to incrementally upgrade to each version, ie. 1.4 -> 2.0 -> 2.0.1 -> 2.1.1 -> 2.2
+The recommended upgrade path is to incrementally upgrade to each version, ie:
+
+``1.4 -> 2.0 -> 2.0.1 -> 2.1.1 -> 2.2``
+
 Alternately, users may opt for a fresh installation of SMRT Analysis v2.2 and manually import old SMRT Cells and jobs to preserve analysis history.
 
 See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis.
