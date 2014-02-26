@@ -98,7 +98,7 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 
 1. The **SMRT Analysis software directory** (We recommend `$SMRT_ROOT=/opt/smrtanalysis`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 
-2. The **SMRT Cell input directory**  (We recommend `$SMRT_ROOT/pacbio_insrument_data/`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This directory contains data from the instrument and can either be a directory configured by RS Remote during instrument installation, or a directory you created when you received data from a core lab. 
+2. The **SMRT Cell input directory**  (We recommend `$SMRT_ROOT/pacbio_instrument_data/`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This directory contains data from the instrument and can either be a directory configured by RS Remote during instrument installation, or a directory you created when you received data from a core lab. 
 
 3. The **SMRT Analysis output directory** (We recommend `$SMRT_ROOT/userdata`) **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This directory is usually soft-linked to a large storage volume.
 
@@ -110,7 +110,11 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 **Please pay close attention as the upgrade procedure has changed.** 
 
 The following instructions apply to **fresh v2.2.0 installations** and **v2.1.1 to v2.2.0 upgrades only**.
-* If you are using an **older** version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.4, v2.0.0, v2.0.1).  
+* If you are using an **older** version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.4, v2.0.0, v2.0.1).
+
+See [Official Documentation] for upgrading from earlier versions of SMRT Analysis.
+[SMRT Analysis Software Installation v2.0.1]  
+[SMRT Analysis Software Installation v2.1]
 
 <a name="Bookmark_DecideInstallDir"></a> 
 ### Step 1. Decide on a user and an installation directory for the SMRT Analysis software suite.
@@ -158,15 +162,10 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1.1 installer as an argument. [See below for more details.] (#Bookmark_UpgradeDetail)
 
   ```
-  /opt/smrtanalysis-2.0.1/etc/scripts/kodosd stop
-  /opt/smrtanalysis-2.0.1/etc/scripts/tomcatd stop
-
-  rm /opt/smrtanalysis
-  mkdir /opt/smrtanalysis
-  bash /opt/smrtanalysis-2.0.1/admin/bin/smrtupdater /opt/smrtanalysis-2.1.1.Current_Ubuntu-8.04.run
-
-  /opt/smrtanalysis/admin/bin/tomcatd start
-  /opt/smrtanalysis/admin/bin/kodosd start
+  SMRT_ROOT=/opt/smrtanalysis
+  bash $SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.2.0.xxxxxx.run
+  $SMRT_ROOT/admin/bin/smrtportald-initd start
+  $SMRT_ROOT/admin/bin/kodosd start
   ```
 
 ### Step 4. **New Installations only:** Set up distributed computing 
