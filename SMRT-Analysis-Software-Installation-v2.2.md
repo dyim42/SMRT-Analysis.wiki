@@ -36,44 +36,38 @@ SMRT Analysis migrated to a completely new directory structure starting with v2.
               
 ```
 
+#<a name="SysReq"></a>System Requirements#
 
+##<a name="OS"></a>Operating System##
 
-# <a name="SysReq"></a> System Requirements
-
-## <a name="OS"></a> Operating System
-* SMRT® Analysis is **only** supported on:
+* SMRT® Analysis is supported on:
     * English-language **Ubuntu 12.04, Ubuntu 10.04, Ubuntu 8.04** 
     * English-language **RedHat/CentOS 6.3, RedHat/CentOS 5.6, RedHat/CentOS 5.3**
 
 * SMRT Analysis **cannot** be installed on Mac OS or Windows.
 
-* If you are using alternate versions of Ubuntu or CentOS (not recommended), you should download and install the SMRT Analysis executable that is **older** than the OS installed on your system. (For example, if you are running CentOS 6.4, you should run the CentOS 6.3 executable). The software assumes a uniform operating system across **all** compute nodes.  If you have **different** OS versions on your cluster (not recommended), choose an executable that matches the **oldest** OS on your compute nodes.
-
-* Check for any library errors when running an initial ``RS_resequencing`` analysis job on lambda. Here are some common packages that may need to be installed:
-    * **RedHat/CentOS 5.xxx**: Enter `sudo yum install mysql-server perl-XML-Parser openssl redhat-lsb`
-    * **RedHat/CentOS 6.xxx**: Enter `sudo yum install mysql-server perl-XML-Parser openssl098e redhat-lsb`
-    * **Ubuntu 10.xxx**: Enter `sudo aptitude install mysql-server libxml-parser-perl libssl0.9.8`
-
-
 ## <a name="Cloud"></a> Running SMRT® Analysis in the Cloud ##
-Users who do **not** have access to a server with the supported OS can use the public Amazon Machine Image (AMI). For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.1/doc/Running SMRT Analysis on Amazon.pdf).
 
-## <a name="SoftReq"></a> Software Requirement ##
+Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image (AMI) with SMRT Analysis pre-installed. For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.1/doc/Running SMRT Analysis on Amazon.pdf).
+
+## <a name="SoftReq"></a>Software Prerequisites##
 
 * MySQL 5 (`yum install mysql-server`; `apt-get install mysql-server`)
 * bash
 * Perl (v5.8.8)
-  * Statistics::Descriptive Perl module: `sudo cpan Statistics::Descriptive`
 
+Here are some common packages that may need to be installed:
+    * **RedHat/CentOS 5.xxx**: Enter `sudo yum install perl-XML-Parser openssl redhat-lsb`
+    * **RedHat/CentOS 6.xxx**: Enter `sudo yum install perl-XML-Parser openssl098e redhat-lsb`
+    * **Ubuntu 10.xxx**: Enter `sudo aptitude install libxml-parser-perl libssl0.9.8`
 
-### Client web browser: ###
+###Client Web Browser###
 We recommend using Google Chrome® 21 web browsers to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
 
-### Client Java: ###
+###Client Java###
 To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users with 64 bit OS), and Java 6 for the Mac OS.
 
-## <a name="HardReq"></a> Minimum Hardware Requirements ##
-
+##<a name="HardReq"></a>Hardware Recommendations##
 
 ### 1 head node:###
 * Minimum 8 cores, with 2 GB RAM per core. We recommend 16 cores with 4 GB RAM per core for _de novo_ assemblies and larger references such as human.
@@ -105,16 +99,18 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 4. The **SMRT Analysis temporary directory** is used for fast I/O operations during runtime.  The software accesses this directory from `$SMRT_ROOT/tmpdir` and you can softlink this directory manually or using the install script.  This directory should be a local directory (not NFS mounted) and be writable by the `smrtanalysis` user and exist as independent directories on all compute nodes. 
 
 
-# <a name="Summary"></a> Installation and Upgrade Summary
-
-**Please pay close attention as the upgrade procedure has changed.** 
+# <a name="Summary"></a> Installation and Upgrade Summary #
 
 The following instructions apply to **fresh v2.2.0 installations** and **v2.1.1 to v2.2.0 upgrades only**.
-* If you are using an **older** version of SMRT Analysis, you can either perform a fresh installation and manually import old SMRT Cells and jobs, or download and upgrade any intermediate versions (v1.4, v2.0.0, v2.0.1).
 
-See [Official Documentation] for upgrading from earlier versions of SMRT Analysis.
-[SMRT Analysis Software Installation v2.0.1]  
-[SMRT Analysis Software Installation v2.1]
+##Upgrading from SMRT Analysis v2.0.1 or earlier##
+SMRT Analysis does not support skip-level version upgrades.
+The recommended upgrade path is to incrementally upgrade to each version, ie. 1.4 -> 2.0 -> 2.0.1 -> 2.1.1 -> 2.2
+Alternately, users may opt for a fresh installation of SMRT Analysis v2.2 and manually import old SMRT Cells and jobs to preserve analysis history.
+
+See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis.
+[[SMRT Analysis Software Installation v2.0.1]  ]
+[[SMRT Analysis Software Installation v2.1]]
 
 <a name="Bookmark_DecideInstallDir"></a> 
 ### Step 1. Decide on a user and an installation directory for the SMRT Analysis software suite.
