@@ -160,6 +160,11 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 
   `bash smrtanalysis-2.2.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT --no-extract`
 
+To invoke the patch mechanism for upgrading installations:
+  ```
+  bash /path/to/smrtanalysis-2.2.0.131971.run -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run --rootdir $SMRT_ROOT
+  ```
+
   * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.0.1 smrtanalysis directory, which takes the path to the new v2.1.1 installer as an argument. [See below for more details.] (#Bookmark_UpgradeDetail)
 
   ```
@@ -167,6 +172,11 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   bash $SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.2.0.xxxxxx.run
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
+  ```
+
+To invoke the patch mechanism for upgrading installations:
+  ```
+  bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run /path/to/smrtanalysis-2.2.0.131971.run
   ```
 
 ### Step 4. **New Installations only:** Set up distributed computing 
