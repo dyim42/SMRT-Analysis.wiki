@@ -21,7 +21,6 @@
  * [RS_ReadsOfInsert] (#PRO_ROI)
  * [RS_Resequencing] (#PRO_RESEQ)
  * [RS_ReadsOfInsert_Mapping] (#PRO_ROI_MAP)
- * [RS_Resequencing_GATK_Barcode] (#PRO_RESEQ_GATK)
  * [RS_Site_Acceptance_Test] (#PRO_SITE)
  * [RS_Subreads] (#PRO_SUB)
 * [SMRT Pipe Modules and Their Parameters] (#Modules)
@@ -646,17 +645,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-### <a name="PRO_RESEQ_GATK"></a> RS_Resequencing_GATK_Barcode:
-
-* Used for heterozygous and homozygous SNP calling of targeted regions and whole genomes.
-* Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified versus the reference using the GATK Unified Genotyper.
-* **Note:** This protocol is deprecated, and will be removed in a future release of SMRT Pipe.
-```
-* P_Filter
-* BLASR_Barcode
-* P_GATKVC
-
-```
 
 ### <a name="PRO_SITE"></a> RS_Site_Acceptance_Test:
 
