@@ -160,7 +160,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 
   `bash smrtanalysis-2.2.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT --no-extract`
 
-To invoke the patch mechanism for upgrading installations:
+To invoke the patch mechanism for fresh installations:
   ```
   bash /path/to/smrtanalysis-2.2.0.131971.run -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run --rootdir $SMRT_ROOT
   ```
