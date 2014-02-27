@@ -54,14 +54,17 @@ Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image 
 
 ## <a name="SoftReq"></a>Software Prerequisites##
 
-* MySQL 5 (`yum install mysql-server`; `apt-get install mysql-server`)
-* bash
-* Perl (v5.8.8)
+* Bash
+* Linux Standard Base (LSB)
 
-Here are some common packages that may need to be installed:
-    * **RedHat/CentOS 5.xxx**: Enter `sudo yum install perl-XML-Parser openssl redhat-lsb`
-    * **RedHat/CentOS 6.xxx**: Enter `sudo yum install perl-XML-Parser openssl098e redhat-lsb`
-    * **Ubuntu 10.xxx**: Enter `sudo aptitude install libxml-parser-perl libssl0.9.8`
+These are probably installed by default on most systems, but if you need it, here are commands for making sure these packages are installed.
+ CentOS:
+ ```sudo yum groupinstall "Development Tools"```
+ ```sudo yum install redhat-lsb```
+
+ Ubuntu:
+ ```sudo apt-get install build-essential lsb-release```
+
 
 ###Client Web Browser###
 We recommend using Google Chrome® 21 web browsers to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
