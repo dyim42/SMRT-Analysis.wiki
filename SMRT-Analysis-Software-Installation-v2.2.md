@@ -117,7 +117,7 @@ The recommended upgrade path is to incrementally upgrade to each version, ie:
 Alternately, users may opt for a fresh installation of SMRT Analysis v2.2 and manually import old SMRT Cells and jobs to preserve analysis history.
 
 See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis.
-[[SMRT Analysis Software Installation v2.0.1]  ]
+[[SMRT Analysis Software Installation v2.0.1]]
 [[SMRT Analysis Software Installation v2.1]]
 
 <a name="Bookmark_DecideInstallDir"></a> 
