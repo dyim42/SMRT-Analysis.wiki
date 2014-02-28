@@ -12,7 +12,8 @@
  * [RS_HGAP_Assembly.2] (#PRO_HGAP)
  * [RS_HGAP_Assembly.3 (Beta)] (#PRO_HGAP)
  * [RS_IsoSeq (Beta)] (#PRO_ISO)
- * [RS_Long_Amplicon_Analysis] (#PRO_LAMP)
+ * [RS_Long_Amplicon_Analysis (Beta)] (#PRO_LAMP)
+ * [RS_Minor_Variant (Beta)] (#PRO_MINOR)
  * [RS_Modification_Detection] (#PRO_MOD)
  * [RS_Modification_and_Motif_Analysis] (#PRO_MODM)
  * [RS_PreAssembler] (#PRO_PRE)
@@ -524,7 +525,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis:
+### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (Beta):
 
 * Used to determine phased consensus sequences for pooled amplicon data. 
 * Up to 20 distinct amplicons can be pooled. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
@@ -535,15 +536,23 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-### <a name="PRO_MOD"></a> RS_Modification_Detection:
+### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (Beta):
 
-* A resequencing analysis that performs base-modification identification for 6-mA, 4-mC, and optionally TET-converted 5-mC. Also performs variant detection.
-* Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified.
+* Used to determine phased consensus sequences for pooled amplicon data. 
+* Up to 20 distinct amplicons can be pooled. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
+* Optionally splits reads by barcode if the sample is barcoded.
+```
+* P_AmpliconAssembly
+* P_Barcode
+
+```
+### <a name="PRO_MINOR"></a> RS_Minor_Variant (Beta):
+
+* Use to call variants against a user-provided reference sequence.
 ```
 * P_Filter
 * P_Mapping
-* P_GenomicConsensus
-* P_ModificationDetection
+* ??
 
 ```
 
