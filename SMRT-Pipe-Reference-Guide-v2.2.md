@@ -525,16 +525,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (Beta):
-
-* Used to determine phased consensus sequences for pooled amplicon data. 
-* Up to 20 distinct amplicons can be pooled. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
-* Optionally splits reads by barcode if the sample is barcoded.
-```
-* P_AmpliconAssembly
-* P_Barcode
-
-```
 
 ### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (Beta):
 
