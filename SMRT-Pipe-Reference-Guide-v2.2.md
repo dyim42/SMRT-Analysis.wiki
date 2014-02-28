@@ -7,10 +7,11 @@
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
  * [RS_AHA_Scaffolding] (#PRO_AHA)
- * [RS_BridgeMapper] (#PRO_BM)
+ * [RS_BridgeMapper (Beta)] (#PRO_BM)
  * [RS_CeleraAssembler] (#PRO_CEL)
- * [RS_HGAP_Assembly.2, RS_HGAP_Assembly.3] (#PRO_HGAP)
- * [RS_IsoSeq] (#PRO_ISO)
+ * [RS_HGAP_Assembly.2] (#PRO_HGAP)
+ * [RS_HGAP_Assembly.3 (Beta)] (#PRO_HGAP)
+ * [RS_IsoSeq (Beta)] (#PRO_ISO)
  * [RS_Long_Amplicon_Analysis] (#PRO_LAMP)
  * [RS_Modification_Detection] (#PRO_MOD)
  * [RS_Modification_and_Motif_Analysis] (#PRO_MODM)
@@ -336,7 +337,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2, w
 
 ```
 
-### <a name="PRO_BM"></a> RS_BridgeMapper:
+### <a name="PRO_BM"></a> RS_BridgeMapper (Beta):
 
 * Used for whole-genome or targeted resequencing.
 * Returns split alignments of PacBio reads using BLASR. 
@@ -499,7 +500,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 
 
-### <a name="PRO_HGAP"></a> RS_HGAP_Assembly.2, RS_HGAP_Assembly.3:
+### <a name="PRO_HGAP"></a> RS_HGAP_Assembly.2, RS_HGAP_Assembly.3 (Beta):
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
 * HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
@@ -513,7 +514,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
-### <a name="PRO_ISO"></a> RS_IsoSeq:
+### <a name="PRO_ISO"></a> RS_IsoSeq (Beta):
 
 * Aligns reads from cDNA to a genomic DNA reference using the third-party software tool GMAP.
 * Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
