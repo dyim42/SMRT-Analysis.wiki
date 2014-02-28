@@ -546,6 +546,18 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 ```
 
+### <a name="PRO_MOD"></a> RS_Modification_Detection:
+
+* A resequencing analysis that identifies common bacterial base modifications (6-mA, 4-mC, and optionally TET-converted 5-mC). 
+* Reads are filtered by length and quality, mapped against a specified reference sequence, and then variants are called.
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConsensus
+* P_ModificationDetection
+
+```
+
 ### <a name="PRO_MODM"></a> RS_Modification_and_Motif_Analysis:
 
 * A resequencing analysis that identifies common bacterial base modifications (6-mA, 4-mC, and optionally TET-converted 5-mC), and then analyzes the methyltransferase recognition motifs. 
