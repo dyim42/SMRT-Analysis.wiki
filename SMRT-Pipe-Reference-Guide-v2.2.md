@@ -6,9 +6,6 @@
  * [Specifying SMRT Pipe Inputs] (#PipeInputs)
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
- * [11k_Unrolled_Resequencing] (#PRO_11K)
- * [ecoliK12_RS_Resequencing] (#PRO_ECOLI)
- * [lambda_RS_Resequencing] (#PRO_LAM)
  * [RS_AHA_Scaffolding] (#PRO_AHA)
  * [RS_BridgeMapper] (#PRO_BM)
  * [RS_CeleraAssembler] (#PRO_CEL)
@@ -327,41 +324,6 @@ Following is a complete example of a settings file for running filtering, mappin
 ## <a name="PortalProtocols"></a> SMRT Portal Protocols
 
 Following are the secondary analysis protocols included in SMRT Analysis v2.2, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
-
-### <a name="PRO_11K"></a> 11k_Unrolled_Resequencing
-
-* Used for 11k plasmidbell resequencing against an unrolled reference.
-* Designed for troubleshooting the performance of 120 minute movies to get a more accurate estimate of the full polymerase read length.
-```
-* P_Filter
-* BLASR_Unrolled
-* P_MotifFinder
-* P_ModificationDetection
-* P_AnalysisHook
-```
-
-### <a name="PRO_ECOLI"></a> ecoliK12_RS_Resequencing:
-
-* Used for E. coli whole genome resequencing.  
-* Reads are filtered, mapped to the E. coli reference sequence, and consensus and variants are identified versus this reference.
-```
-* P_Filter
-* P_Mapping
-* P_GenomicConsensus
-* P_AnalysisHook
-```
-
-### <a name="PRO_LAM"></a> lambda_RS_Resequencing:
-
-* Used for lambda resequencing.  
-* Reads are filtered, mapped to the lambda reference sequence, and consensus and variants are identified versus this reference.
-```
-* P_Filter
-* P_Mapping
-* P_GenomicConcensus
-* P_AnalysisHook
-
-```
 
 ### <a name="PRO_AHA"></a> RS_AHA_Scaffolding:
 
