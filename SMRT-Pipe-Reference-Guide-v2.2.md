@@ -520,7 +520,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * Aligns reads from cDNA to a genomic DNA reference using the third-party software tool GMAP.
 * Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
 ```
-* P_Filter
+* P_CCS
 * P_IsoSeq
 
 ```
