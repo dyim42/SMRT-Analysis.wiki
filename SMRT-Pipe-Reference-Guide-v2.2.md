@@ -940,15 +940,15 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 ###Parameters:###
 
-* ``align_opts`` Default value = ``Empty string``, Passes options to the underlying ``compareSequences.py`` script. **(Optional)**
+* ``pbalign_opts`` Default value = ``Empty string``, Passes options to the underlying ``pbalign.py`` script. **(Optional)**
 
-* ``--useCcs=`` Default value = ``None``, A parameter sent to the underlying ``compareSequences.py`` script via the ``align_opts`` parameter value above. Values are ``{denovo|fullpass|allpass}``. **(Optional)**
+* ``--useccs=`` Default value = ``None``, A parameter sent to the underlying ``pbalign.py`` script via the ``pbalign_opts`` parameter value above. Values are ``{useccsdenovo|useccs|useccsall}``. **(Optional)**
 
-  * ``denovo``: Maps just the _de novo_ called sequence and report. (Does not include quality values.)
+  * ``useccsdenovo``: Maps just the _de novo_ called sequence and report. (Does not include quality values.)
 
-  * ``fullpass``: Maps the _de novo_ called sequence, then aligns full passes to the sequence that the _de novo_ called sequence aligns to.
+  * ``useccs``: Maps the _de novo_ called sequence, then aligns full passes to the sequence that the _de novo_ called sequence aligns to.
 
-  * ``allpass``: Maps the _de novo_ called sequence, then aligns all passes (even ones that do not span the length of the template) to the sequence the _de novo_ called sequence aligned to.
+  * ``useccsall``: Maps the _de novo_ called sequence, then aligns all passes (even ones that do not span the length of the template) to the sequence the _de novo_ called sequence aligned to.
 
 
 * ``load_pulses``: Default value = ``True``, Specifies whether to load pulse metric information into the cmp.h5 file. **(Optional)**
@@ -959,9 +959,7 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 * ``maxDivergence``: Default value = ``None``, Specifies maximum divergence between read and reference to allow a mapping. Divergence = (1 - accuracy).
 
-* ``output_bam``: Default value = ``False``, Specifies whether to output a BAM representation of the cmp.h5 file. **(Optional)**
-
-* ``output_sam``: Default value = ``False``, Specifies whether to output a SAM representation of the cmp.h5 file. **(Optional)**
+* ``sambam``: Default value = ``False``, Specifies whether to output a BAM representation of the cmp.h5 file. **(Optional)**
 
 * ``gff2Bed``: Default value = ``False``, Specifies whether to output a BED representation of the depth of coverage summary. **(Optional)**
 
