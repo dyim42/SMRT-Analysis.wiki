@@ -37,7 +37,6 @@
  * [P_ModificationDetection Module]  (#P_MOD)
  * [P_CorrelatedVariants (Minor and Compound Variants) Module] (#P_Cor)
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
- * [P_GMAP Module] (#P_GMAP)
  * [P_Barcode Module]  (#P_BAR)
  * [P_LongAmpliconAnalysis Module]  (#P_AMP)
  * [P_CCS (Reads of Insert) Module]  (#P_CCS)
@@ -521,7 +520,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
 ```
 * P_Filter
-* P_GMAP
 
 ```
 
@@ -1258,46 +1256,6 @@ This module finds sequence motifs containing base modifications. The primary app
 ###Parameters:###
 
 * ``minScore`` Default value = ``35`` Only consider detected modifications with a Modification QV **above** this threshold.
-
-## <a name="P_GMAP"></a> P_GMAP Module
-
-This module maps PacBio reads onto a reference as if they were cDNA, allowing for large insertions corresponding to putative introns.
-
-The way SMRT Pipe currently computes accuracy is **incompatible** with these large gaps. As a result, P_GMAP does **not** report an accuracy histogram like the other alignment modules.
-
-GMAP is a third-party tool, and requires that we build a GMAP-type database before running the tool. The time to build the database, as well as its size, are prohibitive, and not all references will need it. The database is built on the fly **once**, the first time the module is run against a reference. This results in an extended execution time.
-
-###Input:###
-
-* ``input.fofn``(base files): File containing the names of the raw input files used for the analysis.
-
-* ``data/filtered_regions.fofn``
-
-* The path to a reference in the PacBio reference repository.
-
-###Sample params.xml file:###
-
-```
-<?xml version="1.0" ?>
-  <smrtpipeSettings>
-    <protocol id="my_protocol">
-      <param name="reference">
-        <value>/data/references/my_reference</value>
-        <select>
-          <import contentType="text/xml" element="reference" filter="state='active' type='sample'" isPath="true" name="name" value="directory"> /data/references/index.xml</import>
-        </select>
-      </param>
-    </protocol>
-    <module id="P_GMAP" label="GMAP v1">
-  </smrtpipeSettings>
-```
-
-###Output:###
-
-* ``/data/alignment_summary.gff``
-* ``/data/aligned_reads.sam``
-* ``/data/aligned_reads.cmp.h5``
-* ``/results/gmap_quality.xml``
 
 ## <a name="P_BAR"></a> P_Barcode Module
 
