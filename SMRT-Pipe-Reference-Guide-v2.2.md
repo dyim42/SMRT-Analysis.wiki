@@ -532,7 +532,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * Up to 20 distinct amplicons can be pooled. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
 * Optionally splits reads by barcode if the sample is barcoded.
 ```
-* P_AmpliconAssembly
+* P_LongAmpliconAnalysis
 * P_Barcode
 
 ```
@@ -1347,7 +1347,7 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 * ``/data/aligned_reads.cmp.h5``
 
 
-## <a name="P_AMP"></a> P_AmpliconAssembly (Amplicon Analysis) Module
+## <a name="P_AMP"></a> P_LongAmpliconAnalysis Module
 
 This module finds _de novo_ phased consensus sequences from a pooled set of (possibly diploid) amplicons.
 
