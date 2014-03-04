@@ -39,7 +39,7 @@
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
  * [P_GMAP Module] (#P_GMAP)
  * [P_Barcode Module]  (#P_BAR)
- * [P_AmpliconAssembly Module]  (#P_AMP)
+ * [P_LongAmpliconAnalysis Module]  (#P_AMP)
  * [P_CCS (Reads of Insert) Module]  (#P_CCS)
  * [P_BridgeMapper Module]  (#P_Bridge)
 * [SMRT Pipe Tools] (#Tools)
