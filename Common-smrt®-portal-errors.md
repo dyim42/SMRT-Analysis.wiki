@@ -14,7 +14,7 @@ $ ls -ld /dev/shm
 drwxrwxrwt 2 root root          40 2010-01-05 20:34 shm
 ```
 
-To fix this problem, grant the smrtanalysis user read and write access to this file.  One way to do this is just to change the permissioins of this file:
+To fix this problem, grant the smrtanalysis user read and write access to this file.  One way to do this is just to change the permissions of this file:
 ```
 sudo chmod 777 /dev/shm
 ```
