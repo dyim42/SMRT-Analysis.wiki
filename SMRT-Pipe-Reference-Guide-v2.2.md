@@ -588,7 +588,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * To obtain the closest approximation of CCS as it existed on-instrument, specify ``MinCompletePasses = 2`` and ``MinPredictedAccuracy = 0.9`` in the SMRT® Portal Reads of Insert protocol dialog box.
 
 ```
-* P_CCS
+* P_ReadsOfInsert
 * P_Barcode
 
 ```
