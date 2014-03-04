@@ -1,6 +1,25 @@
-# Common ERRORS in v2.1.1
+## No permissions to shared memory
+If the smrtanalysis user cannot access shared memory, this error will appear in the smrtpipe.log or master.log file:
+```
+"/opt/smrtanalysis/install/smrtanalysis-2.1.1.128549/redist/python2.7/lib/python2.7/multiprocessing/synchronize.py",
+line 75, in __init__
+    sl = self._semlock = _multiprocessing.SemLock(kind, value, maxvalue)
+OSError: [Errno 13] Permission denied
+```
+This is a general OS error described here: http://stackoverflow.com/questions/2009278/python-multiprocessing-permission-denied
 
-# Common data-related ERRORS in all versions
+In verify that this is the problem, check the permissions to /dev/shm on your head node and *ALL* of your compute nodes:
+```
+$ ls -ld /dev/shm
+drwxrwxrwt 2 root root          40 2010-01-05 20:34 shm
+```
+
+To fix this problem, grant the smrtanalysis user read and write access to this file.  One way to do this is just to change the permissioins of this file:
+```
+sudo chmod 777 /dev/shm
+```
+
+
 
 ## Corrupted SMRT Cells
 SMRT Portal only checks that a metadata.xml, bas.h5, and bax.h5 exist.  It does not check that these files are valid and in the correct format.  If they are in fact corrupted, the smrtpipe job will fail immediately with this error in the first module after P_Fetch, which is usually P_Filter:
