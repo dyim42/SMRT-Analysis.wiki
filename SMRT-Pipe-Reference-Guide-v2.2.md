@@ -520,9 +520,9 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
 ```
 * P_Filter
+* P_IsoSeq
 
 ```
-
 
 ### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (Beta):
 
