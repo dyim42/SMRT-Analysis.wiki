@@ -345,6 +345,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2, w
 ```
 * P_Filter
 * P_Mapping
+* P_BridgeMapper
 
 ```
 
