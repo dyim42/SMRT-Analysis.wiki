@@ -40,7 +40,7 @@
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
  * [P_ModificationDetection Module]  (#P_MOD)
  * [P_PreAssembler Module] (#P_Pre)
- * [P_PreAssemblerDagcon Module (Beta)] (#P_PreDag)
+ * [P_PreAssemblerDagcon Module] (#P_PreDag)
 * [SMRT Pipe Tools] (#Tools)
 * [Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos] (#Build_SPTools)
 * [SMRT Pipe File Structure] (#Files)
