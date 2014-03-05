@@ -333,7 +333,6 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2, w
 ```
 * P_Filter
 * P_AHA
-
 ```
 
 ### <a name="PRO_BM"></a> RS_BridgeMapper (Beta):
@@ -345,7 +344,6 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2, w
 * P_Filter
 * P_Mapping
 * P_BridgeMapper
-
 ```
 
 ### <a name="PRO_CEL"></a> RS_CeleraAssembler:
@@ -511,7 +509,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_CeleraAssembler
 * P_Mapping
 * P_AssemblyPolishing 
-
 ```
 
 ### <a name="PRO_ISO"></a> RS_IsoSeq (Beta):
@@ -521,7 +518,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 * P_CCS
 * P_IsoSeq
-
 ```
 
 ### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (Beta):
@@ -532,8 +528,8 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 * P_LongAmpliconAnalysis
 * P_Barcode
-
 ```
+
 ### <a name="PRO_MINOR"></a> RS_Minor_Variant (Beta):
 
 * Use to call variants against a user-provided reference sequence.
@@ -541,7 +537,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_Filter
 * P_Mapping
 * ??
-
 ```
 
 ### <a name="PRO_MOD"></a> RS_Modification_Detection:
@@ -553,7 +548,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_Mapping
 * P_GenomicConsensus
 * P_ModificationDetection
-
 ```
 
 ### <a name="PRO_MODM"></a> RS_Modification_and_Motif_Analysis:
@@ -566,7 +560,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_GenomicConsensus
 * P_ModificationDetection
 * P_MotifFinder
-
 ```
 
 ### <a name="PRO_PRE"></a> RS_PreAssembler:
@@ -576,7 +569,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 * PreAssemblerSFilter
 * P_PreAssembler
-
 ```
 
 ### <a name="PRO_ROI"></a> RS_ReadsOfInsert:
@@ -589,7 +581,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 * P_ReadsOfInsert
 * P_Barcode
-
 ```
 
 ### <a name="PRO_ROI_MAP"></a> RS_ReadsOfInsert_Mapping:
@@ -602,7 +593,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_Filter
 * P_CCS
 * BLASR_De_Novo_CCS
-
 ```
 
 ### <a name="PRO_RESEQ"></a> RS_Resequencing:
@@ -614,7 +604,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_Filter
 * P_Mapping
 * P_GenomicConsensus
-
 ```
 
 
@@ -626,7 +615,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_Filter
 * P_Mapping
 * P_GenomicConsensus
-
 ```
 
 ### <a name="PRO_SUB"></a> RS_Subreads:
@@ -634,7 +622,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * Filters reads based on the minimum read length and read quality specified. No additional analysis is performed.
 ```
 * P_Filter
-
 ```
 
 ## <a name="Modules"></a>  SMRT Pipe Modules and their Parameters
