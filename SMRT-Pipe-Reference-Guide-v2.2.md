@@ -516,7 +516,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
 * HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
-* The protocol is optimized for **speed.**
+* The protocol is optimized for **speed.**  It introduces a new unitig consensus caller that is substantially faster than the one builtin to celera-assembler.  This protocol is designed with larger genomes in mind, but can also be used as a replacement for HGAP.2 (which will eventually be deprecated).
 
 ```
 * P_PreAssemblerDagcon
