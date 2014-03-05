@@ -33,7 +33,6 @@
  * [P_CorrelatedVariants (Minor and Compound Variants) Module] (#P_Cor)
  * [P_Fetch Module] (#P_Fetch)
  * [P_Filter Module] (#P_Filter)
- * [P_GATKVC (GATK Unified Genotyper) Module] (#P_GATK)
  * [P_GenomicConsensus (Quiver) Module] (#P_Quiver)
  * [P_LongAmpliconAnalysis Module]  (#P_AMP)
  * [P_Mapping (BLASR) Module] (#P_Map)
@@ -1125,16 +1124,6 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 <minRepeatIdentity>1000</minRepeatIdentity>
 ```
-
-## <a name="P_GATK"></a> P_GATKVC (GATK Unified Genotyper) Module
-
-This module wraps the Broad Institute's GATK Unified Genotyper for Bayesian diploid and haploid SNP calling, using base quality score recalibration and default settings. The module calls both homozygous and heterozygous SNPs.
-
-**Note:** This module is deprecated, and will be removed in a future release of SMRT Pipe.
-
-We recommend that you use a dbSNP file as a prior for base quality score recalibration. By default, the P_GATKVC (GATK Unified Genotyper) module uses a null prior. To use a prior, see the script ``vcfUploader.py``, included with the SMRT Analysis installation.
-
-**Note:** Indel calling and other options are **not** currently supported through SMRT Pipe.
 
 ## <a name="P_MOD"></a> P_ModificationDetection Module
 
