@@ -518,6 +518,20 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
 * The protocol is optimized for **speed.**  It introduces a new unitig consensus caller that is substantially faster than the one builtin to celera-assembler.  This protocol is designed with larger genomes in mind, but can also be used as a replacement for HGAP.2 (which will eventually be deprecated).
 
+To see an example on how to setup and run HGAP.3 using smrtpipe.py, take a look at the smrtpipe_assembly_hgap3 example included with smrtpipe.py.
+
+```
+smrtpipe.py --examples
+    Name                               Directory
+1   smrtpipe_basemods                  /srv/depot/jdrake/build/doc/examples/smrtpipe_basemods
+2   smrtpipe_assembly_allora           /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_allora
+3   smrtpipe_assembly_hgap3            /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_hgap3
+4   smrtpipe_resequencing_barcode      /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
+5   smrtpipe_resequencing              /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
+6   smrtpipe_hybrid_aha                /srv/depot/jdrake/build/doc/examples/smrtpipe_hybrid_aha
+```
+
+
 ```
 * P_PreAssemblerDagcon
 * P_AssembleUnitig
