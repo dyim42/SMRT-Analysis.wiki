@@ -147,6 +147,17 @@ params=params.xml
 ```
 * Kills a SMRT Pipe job running in the current directory. This works with ``output``.
 
+```
+smrtpipe.py --examples
+    Name                               Directory
+1   smrtpipe_basemods                  /srv/depot/jdrake/build/doc/examples/smrtpipe_basemods
+2   smrtpipe_assembly_allora           /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_allora
+3   smrtpipe_assembly_hgap3            /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_hgap3
+4   smrtpipe_resequencing_barcode      /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
+5   smrtpipe_resequencing              /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
+6   smrtpipe_hybrid_aha                /srv/depot/jdrake/build/doc/examples/smrtpipe_hybrid_aha
+```
+* Display the SMRTPipe example jobs.  A useful reference for how different workflows are configured and run through SMRT Pipe.
 
 ### <a name="UtilityScripts"></a> Utility Scripts
 
