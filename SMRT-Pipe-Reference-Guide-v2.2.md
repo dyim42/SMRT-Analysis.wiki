@@ -498,10 +498,11 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ```
 
 
-### <a name="PRO_HGAP2"></a> RS_HGAP_Assembly.2:
+### <a name="PRO_HGAP2"></a> RS_HGAP_Assembly_2:
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
 * HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
+* The protocol is optimized for **quality.**
 
 ```
 * P_PreAssembler
@@ -514,9 +515,9 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
 * HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
-* HGAP.3 protocol is much faster during assembly.
-```
+* The protocol is optimized for **speed.**
 
+```
 * P_PreAssemblerDagcon (HGAP.3)
 * P_CeleraAssembler
 * P_Mapping
