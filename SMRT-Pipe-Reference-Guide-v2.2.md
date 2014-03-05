@@ -9,8 +9,8 @@
  * [RS_AHA_Scaffolding] (#PRO_AHA)
  * [RS_BridgeMapper (Beta)] (#PRO_BM)
  * [RS_CeleraAssembler] (#PRO_CEL)
- * [RS_HGAP_Assembly.2] (#PRO_HGAP2)
- * [RS_HGAP_Assembly.3 (Beta)] (#PRO_HGAP3)
+ * [RS_HGAP_Assembly_2] (#PRO_HGAP2)
+ * [RS_HGAP_Assembly_3 (Beta)] (#PRO_HGAP3)
  * [RS_IsoSeq (Beta)] (#PRO_ISO)
  * [RS_Long_Amplicon_Analysis (Beta)] (#PRO_LAMP)
  * [RS_Minor_Variant (Beta)] (#PRO_MINOR)
@@ -511,14 +511,14 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 * P_AssemblyPolishing 
 ```
 
-### <a name="PRO_HGAP3"></a> RS_HGAP_Assembly.3 (Beta):
+### <a name="PRO_HGAP3"></a> RS_HGAP_Assembly_3 (Beta):
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
 * HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
 * The protocol is optimized for **speed.**
 
 ```
-* P_PreAssemblerDagcon (HGAP.3)
+* P_PreAssemblerDagcon
 * P_CeleraAssembler
 * P_Mapping
 * P_AssemblyPolishing 
