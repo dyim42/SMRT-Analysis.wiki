@@ -527,9 +527,9 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
 * HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
-* The protocol is optimized for **speed.**  It introduces a new unitig consensus caller that is substantially faster than the one builtin to celera-assembler.  This protocol is designed with larger genomes in mind, but can also be used as a replacement for HGAP.2 (which will eventually be deprecated).
+* The protocol is optimized for **speed.**  It introduces a new unitig consensus caller that is substantially faster than the one included with P_CeleraAssembler.  This protocol is designed with larger genomes in mind, but can also be used as a replacement for RS_HGAP_Assembly_2 (which will eventually be deprecated).
 
-To see an example on how to setup and run HGAP.3 using smrtpipe.py, take a look at the smrtpipe_assembly_hgap3 example included with smrtpipe.py.
+To see an example on how to setup and run RS_HGAP_Assembly_3 using smrtpipe.py, take a look at the smrtpipe_assembly_hgap3 example included with smrtpipe.py.
 
 ```
 smrtpipe.py --examples
@@ -878,14 +878,11 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 
 ## <a name="P_PreDag"></a> P_PreAssemblerDagcon Module
 
-This module provides the primary difference in HGAP 3. ``P_PreAssemblerDagcon`` was designed as a drop-in 
-replacement for the correction step in HGAP 1, providing the same functionality much faster and more 
-efficiently than the ``P_PreAssembler`` module.  It includes a simple, alignment-based chimera filter 
-that reduces effects caused by missing SMRTbell™ adapters, such as spurious contigs in assemblies.
+This module provides the primary difference in RS_HGAP_Assembly_3. ``P_PreAssemblerDagcon`` was designed as a drop-in replacement for the correction step in RS_HGAP_Assembly_2, providing the same functionality much faster and more efficiently than the ``P_PreAssembler`` module.  It includes a simple, alignment-based chimera filter that reduces effects caused by missing SMRTbell™ adapters, such as spurious contigs in assemblies.
 
 Note that the quality values in the FASTQ file for the corrected reads are a uniformly set to ``QV24``. This is determined by mapping corrected reads to a known reference and appears to work well on a broad set of data.  We are considering deriving QV values directly from the data for a future release.
 
-As the HGAP 2 implementation was completely redesigned and includes much new code, it is labeled as "Beta" for this release.  
+As the RS_HGAP_Assembly_3 implementation was completely redesigned and includes much new code, it is labeled as "Beta" for this release.  
 
 ###Input:###
 
