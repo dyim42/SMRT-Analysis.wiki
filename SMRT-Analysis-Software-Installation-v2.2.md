@@ -90,7 +90,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 **Notes:** 
 * It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
-* The ``RS_ReadsOfInsert`` protocol can be **compute-intensive**. If you plan to run it on every SMRT Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
+* The ``RS_ReadsOfInsert`` protocol can be **compute-intensive**. If you plan to run it on every SMRT® Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
 
 ### Data storage: ###
 * 10 TB (Actual storage depends on usage.)
@@ -112,16 +112,15 @@ Please refer to the IT Site Prep guide provided with your instrument purchase fo
 The following instructions apply to **fresh v2.2.0 installations** and **v2.1.1 to v2.2.0 upgrades only**.
 
 ##Upgrading from SMRT Analysis v2.0.1 or earlier##
-SMRT Analysis does not support skip-level version upgrades.
-The recommended upgrade path is to incrementally upgrade to each version, ie:
+SMRT Analysis does **not** support skip-level version upgrades. The recommended upgrade path is to incrementally upgrade to each version, that is:
 
 ``1.4 -> 2.0 -> 2.0.1 -> 2.1.1 -> 2.2``
 
-Alternately, users may opt for a fresh installation of SMRT Analysis v2.2 and manually import old SMRT Cells and jobs to preserve analysis history.
+Alternately, you may opt for a fresh installation of SMRT Analysis v2.2 and manually import old SMRT® Cells and jobs to preserve analysis history.
 
-See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis.
-[[SMRT Analysis Software Installation v2.0.1]]
-[[SMRT Analysis Software Installation v2.1]]
+See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis:
+* [[SMRT Analysis Software Installation v2.0.1]]
+* [[SMRT Analysis Software Installation v2.1]]
 
 <a name="Bookmark_DecideInstallDir"></a> 
 ### Step 1. Decide on a user and an installation directory for the SMRT Analysis software suite.
