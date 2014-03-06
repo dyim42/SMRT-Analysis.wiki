@@ -59,11 +59,13 @@ Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image 
 
 These are probably installed by default on most systems, but if you need it, here are commands for making sure these packages are installed.
  CentOS:
- ```sudo yum groupinstall "Development Tools"```
- ```sudo yum install redhat-lsb```
+
+  * ```sudo yum groupinstall "Development Tools"```
+  * ```sudo yum install redhat-lsb```
 
  Ubuntu:
- ```sudo apt-get install build-essential lsb-release```
+
+  * ```sudo apt-get install build-essential lsb-release```
 
 
 ###Client Web Browser###
