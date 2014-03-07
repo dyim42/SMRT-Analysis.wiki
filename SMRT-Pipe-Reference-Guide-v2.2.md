@@ -1388,9 +1388,9 @@ This module computes Read of Insert/CCS sequences from single-molecule reads. It
 
 * ``minPredictedAccuracy`` Default value = ``0.9``  The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
 
-* ``minLength``  The minimum length of CCS reads in bases.  **(Optional)**
+* ``minLength`` Default value = ``None``  The minimum length of CCS reads in bases.  **(Optional)**
 
-* ``maxLength``  The maximum length of CCS reads in bases.  **(Optional)**
+* ``maxLength`` Default value = ``None``  The maximum length of CCS reads in bases.  **(Optional)**
 
 ## <a name="P_Bridge"></a> P_BridgeMapper Module
 
