@@ -618,7 +618,7 @@ smrtpipe.py --examples
 * To obtain the closest approximation of CCS as it existed on-instrument, specify ``MinCompletePasses = 2`` and ``MinPredictedAccuracy = 0.9`` in the SMRT® Portal Reads of Insert protocol dialog box.
 
 ```
-* P_ReadsOfInsert
+* P_CCS
 * P_Barcode
 ```
 
@@ -1387,6 +1387,10 @@ This module computes Read of Insert/CCS sequences from single-molecule reads. It
 * ``minFullPasses`` Default value = ``2``  The raw sequence must make at least this number of passes over the insert sequence to emit a CCS read for this ZMW.
 
 * ``minPredictedAccuracy`` Default value = ``0.9``  The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
+
+* ``minLength``  The minimum length of CCS reads in bases.  **(Optional)**
+
+* ``maxLength``  The maximum length of CCS reads in bases.  **(Optional)**
 
 ## <a name="P_Bridge"></a> P_BridgeMapper Module
 
