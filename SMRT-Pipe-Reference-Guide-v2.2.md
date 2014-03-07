@@ -1345,11 +1345,13 @@ This module finds _de novo_ phased consensus sequences from a pooled set of (pos
 
 ###Output:###
 
-* ``data/amplicon_analysis.fasta``:  A FASTA file containing the consensus sequences of each haplotype of each amplicon.
+* ``data/amplicon_analysis.fasta/q``:  A FASTA/FASTAQ file containing the high-quality, non-chimeric sequences found.
 
-* ``data/amplicon_analysis.fastq``:  A FASTQ file containing the consensus sequences and base-confidence of each haplotype of each amplicon.
+* ``data/amplicon_analysis_chimeras_noise.fasta/q``:  A FASTA/FASTAQ file containing the low-quality, chimeric sequences found.
 
-* ``data/amplicon_analysis.csv``:  A .csv file containing one row per base in each consensus sequence, with extra metadata about base quality and coverage.
+* ``data/amplicon_analysis_summary.csv``:  A .csv file containing summary information about each read.
+
+* ``data/amplicon_analysis.csv``:  A .csv file containing coverage and QV information at the per-base level.
 
 ###Parameters:###
 
