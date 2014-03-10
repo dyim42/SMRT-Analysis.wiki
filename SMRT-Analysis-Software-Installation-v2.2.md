@@ -305,21 +305,21 @@ Open your web browser and clear the browser cache:
 * **Internet Explorer**: Choose **Tools > Internet Options > General**, then under Browsing history, click **Delete**. Check **Temporary Internet files**, then click **Delete**.
 * **Firefox**: Choose **Tools > Options > Advanced**, then click the **Network** tab. In the Cached Web Content section, click **Clear Now**.
 
-2. Refresh the current page by pressing **F5**.
-3. Log into SMRT Portal by navigating to ``http://HOST:PORT/smrtportal``.
-4. Click **Design Job**.
-5. Click **Import and Manage**.
-6. Click **Import SMRT Cells**.
-7. Click **Add**.
-8. Enter ``/opt/smrtanalysis/common/test/primary``, then click **OK**.
-9. Select the new path and click **Scan**. You should get a dialog saying “One input was scanned." 
-10. Click **Design Job**.
-11. Click **Create New**.
-12. Enter a job name and comment.
-13. Select the protocol ``RS_Resequencing.1``.
-14. Under **SMRT Cells Available**, select a lambda cell and click the right-arrow button.
-15. Click **Save** on the bottom right, then click **Start**. The job should complete successfully.
-16. Click the **SMRT View** button. SMRT View should open with tracks displayed, and the reads displayed in the Details panel.
+1. Refresh the current page by pressing **F5**.
+2. Log into SMRT Portal by navigating to ``http://HOST:PORT/smrtportal``.
+3. Click **Design Job**.
+4. Click **Import and Manage**.
+5. Click **Import SMRT Cells**.
+6. Click **Add**.
+7. Enter ``/opt/smrtanalysis/common/test/primary``, then click **OK**.
+8. Select the new path and click **Scan**. You should get a dialog saying “One input was scanned." 
+9. Click **Design Job**.
+10. Click **Create New**.
+11. Enter a job name and comment.
+12. Select the protocol ``RS_Resequencing.1``.
+13. Under **SMRT Cells Available**, select a lambda cell and click the right-arrow button.
+14. Click **Save** on the bottom right, then click **Start**. The job should complete successfully.
+15. Click the **SMRT View** button. SMRT View should open with tracks displayed, and the reads displayed in the Details panel.
 
 ## <a name="Optional"></a> Optional Configurations ##
 ### Set up Userdata folders ###
