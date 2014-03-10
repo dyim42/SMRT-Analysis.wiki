@@ -57,7 +57,7 @@ Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image 
 * Bash
 * Linux Standard Base (LSB)
 
-These are probably installed by default on most systems, but if you need it, here are commands for making sure these packages are installed.
+These are probably installed by default on most systems. If necessary, use the following commands to ensure that these packages are installed.
 
 **CentOS:**
 
