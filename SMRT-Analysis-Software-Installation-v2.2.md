@@ -88,7 +88,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 * To perform _de novo_ assembly of large genomes using the Celera® Assembler, **one** of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
 **Notes:** 
-* It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
+* It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT® Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
 * The ``RS_ReadsOfInsert`` protocol can be **compute-intensive**. If you plan to run it on every SMRT® Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
 
