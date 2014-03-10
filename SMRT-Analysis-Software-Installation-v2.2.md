@@ -261,7 +261,7 @@ PBS does **not** have a ``–sync`` option, so the ``interactive.tmpl`` file run
 
 #### Specifying the LSF Job Management System
 
-The equivalent SGE -sync option in LSF is `-K` and this should be provided with the `bsub` command in the `interactive.tmpl` file.
+The equivalent SGE `-sync` option in LSF is `-K` and this should be provided with the `bsub` command in the `interactive.tmpl` file.
 
 1. Change the queue name to one that exists on your system. (This is the `–q` option.) 
 2. Change the parallel environment to one that exists on your system. (This is the `-pe` option.) 
