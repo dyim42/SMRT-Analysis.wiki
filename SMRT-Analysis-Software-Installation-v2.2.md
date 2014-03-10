@@ -1,4 +1,4 @@
->**SMRT Analysis v2.2 is still in beta, including this document.  Please refer to the live document hosted at https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2 for the latest revision.**
+>**SMRT Analysis v2.2 is still in beta, including this document.**
 
 * [Important Changes] (#ImportantChanges)
 * [System Requirements] (#SysReq)
