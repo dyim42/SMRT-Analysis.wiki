@@ -125,7 +125,7 @@ See [[Official Documentation]] for upgrading from earlier versions of SMRT Analy
 <a name="Bookmark_DecideInstallDir"></a> 
 ### Step 1. Decide on a user and an installation directory for the SMRT Analysis software suite.
 
-The SMRT Analysis install directory, `$SMRT_ROOT`, can be any directory as long as the smrtanalysis user has read, write, and execute permissions in that directory.  Historically we have referred to `$SMRT_ROOT` as `/opt/smrtanalysis`.  
+The SMRT Analysis install directory, `$SMRT_ROOT`, can be **any** directory as long as the smrtanalysis user has read, write, and execute permissions in that directory.  Historically we have referred to `$SMRT_ROOT` as `/opt/smrtanalysis`.  
 
 We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own all SMRT Analysis files, daemon processes, and smrtpipe jobs.   
 
