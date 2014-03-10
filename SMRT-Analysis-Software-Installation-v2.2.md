@@ -240,7 +240,7 @@ The upgrade script performs the following:
 
 ### <a name="Bookmark_DistributedDetail"></a> Step 4 Details: Set up Distributed Computing
 
-Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), and provide job submission templates for LSF and PBS. You only need to configure the software once during initial install. 
+Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and provides job submission templates for **LSF** and **PBS**. You only need to configure the software **once** during initial install. 
 
 #### Configuring Templates 
 
