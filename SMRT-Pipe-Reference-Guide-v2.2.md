@@ -1512,10 +1512,10 @@ where:
 
 **Notes on FASTA files to be used in the reference repository:**
 
-* The FASTA header should not be processed in any way when imported into the
+* The FASTA header should **not** be processed in any way when imported into the
 reference repository. 
 * The FASTA header **cannot** contain any tab characters, colons, double quotes, or additional ‘>’ characters beyond the standard demarcation of the start of the header. 
-* Within a multi-sequence fasta file, the header must be **unique**.
+* Within a multi-sequence FASTA file, the header must be **unique**.
 
 
 For a large genome, we highly recommended that you produce the BLASR suffix array during this upload step. Use the following command:
