@@ -1510,6 +1510,14 @@ where:
 * ``GenomeName`` is the name to use for the reference entry that will be created.
 * ``genome.fasta`` is the FASTA file containing the reference sequence to upload.
 
+**Notes on FASTA files to be used in the reference repository:**
+
+* The FASTA header should not be processed in any way when imported into the
+reference repository. 
+* The FASTA header **cannot** contain any tab characters, colons, double quotes, or additional ‘>’ characters beyond the standard demarcation of the start of the header. 
+* Within a multi-sequence fasta file, the header must be **unique**.
+
+
 For a large genome, we highly recommended that you produce the BLASR suffix array during this upload step. Use the following command:
 ```
 referenceUploader -c -p/path/to/repository -nHumanGenome -fhuman.fasta --saw='sawriter -welter'
