@@ -1,7 +1,8 @@
 * [Introduction] (#Intro)
 * [Installation] (#Install)
 * [New Features in v2.2] (#New)
-* [New Protocols in v2.2] (#Protocols)
+* [New Protocols in v2.2] (#New_Protocols)
+* [Changes to Protocols in v2.2] (#Changed_Protocols0
 * [Fixed Issues in v2.2] (#Fixed)
 * [Known Issues in v2.2] (#Known)
 
@@ -22,7 +23,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * N50 statistics now displayed in many reports.
 
 
-###New Protocols in v2.2###
+## <a name="New_Protocols"></a> New Protocols in v2.2
 * ``RS_HGAP_Assembly_3`` **(BETA)**:
   * Optimized for speed: 10X improvement for small- and midsize genome assembly.
   * Increase maximum genome size to 500 Mb – 1 Gb.
@@ -36,13 +37,13 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
   * Classifies PacBio reads into chimeric or non-chimeric, full-length (FL) or non-full-length (non-FL) reads. 
   * Predicts de novo consensus isoforms of transcripts using the ICE (Iterative clustering and error correction) algorithm.
 
-###Protocol Changes in v2.2###
+## <a name="Changed_Protocols"></a> Changes to Protocols in v2.2
 
-* ``RS_HGAP_Assembly_1`` was replaced by``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
-* ``RS_cDNA_Mapping`` was replaced by ``RS_IsoSeq``.
-* ``RS_Minor_and_Compound_Variants`` was replaced by``RS_Minor_Variant``.
-* ``RS_Resequencing_GATK_Barcode`` was replaced by ...
-* ``RS_Resequencing_ReadsOfInsert`` was replaced by ``RS_ReadsOfInsert_Mapping``.
+* ``RS_HGAP_Assembly_1`` is **no longer available**. Use``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
+* ``RS_cDNA_Mapping`` is **no longer available**. Use``RS_IsoSeq``.
+* ``RS_Minor_and_Compound_Variants`` is **no longer available**. Use``RS_Minor_Variant``.
+* ``RS_Resequencing_GATK_Barcode`` is no longer available. Use...
+* ``RS_Resequencing_ReadsOfInsert`` is **no longer available**. Use``RS_ReadsOfInsert_Mapping``.
 * ``RS_Long_Amplicon_Analysis``: Added chimera filtering.
 
 
