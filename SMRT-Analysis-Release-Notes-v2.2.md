@@ -46,6 +46,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * ``RS_Resequencing_ReadsOfInsert`` is **no longer available**. Use ``RS_ReadsOfInsert_Mapping`` instead.
 * ``RS_Long_Amplicon_Analysis``: Added chimera filtering.
 
+| No Longer Available  | Replaced By       | Right Aligned |
+------------------------------------------------------------
+| :RS_HGAP_Assembly_1  |:RS_HGAP_Assembly_2| -----:|
+| col 3 is  -------    | some wordy text   | $1600 |
+| col 2 is   -------   | centered          |   $12 |
+| zebra stripes------- | are neat          |    $1 |
 
 ###Installation/Upgrade###
 * One tarball supplied for all supported Operating Systems.
