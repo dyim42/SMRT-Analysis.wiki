@@ -39,16 +39,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
   * Predicts de novo consensus isoforms of transcripts using the ICE (Iterative clustering and error correction) algorithm.
 
 ###Protocol Changes in v2.2###
+
 * ``RS_HGAP_Assembly_1`` was replaced by``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
-
 * ``RS_cDNA_Mapping`` was replaced by ``RS_IsoSeq``.
-
 * ``RS_Minor_and_Compound_Variants`` was replaced by``RS_Minor_Variant``.
-
 * ``RS_Resequencing_GATK_Barcode`` was replaced by ...
-
-* ``RS_ReadsOfInsert_Mapping`` was replaced by ``RS_ReadsOfInsert_Mapping``.
-
+* ``RS_Resequencing_ReadsOfInsert`` was replaced by ``RS_ReadsOfInsert_Mapping``.
 * ``RS_Long_Amplicon_Analysis``: Added chimera filtering.
 
 
