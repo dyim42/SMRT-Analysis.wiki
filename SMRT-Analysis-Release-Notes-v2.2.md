@@ -55,20 +55,17 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###Installation/Upgrade###
 * One tarball supplied for all supported Operating Systems.
-* ``mySQL`` Server is now bundled with the tarball.
+* The ``mySQL`` Server is now bundled with the tarball.
 
 
 ###SMRT® Pipe ###
-* Analysis jobs with barcoding... To help improve this table (or any other features), please send us your feedback at PBFeedback@pacificbiosciences.com.
-
+* ...
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2
 
 ###SMRT® Pipe - Assembly###
 * ...
 
-###SMRT® Pipe - Reference Uploader###
-* ....
 
 ###SMRT® Analysis Web Services API###
 * .....
