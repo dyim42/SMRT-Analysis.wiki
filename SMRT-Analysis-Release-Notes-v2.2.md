@@ -16,29 +16,25 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="New"></a> New Features in v2.2
 
 ###SMRT® Portal###
-* N50 statistics now displayed in most reports.
-* Protocols Wizard <Describe>
-* When editing parameters, improved tooltips describing each parameter. 
+
+* Applications Wizard: Helps new users to choose an appropriate protocol for their specific analysis. (This can be turned off by users after the first use. Administrators can turn this on or off for their site.)
+* When editing protocol parameters, improved tooltips describe each parameter. 
+* N50 statistics now displayed in many reports.
 
 
 ###New Protocols in v2.2###
 
 * ``RS_HGAP_Assembly_3`` (BETA):
-
-  * Features much shorter turnaround times for genome assembly; as well as an increase in the maximum genome size that can be run on HGAP. 
-
   * Optimized for speed: 10X improvement for small- and midsize genome assembly.
+  * Increase maximum genome size to 500 Mb – 1 Gb.
 
 * ``RS_Minor_Variant``
 
   ....  
 
 * ``RS_IsoSeq``
-
   * Allows you to quality control cDNA reads (reads of insert).
-
   * Classifies PacBio reads into chimeric or non-chimeric, full-length (FL) or non-full-length (non-FL) reads. 
-
   * Predict de novo consensus isoforms of transcripts using the ICE (Iterative clustering and error correction) algorithm.
 
 ###Protocol Changes in v2.2###
