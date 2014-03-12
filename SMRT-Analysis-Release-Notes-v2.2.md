@@ -27,20 +27,21 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
   Features much shorter turnaround times for genome assembly; as well as an increase in the maximum genome size that can be run on HGAP. Optimized for speed: 10X improvement for small- and midsize genome assembly.
 
 * ``RS_Minor_Variant``
+
   ....  
 
 * ``RS_IsoSeq``
+
   ...
 
 ###Protocol Changes in v2.2###
-* ``RS_HGAP_Assembly_1`` deprecated, and is replaced by ``RS_HGAP_Assembly_2``.
-  ``RS_HGAP_Assembly_2`` is greatly improved, and is now our production assembler.
+* ``RS_HGAP_Assembly_1`` is deprecated. Instead, use ``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
 
-* RS_Minor_and_Compound_Variants deprecated. Instead, use 
+* ``RS_Minor_and_Compound_Variants`` deprecated. Instead, use 
 
-* RS_Resequencing_GATK_Barcode deprecated. Instead, use 
+* ``RS_Resequencing_GATK_Barcode`` deprecated. Instead, use 
 
-* RS_Long_Amplicon: Added chimera fitering.
+* ``RS_Long_Amplicon``: Added chimera fitering.
 
 
 ###Installation/Upgrade###
