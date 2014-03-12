@@ -22,9 +22,11 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 
 ###New Protocols in v2.2###
+
 * ``RS_HGAP_Assembly_3`` (BETA):
 
-  Features much shorter turnaround times for genome assembly; as well as an increase in the maximum genome size that can be run on HGAP. Optimized for speed: 10X improvement for small- and midsize genome assembly.
+  ** Features much shorter turnaround times for genome assembly; as well as an increase in the maximum genome size that can be run on HGAP. 
+  ** Optimized for speed: 10X improvement for small- and midsize genome assembly.
 
 * ``RS_Minor_Variant``
 
@@ -32,7 +34,9 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * ``RS_IsoSeq``
 
-  ...
+  ** Allows you to quality control cDNA reads (reads of insert).
+  ** Classifies PacBio reads into chimeric or non-chimeric, full-length (FL) or non-full-length (non-FL) reads. 
+  ** Predict de novo consensus isoforms of transcripts using the ICE (Iterative clustering and error correction) algorithm.
 
 ###Protocol Changes in v2.2###
 * ``RS_HGAP_Assembly_1`` is deprecated. Instead, use ``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
@@ -46,7 +50,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###Installation/Upgrade###
 * One tarball supplied for all supported Operating Systems.
-* Fewer external dependancies
+* ``mySQL`` Server is now bundles with the tarball.
 
 
 ###SMRT® Pipe ###
