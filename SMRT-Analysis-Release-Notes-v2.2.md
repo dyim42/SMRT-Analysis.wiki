@@ -30,26 +30,31 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * ``RS_Minor_Variant``
 
-  ....  
+  * Calls variants against a user-provided reference sequence.
 
 * ``RS_IsoSeq``
+  * Use to classify, cluster, and map cDNA sequences. 
   * Allows you to quality control cDNA reads (reads of insert).
   * Classifies PacBio reads into chimeric or non-chimeric, full-length (FL) or non-full-length (non-FL) reads. 
-  * Predict de novo consensus isoforms of transcripts using the ICE (Iterative clustering and error correction) algorithm.
+  * Predicts de novo consensus isoforms of transcripts using the ICE (Iterative clustering and error correction) algorithm.
 
 ###Protocol Changes in v2.2###
-* ``RS_HGAP_Assembly_1`` is deprecated. Instead, use ``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
+* ``RS_HGAP_Assembly_1`` was replaced by``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
 
-* ``RS_Minor_and_Compound_Variants`` deprecated. Instead, use 
+* ``RS_cDNA_Mapping`` was replaced by ``RS_IsoSeq``.
 
-* ``RS_Resequencing_GATK_Barcode`` deprecated. Instead, use 
+* ``RS_Minor_and_Compound_Variants`` was replaced by``RS_Minor_Variant``.
 
-* ``RS_Long_Amplicon``: Added chimera fitering.
+* ``RS_Resequencing_GATK_Barcode`` was replaced by ...
+
+* ``RS_ReadsOfInsert_Mapping`` was replaced by ``RS_ReadsOfInsert_Mapping``.
+
+* ``RS_Long_Amplicon_Analysis``: Added chimera filtering.
 
 
 ###Installation/Upgrade###
 * One tarball supplied for all supported Operating Systems.
-* ``mySQL`` Server is now bundles with the tarball.
+* ``mySQL`` Server is now bundled with the tarball.
 
 
 ###SMRT® Pipe ###
