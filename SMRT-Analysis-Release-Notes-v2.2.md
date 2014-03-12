@@ -43,14 +43,14 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * ``RS_cDNA_Mapping`` is **no longer available**. Use ``RS_IsoSeq`` instead.
 * ``RS_Minor_and_Compound_Variants`` is **no longer available**. Use ``RS_Minor_Variant`` instead.
 * ``RS_Resequencing_GATK_Barcode`` is no longer available. Use...
-* ``RS_Resequencing_ReadsOfInsert`` is **no longer available**. Use ``RS_ReadsOfInsert_Mapping`` instead.
+
+
 * ``RS_Long_Amplicon_Analysis``: Added chimera filtering.
 
-| No Longer Available  | Replaced By     | Right Aligned |
-| :------------------: |:---------------:|
-| :RS_HGAP_Assembly_1  |:RS_HGAP_Assembly_2| -----:|
-| col 3 is  -------    | some wordy text   | $1600 |
-
+**Name Change Only:**
+* ``RS_Filter_Only`` is **no longer available**. Use ``RS_Subreads`` instead.
+* ``RS_Resequencing_ReadsOfInsert`` is **no longer available**. Use ``RS_ReadsOfInsert_Mapping`` instead.
+* ``BridgeMapper_Beta`` is **no longer available**. Use ``RS_BridgeMapper`` instead.
 
 ###Installation/Upgrade###
 * One tarball supplied for all supported Operating Systems.
