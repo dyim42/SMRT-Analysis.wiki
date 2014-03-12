@@ -17,21 +17,27 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###SMRT® Portal###
 * N50 statistics now displayed in most reports.
-* Protocols Wizard
+* Protocols Wizard <Describe>
+* When editing parameters, improved tooltips describing each parameter. 
 
 
 ###New Protocols in v2.2###
-* RS_HGAP_Assembly_3
+* ``RS_HGAP_Assembly_3`` (BETA):
+  Features much shorter turnaround times for genome assembly; as well as an increase in the maximum genome size that can be run on HGAP. Optimized for speed.
+* ``RS_Minor_Variant``
   ....  
-* RS_Minor_Variant
-  ....  
-* RS_IsoSeq
+* ``RS_IsoSeq``
   ...
 
 ###Protocol Changes in v2.2###
-* RS_HGAP_Assembly_1 deprecated. Instead, use RS_HGAP_Assembly_2
+* ``RS_HGAP_Assembly_1`` deprecated, and is replaced by ``RS_HGAP_Assembly_2``.
+  ``RS_HGAP_Assembly_2`` is greatly improved, and is now our production assembler.
+
 * RS_Minor_and_Compound_Variants deprecated. Instead, use 
+
 * RS_Resequencing_GATK_Barcode deprecated. Instead, use 
+
+* RS_Long_Amplicon: Added chimera fitering.
 
 
 ###Installation/Upgrade###
