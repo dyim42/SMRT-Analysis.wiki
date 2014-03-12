@@ -28,10 +28,10 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
   * Optimized for speed: 10X improvement for small- and midsize genome assembly.
   * Increase maximum genome size to 500 Mb – 1 Gb.
 
-* ``RS_Minor_Variant``
+* ``RS_Minor_Variant`` **(BETA)**
   * Calls variants against a user-provided reference sequence.
 
-* ``RS_IsoSeq``
+* ``RS_IsoSeq`` **(BETA)**
   * Use to classify, cluster, and map cDNA sequences. 
   * Allows you to quality control cDNA reads (reads of insert).
   * Classifies PacBio reads into chimeric or non-chimeric, full-length (FL) or non-full-length (non-FL) reads. 
@@ -39,11 +39,11 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ## <a name="Changed_Protocols"></a> Changes to Protocols in v2.2
 
-* ``RS_HGAP_Assembly_1`` is **no longer available**. Use``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
-* ``RS_cDNA_Mapping`` is **no longer available**. Use``RS_IsoSeq``.
-* ``RS_Minor_and_Compound_Variants`` is **no longer available**. Use``RS_Minor_Variant``.
+* ``RS_HGAP_Assembly_1`` is **no longer available**. Use ``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
+* ``RS_cDNA_Mapping`` is **no longer available**. Use ``RS_IsoSeq`` instead.
+* ``RS_Minor_and_Compound_Variants`` is **no longer available**. Use ``RS_Minor_Variant`` instead.
 * ``RS_Resequencing_GATK_Barcode`` is no longer available. Use...
-* ``RS_Resequencing_ReadsOfInsert`` is **no longer available**. Use``RS_ReadsOfInsert_Mapping``.
+* ``RS_Resequencing_ReadsOfInsert`` is **no longer available**. Use ``RS_ReadsOfInsert_Mapping`` instead.
 * ``RS_Long_Amplicon_Analysis``: Added chimera filtering.
 
 
