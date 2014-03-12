@@ -15,44 +15,33 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ## <a name="New"></a> New Features in v2.2
 
-###Important Note:###
-.......
-
-Several protocols deprecated:
-
-* RS_HGAP_Assembly_1
-* RS_Minor_and_COmpound_Variants
-* RS_Resequencing_GATK_Barcode
-
-###SMRT® Pipe - Mapping###
-.....
-
-###SMRT® Pipe - Barcoding###
-* Analysis jobs with barcoding... To help improve this table (or any other features), please send us your feedback at PBFeedback@pacificbiosciences.com.
-
 ###SMRT® Portal###
-* .....
+* N50 statistics now displayed in most reports.
+* Protocols Wizard
 
-###Bioinformatics Tools###
-* .....
 
-###Base Modifications###
+###New Protocols in v2.2###
+* RS_HGAP_Assembly_3
+  ....  
+* RS_Minor_Variant
+  ....  
+* RS_IsoSeq
+  ...
 
-* ...
+###Protocol Changes in v2.2###
+* RS_HGAP_Assembly_1 deprecated. Instead, use RS_HGAP_Assembly_2
+* RS_Minor_and_Compound_Variants deprecated. Instead, use 
+* RS_Resequencing_GATK_Barcode deprecated. Instead, use 
+
 
 ###Installation/Upgrade###
-* ......
+* One tarball supplied for all supported Operating Systems.
+* Fewer external dependancies
 
-## <a name="Protocols"></a> New Protocols in v2.2
 
-###RS_HGAP_Assembly_3###
-* ....  
+###SMRT® Pipe ###
+* Analysis jobs with barcoding... To help improve this table (or any other features), please send us your feedback at PBFeedback@pacificbiosciences.com.
 
-###RS_Minor_Variant###
-* ....  
-
-###RS_IsoSeq###
-* ....  
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2
 
