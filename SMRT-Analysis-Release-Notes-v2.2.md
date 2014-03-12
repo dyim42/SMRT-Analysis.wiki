@@ -2,7 +2,7 @@
 * [Installation] (#Install)
 * [New Features in v2.2] (#New)
 * [New Protocols in v2.2] (#New_Protocols)
-* [Changes to Protocols in v2.2] (#Changed_Protocols0
+* [Changes to Protocols in v2.2] (#Changed_Protocols)
 * [Fixed Issues in v2.2] (#Fixed)
 * [Known Issues in v2.2] (#Known)
 
