@@ -47,7 +47,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * ``RS_Long_Amplicon_Analysis``: Added chimera filtering.
 
-**Name Change Only:**
+####Name Change Only:####
 * ``RS_Filter_Only`` is **no longer available**. Use ``RS_Subreads`` instead.
 * ``RS_Resequencing_ReadsOfInsert`` is **no longer available**. Use ``RS_ReadsOfInsert_Mapping`` instead.
 * ``BridgeMapper_Beta`` is **no longer available**. Use ``RS_BridgeMapper`` instead.
