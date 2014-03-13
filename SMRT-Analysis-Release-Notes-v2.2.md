@@ -31,7 +31,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###SMRT® Portal###
 
-* **Applications Wizard** helps new users to choose an appropriate protocol for their specific analysis. (This can be turned off by users after the first use. Administrators can turn this on or off for their site.)
+* **Applications Wizard** helps new SMRT Portal users to choose applications and their associated protocols for their specific analysis. This simplifies navigation for new users. (The feature can be turned off by users after the first use.)
 * When editing protocol parameters, improved tooltips describe each parameter. 
 * N50 statistics now displayed in many reports.
 
