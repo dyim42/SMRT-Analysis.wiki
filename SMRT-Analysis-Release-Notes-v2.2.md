@@ -18,11 +18,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###SMRT® Analysis###
 
-* New IsoSeq cDNA analysis application enables functional genomic characterization of transcripts and splice variants. Features:
+* New **IsoSeq** cDNA analysis application enables functional genomic characterization of transcripts and splice variants. Features:
   * Full-length cDNA Q/C
   * Isoform clustering
   * cDNA mapping to genome
 
+* **Long Amplicon Analysis** application (HLA) includes chimera filtering, providing greater confidence in genotyping results.
 
 
 ###SMRT® Portal###
