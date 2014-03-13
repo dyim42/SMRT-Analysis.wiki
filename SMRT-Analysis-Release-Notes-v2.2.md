@@ -29,7 +29,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
   * Increase maximum genome size to 500 Mb – 1 Gb.
 
 * ``RS_Minor_Variant`` **(BETA)**
-  * Calls variants against a user-provided reference sequence.
+  * Calls minor variants in a heterogeneous dataset against a user-provided reference sequence.
 
 * ``RS_IsoSeq`` **(BETA)**
   * Use to classify, cluster, and map cDNA sequences. 
@@ -51,11 +51,11 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * ``BridgeMapper_Beta``:  Use ``RS_BridgeMapper`` instead.
 
 ####Enhanced Functionality:####
-* ``RS_Long_Amplicon_Analysis``: Added chimera filtering.
+* ``RS_Long_Amplicon_Analysis``: Enhanced chimera filtering.
 
 ###Installation/Upgrade###
-* One tarball supplied for all supported Operating Systems.
-* The ``mySQL`` Server is now bundled with the tarball.
+* One tarball supplied for **all** supported Operating Systems.
+* The ``mySQL`` Server is now bundled with the tarball - no external mySQL is needed.
 
 
 ###SMRT® Pipe ###
