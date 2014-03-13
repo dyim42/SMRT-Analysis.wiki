@@ -43,12 +43,14 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * ``RS_Minor_Variant`` **(BETA)**
   * Calls minor variants in a heterogeneous dataset against a user-provided reference sequence.
+  * **Replaces** the ``RS_Minor_and_Compound_Variants`` protocol.
 
 * ``RS_IsoSeq`` **(BETA)**
   * Use to classify, cluster, and map cDNA sequences. 
   * Allows you to quality control cDNA reads (reads of insert).
   * Classifies PacBio reads into chimeric or non-chimeric, full-length (FL) or non-full-length (non-FL) reads. 
   * Predicts de novo consensus isoforms of transcripts using the ICE (Iterative clustering and error correction) algorithm.
+  *  **Replaces** the ``RS_cDNA_Mapping`` protocol.
 
 ## <a name="Changed_Protocols"></a> Changes to Protocols in v2.2
 
