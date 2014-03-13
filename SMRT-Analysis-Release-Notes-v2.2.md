@@ -40,15 +40,15 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="Changed_Protocols"></a> Changes to Protocols in v2.2
 
 ####v2.1 Protocol No Longer Available:####
-* ``RS_HGAP_Assembly_1``: Use ``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
-* ``RS_cDNA_Mapping``: Use ``RS_IsoSeq`` instead.
-* ``RS_Minor_and_Compound_Variants``: Use ``RS_Minor_Variant`` instead.
-* ``RS_Resequencing_GATK_Barcode``: Use...
+* ``RS_HGAP_Assembly_1``:  Use ``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
+* ``RS_cDNA_Mapping``:  Use ``RS_IsoSeq`` instead.
+* ``RS_Minor_and_Compound_Variants``:  Use ``RS_Minor_Variant`` instead.
+* ``RS_Resequencing_GATK_Barcode``:  Use...
 
 ####Name Change Only:####
-* ``RS_Filter_Only``: Use ``RS_Subreads`` instead.
-* ``RS_Resequencing_ReadsOfInsert``: Use ``RS_ReadsOfInsert_Mapping`` instead.
-* ``BridgeMapper_Beta``: Use ``RS_BridgeMapper`` instead.
+* ``RS_Filter_Only``:  Use ``RS_Subreads`` instead.
+* ``RS_Resequencing_ReadsOfInsert``:  Use ``RS_ReadsOfInsert_Mapping`` instead.
+* ``BridgeMapper_Beta``:  Use ``RS_BridgeMapper`` instead.
 
 ####Enhanced Functionality:####
 * ``RS_Long_Amplicon_Analysis``: Added chimera filtering.
