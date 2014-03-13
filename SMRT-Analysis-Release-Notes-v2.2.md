@@ -27,12 +27,15 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * **Minor Variant Analysis** includes identification of 1% variants in genomic sample (HBV use case). This can help you to identify rare serovars that can potentially cause disease.
 
-
 ###SMRT® Portal###
 
 * **Applications Wizard** helps new SMRT Portal users to choose applications and their associated protocols for their specific analysis. This simplifies navigation for new users. (The feature can be turned off by users after the first use.)
 * **N50 statistics** now included in Overview, Filtering, and Mapping reports.
 * **Improved tooltip descriptions** display when editing protocol parameters. 
+
+###Installation/Upgrade###
+* One tarball supplied for **all** supported Operating Systems.
+* The ``mySQL`` Server is now bundled with the tarball - no external mySQL is needed.
 
 
 ## <a name="New_Protocols"></a> New Protocols in v2.2
@@ -66,11 +69,6 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ####Enhanced Functionality:####
 * ``RS_Long_Amplicon_Analysis``: Enhanced chimera filtering.
-
-###Installation/Upgrade###
-* One tarball supplied for **all** supported Operating Systems.
-* The ``mySQL`` Server is now bundled with the tarball - no external mySQL is needed.
-
 
 ###SMRT® Pipe ###
 * ...
