@@ -25,6 +25,9 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * **Long Amplicon Analysis** application (HLA) includes chimera filtering, providing greater confidence in genotyping results.
 
+* **Minor Variant Analysis** includes identification of 1% variants in genomic sample (HBV use case). This can help you to identify rare serovars that can potentially cause disease.
+
+
 
 ###SMRT® Portal###
 
