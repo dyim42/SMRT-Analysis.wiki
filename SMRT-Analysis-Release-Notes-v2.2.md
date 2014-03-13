@@ -24,7 +24,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 
 ## <a name="New_Protocols"></a> New Protocols in v2.2
-* ``RS_HGAP_Assembly_3`` **(BETA)**:
+* ``RS_HGAP_Assembly_3`` **(BETA)**
   * Optimized for speed: 10X improvement for small- and midsize genome assembly.
   * Increase maximum genome size to 500 Mb – 1 Gb.
 
