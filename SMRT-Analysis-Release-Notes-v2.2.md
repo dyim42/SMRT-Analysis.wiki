@@ -30,7 +30,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###SMRT® Portal###
 
 * **Applications Wizard** helps new SMRT Portal users to choose applications and their associated protocols for their specific analysis. This simplifies navigation for new users. (The feature can be turned off by users after the first use.)
-* **N50 statistics** now included in Overview, Filtering, and Mapping reports.
+* **N50 statistics** now included in many of the generated reports.
 * **Improved tooltip descriptions** display when editing protocol parameters. 
 
 ###Installation/Upgrade###
@@ -41,14 +41,14 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="New_Protocols"></a> New Protocols in v2.2
 * ``RS_HGAP_Assembly_3`` **(BETA)**
   * Optimized for speed: 10X improvement for small- and midsize genome assembly, providing shorter turnaround time.
-  * Increase maximum genome size to 500 Mb – 1 Gb.
+  * Increased the maximum size of genomes you can assemble to 500 Mb – 1 Gb.
 
 * ``RS_Minor_Variant`` **(BETA)**
   * Calls minor variants in a heterogeneous dataset against a user-provided reference sequence.
   * **Replaces** the ``RS_Minor_and_Compound_Variants`` protocol.
 
 * ``RS_IsoSeq`` **(BETA)**
-  * Use to classify, cluster, and map cDNA sequences. 
+  * Classifies, clusters, and maps cDNA sequences. 
   * Allows you to quality control cDNA reads (reads of insert).
   * Classifies PacBio reads into chimeric or non-chimeric, full-length (FL) or non-full-length (non-FL) reads. 
   * Predicts de novo consensus isoforms of transcripts using the ICE (Iterative clustering and error correction) algorithm.
@@ -56,7 +56,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ## <a name="Changed_Protocols"></a> Changes to Protocols in v2.2
 
-####v2.1 Protocol No Longer Available:####
+####Obsolete Protocol No Longer Available:####
 * ``RS_HGAP_Assembly_1``:  Use ``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
 * ``RS_cDNA_Mapping``:  Use ``RS_IsoSeq`` instead.
 * ``RS_Minor_and_Compound_Variants``:  Use ``RS_Minor_Variant`` instead.
@@ -64,12 +64,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
    * Use ``RS_Resequencing_Barcode`` if your input is **barcoded cmp.h5** files. 
    * Use ``RS_Subreads`` if your input is **barcoded FASTQ** files.
  
-####Name Change Only:####
+####Protocols Whose Names CHanged:####
 * ``RS_Filter_Only``:  Use ``RS_Subreads`` instead.
 * ``RS_Resequencing_ReadsOfInsert``:  Use ``RS_ReadsOfInsert_Mapping`` instead.
 * ``BridgeMapper_Beta``:  Use ``RS_BridgeMapper`` instead.
 
-####Enhanced Functionality:####
+####Protocols with Enhanced Functionality:####
 * ``RS_Long_Amplicon_Analysis``: Enhanced chimera filtering.
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2
