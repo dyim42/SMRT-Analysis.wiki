@@ -77,13 +77,6 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2
 
-###SMRT® Pipe - Assembly###
-* ...
-
-
-###SMRT® Analysis Web Services API###
-* .....
-
 ###SMRT® Portal##
 * .....
 
