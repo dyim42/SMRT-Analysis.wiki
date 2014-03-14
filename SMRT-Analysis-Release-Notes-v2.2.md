@@ -34,7 +34,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * **Improved tooltip descriptions** display when editing protocol parameters. 
 
 ###Installation/Upgrade###
-* One tarball supplied for **all** supported Operating Systems.
+* One tarball supplied for **all** supported operating systems.
 * The ``mySQL`` Server is now bundled with the tarball - no external mySQL is needed.
 
 
