@@ -72,9 +72,6 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ####Enhanced Functionality:####
 * ``RS_Long_Amplicon_Analysis``: Enhanced chimera filtering.
 
-###SMRT® Pipe ###
-* ...
-
 ## <a name="Fixed"></a> Fixed Issues in v2.2
 
 ###SMRT® Portal##
@@ -84,7 +81,6 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###SMRT® Pipe - Mapping###
 * .....
-
 
 ***
 
