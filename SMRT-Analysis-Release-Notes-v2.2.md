@@ -60,8 +60,10 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * ``RS_HGAP_Assembly_1``:  Use ``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
 * ``RS_cDNA_Mapping``:  Use ``RS_IsoSeq`` instead.
 * ``RS_Minor_and_Compound_Variants``:  Use ``RS_Minor_Variant`` instead.
-* ``RS_Resequencing_GATK_Barcode``:  Use...
-
+* ``RS_Resequencing_GATK_Barcode``:  
+   * Use ``RS_Resequencing_Barcode`` if your input is barcoded cmp.h5 files. 
+   * Use ``RS_Subreads`` if your input is barcoded FASTQ files.
+ 
 ####Name Change Only:####
 * ``RS_Filter_Only``:  Use ``RS_Subreads`` instead.
 * ``RS_Resequencing_ReadsOfInsert``:  Use ``RS_ReadsOfInsert_Mapping`` instead.
