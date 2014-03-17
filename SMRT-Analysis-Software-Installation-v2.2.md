@@ -144,7 +144,7 @@ For example, if `$SMRT_ROOT` is `/opt/smrtanalysis`, `/opt` is only writable by 
   ```
 
 * **Option 2:** The SMRT Analysis user does **not** have sudo privileges.
-For example, if you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory, however you still must have root login credentials for the mysql database.
+For example, if you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory.
 
   ```
   SMRT_ROOT=/home/<your_username>/smrtanalysis
@@ -161,17 +161,17 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   $SMRT_ROOT/admin/bin/kodosd start
   ```
   
-  If you need to rerun the script and have already extracted the file, you can rerun using the `--no-extract` option:
+  If you accidentally canceled out of the install/upgrade prompt and want to rerun the script without extracting again, you can rerun using the `--no-extract` option:
 
   `bash smrtanalysis-2.2.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT --no-extract`
 
-  To invoke the patch mechanism for fresh installations:
+  If you are installing after a patch has been released for the software, you can install both the software and the patch in one command using the -p option:
 
   ```
   bash /path/to/smrtanalysis-2.2.0.131971.run -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run --rootdir $SMRT_ROOT
   ```
 
-  * **Option 2**: **Please pay close attention as the upgrade procedure has changed.**  The new procedure requires running a script called ``smrtupdater`` from the old v2.1.1 smrtanalysis directory, which takes the path to the new v2.2.0 installer as an argument. [See below for more details.] (#Bookmark_UpgradeDetail)
+  * **Option 2**: If you are performing an **upgrade**, Run the script called ``smrtupdater`` from the old v2.1.1 smrtanalysis directory, which takes the path to the new v2.2.0 installer as an argument. [See below for more details.] (#Bookmark_UpgradeDetail)
 
   ```
   SMRT_ROOT=/opt/smrtanalysis
@@ -180,7 +180,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   $SMRT_ROOT/admin/bin/kodosd start
   ```
 
-To invoke the patch mechanism for upgrading installations:
+  If you are upgrading after a patch has been released for the software, you can upgrade both the software and the patch in one command using the -p option:
   ```
   bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run /path/to/smrtanalysis-2.2.0.131971.run
   ```
@@ -244,7 +244,9 @@ Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and prov
 
 #### Configuring Templates 
 
-The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). If you are using a non-SGE job managment system, you **must** create or edit the following files:
+Skip this section if you are using SGE.   Configuration files are automatically edited based on the questions you answered in the interactive prompts during installation.  
+
+If you are using a non-SGE job managment system, you **must** create or edit the **Job Management Template files**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). You **must** create or edit the following files:
 ```
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/start.tmpl
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/interactive.tmpl
@@ -253,7 +255,7 @@ The central component for setting up distributed computing in SMRT Analysis are 
 
 #### Specifying the PBS Job Management System
 
-PBS does **not** have a ``–sync`` option, so the ``interactive.tmpl`` file runs a script named ``qsw.py`` to simulate the functionality. You must edit **both** ``interactive.tmpl`` and ``start.tmpl``. 
+PBS does **not** have a ``–sync`` option, and the ``interactive.tmpl`` file runs a script named ``qsw.py`` to simulate the functionality. You must edit **both** ``interactive.tmpl`` and ``start.tmpl``. 
 
 1. Change the queue name to one that exists on your system. (This is the ``–q`` option.) 
 2. Change the parallel environment to one that exists on your system. (This is the ``-pe`` option.) 
