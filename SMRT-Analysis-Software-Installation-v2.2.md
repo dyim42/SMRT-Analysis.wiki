@@ -78,7 +78,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 ##<a name="HardReq"></a>Hardware Recommendations##
 
 ### 1 head node:###
-* Minimum 8 cores, with 2 GB RAM per core. We recommend 16 cores with 4 GB RAM per core for _de novo_ assemblies and larger references such as human.
+* Minimum 8 cores, with 2 GB RAM per core.
 * Minimum 250 GB of disk space.
 
 ### Compute nodes:###
