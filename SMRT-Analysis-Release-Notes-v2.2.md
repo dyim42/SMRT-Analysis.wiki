@@ -56,7 +56,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ## <a name="Changed_Protocols"></a> Changes to Protocols in v2.2
 
-####Obsolete Protocol No Longer Available:####
+####Obsolete protocols that are no longer available:####
 * ``RS_HGAP_Assembly_1``:  Use ``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
 * ``RS_cDNA_Mapping``:  Use ``RS_IsoSeq`` instead.
 * ``RS_Minor_and_Compound_Variants``:  Use ``RS_Minor_Variant`` instead.
@@ -64,12 +64,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
    * Use ``RS_Resequencing_Barcode`` if your input is **barcoded cmp.h5** files. 
    * Use ``RS_Subreads`` if your input is **barcoded FASTQ** files.
  
-####Protocols Whose Names CHanged:####
+####Protocols whose names changed:####
 * ``RS_Filter_Only``:  Use ``RS_Subreads`` instead.
 * ``RS_Resequencing_ReadsOfInsert``:  Use ``RS_ReadsOfInsert_Mapping`` instead.
 * ``BridgeMapper_Beta``:  Use ``RS_BridgeMapper`` instead.
 
-####Protocols with Enhanced Functionality:####
+####Protocols with enhanced functionality:####
 * ``RS_Long_Amplicon_Analysis``: Enhanced chimera filtering.
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2
