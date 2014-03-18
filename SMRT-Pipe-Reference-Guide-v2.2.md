@@ -35,6 +35,7 @@
  * [P_Fetch Module] (#P_Fetch)
  * [P_Filter Module] (#P_Filter)
  * [P_GenomicConsensus (Quiver) Module] (#P_Quiver)
+ * [P_IsoSeq Module] (#P_ISO)
  * [P_LongAmpliconAnalysis Module]  (#P_AMP)
  * [P_Mapping (BLASR) Module] (#P_Map)
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
@@ -986,6 +987,21 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 * ``sambam``: Default value = ``False``, Specifies whether to output a BAM representation of the cmp.h5 file. **(Optional)**
 
 * ``gff2Bed``: Default value = ``False``, Specifies whether to output a BED representation of the depth of coverage summary. **(Optional)**
+
+
+## <a name="P_ISO"></a> P_IsoSeq Module
+
+###Input:###
+
+* ``....``: ......
+
+###Output:###
+
+* ``....``: ......
+
+###Parameters:###
+
+* ``....``: ......
 
 ## <a name="P_Quiver"></a> P_GenomicConsensus (Quiver) Module
 
