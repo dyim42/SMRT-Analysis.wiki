@@ -999,7 +999,12 @@ This module is used for cDNA analysis, including cDNA reads quality control and 
 
 ###Input:###
 
-* ``....``: ......
+* ``input.fofn``:  A file containing the file names of PacBio movies produced by the ``P_Fetch`` module.
+
+* ``reads_of_insert.fasta``: FASTA file containing reads of insert produced by the ``P_CCS`` module.
+
+* ``reads_of_insert.fofn``:  A file containing the file names of reads of insert ccs.h5 files produced by the ``P_CCS`` module.
+
 
 ###Output:###
 
