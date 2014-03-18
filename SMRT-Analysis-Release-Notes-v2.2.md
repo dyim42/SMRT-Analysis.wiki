@@ -31,11 +31,11 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * **Minor Variant Analysis** sofware module now features quantitative detection to 1% genomic variants in a DNA sample. 
   * This can help you to identify rare serovars that can potentially cause disease.
 
-* **HGAP** is the PacBio genome assembly process.
+* **HGAP** is the PacBio genome assembly software.
 
-  * HGAP 2.0 is now the production version, and HGAP 3.0 is the beta version of the software. 
-  * HGAP 3.0 incorporates a 10-fold speed improvement for microbial assembly, as well as command line support for gigabase-size genomes. The increased speed should dramatically reduce the time required to complete assemble a full microbial genome.  
-  * HGAP 1.0 is no longer supported. We encouraged you to migrate to SMRT Analysis v2.2.
+ * HGAP 3.0 incorporates a **10-fold** speed improvement for microbial assembly, as well as command line support for gigabase-size genomes. The increased speed should dramatically reduce the time required to complete assemble a full microbial genome.  
+  * HGAP 2.0 is now the production version, and HGAP 3.0 is the beta version of the software.  
+  * HGAP 1.0 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.
 
 
 ###SMRT® Portal###
