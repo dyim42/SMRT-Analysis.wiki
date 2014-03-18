@@ -1400,11 +1400,13 @@ This module creates split alignments of Pacific Biosciences' reads for viewing w
 ###Input:###
 
 * ``input.fofn``: A file containing the file names of the raw input files used for the analysis.
-* ``data/aligned_reads.cmp.h5``: The initial alignments for each subread
+* ``data/aligned_reads.cmp.h5``: The initial alignments for each subread.
 
 ###Output:###
 
-* ``data/split_reads.bridgemapper.gz``: A gzipped, tab-separated file of split alignments. This file is consumed by SMRT View. **Note:** The meanings of some of the columns in this file have changed:
+* ``data/split_reads.bridgemapper.gz``: A gzipped, tab-separated file of split alignments. This file is consumed by SMRT View. 
+
+**Note:** The meanings of some of the columns in this file have changed:
   * The columns for BLASR scores now contain placeholder values. 
   * The columns for the starts and ends of alignments now follow the convention used in cmp.h5 files: Start is **always** less than end, regardless of the orientation of the alignment.
 
