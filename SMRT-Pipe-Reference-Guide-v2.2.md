@@ -7,7 +7,7 @@
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
  * [RS_AHA_Scaffolding] (#PRO_AHA)
- * [RS_BridgeMapper (Beta)] (#PRO_BM)
+ * [RS_BridgeMapper] (#PRO_BM)
  * [RS_CeleraAssembler] (#PRO_CEL)
  * [RS_HGAP_Assembly_2] (#PRO_HGAP2)
  * [RS_HGAP_Assembly_3 (Beta)] (#PRO_HGAP3)
@@ -347,7 +347,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2, w
 * P_AHA
 ```
 
-### <a name="PRO_BM"></a> RS_BridgeMapper (Beta):
+### <a name="PRO_BM"></a> RS_BridgeMapper:
 
 * Used for whole-genome or targeted resequencing.
 * Returns split alignments of PacBio reads using BLASR. 
@@ -1398,7 +1398,8 @@ This module creates split alignments of Pacific Biosciences' reads for viewing w
 
 ###Input:###
 
-* ``Filtered_subreads.fastq``: A FASTQ file containing subreads that passed quality filters.
+* ``input.fofn``: A file containing the file names of the raw input files used for the analysis.
+* ``data/aligned_reads.cmp.h5``: The initial alignments for each subread
 
 ###Output:###
 
