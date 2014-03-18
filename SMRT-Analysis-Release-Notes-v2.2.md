@@ -67,7 +67,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="Changed_Protocols"></a> Changes to Protocols in v2.2
 
 ####Obsolete protocols that are no longer available:####
-* ``RS_HGAP_Assembly_1``:  Use ``RS_HGAP_Assembly_2``, which  is greatly improved, and is now our production assembler.
+* ``RS_HGAP_Assembly_1``:  Use ``RS_HGAP_Assembly_2``, which  is now our production assembly software.
 * ``RS_cDNA_Mapping``:  Use ``RS_IsoSeq`` instead.
 * ``RS_Minor_and_Compound_Variants``:  Use ``RS_Minor_Variant`` instead.
 * ``RS_Resequencing_GATK_Barcode``:  
