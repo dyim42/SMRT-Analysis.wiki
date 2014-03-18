@@ -1001,7 +1001,10 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 ###Parameters:###
 
-* ``....``: ......
+* ``minScore``: Default value = ``10``, The minimum phmmer score to detect a primer in a read.
+* ``cluster``: Default value = ``False``, Specifies whether or not to predict de novo consensus isoforms using the ICE (Iterative Clustering and Error correction) algorithm.
+* ``cDNASize``: Default value = ``under1k``, The estimated cDNA size. Values are {“under1k”|”between1k2k”|”between2k3k”|”above3k”}
+* ``quiver``: Default value = ``False``, Specifies whether or not to call quiver to polish consensus isoforms. 
 
 ## <a name="P_Quiver"></a> P_GenomicConsensus (Quiver) Module
 
