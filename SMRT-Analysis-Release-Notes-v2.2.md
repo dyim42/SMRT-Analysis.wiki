@@ -32,7 +32,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * **HGAP** is the PacBio genome assembly software.
 
- * HGAP 3.0 incorporates a **10-fold** speed improvement for microbial assembly, as well as command line support for gigabase-size genomes. The increased speed should dramatically reduce the time required to complete assemble a full microbial genome.  
+ * HGAP 3.0 incorporates a **10-fold** speed improvement for microbial assembly, as well as command-line support for gigabase-size genomes. The increased speed should dramatically reduce the time required to complete assemble a full microbial genome.  
   * HGAP 2.0 is now the production version, and HGAP 3.0 is the beta version of the software.  
   * HGAP 1.0 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.
 
@@ -51,7 +51,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="New_Protocols"></a> New Protocols in v2.2
 * ``RS_HGAP_Assembly_3`` **(BETA)**
   * Optimized for speed: 10X improvement for small- and midsize genome assembly, providing shorter turnaround time.
-  * Increased the maximum size of genomes you can assemble to 500 Mb – 1 Gb.
+  * When called from the command-line, increased the maximum size of genomes you can assemble to 500 Mb – 1 Gb.
 
 * ``RS_Minor_Variant`` **(BETA)**
   * Calls minor variants in a heterogeneous dataset against a user-provided reference sequence.
