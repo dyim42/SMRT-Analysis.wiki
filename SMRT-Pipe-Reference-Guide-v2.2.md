@@ -991,6 +991,12 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 ## <a name="P_ISO"></a> P_IsoSeq Module
 
+This module is used for cDNA analysis, including cDNA reads quality control and de novo consensus isoforms prediction.
+ * Replaces the ``RS_cDNA_Mapping`` protocol, which has been moved off the primary analysis instrument.
+ * Generates reads of insert from SMRT Cell cDNA molecules, removes cDNA primers and poly-As from reads and classifies reads of insert into full-length or non-full-length, chimeric or non-chimeric reads. 
+* Predicts de novo consensus isoforms from classified reads (optional). 
+* Finally maps classified reads and predicted consensus isoforms to a provided reference sequence.
+
 ###Input:###
 
 * ``....``: ......
@@ -1001,10 +1007,13 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 ###Parameters:###
 
-* ``minScore``: Default value = ``10``, The minimum phmmer score to detect a primer in a read.
-* ``cluster``: Default value = ``False``, Specifies whether or not to predict de novo consensus isoforms using the ICE (Iterative Clustering and Error correction) algorithm.
-* ``cDNASize``: Default value = ``under1k``, The estimated cDNA size. Values are {“under1k”|”between1k2k”|”between2k3k”|”above3k”}
-* ``quiver``: Default value = ``False``, Specifies whether or not to call quiver to polish consensus isoforms. 
+* ``minScore``: Default value = ``10``,  The minimum phmmer score to detect a primer in a read.
+
+* ``cluster``: Default value = ``False``,  Specifies whether or not to predict de novo consensus isoforms using the ICE (Iterative Clustering and Error correction) algorithm.
+
+* ``cDNASize``: Default value = ``under1k``,  The estimated cDNA size. Values are {“under1k”|”between1k2k”|”between2k3k”|”above3k”}
+
+* ``quiver``: Default value = ``False``,  Specifies whether or not to call quiver to polish consensus isoforms. 
 
 ## <a name="P_Quiver"></a> P_GenomicConsensus (Quiver) Module
 
