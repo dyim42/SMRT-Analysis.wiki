@@ -19,10 +19,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###SMRT® Analysis###
 
 * New **IsoSeq™** software module supports applications in transcriptomics. 
+
   * Enables the functional characterization of transcripts and splice variants analyzed from the PacBio platform.  
   * Performs identification of full-length and/or chimeric sequences in genomic samples followed by optional steps to cluster similar isoforms and map them back to a reference genome.
 
 * New **Long amplicon Analysis** software module, working on PacBio’s extremely long sequence reads, allows for accurate allelic phasing and variant calling in large genomic intervals. 
+
   * Supports the analysis of novel haplotypes in biomedical loci of interest, such as the HLA region in the human genome.
   * Includes chimera filtering, providing greater confidence in genotyping results.
 
