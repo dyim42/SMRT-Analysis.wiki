@@ -28,8 +28,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
   * Supports the analysis of novel haplotypes in biomedical loci of interest, such as the HLA region in the human genome.
   * Includes chimera filtering, providing greater confidence in genotyping results.
 
-* **Minor Variant Analysis** sofware module now features quantitative detection to 1% genomic variants in a DNA sample. 
-  * This can help you to identify rare serovars that can potentially cause disease.
+* **Minor Variant Analysis** sofware module now features quantitative detection to 1% genomic variants in a DNA sample. This can help you to identify rare serovars that can potentially cause disease.
 
 * **HGAP** is the PacBio genome assembly software.
 
