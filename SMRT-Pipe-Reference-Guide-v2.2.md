@@ -991,11 +991,11 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 ## <a name="P_ISO"></a> P_IsoSeq Module
 
-This module is used for cDNA analysis, including cDNA reads quality control and de novo consensus isoforms prediction.
- * Replaces the ``RS_cDNA_Mapping`` protocol, which has been moved off the primary analysis instrument.
- * Generates reads of insert from SMRT Cell cDNA molecules, removes cDNA primers and poly-As from reads and classifies reads of insert into full-length or non-full-length, chimeric or non-chimeric reads. 
-* Predicts de novo consensus isoforms from classified reads (optional). 
-* Finally maps classified reads and predicted consensus isoforms to a provided reference sequence.
+This module is used for cDNA analysis, including cDNA reads quality control and de novo consensus isoforms prediction. It **replaces** the ``RS_cDNA_Mapping`` protocol.
+
+1. The module generates reads of insert from SMRT Cell cDNA molecules, removes cDNA primers and poly-As from reads, and then classifies reads of insert into full-length or non-full-length, chimeric or non-chimeric reads. 
+2. The module **optionally** predicts de novo consensus isoforms from classified reads. 
+3. Finally, the module maps classified reads and predicted consensus isoforms to a provided reference sequence.
 
 ###Input:###
 
