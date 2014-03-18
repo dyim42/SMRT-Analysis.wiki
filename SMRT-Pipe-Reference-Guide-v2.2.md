@@ -1033,7 +1033,7 @@ This module is used for cDNA analysis, including cDNA reads quality control and 
 
 * ``quiver``: Default value = ``False``,  Specifies whether or not to call quiver to polish consensus isoforms. 
 
-* ``gmap_n``: Default value = ``0``,  The maximum number of paths to show per isoform (i.e., GMAP ``--npaths`` Option). If set to ``0``, GMAP will output two paths if chimeras are detected; one path if **not** detected. 
+* ``gmap_n``: Default value = ``0``,  The maximum number of paths to show per isoform (that is, the GMAP ``--npaths`` option). If set to ``0``, GMAP will output **two** paths if chimeras are detected; **one** path if chimeras are not detected. 
 
 ## <a name="P_Quiver"></a> P_GenomicConsensus (Quiver) Module
 
