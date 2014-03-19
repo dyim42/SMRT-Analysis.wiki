@@ -51,7 +51,6 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="New_Protocols"></a> New Protocols in v2.2
 * ``RS_HGAP_Assembly_3`` **(BETA)**
   * Optimized for speed: 10X improvement for small- and midsize genome assembly, providing shorter turnaround time.
-  * When called from the command-line, increased the maximum size of genomes you can assemble to 500 Mb – 1 Gb.
 
 * ``RS_Minor_Variant`` **(BETA)**
   * Calls minor variants in a heterogeneous dataset against a user-provided reference sequence.
