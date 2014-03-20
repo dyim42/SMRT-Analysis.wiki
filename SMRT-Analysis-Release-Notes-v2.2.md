@@ -78,21 +78,33 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * ``RS_Resequencing_ReadsOfInsert``:  Use ``RS_ReadsOfInsert_Mapping`` instead.
 * ``BridgeMapper_Beta``:  Use ``RS_BridgeMapper`` instead.
 
-####Protocols with enhanced functionality:####
-* ``RS_Long_Amplicon_Analysis``: Enhanced chimera filtering.
+####Protocols - Enhanced functionality:####
+* Enhanced the chimera filtering in the``RS_Long_Amplicon_Analysis`` protocol. 
+* Added support for filtering control reads out of the filtered FASTA/FASTQ files the``RS_HGAP_Assembly_2`` protocol.
+* Added new "Spike-in control" module to **all** protocols.
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2
 
 ###SMRT® Portal##
 * Users logged in as Scientist can now archive and restore their own jobs. (24442) 
-* Protocols were consolidated and reorganized. (24622) 
+* Consolidated and reorganized the protocols. (24622) 
 * Now calls a script to backup the database. (24644)
+* Added the build number to the "About" dialog. (24303)
 
 ###SMRT® Assembly##
 * Made the use of cluster resources more efficient. (24540) 
 
-###SMRT® Pipe - COnsensus###
+###SMRT® Pipe###
+* Made various improvements to reduce memory in the resequencing pipeline. (24455)
+* Made the AHA algorithm work with reference sequence headers that contain space characters. (24407)
+
+###SMRT® Pipe - Consensus###
 * Quiver now gives high confidence to variants in extremely low coverage regions. (24541) 
+* Made many improvements to Quiver. (23819)
+
+###SMRT® Pipe - Base Modifications###
+* Made many general scaling improvements. (24059)
+
 
 
 ## <a name="Known"></a> Known Issues in v2.2
