@@ -84,10 +84,15 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="Fixed"></a> Fixed Issues in v2.2
 
 ###SMRT® Portal##
+* Users logged in as Scientist can now archive and restore their own jobs. (24442) 
+* Protocols were consolidated and reorganized. (24622) 
 * Now calls a script to backup the database. (24644)
 
 ###SMRT® Assembly##
 * Made the use of cluster resources more efficient. (24540) 
+
+###SMRT® Pipe - COnsensus###
+* Quiver now gives high confidence to variants in extremely low coverage regions. (24541) 
 
 
 ## <a name="Known"></a> Known Issues in v2.2
