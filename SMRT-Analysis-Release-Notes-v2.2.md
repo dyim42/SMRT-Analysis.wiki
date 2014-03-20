@@ -92,17 +92,17 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * Added the build number to the **About** dialog. (24303)
 * Made changes to the Reads of Insert labeling in the Protocols Details dialog. (24675)
 
-###SMRT® Assembly##
-* Made the use of cluster resources more efficient. (24540) 
-* Added a Contig Depth vs Quality Report. (24429)
-
 ###SMRT® Pipe###
 * Made various improvements to reduce memory in the resequencing pipeline. (24455)
 * Made the AHA algorithm work with reference sequence headers that contain space characters. (24407)
 
+###SMRT® Pipe - Assembly##
+* Made the use of cluster resources more efficient. (24540) 
+* Added a Contig Depth vs Quality Report. (24429)
+
 ###SMRT® Pipe - Consensus###
-* Quiver now gives high confidence to variants in extremely low coverage regions. (24541) 
 * Made many improvements to Quiver. (23819)
+* Quiver now gives high confidence to variants in extremely low coverage regions. (24541) 
 
 ###SMRT® Pipe - Base Modifications###
 * Made many general scaling improvements. (24059)
