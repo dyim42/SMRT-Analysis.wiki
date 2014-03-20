@@ -79,8 +79,8 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * ``BridgeMapper_Beta``:  Use ``RS_BridgeMapper`` instead.
 
 ####Protocols - Enhanced functionality:####
-* Enhanced the chimera filtering in the``RS_Long_Amplicon_Analysis`` protocol. 
-* Added support for filtering control reads out of the filtered FASTA/FASTQ files the``RS_HGAP_Assembly_2`` protocol.
+* Enhanced the chimera filtering in the ``RS_Long_Amplicon_Analysis`` protocol. 
+* Added support for filtering control reads out of the filtered FASTA/FASTQ files the ``RS_HGAP_Assembly_2`` protocol.
 * Added new "Spike-in control" module to **all** protocols.
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2
