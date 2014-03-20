@@ -89,10 +89,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * Users logged in as Scientist can now archive and restore their own jobs. (24442) 
 * Consolidated and reorganized the protocols. (24622) 
 * Now calls a script to backup the database. (24644)
-* Added the build number to the "About" dialog. (24303)
+* Added the build number to the **About** dialog. (24303)
+* Made changes to the Reads of Insert labeling in the Protocols Details dialog. (24675)
 
 ###SMRT® Assembly##
 * Made the use of cluster resources more efficient. (24540) 
+* Added a Contig Depth vs Quality Report. (24429)
 
 ###SMRT® Pipe###
 * Made various improvements to reduce memory in the resequencing pipeline. (24455)
@@ -105,11 +107,12 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###SMRT® Pipe - Base Modifications###
 * Made many general scaling improvements. (24059)
 
-
+###SMRT® Pipe - Long Amplicon Analysis###
+* Chimera detection now works correctly. (24565)
 
 ## <a name="Known"></a> Known Issues in v2.2
 
-###SMRT® Pipe - Mapping###
+###SMRT® ......###
 * .....
 
 ***
