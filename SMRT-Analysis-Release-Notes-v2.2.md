@@ -84,7 +84,11 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="Fixed"></a> Fixed Issues in v2.2
 
 ###SMRT® Portal##
-* .....
+* Now calls a script to backup the database. (24644)
+
+###SMRT® Assembly##
+* Made the use of cluster resources more efficient. (24540) 
+
 
 ## <a name="Known"></a> Known Issues in v2.2
 
