@@ -46,8 +46,6 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 * Now includes Celera® Assembler 8.1 bundled with the tarball.
 * Now includes the ``phmmer`` prebuilt binary bundled with the tarball.
 
-
-
 ## <a name="ENH_Protocols"></a> Enhanced Protocols in v2.2.0
 
 * ``RS_HGAP_Assembly_3`` **(BETA)**: Optimized for speed: 10X improvement for small- and midsize genome assembly, providing shorter turnaround time.
@@ -120,7 +118,8 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 * Need more robust validation of input ``bax.h5`` and ``bas.h5`` files when creating a job. (23246)
 * SAM files output by BLASR do not conform to the SAM format. (23264)
 * Some Base Modification jobs can take much too long to run. (24058)
-* Need more robust validation than os.path.exists() in python to avoid NFS issues . (24549)
+* Need more robust validation than os.path.exists() in python to avoid NFS issues. (24549)
+* ``pbalign.py``incorrectly treats a multipart bas.h5 file as a CCS file, and aborts when it can't find data it needs. (24173)
 
 ***
 
