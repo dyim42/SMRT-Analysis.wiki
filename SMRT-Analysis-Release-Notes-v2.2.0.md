@@ -33,6 +33,8 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 
 * Quiver (PacBio's consensus caller) includes improved handling of experiments containing different chemistries, as well as improved robustness and speed for the P5-C3 chemistry.
 
+* Improved documentation and examples of SMRT Pipe module interfaces.
+
 ###SMRT® Portal###
 
 * **Protocol Selector** helps new SMRT Portal users to choose applications and their associated protocols for their specific analysis. This simplifies navigation for new users. (The feature can be turned off by users after the first use.)
@@ -119,8 +121,10 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 * SAM files output by BLASR do not conform to the SAM format. (23264)
 * Some Base Modification jobs can take much too long to run. (24058)
 * Need more robust validation than os.path.exists() in python to avoid NFS issues. (24549)
-* ``pbalign.py``incorrectly treats a multipart bas.h5 file as a CCS file, and aborts when it can't find data it needs. (24173)
-
+* ``pbalign.py`` incorrectly treats a multipart bas.h5 file as a CCS file, and aborts when it can't find data it needs. (24173)
+* SMRT Analysis was designed to work with known supported workflows. The command-line tools are not as robust; users must be aware of memory constraints. (24090)
+* The Motif Finder software gets confused with high-GC genome base modifications.  (24315)
+*  (24725)
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
