@@ -31,8 +31,6 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
   * HGAP 2 is now our **production** assembly software and HGAP 3 is the beta version.  
   * HGAP 1 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.0
 
-* Now includes Celera® Assembler 8.1
-
 * Quiver includes improved handling of experiments containing different chemistries, and improved robustness and speed for the P5-C3 chemistry.
 
 ###SMRT® Portal###
@@ -44,7 +42,10 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 
 ###Installation/Upgrade###
 * One tarball supplied for **all** supported operating systems.
-* The ``mySQL`` Server is now bundled with the tarball - no external mySQL is needed.
+* Now includes the ``mySQL`` Server is now bundled with the tarball - no external mySQL is needed.
+* Now includes Celera® Assembler 8.1 bundled with the tarball.
+* Now includes the ``phmmer`` prebuilt binary bundled with the tarball.
+
 
 
 ## <a name="ENH_Protocols"></a> Enhanced Protocols in v2.2.0
@@ -91,6 +92,7 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 ###SMRT® Pipe###
 * Made various improvements to reduce memory in the resequencing pipeline. (24455)
 * Made the AHA algorithm work with reference sequence headers that contain space characters. (24407)
+* GMAP updated to the 2013-11-22 version. (24181)
 
 ###SMRT® Pipe - Assembly##
 * Made the use of cluster resources more efficient. (24540) 
