@@ -14,27 +14,24 @@ The SMRT® Analysis software suite performs assembly and variant detection analy
 
 For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2).
 
-## <a name="New"></a> New Features in v2.2
+## <a name="New"></a> New Features in v2.2.0
 
 ###SMRT® Analysis###
 
 * New **IsoSeq™** software module supports applications in transcriptomics. 
 
-  * Enables the functional characterization of transcripts and splice variants analyzed from the PacBio platform.  
-  * Performs identification of full-length and/or chimeric sequences in genomic samples followed by optional steps to cluster similar isoforms and map them back to a reference genome.
+  * Performs structural characterization of transcripts and splice variants analyzed from the PacBio platform.  
+  * Performs identification of full-length and/or chimeric transcripts in genomic samples followed by optional steps to cluster similar isoforms and map them back to a reference genome.
 
-* Major improvements to the **Long amplicon Analysis** software module. Works with PacBio’s extremely long sequence reads, and allows for accurate allelic phasing and variant calling in large genomic intervals. 
+* The **Long amplicon Analysis** software module now includes chimera filtering, providing greater confidence in genotyping results.
 
-  * Supports the analysis of novel haplotypes in biomedical loci of interest, such as the HLA region in the human genome.
-  * Includes chimera filtering, providing greater confidence in genotyping results.
+* The **Minor Variant Analysis** software module now uses a more sophisticated model tuned to PacBio reads; the same as used with Quiver. 
 
-* **Minor Variant Analysis** sofware module now features quantitative detection to 1% genomic variants in a DNA sample. This can help you to identify rare serovars that can potentially cause disease.
+features quantitative detection to 1% genomic variants in a DNA sample. This can help you to identify rare serovars that can potentially cause disease.
 
-* **HGAP** is the PacBio genome assembly software.
-
- * HGAP 3.0 incorporates a **10-fold** speed improvement for microbial assembly. The increased speed should dramatically reduce the time required to complete assemble a full microbial genome.  
-  * HGAP 2.0 is now our **production** assembly software and HGAP 3.0 is the beta version.  
-  * HGAP 1.0 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.
+* **HGAP 3** (the PacBio genome assembly software) now incorporates a potentially **10-fold** speed improvement (wall-clock time)for microbial assembly. The increased speed should dramatically reduce the time required to complete assemble a full microbial genome.  
+  * HGAP 2 is now our **production** assembly software and HGAP 3 is the beta version.  
+  * HGAP 1 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.0
 
 
 ###SMRT® Portal###
