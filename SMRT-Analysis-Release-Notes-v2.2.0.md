@@ -95,7 +95,7 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 * Made various improvements to reduce memory in the resequencing pipeline. (24455)
 * Made the AHA algorithm work with reference sequence headers that contain space characters. (24407)
 * GMAP updated to the 2013-11-22 version. (24181)
-* We now first cache the user environment **before** installation, then reinstall it after SMRT Analysis is installed.  <CORRECT?>    (24668, 24881)
+* We now first cache the user environment **before** installation, then reinstall it after SMRT Analysis is installed. <CORRECT?>  (24668, 24881)
 
 ###SMRT® Pipe - Assembly##
 * Made the use of cluster resources more efficient. (24540) 
