@@ -344,16 +344,6 @@ Use this function to obtain information about a specific user. **(Administrators
 * **Parameters:** ``userName=string`` 
 * **Returns:** ``User``
 
-### <a name="USR_Create"></a> Create User Function
-Use this function to **add** a new user to the system. Note that the user needs to be registered to gain access. **(Administrators only)**
-
-* **URL:**  ``/users/create`` (Using POST),``/users`` (Using PUT)
-* **Method:** ``POST``, ``PUT``
-* **Parameters:** 
- * ``data=User`` (Using POST)
- * ``User`` (Using PUT)
-* **Returns:** ``PrimaryKey``
-
 ### <a name="USR_Save"></a> Save User Function
 Use this function to **save** changes made to a user. **(Administrators only)**
 
