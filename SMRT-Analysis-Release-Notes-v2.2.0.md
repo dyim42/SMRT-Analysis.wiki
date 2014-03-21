@@ -75,6 +75,8 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
    * Use ``RS_Subreads`` if your desired output is FASTQ files containing reads split up by barcodes.
    * Use ``RS_Resequencing_Barcode`` if your desired output is cmp.h5 files containing reads split up by barcodes. 
 
+**Note:** GATK and associated executables are **not** included in v2.2.0.
+
 ###Protocols whose names changed:###
 * ``RS_Filter_Only``:  Use ``RS_Subreads`` instead.
 * ``RS_Resequencing_ReadsOfInsert``:  Use ``RS_ReadsOfInsert_Mapping`` instead.
@@ -93,14 +95,19 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 * Made various improvements to reduce memory in the resequencing pipeline. (24455)
 * Made the AHA algorithm work with reference sequence headers that contain space characters. (24407)
 * GMAP updated to the 2013-11-22 version. (24181)
+* We now first cache the user environment **before** installation, then reinstall it after SMRT Analysis is installed.  <CORRECT?>    (24668, 24881)
 
 ###SMRT® Pipe - Assembly##
 * Made the use of cluster resources more efficient. (24540) 
 * Added a Contig Depth vs Quality Report. (24429)
 
+###SMRT® Pipe - Barcoding##
+* Fixed two issues in ``pbbarcode`` scoring that caused mislabeling in paired mode. (24426)
+
 ###SMRT® Pipe - Consensus###
 * Improved handling of experiments containing different chemistries, and improved robustness and speed for the P5-C3 chemistry. (23819)
 * Quiver now gives high confidence to variants in extremely low coverage regions. (24541) 
+* The ``RS_Resequencing_ReadsOfInsert`` protocol does not include variant calling. (24374)
 
 ###SMRT® Pipe - Base Modifications###
 * Made many general scaling improvements - now works with medium-scale genomes, such as Arabadopsis. (24059)
@@ -124,7 +131,8 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 * ``pbalign.py`` incorrectly treats a multipart bas.h5 file as a CCS file, and aborts when it can't find data it needs. (24173)
 * SMRT Analysis was designed to work with known supported workflows. The command-line tools are not as robust; users must be aware of memory constraints. (24090)
 * The Motif Finder software gets confused with high-GC genome base modifications.  (24315)
-*  (24725)
+* Quiver produced a 5-mer repeat compression in the consensus.(24725)
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
