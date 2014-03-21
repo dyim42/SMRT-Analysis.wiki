@@ -31,7 +31,7 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
   * HGAP 2 is now our **production** assembly software and HGAP 3 is the beta version.  
   * HGAP 1 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.0
 
-* Quiver includes improved handling of experiments containing different chemistries, and improved robustness and speed for the P5-C3 chemistry.
+* Quiver (PacBio's consensus caller) includes improved handling of experiments containing different chemistries, as well as improved robustness and speed for the P5-C3 chemistry.
 
 ###SMRT® Portal###
 
@@ -113,8 +113,14 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 
 ## <a name="Known"></a> Known Issues in v2.2.0
 
-###SMRT® ......###
-* .....
+###SMRT® Analysis###
+
+* SMRT Analysis has **not** been tested with all Job Management system, and may not work correctly with glusterFS. (22571, 23220)
+* ReferenceUploader fails if there are illegal ``>`` characters in the FASTA file header. (24236)
+* Need more robust validation of input ``bax.h5`` and ``bas.h5`` files when creating a job. (23246)
+* SAM files output by BLASR do not conform to the SAM format. (23264)
+* Some Base Modification jobs can take much too long to run. (24058)
+* Need more robust validation than os.path.exists() in python to avoid NFS issues . (24549)
 
 ***
 
