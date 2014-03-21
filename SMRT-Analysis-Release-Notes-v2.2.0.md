@@ -1,10 +1,10 @@
 * [Introduction] (#Intro)
 * [Installation] (#Install)
-* [New Features in v2.2] (#New)
-* [New Protocols in v2.2] (#New_Protocols)
-* [Changes to Protocols in v2.2] (#Changed_Protocols)
-* [Fixed Issues in v2.2] (#Fixed)
-* [Known Issues in v2.2] (#Known)
+* [New Features in v2.2.0] (#New)
+* [New Protocols in v2.2.0] (#New_Protocols)
+* [Changes to Protocols in v2.2.0] (#Changed_Protocols)
+* [Fixed Issues in v2.2.0] (#Fixed)
+* [Known Issues in v2.2.0] (#Known)
 
 ## <a name="Intro"></a> Introduction
 
