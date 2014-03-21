@@ -18,7 +18,6 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###SMRT® Analysis###
 
 * New **IsoSeq™** software module supports applications in transcriptomics. 
-
   * Performs structural characterization of transcripts and splice variants analyzed from the PacBio platform.  
   * Performs identification of full-length and/or chimeric transcripts in genomic samples followed by optional steps to cluster similar isoforms and map them back to a reference genome.
 
@@ -32,6 +31,9 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
   * HGAP 2 is now our **production** assembly software and HGAP 3 is the beta version.  
   * HGAP 1 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.0
 
+* Now includes Celera® Assembler 8.1
+
+* Quiver includes improved handling of experiments containing different chemistries, and improved robustness and speed for the P5-C3 chemistry.
 
 ###SMRT® Portal###
 
@@ -95,14 +97,17 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 * Added a Contig Depth vs Quality Report. (24429)
 
 ###SMRT® Pipe - Consensus###
-* Made many improvements to Quiver. (23819)
+* Improved handling of experiments containing different chemistries, and improved robustness and speed for the P5-C3 chemistry. (23819)
 * Quiver now gives high confidence to variants in extremely low coverage regions. (24541) 
 
 ###SMRT® Pipe - Base Modifications###
-* Made many general scaling improvements. (24059)
+* Made many general scaling improvements - now works with medium-scale genomes, such as Arabadopsis. (24059)
 
 ###SMRT® Pipe - Long Amplicon Analysis###
-* Chimera detection now works correctly. (24565)
+* Improved chimera detection. (24565)
+
+###SMRT® Pipe - Mapping###
+* Replaced ``compareSequences.py`` with ``pbalign.py`` (24093)
 
 ## <a name="Known"></a> Known Issues in v2.2.0
 
