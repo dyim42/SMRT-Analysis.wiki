@@ -38,6 +38,7 @@ features quantitative detection to 1% genomic variants in a DNA sample. This can
 * **Protocol Selector** helps new SMRT Portal users to choose applications and their associated protocols for their specific analysis. This simplifies navigation for new users. (The feature can be turned off by users after the first use.)
 * **N50 statistics** now included in many of the generated reports.
 * **Improved tooltip descriptions** display when editing protocol parameters. 
+* Can now create output FASTA/FASTQ files without the control reads.
 
 ###Installation/Upgrade###
 * One tarball supplied for **all** supported operating systems.
