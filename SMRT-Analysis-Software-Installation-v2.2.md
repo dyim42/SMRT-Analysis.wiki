@@ -1,5 +1,5 @@
-* [What's New?] (whats-new)
-  * [Release Notes] (#Release_Notes)
+* [What's New?] (#whats-new)
+  * [Release Notes] (#release-notes)
 * [Quick Start Guide] (#Quick_Start_Guide)
   * [Downloading Files] (#downloading-files)
   * [Installation] (#Quick_Install)
@@ -44,7 +44,7 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 ```
 
 
-## <a name="Release_Notes"></a> Release Notes
+##Release Notes##
 See [SMRT Analysis Release Notes v2.2.0](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.2.0) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
 
