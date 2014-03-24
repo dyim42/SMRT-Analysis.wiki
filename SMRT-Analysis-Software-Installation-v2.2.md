@@ -50,7 +50,7 @@ SMRT Analysis migrated to a completely new directory structure starting with v2.
 
 ## <a name="Cloud"></a> Running SMRT® Analysis in the Cloud ##
 
-Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image (AMI) with SMRT Analysis pre-installed. For details, see the document [Running SMRT Analysis on Amazon] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.1/doc/Running SMRT Analysis on Amazon.pdf).
+Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image (AMI) with SMRT Analysis pre-installed. For details, click [here] (https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/%22Installing%22-SMRT-Portal-the-easy-way---Launching-A-SMRT-Portal-AMI).
 
 ## <a name="SoftReq"></a>Software Prerequisites##
 
