@@ -47,9 +47,9 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 See [SMRT Analysis Release Notes v2.2.0](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.2.0) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
 
-#<a name="Quick_Start_Guide"></a> Quick Start Guide
+#<a name="Quick_Start_Guide"></a>Quick Start Guide
 
-##<a name="Downloading_Files"></a> Downloading Files
+##<a name="Downloading_Files"></a>Downloading Files
 
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
  
