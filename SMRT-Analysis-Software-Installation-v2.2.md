@@ -1,6 +1,7 @@
 * [What's New?] (#Whats_New)
   * [Release Notes] (#Release_Notes)
 * [Quick Start Guide] (#Quick_Start_Guide)
+  * [Downloading Files] (#downloading-files)
   * [Installation] (#Quick_Install)
   * [Upgrade] (#Quick_Upgrade)
 * [Detailed Installation Guide] (#Installation_Detail)
