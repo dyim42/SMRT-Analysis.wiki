@@ -11,7 +11,7 @@ The SMRT® Analysis software suite performs assembly and variant detection analy
 
 ## <a name="Install"></a> Installation
 
-For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2).
+For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0).
 
 ## <a name="New"></a> New Features in v2.2.0
 
