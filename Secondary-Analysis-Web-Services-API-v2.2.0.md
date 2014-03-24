@@ -1427,7 +1427,7 @@ Use this function to **set** the path to the directory used to store archived jo
 Use this function to **enable** or **disable** the Protocol Selector wizard.
 
 * **URL:**  ``/settings/enable-wizards``
-* **Method:** ``GET`
+* **Method:** ``GET``
 * **Returns:** ``A notice message object.``
 
 ## <a name="GR_SVC"></a> Group Service
