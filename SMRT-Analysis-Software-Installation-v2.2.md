@@ -180,7 +180,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   $SMRT_ROOT/admin/bin/kodosd start
   ```
 
-  If you are upgrading after a patch has been released for the software, you can upgrade both the software and the patch in one command using the -p option:
+  If you are upgrading after a patch has been released for the software, you can upgrade both the software and the patch in one command using the ``-p`` option:
   ```
   bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run /path/to/smrtanalysis-2.2.0.131971.run
   ```
