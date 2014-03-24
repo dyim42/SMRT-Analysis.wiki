@@ -65,7 +65,6 @@
   * [Job Raw-Read Function] (#JOB_RR)
 * [Protocol Service] (#PRO_SVC)
   * [List Protocols Function] (#PRO_List)
-  * [List Protocol Names Function] (#PRO_ListNames)
   * [Protocol Details Function] (#PRO_Det)
   * [Create Protocol Function] (#PRO_CR)
   * [Update Protocol Function] (#PRO_UP)
@@ -1183,13 +1182,6 @@ Use this function to obtain all the **active** and **inactive** protocols in the
 * **URL:**  ``/protocols``
 * **Method:** ``GET``
 * **Returns:** ``PagedList<Protocol>``
-
-### <a name="PRO_ListNames"></a> List Protocol Names Function
-Use this function to obtain the names of all the **active** protocols in the system.
-
-* **URL:**  ``/protocols/names``
-* **Method:** ``GET``
-* **Returns:** ``List<string>``
 
 ### <a name="PRO_Det"></a> Protocol Details Function
 Use this function to obtain **details** about a protocol.
