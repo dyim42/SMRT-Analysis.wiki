@@ -57,7 +57,7 @@ In a typical installation of the SMRT Analysis Software, the SMRT Portal web app
 
 * The latest version of SMRT Pipe is available [here] (http://pacificbiosciences.github.io/DevNet/).
 
-* SMRT Pipe can also be accessed using the Secondary Analysis Web Services API. For details, see [Secondary Analysis Web Services API](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Secondary-Analysis-Web-Services-API-v2.2).
+* SMRT Pipe can also be accessed using the Secondary Analysis Web Services API. For details, see [Secondary Analysis Web Services API](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Secondary-Analysis-Web-Services-API-v2.2.0).
 
 **Note:**
 Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer to the installation directory for SMRT Analysis (also known as ``$SEYMOUR_HOME``). Replace this path with the path appropriate to your installation when using this document.
@@ -100,7 +100,7 @@ Following are some of the available options for invoking ``smrtpipe.py``:
 ```
 --distribute
 ```
-* Distributes the computation across a compute cluster. For information on onfiguring SMRT Pipe for a distributed computation environment, see [SMRT Analysis Software Installation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2).
+* Distributes the computation across a compute cluster. For information on onfiguring SMRT Pipe for a distributed computation environment, see [SMRT Analysis Software Installation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0).
 
 ```
 --help
@@ -336,7 +336,7 @@ Following is a complete example of a settings file for running filtering, mappin
 
 ## <a name="PortalProtocols"></a> SMRT Portal Protocols
 
-Following are the secondary analysis protocols included in SMRT Analysis v2.2, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
+Following are the secondary analysis protocols included in SMRT Analysis v2.2.0, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
 
 ### <a name="PRO_AHA"></a> RS_AHA_Scaffolding:
 
