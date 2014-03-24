@@ -49,6 +49,10 @@ See [SMRT Analysis Release Notes v2.2.0](https://github.com/PacificBiosciences/S
 
 #<a name="Quick_Start_Guide"></a> Quick Start Guide
 
+##<a name="Downloading_Files"></a> Downloading Files
+
+Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
+ 
 ##<a name="Quick_Install"></a> Installation
 
   ```
