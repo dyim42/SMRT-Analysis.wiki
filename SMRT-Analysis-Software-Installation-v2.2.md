@@ -1,4 +1,4 @@
-* [What's New?] (#Whats_New)
+* [What's New?] (whats-new)
   * [Release Notes] (#Release_Notes)
 * [Quick Start Guide] (#Quick_Start_Guide)
   * [Downloading Files] (#downloading-files)
@@ -26,7 +26,7 @@
 * [Changes from SMRT® Analysis v2.1.1] (#Release_Notes)
 
 
-#<a name="Whats_New"></a> What's New? #
+#What's New?#
 
 Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``, and it will **not** need to specify it explicitly in any setup.sh files or elsewhere, such as in user ``.bash*`` files.  We still recommend that ``$SMRT_ROOT`` be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows (arrows indicate softlinks):
 
