@@ -96,6 +96,7 @@
   * [Set Anonymous Web and UI Access Function] (#SET_SetUIWS)
   * [Get Job Archive Directory Function] (#SET_GetArch)
   * [Set Job Archive Directory Path Function] (#SET_SetArch)
+  * [Set Enable/Disable Wizards] (#SET_EnableWizard)
 * [Groups Service] (#GR_SVC)
   * [Create Group Function] (#GR_CR)
   * [Save Group Function] (#GR_Save)
@@ -1420,6 +1421,13 @@ Use this function to **set** the path to the directory used to store archived jo
 * **URL:**  ``/settings/job-archive``
 * **Method:** ``POST``, ``PUT``
 * **Parameters:**  ``path=string``
+* **Returns:** ``A notice message object.``
+
+### <a name="SET_EnableWizard"></a> Set Enable Wizards
+Use this function to **enable** or **disable** the Protocol Selector wizard.
+
+* **URL:**  ``/settings/enable-wizards``
+* **Method:** ``GET`
 * **Returns:** ``A notice message object.``
 
 ## <a name="GR_SVC"></a> Group Service
