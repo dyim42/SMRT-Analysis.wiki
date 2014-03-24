@@ -114,9 +114,9 @@ The following instructions apply to **fresh v2.2.0 installations** and **v2.1.1 
 ##Upgrading from SMRT Analysis v2.0.1 or earlier##
 SMRT Analysis does **not** support skip-level version upgrades. The recommended upgrade path is to incrementally upgrade to each version, that is:
 
-``1.4 -> 2.0 -> 2.0.1 -> 2.1.1 -> 2.2``
+``1.4 -> 2.0 -> 2.0.1 -> 2.1.1 -> 2.2.0``
 
-Alternately, you may opt for a fresh installation of SMRT Analysis v2.2 and manually import old SMRT® Cells and jobs to preserve analysis history.
+Alternately, you may opt for a fresh installation of SMRT Analysis v2.2.0 and manually import old SMRT® Cells and jobs to preserve analysis history.
 
 See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis:
 * [[SMRT Analysis Software Installation v2.0.1]]
