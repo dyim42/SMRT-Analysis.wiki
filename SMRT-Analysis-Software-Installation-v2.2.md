@@ -335,7 +335,7 @@ Register the administrative user and set up the SMRT Portal GUI.
 
 ###Verify the Installation###
 
-Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
+Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT® Cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
 Open your web browser and clear the browser cache:
 
@@ -396,7 +396,7 @@ The script performs the following:
 * Checks that the OS and hardware requirements are still met
 * Transfers computing configurations from a previous installation
 * Upgrades any references as necessary
-* Preserves SMRT Cells, jobs, and users from a previous installation by updating smrtportal database schema changes as necessary
+* Preserves SMRT® Cells, jobs, and users from a previous installation by updating smrtportal database schema changes as necessary
 * Preserves special directories settings
   * Updates the `$SMRT_ROOT/tmpdir` softlink 
   * Updates the `$SMRT_ROOT/userdata` softlink
