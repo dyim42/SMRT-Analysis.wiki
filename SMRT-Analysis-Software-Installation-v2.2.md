@@ -54,7 +54,7 @@ See [SMRT Analysis Release Notes v2.2.0](https://github.com/PacificBiosciences/S
 
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
  
-##<a name="Quick_Install"></a> Installation
+##<a name="Quick_Install"></a>Installation
 
   ```
   SMRT_ROOT=/opt/smrtanalysis
@@ -67,7 +67,7 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
   ```
 
 
-##<a name="Quick_Upgrade"></a> Upgrade
+##<a name="Quick_Upgrade"></a>Upgrade
 
   ```
   SMRT_ROOT=/opt/smrtanalysis
@@ -76,7 +76,7 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
   $SMRT_ROOT/admin/bin/kodosd start
   ```
 
-#<a name="Detailed_Installation_Guide"></a> Detailed Installation Guide
+#<a name="Detailed_Installation_Guide"></a>Detailed Installation Guide
 ##<a name="System_Requirements"></a>System Requirements#
 
 ###<a name="Hardware_Requirements"></a>Hardware
