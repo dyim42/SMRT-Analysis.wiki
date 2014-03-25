@@ -152,7 +152,7 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 
 Please refer to the **IT Site Prep** guide provided with your instrument purchase for more details.
 
-See also [What data storage is compatible with SMRT Analysis%3F](What-data-storage-is-compatible-with-SMRT-Analysis%3F)
+See also [What data storage is compatible with SMRT Analysis?](What-data-storage-is-compatible-with-SMRT-Analysis%3F)
 
 1. The **SMRT Analysis software directory** (we recommend `$SMRT_ROOT=/opt/smrtanalysis`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 
