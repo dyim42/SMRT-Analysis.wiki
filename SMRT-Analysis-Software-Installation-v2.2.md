@@ -21,7 +21,7 @@
     * [Set up SMRT Portal] (#set-up-smrt-portal)
     * [Verify Installation] (#verify-installation)
     * [Optional Configurations] (#optional-configurations)
-      * [Set up userdata directory] (#set-up-userdata-directory)
+      * [Set up User Data directory] (#set-up-user-data-directory)
   * [Upgrade Detail] (#upgrade-detail)
     * [Supported Upgrade Path](#supported-upgrade-path)
     * [Run the Upgrader] (#run-the-upgrader)
@@ -235,10 +235,6 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   mkdir $SMRT_ROOT
   chown smrtanalysis:smrtanalysis $SMRT_ROOT
   ```
-
-
-
-
   ```
   bash smrtanalysis-2.2.0.xxxxxx.run --rootdir $SMRT_ROOT
   ```
@@ -362,17 +358,13 @@ Open your web browser and clear the browser cache:
 15. Click the **SMRT View** button. SMRT View should open with tracks displayed, and the reads displayed in the Details panel.
 
 ##Optional Configurations##
-###Set up Userdata folders###
+###Set Up User Data Directory###
 
-The userdata folder, `$SMRT_ROOT/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend softlinking this folder to an **external** directory with more storage: 
-
-
+The user data folder, `$SMRT_ROOT/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend soft linking this folder to an **external** directory with more storage: 
 ```
 mv /opt/smrtanalysis/userdata /path/to/NFS/mounted/offline_storage
 ln -s /path/to/NFS/mounted/offline_storage /opt/smrtanalysis/common/userdata
 ```
-
-
 
 ##Upgrade Detail##
 
