@@ -83,7 +83,9 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
   ```
-
+Once SMRT Portal is installed, proceed to the following sections to complete setup. 
+    * [Set up SMRT Portal] (#set-up-smrt-portal)
+    * [Verify Installation] (#verify-installation)
 
 ##Upgrade Summary##
 
