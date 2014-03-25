@@ -18,7 +18,7 @@
     * [Set up Distributed Computing] (#set-up-distributed-computing)
     * [Start SMRT Analysis Services] (#start-smrt-analysis-services)
     * [Set up SMRT Portal] (#set-up-smrt-portal)
-    * [Verify Installation] (#verify-installation)
+    * [Verify the Installation] (#verify-installation)
     * [Optional Configurations] (#optional-configurations)
   * [Upgrade Detail] (#upgrade-detail)
     * [Supported Upgrade Path](#supported-upgrade-path)
@@ -102,7 +102,7 @@ wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.ru
 
 Once SMRT Portal is installed, proceed to the following sections to complete setup. 
 * [Set up SMRT Portal] (#set-up-smrt-portal) (for new installations only)
-* [Verify Installation] (#verify-installation) (for new installations **and** upgrades)
+* [Verify the Installation] (#verify-installation) (for new installations **and** upgrades)
 
 
 #Installation Guide#
@@ -333,7 +333,7 @@ Register the administrative user and set up the SMRT Portal GUI.
 1. (Optional) You can delete the pre-existing instrument entry by clicking **Remove**.
 
 
-###Verify Installation###
+###Verify the Installation###
 
 Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
