@@ -10,17 +10,20 @@
     * [Hardware Guidelines] (#hardware-guideleines)
   * [Operating System] (#operating-systems)
   * [Software Prerequisistes] (#software-prerequisites)
-
-
-  * [Decide on a user and an installation directory] (#Bookmark_DecideInstallDir)
-  * [Create and set the installation directory $SMRT_ROOT] (#Bookmark_CreateInstallDir)
-  * [Run the install script] (#Bookmark_InstallDetail)
-  * [Run the upgrade script] (#Bookmark_UpgradeDetail)
-  * [Set up distributed computing] (#Bookmark_DistributedDetail)
-  * [Set up SMRT Portal] (#set-up-smrt-portal)
-  * [Verify install or upgrade] (#Bookmark_VerifyDetail)
-* [Optional Configurations] (#Optional)
-  * [Set up userdata directory] (#Bookmark_UserdataDetail)
+  * [Installation Detail] (#installation-detail)
+    * [Create SMRT Analysis User] (#create-smrt-analysis-user)
+    * [Create Installation Path] (#create-installation-path)
+    * [Run the installer] (#run-the-installer)
+    * [Applying Patches] (#applying-patches)
+    * [Set up Distributed Computing] (#set-up-distributed-computing)
+    * [Set up SMRT Portal] (#set-up-smrt-portal)
+    * [Verify Installation] (#verify-installation)
+    * [Optional Configurations] (#optional-configurations)
+      * [Set up userdata directory] (#set-up-userdata-directory)
+  * [Upgrade Detail] (#upgrade-detail)
+    * [Supported Upgrade Path](#supported-upgrade-path)
+    * [Run the Upgrader] (#run-the-upgrader)
+    * [Applying Patches] (#applying-patches)
 * [Advanced Deployment](#advanced-deployment)
   *[Using Amazon Web Services](#using-amazon-web-services)
 
@@ -173,8 +176,7 @@ See also [What data storage is compatible with SMRT Analysis?](What-data-storage
 Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and provides job submission templates for **LSF** and **PBS**. You only need to configure the software **once** during initial install. 
 
 
-##<a name="Downloading_Files"></a>Downloading Files
-##<a name="Installing"></a>Installation
+##Installation Detail##
 
 
 ###<a name="Install_DecideInstallDir"></a>Step 1: Decide on a User and Installation Directory for SMRT Analysis.
