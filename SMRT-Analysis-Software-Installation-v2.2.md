@@ -185,7 +185,7 @@ The installation script attempts to discover inputs when possible, and performs 
 * Creates the smrtportal database in mysql. You will be prompted for:
   * The mysql administrative user name. (Default: ``root``)
   * The mysql password. (Default:  no password)
-  * The mysql port number. (Default: ``3306``)
+  * The mysql port number. (Default: ``53306``)
 * Attempts to configure the Job Management System (``SGE``, ``LSF``, ``PBS``, or ``NONE``)
   * The ``$SGE_ROOT`` directory
   * The ``$SGE_CELL`` directory name
