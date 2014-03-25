@@ -38,7 +38,7 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 |-- admin
 |   |-- bin
 |   |-- log
-|-- current -> ../install/smrtanalysis-2.2.0
+|-- current -> ../install/smrtanalysis-2.2.0.XXXXXX
 |-- install
 |   |-- smrtanalysis-<previous versions>
 |   |-- smrtanalysis-2.2.0.XXXXXX
