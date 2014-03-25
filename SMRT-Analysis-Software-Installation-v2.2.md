@@ -389,7 +389,7 @@ See [[Official Documentation]] for upgrading from earlier versions of SMRT Analy
 
 ###Run the Upgrader###
 
-Upgrades are handled by the script, ``smrtupdater`` located in ``$SMRT_ROOT/admin/bin/smrtupdater``.
+Upgrades are handled by the script ``smrtupdater`` located in ``$SMRT_ROOT/admin/bin/smrtupdater``.
 The script performs the following:
 * Checks that the same user is running the upgrade script
 * Checks for running services
