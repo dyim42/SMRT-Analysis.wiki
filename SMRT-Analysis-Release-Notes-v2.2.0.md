@@ -40,17 +40,22 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###Installation/Upgrade###
 * A single SMRT Analysis tarball is supplied for **all** supported operating systems.
-* MySQL is now bundled with the tarball - no external MySQL is needed.
+* The `smrtportal` database is now integrated with SMRT Portal.  Upon upgrade, external databases will be migrated to the integrated MySQL server by default.
 
 ###Bundled Software###
 SMRT Analysis contains the following third-party software packages bundled within the application, and should **not** depend on what is already deployed on the system.
-* Java® 1.7.0_02
-* Python® 2.7.3
-* Tomcat™ 7.0.23
-* MySQL® 5.1.73
-* HMMER 3.1b1 (May 2013)
+* Apache Tomcat™ 7.0.23
 * Celera® Assembler 8.1
+* Docutils 0.8.1
 * GMAP (2014-01-21)
+* HMMER 3.1b1 (May 2013)
+* Java™ 1.7.0_02-b13
+* Mono 3.0.7
+* MySQL® 5.1.73
+* Perl v5.8.8
+* Python® 2.7.3
+* SAMtools 0.1.17
+* Scala 2.9.0 RC3
 
 **Note:** GATK and associated executables are **no longer** included.
 
