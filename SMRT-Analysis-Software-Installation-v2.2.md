@@ -15,7 +15,7 @@
     * [Create SMRT Analysis User] (#create-smrt-analysis-user)
     * [Create Installation Path] (#create-installation-path)
     * [Run the Installer] (#run-the-installer)
-    * [Applying Patches] (#applying-patches)
+    * [Applying Patches During Installation] (#applying-patches-during-installation)
     * [Set up Distributed Computing] (#set-up-distributed-computing)
     * [Start SMRT Analysis Services] (#start-smrt-analysis-services)
     * [Set up SMRT Portal] (#set-up-smrt-portal)
