@@ -59,7 +59,7 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 ```
 
 ##Bundled Software##
-SMRT Analysis suite contains third-party software packages bundled within the application and should **not** depend on what is already deployed on the system.
+SMRT Analysis contains third-party software packages bundled within the application, and should **not** depend on what is already deployed on the system. These are bundled with SMRT Analysis:
 * Java® 1.7.0_02
 * Python® 2.7.3
 * Tomcat™ 7.0.23
