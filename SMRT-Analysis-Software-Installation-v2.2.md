@@ -367,11 +367,10 @@ See [[Official Documentation]] for upgrading from earlier versions of SMRT Analy
 * [[SMRT Analysis Software Installation v2.1]]
 
 
-* If you are performing an **upgrade**, Run the script called ``smrtupdater`` from the old v2.1.1 smrtanalysis directory, which takes the path to the new v2.2.0 installer as an argument. [See below for more details.] (#Bookmark_UpgradeDetail)
-
 ###Run the Upgrader###
 
-The upgrade script performs the following:
+Upgrades are handled by the script, ``smrtupdater`` located in ``$SMRT_ROOT/admin/bin/smrtupdater``.
+The script performs the following:
 * Checks that the same user is running the upgrade script
 * Checks for running services
 * Checks that the OS and hardware requirements are still met
@@ -382,8 +381,6 @@ The upgrade script performs the following:
   * Updates the `$SMRT_ROOT/tmpdir` softlink 
   * Updates the `$SMRT_ROOT/userdata` softlink
 * The upgrade script does **not** port over protocols that were defined in previous versions of SMRT Analysis. This is because protocol files can vary a great deal between versions due to rapid code development and change. Please **recreate** any custom protocols you may have.
-
-
 
   ```
   bash $SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.2.0.xxxxxx.run
