@@ -38,14 +38,14 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 
 ```
 /opt/smrtanalysis/
-              admin/
-                   bin/
-                   log/
-              current --> softlink to ../install/smrtanalysis-2.2.0
-              install/
-                 smrtanalysis-<other versions>/
-                 smrtanalysis-2.2.0/
-              userdata/  --> softlink to offline storage location
+|-- admin
+|   |-- bin
+|   |-- log
+|-- current -> ../install/smrtanalysis-2.2.0
+|-- install
+|   |-- smrtanalysis-<previous versions>
+|   |-- smrtanalysis-2.2.0.XXXXXX
+|-- userdata -> <external storage location>
               
 ```
 
@@ -203,7 +203,6 @@ The installation script attempts to discover inputs when possible, and performs 
   * The ``$USERDATA`` directory 
 
 
-
 * **Option 1:** The SMRT Analysis user has sudo privileges.
 For example, if `$SMRT_ROOT` is `/opt/smrtanalysis`, `/opt` is only writable by root, and the SMRT Analysis user is `smrtanalysis` belonging to the group `smrtanalysis`.  
 
@@ -241,17 +240,15 @@ If installing after a patch has been released for the software, you can install 
 
 
 ###Set up Distributed Computing###
-Decide on a job management system (JMS). See [Cluster Configuration] (#Cluster_Configuration) for more details. 
-
 ####Configuring Job Submission Templates####
 > Skip this section if you are using SGE.   Configuration files are automatically edited based on the questions you answered in the interactive prompts during installation.  
 
 If you are using a non-SGE job managment system, you **must** create or edit the **Job Management Template files**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). You **must** create or edit the following files:
 
 ```
-/opt/smrtanalysis/analysis/etc/cluster/<JMS>/start.tmpl
-/opt/smrtanalysis/analysis/etc/cluster/<JMS>/interactive.tmpl
-/opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
+$SMRT_ROOT/current/analysis/etc/cluster/<JMS>/start.tmpl
+$SMRT_ROOT/current/analysis/etc/cluster/<JMS>/interactive.tmpl
+$SMRT_ROOT/current/analysis/etc/cluster/<JMS>/kill.tmpl
 ```
 
 #####Specifying the PBS Job Management System#####
@@ -270,8 +267,8 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 
 
 #####Specifying other Job Management Systems#####
-1. Create a new directory `smrtanalysis/current/analysis/etc/cluster/NEW_JMS`.
-2. Edit `smrtanalysis/current/analysis/etcsmrtpipe.rc`, and change the `CLUSTER_MANAGER` variable to `NEW_JMS`
+1. Create a new directory `$SMRT_ROOT/current/analysis/etc/cluster/NEW_JMS`.
+2. Edit `$SMRT_ROOT/current/analysis/etcsmrtpipe.rc`, and change the `CLUSTER_MANAGER` variable to `NEW_JMS`
 3. Once you have a new JMS directory specified, create and edit the `interactive.tmpl`, `start.tmpl`, and `kill.tmpl` files for your particular setup.
 
 
