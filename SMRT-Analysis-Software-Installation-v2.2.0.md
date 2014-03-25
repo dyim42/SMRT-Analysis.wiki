@@ -11,7 +11,7 @@
     * [Software Prerequisites] (#software-prerequisites)
   * [Installation Details] (#installation-details)
     * [Downloading SMRT Analysis] (#downloading-smrt-analysis)
-    * [Create SMRT Analysis User] (#create-smrt-analysis-user)
+    * [Create the SMRT Analysis User] (#create-the-smrt-analysis-user)
     * [Create Installation Path] (#create-installation-path)
     * [Run the Installer] (#run-the-installer)
     * [Applying Patches During Installation] (#applying-patches-during-installation)
@@ -187,7 +187,7 @@ Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and prov
 
 ##Installation Details##
 
-###Create SMRT Analysis User###
+###Create the SMRT Analysis User###
 We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own all SMRT Analysis files, daemon processes, and smrtpipe jobs.   
 
 
