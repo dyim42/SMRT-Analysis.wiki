@@ -384,7 +384,7 @@ See [[Official Documentation]] for upgrading from earlier versions of SMRT Analy
 
 * If you are performing an **upgrade**, Run the script called ``smrtupdater`` from the old v2.1.1 smrtanalysis directory, which takes the path to the new v2.2.0 installer as an argument. [See below for more details.] (#Bookmark_UpgradeDetail)
 
-###Run the Upgrader###  
+###Run the Upgrader###
 
 The upgrade script performs the following:
 * Checks that the same user is running the upgrade script
@@ -414,11 +414,11 @@ If you are upgrading after a patch has been released for the software, you can u
 
 ###Start SMRT Analysis Services###
   
-####Start MySQL and Tomcat Daemons
+####Start MySQL and Tomcat Daemons####
 ```
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 ```
-####Start Kodos Daemon
+####Start Kodos Daemon####
 ```
 $SMRT_ROOT/admin/bin/kodosd start
 ```
@@ -427,11 +427,6 @@ $SMRT_ROOT/admin/bin/kodosd start
 ###Using Amazon Web Services##
 
 Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image (AMI) with SMRT Analysis pre-installed. For details, click [here] (https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/%22Installing%22-SMRT-Portal-the-easy-way---Launching-A-SMRT-Portal-AMI).
-
-
-
-
-
 
 
 ***
