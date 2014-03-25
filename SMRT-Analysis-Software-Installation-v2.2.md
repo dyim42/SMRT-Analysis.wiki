@@ -9,18 +9,17 @@
   * [System Requirements] (#system-requirements)
     * [Hardware] (#Hardware_Requirements)
   * [Operating System] (#operating-systems)
-  * [Running SMRT® Analysis in the Cloud] (#Cloud)
-  * [Software Requirement] (#SoftReq)
+  * [Running SMRT® Analysis in the Cloud] (#running-smrt-analysis-in-the-cloud)
+  * [Software Requirement] (#software-requirements)
   * [Minimum Hardware Requirements] (#HardReq)
 * [Installation and Upgrade Summary] (#Summary)
-  * [Step 1: Decide on a user and an installation directory] (#Bookmark_DecideInstallDir)
-  * [Step 2: Create and set the installation directory $SMRT_ROOT] (#Bookmark_CreateInstallDir)
-* [Installation and Upgrade Detail] (#Details)
-  * [Step 3 Option 1: Run the install script] (#Bookmark_InstallDetail)
-  * [Step 3 Option 2: Run the upgrade script] (#Bookmark_UpgradeDetail)
-  * [Step 4: Set up distributed computing] (#Bookmark_DistributedDetail)
-  * [Step 5: Set up SMRT Portal] (#Bookmark_SMRTPortalDetail)
-  * [Step 6: Verify install or upgrade] (#Bookmark_VerifyDetail)
+  * [Decide on a user and an installation directory] (#Bookmark_DecideInstallDir)
+  * [Create and set the installation directory $SMRT_ROOT] (#Bookmark_CreateInstallDir)
+  * [Run the install script] (#Bookmark_InstallDetail)
+  * [Run the upgrade script] (#Bookmark_UpgradeDetail)
+  * [Set up distributed computing] (#Bookmark_DistributedDetail)
+  * [Set up SMRT Portal] (#set-up-smrt-portal)
+  * [Verify install or upgrade] (#Bookmark_VerifyDetail)
 * [Optional Configurations] (#Optional)
   * [Set up userdata directory] (#Bookmark_UserdataDetail)
 * [Bundled with SMRT® Analysis] (#Bundled)
@@ -98,10 +97,6 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
 * Minimum 250 GB of disk space per node.
 * To perform _de novo_ assembly of large genomes using the Celera® Assembler, **one** of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
-#### Data storage####
-* 10 TB (Actual storage depends on usage.)
-
-
 For more information, see [What computing infrastructure is compatible with SMRT Analysis?](What-computing-infrastructure-is-compatible-with-SMRT-Analysis%3F)
 
 **Notes:** 
@@ -160,6 +155,9 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 Please refer to the **IT Site Prep** guide provided with your instrument purchase for more details.
 
 See also [What data storage is compatible with SMRT Analysis?](What-data-storage-is-compatible-with-SMRT-Analysis%3F)
+
+#### Data storage####
+* 10 TB (Actual storage depends on usage.)
 
 1. The **SMRT Analysis software directory** (we recommend `$SMRT_ROOT=/opt/smrtanalysis`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 
