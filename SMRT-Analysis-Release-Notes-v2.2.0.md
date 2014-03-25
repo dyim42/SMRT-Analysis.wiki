@@ -118,7 +118,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###SMRT® Analysis###
 
 * SMRT Analysis has **not** been tested with all Job Management system, and may not work correctly with glusterFS. (22571, 23220)
-* SMRT Analysis was designed to work with **known supported workflows**; that is, the included RS_ protocols.. The command-line tools are not as robust; users must be aware of memory constraints. (24090)
+* SMRT Analysis was designed to work with **known supported workflows**; that is, the included RS_ protocols. The command-line tools are not as robust; users must be aware of memory constraints. (24090)
 * ``ReferenceUploader`` fails if there are illegal ``>`` characters in the FASTA file header. (24236)
 * Need more robust validation of input ``bax.h5`` and ``bas.h5`` files when creating a job. (23246)
 * SAM files output by BLASR do **not** conform to the SAM format. (23264)
