@@ -291,7 +291,7 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 
 ###Start SMRT Analysis Services###
 
-####Start MySQL and Tomcat Daemons####
+####Start the MySQL and Tomcat Daemons####
 ```
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 ```
@@ -305,7 +305,7 @@ $SMRT_ROOT/admin/bin/tomcatd start
 ```
 
 
-####Start Kodos Daemon####
+####Start the Kodos Daemon####
 ```
 $SMRT_ROOT/admin/bin/kodosd start
 ```
