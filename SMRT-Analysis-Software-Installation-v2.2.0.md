@@ -12,7 +12,7 @@
   * [Installation Details] (#installation-details)
     * [Downloading SMRT Analysis] (#downloading-smrt-analysis)
     * [Create the SMRT Analysis User] (#create-the-smrt-analysis-user)
-    * [Create Installation Path] (#create-installation-path)
+    * [Create the Installation Path] (#create-the-installation-path)
     * [Run the Installer] (#run-the-installer)
     * [Applying Patches During Installation] (#applying-patches-during-installation)
     * [Set up Distributed Computing] (#set-up-distributed-computing)
@@ -191,7 +191,7 @@ Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and prov
 We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own all SMRT Analysis files, daemon processes, and smrtpipe jobs.   
 
 
-###Create Installation Path###
+###Create the Installation Path###
 The SMRT Analysis top-level directory, `$SMRT_ROOT`, can be **any** directory as long as the `smrtanalysis` user has read, write, and execute permissions in that directory.  Historically we have referred to `$SMRT_ROOT` as `/opt/smrtanalysis`.  
 
 If the parent directory `$SMRT_ROOT` is **not** writable by the SMRT Analysis user, the `$SMRT_ROOT` directory **must** be pre-created with read/write/execute permissions for the SMRT Analysis user.  
