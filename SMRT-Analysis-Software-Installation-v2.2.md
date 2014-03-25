@@ -11,7 +11,6 @@
   * [Operating System] (#operating-systems)
   * [Software Requirement] (#software-requirements)
   * [Minimum Hardware Requirements] (#HardReq)
-* [Installation and Upgrade Summary] (#Summary)
   * [Decide on a user and an installation directory] (#Bookmark_DecideInstallDir)
   * [Create and set the installation directory $SMRT_ROOT] (#Bookmark_CreateInstallDir)
   * [Run the install script] (#Bookmark_InstallDetail)
@@ -21,9 +20,8 @@
   * [Verify install or upgrade] (#Bookmark_VerifyDetail)
 * [Optional Configurations] (#Optional)
   * [Set up userdata directory] (#Bookmark_UserdataDetail)
-* [Running SMRT® Analysis in the Cloud] (#running-smrt-analysis-in-the-cloud)
-* [Bundled with SMRT® Analysis] (#Bundled)
-* [Changes from SMRT® Analysis v2.1.1] (#Release_Notes)
+* [Advanced Deployment](#advanced-deployment)
+  *[Using Amazon Web Services](#using-amazon-web-services)
 
 
 #What's New?#
@@ -427,7 +425,7 @@ $SMRT_ROOT/admin/bin/smrtportald-initd start
 $SMRT_ROOT/admin/bin/kodosd start
 ```
 
-##<a name="Upgrade_Patching"></a>Applying Patches
+##Applying Patches##
 
 If you are upgrading after a patch has been released for the software, you can upgrade both the software and the patch in one command using the ``-p`` option:
 
@@ -435,11 +433,8 @@ If you are upgrading after a patch has been released for the software, you can u
  bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run /path/to/smrtanalysis-2.2.0.131971.run
  ```
 
-
-
-
-## <a name="Alternate_Installation"></a>Alternate Installations##
-### <a name="SMRT_Analysis_AWS"></a>Running SMRT® Analysis in the Cloud ##
+##Advanced Deployment##
+###Using Amazon Web Services##
 
 Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image (AMI) with SMRT Analysis pre-installed. For details, click [here] (https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/%22Installing%22-SMRT-Portal-the-easy-way---Launching-A-SMRT-Portal-AMI).
 
