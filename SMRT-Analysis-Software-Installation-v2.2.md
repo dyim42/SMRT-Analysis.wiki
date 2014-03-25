@@ -1,4 +1,5 @@
 * [What's New?] (#whats-new)
+  * [Bundled with SMRT Analysis] (#bundled-with-smrt-analysis)
   * [Release Notes] (#release-notes)
 * [Quick Start Guide] (#quick-start-guide)
   * [Downloading Files] (#downloading-files)
@@ -43,6 +44,12 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
               
 ```
 
+##Bundled with SMRT Analysis##
+The following are bundled within the application and should **not** depend on what is already deployed on the system.
+* Java® 1.7
+* Python® 2.7
+* Tomcat™ 7.0.23
+* MySQL 5
 
 ##Release Notes##
 See [SMRT Analysis Release Notes v2.2.0](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.2.0) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
@@ -442,14 +449,6 @@ Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image 
 
 
 
-
-
-
-## <a name="Bundled"></a> Bundled with SMRT® Analysis ##
-The following are bundled within the application and should **not** depend on what is already deployed on the system.
-* Java® 1.7
-* Python® 2.7
-* Tomcat™ 7.0.23
 
 
 
