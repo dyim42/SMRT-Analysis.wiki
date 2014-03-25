@@ -9,7 +9,6 @@
   * [System Requirements] (#system-requirements)
     * [Hardware Recommaendations] (#hardware)
   * [Operating System] (#operating-systems)
-  * [Running SMRT® Analysis in the Cloud] (#running-smrt-analysis-in-the-cloud)
   * [Software Requirement] (#software-requirements)
   * [Minimum Hardware Requirements] (#HardReq)
 * [Installation and Upgrade Summary] (#Summary)
@@ -22,6 +21,7 @@
   * [Verify install or upgrade] (#Bookmark_VerifyDetail)
 * [Optional Configurations] (#Optional)
   * [Set up userdata directory] (#Bookmark_UserdataDetail)
+* [Running SMRT® Analysis in the Cloud] (#running-smrt-analysis-in-the-cloud)
 * [Bundled with SMRT® Analysis] (#Bundled)
 * [Changes from SMRT® Analysis v2.1.1] (#Release_Notes)
 
