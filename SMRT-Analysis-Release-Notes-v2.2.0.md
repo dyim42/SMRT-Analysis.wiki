@@ -36,7 +36,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * **Protocol Selector** helps new SMRT Portal users to choose applications and their associated protocols for their specific analysis. This simplifies navigation for new users. (The feature can be turned off by users after the first use.)
 * **N50 statistics** are now included in many of the generated reports; resequencing reports now display "Concordance" instead of "Accuracy".
 * **Improved tooltip descriptions** display when editing protocol parameters. 
-* Can now create output FASTA/FASTQ files without the control reads.
+* Can now create output FASTA/FASTQ files **without** the control reads.
 
 ###Installation/Upgrade###
 * One tarball supplied for **all** supported operating systems.
