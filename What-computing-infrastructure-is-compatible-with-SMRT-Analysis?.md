@@ -33,7 +33,7 @@ It is possible, but **not** recommended, to install SMRT Analysis on a commodity
 > * Only one SMRT Analysis job running at a time
 
 ## 4. Amazon Machine Instance
-If you do not have any computing resources available, consider running SMRT Analysis on the Amazon Elastic Compute Cloud (EC2) infrastructure.  We provide a publically accessible and SMRT-Analysis-specific Amazon Machine Image (AMI) for every SMRT Analysis release.  Detailed install instructions are provided [here] (https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/%22Installing%22-SMRT-Portal-the-easy-way---Launching-A-SMRT-Portal-AMI)
+If you do not have any computing resources available, consider running SMRT Analysis on the Amazon Elastic Compute Cloud (EC2) infrastructure.  We provide a publically accessible and SMRT-Analysis-specific Amazon Machine Image (AMI) for every SMRT Analysis release.  Detailed install instructions are provided [here] (https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/%22Installing%22-SMRT-Portal-the-easy-way---Launching-A-SMRT-Portal-AMI).
 
 > **Example Applications:**
 > * Certain SMRT Analysis protocols for genomes up to 10 Mb including:
