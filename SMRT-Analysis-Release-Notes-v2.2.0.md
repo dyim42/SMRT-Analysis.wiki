@@ -42,7 +42,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * One tarball supplied for **all** supported operating systems.
 
 ###Third-Party Software Packages##
-* Includes the ``mySQL`` Server bundled with the tarball - no external mySQL is needed.
+* Includes the ``MySQL`` Server bundled with the tarball - no external MySQL is needed.
 * Includes the ``phmmer`` prebuilt binary bundled with the tarball.
 * Updated Celera® Assembler 8.1 bundled with the tarball.
 * Updated GMAP (2013-11-22 version) bundled with the tarball.
