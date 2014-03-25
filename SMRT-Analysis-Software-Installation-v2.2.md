@@ -12,6 +12,7 @@
       * [Operating System] (#operating-systems)
       * [Software Dependencies](#software-dependencies)
   * [Installation Detail] (#installation-detail)
+    * [Downloading SMRT Analysis] (#downloading-smrt-analysis)
     * [Create SMRT Analysis User] (#create-smrt-analysis-user)
     * [Create Installation Path] (#create-installation-path)
     * [Run the Installer] (#run-the-installer)
@@ -139,29 +140,20 @@ These are probably installed by default on most systems. If necessary, use the f
 
   * ```sudo apt-get install build-essential lsb-release```
 
-
-####Client Web Browser
+####Client Web Browser####
 We recommend using Google Chrome® 21 web browsers to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
 
-####Client Java
+####Client Java####
 To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users with 64 bit OS), and Java 6 for the Mac OS.
 
 
-
-
-
-
-
-
-
-
-###<a name="Network_Configuration"></a>Network Configuration
+###Network Configuration###
 
 Please refer to the **IT Site Prep** guide provided with your instrument purchase for more details.
 
 See also [What data storage is compatible with SMRT Analysis?](What-data-storage-is-compatible-with-SMRT-Analysis%3F)
 
-#### Data storage####
+####Data storage####
 * 10 TB (Actual storage depends on usage.)
 
 1. The **SMRT Analysis software directory** (we recommend `$SMRT_ROOT=/opt/smrtanalysis`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
@@ -172,30 +164,23 @@ See also [What data storage is compatible with SMRT Analysis?](What-data-storage
 
 4. The **SMRT Analysis temporary directory** is used for fast I/O operations during runtime.  The software accesses this directory from `$SMRT_ROOT/tmpdir` and you can softlink this directory manually or using the install script.  This directory should be a local directory (**not** NFS-mounted) and be writable by the `smrtanalysis` user and exist as independent directories on all compute nodes. 
 
-
-
 ###Cluster Configuration###
 
 Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and provides job submission templates for **LSF** and **PBS**. You only need to configure the software **once** during initial install. 
 
-
 ##Installation Detail##
 
-
 ###Create SMRT Analysis User###
-
 We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own all SMRT Analysis files, daemon processes, and smrtpipe jobs.   
 
 
 ###Create Installation Path###
-
 The SMRT Analysis top-level directory, `$SMRT_ROOT`, can be **any** directory as long as the `smrtanalysis` user has read, write, and execute permissions in that directory.  Historically we have referred to `$SMRT_ROOT` as `/opt/smrtanalysis`.  
 
 If the parent directory `$SMRT_ROOT` is not writable by the SMRT Analysis user, the `$SMRT_ROOT` directory must be pre-created with read/write/execute permissions for the SMRT Analysis user.  
 
 
 ###Run the Installer###
-
 The installation script attempts to discover inputs when possible, and performs the following: 
 
 * Looks for valid hostnames (DNS) and IP Addresses. You must choose one from the list.   
@@ -248,7 +233,6 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 
 
 ###Applying Patches During Installation###
-
 If installing after a patch has been released for the software, you can install both the software and the patch in one command using the -p option:
 
   ```
@@ -257,11 +241,9 @@ If installing after a patch has been released for the software, you can install 
 
 
 ###Set up Distributed Computing###
-
 Decide on a job management system (JMS). See [Cluster Configuration] (#Cluster_Configuration) for more details. 
 
 ####Configuring Job Submission Templates####
-
 > Skip this section if you are using SGE.   Configuration files are automatically edited based on the questions you answered in the interactive prompts during installation.  
 
 If you are using a non-SGE job managment system, you **must** create or edit the **Job Management Template files**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). You **must** create or edit the following files:
@@ -273,7 +255,6 @@ If you are using a non-SGE job managment system, you **must** create or edit the
 ```
 
 #####Specifying the PBS Job Management System#####
-
 PBS does **not** have a ``–sync`` option, and the ``interactive.tmpl`` file runs a script named ``qsw.py`` to simulate the functionality. You must edit **both** ``interactive.tmpl`` and ``start.tmpl``. 
 
 1. Change the queue name to one that exists on your system. (This is the ``–q`` option.) 
@@ -281,7 +262,6 @@ PBS does **not** have a ``–sync`` option, and the ``interactive.tmpl`` file ru
 3. Make sure that ``interactive.tmpl`` calls the ``–PBS`` option.
 
 #####Specifying the LSF Job Management System#####
-
 The equivalent SGE `-sync` option in LSF is `-K` and this should be provided with the `bsub` command in the `interactive.tmpl` file.
 
 1. Change the queue name to one that exists on your system. (This is the `–q` option.) 
@@ -290,7 +270,6 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 
 
 #####Specifying other Job Management Systems#####
-
 1. Create a new directory `smrtanalysis/current/analysis/etc/cluster/NEW_JMS`.
 2. Edit `smrtanalysis/current/analysis/etcsmrtpipe.rc`, and change the `CLUSTER_MANAGER` variable to `NEW_JMS`
 3. Once you have a new JMS directory specified, create and edit the `interactive.tmpl`, `start.tmpl`, and `kill.tmpl` files for your particular setup.
@@ -302,6 +281,15 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 ```
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 ```
+
+MySQL and Tomcat can also be controlled individually
+```
+$SMRT_ROOT/admin/bin/mysqld start
+```
+```
+$SMRT_ROOT/admin/bin/tomcatd start
+```
+
 
 ####Start Kodos Daemon####
 ```
