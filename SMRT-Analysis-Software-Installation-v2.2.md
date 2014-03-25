@@ -95,6 +95,8 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
 * 10 TB (Actual storage depends on usage.)
 
 
+For more information, see [What computing infrastructure is compatible with SMRT Analysis?](What-computing-infrastructure-is-compatible-with-SMRT-Analysis%3F)
+
 **Notes:** 
 * It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT® Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
@@ -149,6 +151,8 @@ To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users
 ###<a name="Network_Configuration"></a>Network Configuration
 
 Please refer to the **IT Site Prep** guide provided with your instrument purchase for more details.
+
+See also [What data storage is compatible with SMRT Analysis%3F](What-data-storage-is-compatible-with-SMRT-Analysis%3F)
 
 1. The **SMRT Analysis software directory** (we recommend `$SMRT_ROOT=/opt/smrtanalysis`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 
