@@ -173,7 +173,7 @@ See also [What data storage is compatible with SMRT Analysis?](What-data-storage
 
 
 
-###<a name="Cluster_Configuration"></a>Cluster Configuration
+###Cluster Configuration###
 
 Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and provides job submission templates for **LSF** and **PBS**. You only need to configure the software **once** during initial install. 
 
@@ -193,7 +193,7 @@ The SMRT Analysis top-level directory, `$SMRT_ROOT`, can be **any** directory as
 If the parent directory `$SMRT_ROOT` is not writable by the SMRT Analysis user, the `$SMRT_ROOT` directory must be pre-created with read/write/execute permissions for the SMRT Analysis user.  
 
 
-###Run the Installer###  
+###Run the Installer###
 
 The installation script attempts to discover inputs when possible, and performs the following: 
 
