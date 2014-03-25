@@ -4,7 +4,7 @@
   * [Downloading Files] (#downloading-files)
   * [Installation] (#Quick_Install)
   * [Upgrade] (#Quick_Upgrade)
-* [Detailed Installation Guide] (#detailed-installation-guide)
+* [Installation Guide] (#installation-guide)
   * [System Requirements] (#system-requirements)
     * [Hardware] (#Hardware_Requirements)
   * [Operating System] (#operating-systems)
@@ -76,22 +76,22 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
   $SMRT_ROOT/admin/bin/kodosd start
   ```
 
-#<a name="Detailed_Installation_Guide"></a>Detailed Installation Guide
-##<a name="System_Requirements"></a>System Requirements#
+#Installation Guide#
+##<a name="System_Requirements"></a>System Requirements##
 
-###<a name="Hardware_Requirements"></a>Hardware
+###<a name="Hardware_Requirements"></a>Hardware###
 
-####Submit Host
+####Submit Host####
 * Minimum 8 cores, with 2 GB RAM per core.
 * Minimum 250 GB of disk space.
 
-####Execution Hosts###
+####Execution Hosts####
 * Minimum 3 nodes. We recommend 5 nodes for high utilization focused on _de novo_ assemblies.
 * Minimum 8 cores per node, with 2 GB RAM per core. We recommend 16 cores per node with 4 GB RAM per core.
 * Minimum 250 GB of disk space per node.
 * To perform _de novo_ assembly of large genomes using the Celera® Assembler, **one** of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
-#### Data storage
+#### Data storage####
 * 10 TB (Actual storage depends on usage.)
 
 
