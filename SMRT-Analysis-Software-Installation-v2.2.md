@@ -28,7 +28,7 @@
     * [Applying Patches During Upgrade] (#applying-patches-during-upgrade)
     * [Start SMRT Analysis Services] (#start-smrt-analysis-services)
   * [Advanced Deployment](#advanced-deployment)
-    *[Using Amazon Web Services](#using-amazon-web-services)
+    * [Using Amazon Web Services](#using-amazon-web-services)
 
 
 #What's New?#
