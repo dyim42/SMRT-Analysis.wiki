@@ -34,19 +34,10 @@
 Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``, and it will **not** need to specify it explicitly in any setup.sh files or elsewhere, such as in user ``.bash*`` files.  We still recommend that ``$SMRT_ROOT`` be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows (arrows indicate softlinks):
 
 ```
-/opt/smrtanalysis/
-|-- admin -> current/admin
-|   |-- bin
-|   |-- log
-|-- current -> install/smrtanalysis-2.2.0.xxxxxx
-|-- install
-|   |-- smrtanalysis-<previous versions>
-|   |-- smrtanalysis-2.2.0.xxxxxx
-|-- tmpdir -> /tmp
-|-- userdata -> <external storage location>
-
 /opt/smrtanalysis
 ├── admin -> current/admin
+│   ├── bin
+│   ├── log
 ├── current -> install/smrtanalysis-2.2.0.xxxxxx
 ├── install
 │   ├── smrtanalysis-2.1.1.xxxxxx
@@ -64,8 +55,6 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
     ├── references_dropbox
     ├── runtime
     └── shared_dir
-
-
 ```
 
 ##Bundled Software##
