@@ -408,19 +408,19 @@ The script performs the following:
 
 ####Applying Patches During Upgrade####
 
-If you are upgrading after a patch has been released for the software, you can upgrade both the software and the patch in one command using the ``-p`` option:
+If you are upgrading **after** a patch has been released for the software, you can upgrade **both** the software and the patch in one command using the ``-p`` option:
 
  ```
  bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.xxxxxx-patch-0.1.run /path/to/smrtanalysis-2.2.0.xxxxxx.run
  ```
 
-###Start SMRT Analysis Services###
+###Start the SMRT Analysis Services###
   
-####Start MySQL and Tomcat Daemons####
+####Start the MySQL and Tomcat Daemons####
 ```
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 ```
-####Start Kodos Daemon####
+####Start the Kodos Daemon####
 ```
 $SMRT_ROOT/admin/bin/kodosd start
 ```
