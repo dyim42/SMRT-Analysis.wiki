@@ -39,14 +39,21 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * **Improved tooltip descriptions** display when editing protocol parameters. 
 
 ###Installation/Upgrade###
-* One tarball supplied for **all** supported operating systems.
+* A single SMRT Analysis tarball is supplied for **all** supported operating systems.
+* MySQL is now bundled with the tarball - no external MySQL is needed.
 
-###Third-Party Software Packages##
-* Includes the ``MySQL`` Server bundled with the tarball - no external MySQL is needed.
-* Includes the ``phmmer`` prebuilt binary bundled with the tarball.
-* Updated Celera® Assembler 8.1 bundled with the tarball.
-* Updated GMAP (2013-11-22 version) bundled with the tarball.
-* GATK and associated executables are **no longer** included.
+###Bundled Software###
+SMRT Analysis contains the following third-party software packages bundled within the application, and should **not** depend on what is already deployed on the system.
+* Java® 1.7.0_02
+* Python® 2.7.3
+* Tomcat™ 7.0.23
+* MySQL® 5.1.73
+* HMMER 3.1b1 (May 2013)
+* Celera® Assembler 8.1
+* GMAP (2014-01-21)
+
+**Note:** GATK and associated executables are **no longer** included.
+
 
 ## <a name="ENH_Protocols"></a> Enhanced Protocols in v2.2.0
 
