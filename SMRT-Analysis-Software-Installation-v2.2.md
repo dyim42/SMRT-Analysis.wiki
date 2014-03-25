@@ -258,7 +258,7 @@ If installing **after** a patch has been released for the software, you can inst
 
 ###Set up Distributed Computing###
 ####Configuring Job Submission Templates####
-> Skip this section if you are using SGE.   Configuration files are automatically edited based on the questions you answered in the interactive prompts during installation.  
+**Note:** **Skip this section** if you are using SGE.  Configuration files are automatically edited based on the questions you answered in the interactive prompts during installation.  
 
 If you are using a non-SGE job managment system, you **must** create or edit the **Job Management Template files**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). You **must** create or edit the following files:
 
