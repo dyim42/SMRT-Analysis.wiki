@@ -49,7 +49,7 @@ SMRT Analysis contains the following third-party software packages bundled withi
 * Docutils 0.8.1
 * GMAP (2014-01-21)
 * HMMER 3.1b1 (May 2013)
-* Java™ 1.7.0_02-b13
+* Java™ SE Runtime Environment (build 1.7.0_02-b13)
 * Mono 3.0.7
 * MySQL® 5.1.73
 * Perl v5.8.8
