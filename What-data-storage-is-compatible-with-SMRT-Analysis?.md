@@ -5,7 +5,7 @@ This article describes data storage considerations when installing SMRT Analysis
 We recommend 10 Tb of storage for all PacBio related analyses.  Each SMRT Cell generates roughly 5-8 Gb of data, and the PacBio RS II can sequence roughly 8 SMRT Cells per day.  This means that disk space occupied by raw data alone can expand to ~7.3 Tb if continuously sequencing for 6 months.  Each SMRT Portal job may also add ~1Gb to disk space, and one SMRT Cell can be analyzed multiple times.  Looking forward, we do anticipate increases in instrument throughput, which also increases the disk usage overall.
 
 ##File system considerations
-The only supported file system is NFS and we have only tested SMRT Analysis on NFS.  There are several known bugs associated with alternate or distributed file systems such as GlusterFS.  One workaround for these problems is to install the software on a local directory first.  Then move to the smrtanalysis install directory manually to a mounted directory on the file system.
+The **only** supported file system is NFS and we have only tested SMRT Analysis on NFS.  There are several known bugs associated with alternate or distributed file systems such as GlusterFS.  One workaround for these problems is to install the software on a local directory first.  Then move to the smrtanalysis install directory manually to a mounted directory on the file system.
 
 ##Directory structure considerations
 By default, All PacBio Data will only occupy four directories on your file system:
