@@ -64,7 +64,7 @@ See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) for
 ##Downloading SMRT Analysis#
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
  
-##<a name="Quick_Install"></a>Installation Summary
+##Installation Summary##
   ```
   SMRT_ROOT=/opt/smrtanalysis
   sudo mkdir $SMRT_ROOT
@@ -76,7 +76,7 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
   ```
 
 
-##<a name="Quick_Upgrade"></a>Upgrade Summary
+##Upgrade Summary##
 
   ```
   SMRT_ROOT=/opt/smrtanalysis
