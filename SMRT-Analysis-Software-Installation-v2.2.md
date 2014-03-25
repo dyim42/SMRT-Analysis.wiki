@@ -250,7 +250,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   ```
 
 
-###Applying Patches###
+###Applying Patches During Installation###
 
 If installing after a patch has been released for the software, you can install both the software and the patch in one command using the -p option:
 
@@ -373,9 +373,11 @@ ln -s /path/to/NFS/mounted/offline_storage /opt/smrtanalysis/common/userdata
 
 
 
-##<a name="Upgrading"></a>Upgrading
+##Upgrade Detail##
 
-###Upgrading from SMRT Analysis v2.0.1 or earlier:
+###Supported Upgrade Path###
+
+Upgrading from SMRT Analysis v2.0.1 or earlier:
 SMRT Analysis does **not** support upgrades from SMRT Analysis v2.0.1 or earlier. The recommended upgrade path is to incrementally upgrade to each version, that is:
 
 ``1.4 -> 2.0.0 -> 2.0.1 -> 2.1.1 -> 2.2.0``
@@ -389,7 +391,7 @@ See [[Official Documentation]] for upgrading from earlier versions of SMRT Analy
 
 * If you are performing an **upgrade**, Run the script called ``smrtupdater`` from the old v2.1.1 smrtanalysis directory, which takes the path to the new v2.2.0 installer as an argument. [See below for more details.] (#Bookmark_UpgradeDetail)
 
-###<a name="Upgrade_RunInstaller"></a>Step 1: Run the Installer.  
+###Run the Upgrader###  
 
 The upgrade script performs the following:
 * Checks that the same user is running the upgrade script
@@ -409,8 +411,15 @@ The upgrade script performs the following:
   bash $SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.2.0.xxxxxx.run
   ```
 
+####Applying Patches During Upgrade####
 
-###<a name="Upgrade_StartServices"></a>Step 2: Start SMRT Analysis Services.  
+If you are upgrading after a patch has been released for the software, you can upgrade both the software and the patch in one command using the ``-p`` option:
+
+ ```
+ bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run /path/to/smrtanalysis-2.2.0.131971.run
+ ```
+
+###Start SMRT Analysis Services###
   
 ####Start MySQL and Tomcat Daemons
 ```
@@ -420,14 +429,6 @@ $SMRT_ROOT/admin/bin/smrtportald-initd start
 ```
 $SMRT_ROOT/admin/bin/kodosd start
 ```
-
-##Applying Patches##
-
-If you are upgrading after a patch has been released for the software, you can upgrade both the software and the patch in one command using the ``-p`` option:
-
- ```
- bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run /path/to/smrtanalysis-2.2.0.131971.run
- ```
 
 ##Advanced Deployment##
 ###Using Amazon Web Services##
