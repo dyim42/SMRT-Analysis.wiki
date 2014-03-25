@@ -55,13 +55,13 @@ The following are bundled within the application and should **not** depend on wh
 See [SMRT Analysis Release Notes v2.2.0](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.2.0) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
 
-#<a name="Quick_Start_Guide"></a>Quick Start Guide
+#Quick Start Guide#
 
-##<a name="Downloading_Files"></a>Downloading Files
+##Downloading SMRT Analysis#
 
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
  
-##<a name="Quick_Install"></a>Installation
+##<a name="Quick_Install"></a>Installation Summary
 
   ```
   SMRT_ROOT=/opt/smrtanalysis
@@ -74,7 +74,7 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
   ```
 
 
-##<a name="Quick_Upgrade"></a>Upgrade
+##<a name="Quick_Upgrade"></a>Upgrade Summary
 
   ```
   SMRT_ROOT=/opt/smrtanalysis
