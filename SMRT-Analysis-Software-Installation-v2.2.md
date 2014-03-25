@@ -90,9 +90,6 @@ wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.ru
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
   ```
-Once SMRT Portal is installed, proceed to the following sections to complete setup. 
-* [Set up SMRT Portal] (#set-up-smrt-portal)
-* [Verify Installation] (#verify-installation)
 
 ##Upgrade Summary##
 
@@ -102,6 +99,11 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
   ```
+
+Once SMRT Portal is installed, proceed to the following sections to complete setup. 
+* [Set up SMRT Portal] (#set-up-smrt-portal) (for new installations only)
+* [Verify Installation] (#verify-installation) (for new installations **and** upgrades)
+
 
 #Installation Guide#
 ##System Requirements##
