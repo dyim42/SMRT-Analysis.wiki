@@ -24,8 +24,8 @@ It is possible to install SMRT analysis on a single high-powered computer if it 
 
 
 
-## 3. Commodity Laptop or Desktop computer
-It is possible but not recommended to install SMRT Analysis on a commodity Laptop or Desktop computer as these systems typically do not meet [minimum hardware requirements] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.1#-minimum-hardware-requirements).  SMRT analysis must be installed on Ubuntu or CentOS Linux operating systems and cannot be installed directly on Windows or Mac OS.  However, you may use VMware Player, VirtualBox, or Vagrant to host a linux virtual machine image on top of Windows or Mac.  The experimental instructions are provided [here](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/SMRT-Analysis-Virtual-Machine-Install).  The risk is exactly the same as that described scenario 2, however, the computing resources are even more limited, and you might only be able to run one analysis job at a time.  Some jobs may not have sufficient resources to complete.
+## 3. Commodity laptop or desktop computer
+It is possible, but **not** recommended, to install SMRT Analysis on a commodity laptop or desktop computer as these systems typically do not meet [minimum hardware requirements] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.1#-minimum-hardware-requirements).  SMRT analysis must be installed on Ubuntu or CentOS Linux operating systems and **cannot** be installed directly on Windows or Mac OS.  However, you may use VMware Player, VirtualBox, or Vagrant to host a linux virtual machine image on top of Windows or Mac.  The experimental instructions are provided [here](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/SMRT-Analysis-Virtual-Machine-Install).  The risk is exactly the same as that described scenario 2, however, the computing resources are even more limited, and you might only be able to run one analysis job at a time.  Some jobs may not have sufficient resources to complete.
 
 > **Example Applications:**
 > * Certain SMRT Analysis protocols for genomes up to 10 Mb including:
@@ -33,7 +33,7 @@ It is possible but not recommended to install SMRT Analysis on a commodity Lapto
 > * Only one SMRT Analysis job running at a time
 
 ## 4. Amazon Machine Instance
-If you do not have any computing resources available, you may consider running SMRT Analysis on the Amazon Elastic Compute Cloud (EC2) infrastructure.  We provide a publically accessible and SMRT-Analysis-specific Amazon Machine Image (AMI)for every SMRT Analysis release.  Detailed install instructions are provided [here] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.1.0/Doc/Running%20SMRT%20Analysis%20on%20Amazon.pdf)
+If you do not have any computing resources available, consider running SMRT Analysis on the Amazon Elastic Compute Cloud (EC2) infrastructure.  We provide a publically accessible and SMRT-Analysis-specific Amazon Machine Image (AMI) for every SMRT Analysis release.  Detailed install instructions are provided [here] (https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/%22Installing%22-SMRT-Portal-the-easy-way---Launching-A-SMRT-Portal-AMI)
 
 > **Example Applications:**
 > * Certain SMRT Analysis protocols for genomes up to 10 Mb including:
