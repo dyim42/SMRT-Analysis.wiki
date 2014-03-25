@@ -16,7 +16,7 @@
     * [Run the Installer] (#run-the-installer)
     * [Applying Patches During Installation] (#applying-patches-during-installation)
     * [Set up Distributed Computing] (#set-up-distributed-computing)
-    * [Start SMRT Analysis Services] (#start-smrt-analysis-services)
+    * [Start the SMRT Analysis Services] (#start-the-smrt-analysis-services)
     * [Set up SMRT Portal] (#set-up-smrt-portal)
     * [Verify the Installation] (#verify-installation)
     * [Optional Configurations] (#optional-configurations)
@@ -24,7 +24,7 @@
     * [Supported Upgrade Path](#supported-upgrade-path)
     * [Run the Upgrader] (#run-the-upgrader)
     * [Applying Patches During Upgrade] (#applying-patches-during-upgrade)
-    * [Start SMRT Analysis Services] (#start-smrt-analysis-services)
+    * [Start the SMRT Analysis Services] (#start-the-smrt-analysis-services)
   * [Advanced Deployment](#advanced-deployment)
     * [Using Amazon Web Services](#using-amazon-web-services)
 
@@ -289,7 +289,7 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 3. Once you have a new JMS directory specified, create and edit the `interactive.tmpl`, `start.tmpl`, and `kill.tmpl` files for your particular setup.
 
 
-###Start SMRT Analysis Services###
+###Start the SMRT Analysis Services###
 
 ####Start the MySQL and Tomcat Daemons####
 ```
