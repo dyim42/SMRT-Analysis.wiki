@@ -1,7 +1,7 @@
 * [What's New?] (#whats-new)
   * [Bundled Software] (#bundled-software)
   * [Release Notes] (#release-notes)
-* [Quick Start Guide] (#quick-start-guide)
+* [Getting Started] (#getting-started)
   * [Downloading SMRT Analysis] (#downloading-smrt-analysis)
   * [Installation Summary] (#installation-summary)
   * [Upgrade Summary] (#upgrade-summary)
@@ -69,7 +69,11 @@ SMRT Analysis suite contains third-party software packages bundled within the ap
 ##Release Notes##
 See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
-#Quick Start Guide#
+#Getting Started#
+
+>This section contains a summary of the commands used for a quick installation.  Use these commands only if familiar with the installation/upgrade process.  Proceed to the [Installation Guide] (#installation-guide) for the more detailed procedure.
+
+
 ##Downloading SMRT Analysis#
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
  
