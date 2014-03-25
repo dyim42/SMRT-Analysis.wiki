@@ -14,9 +14,10 @@
   * [Installation Detail] (#installation-detail)
     * [Create SMRT Analysis User] (#create-smrt-analysis-user)
     * [Create Installation Path] (#create-installation-path)
-    * [Run the installer] (#run-the-installer)
+    * [Run the Installer] (#run-the-installer)
     * [Applying Patches] (#applying-patches)
     * [Set up Distributed Computing] (#set-up-distributed-computing)
+    * [Start SMRT Analysis Services] (#start-smrt-analysis-services)
     * [Set up SMRT Portal] (#set-up-smrt-portal)
     * [Verify Installation] (#verify-installation)
     * [Optional Configurations] (#optional-configurations)
@@ -180,36 +181,19 @@ Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and prov
 ##Installation Detail##
 
 
-###<a name="Install_DecideInstallDir"></a>Step 1: Decide on a User and Installation Directory for SMRT Analysis.
-
-The SMRT Analysis install directory, `$SMRT_ROOT`, can be **any** directory as long as the smrtanalysis user has read, write, and execute permissions in that directory.  Historically we have referred to `$SMRT_ROOT` as `/opt/smrtanalysis`.  
+###Create SMRT Analysis User###
 
 We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own all SMRT Analysis files, daemon processes, and smrtpipe jobs.   
 
 
-###<a name="Install_CreateInstallDir"></a>Step 2: Create and Set the Installation Directory $SMRT_ROOT.
+###Create Installation Path###
+
+The SMRT Analysis top-level directory, `$SMRT_ROOT`, can be **any** directory as long as the `smrtanalysis` user has read, write, and execute permissions in that directory.  Historically we have referred to `$SMRT_ROOT` as `/opt/smrtanalysis`.  
 
 If the parent directory `$SMRT_ROOT` is not writable by the SMRT Analysis user, the `$SMRT_ROOT` directory must be pre-created with read/write/execute permissions for the SMRT Analysis user.  
 
-* **Option 1:** The SMRT Analysis user has sudo privileges.
-For example, if `$SMRT_ROOT` is `/opt/smrtanalysis`, `/opt` is only writable by root, and the SMRT Analysis user is `smrtanalysis` belonging to the group `smrtanalysis`.  
 
-  ```
-  SMRT_ROOT=/opt/smrtanalysis
-  sudo mkdir $SMRT_ROOT
-  sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
-  ```
-
-* **Option 2:** The SMRT Analysis user does **not** have sudo privileges.
-For example, if you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory.
-
-  ```
-  SMRT_ROOT=/home/<your_username>/smrtanalysis
-  mkdir $SMRT_ROOT
-  chown smrtanalysis:smrtanalysis $SMRT_ROOT
-  ```
-
-###<a name="Install_RunInstaller"></a>Step 3: Run the Installer.  
+###Run the Installer###  
 
 The installation script attempts to discover inputs when possible, and performs the following: 
 
@@ -234,6 +218,27 @@ The installation script attempts to discover inputs when possible, and performs 
 
 
 
+* **Option 1:** The SMRT Analysis user has sudo privileges.
+For example, if `$SMRT_ROOT` is `/opt/smrtanalysis`, `/opt` is only writable by root, and the SMRT Analysis user is `smrtanalysis` belonging to the group `smrtanalysis`.  
+
+  ```
+  SMRT_ROOT=/opt/smrtanalysis
+  sudo mkdir $SMRT_ROOT
+  sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
+  ```
+
+* **Option 2:** The SMRT Analysis user does **not** have sudo privileges.
+For example, if you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory.
+
+  ```
+  SMRT_ROOT=/home/<your_username>/smrtanalysis
+  mkdir $SMRT_ROOT
+  chown smrtanalysis:smrtanalysis $SMRT_ROOT
+  ```
+
+
+
+
   ```
   bash smrtanalysis-2.2.0.xxxxxx.run --rootdir $SMRT_ROOT
   ```
@@ -244,20 +249,23 @@ The installation script attempts to discover inputs when possible, and performs 
   bash smrtanalysis-2.2.0.xxxxxx.run --rootdir $SMRT_ROOT --no-extract
   ```
 
-  If you are installing after a patch has been released for the software, you can install both the software and the patch in one command using the -p option:
+
+###Applying Patches###
+
+If installing after a patch has been released for the software, you can install both the software and the patch in one command using the -p option:
 
   ```
   bash /path/to/smrtanalysis-2.2.0.131971.run -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run --rootdir $SMRT_ROOT
   ```
 
 
-### Step 4: Set up Distributed Computing.
+###Set up Distributed Computing###
 
 Decide on a job management system (JMS). See [Cluster Configuration] (#Cluster_Configuration) for more details. 
 
 #### Configuring Job Submission Templates 
 
-Skip this section if you are using SGE.   Configuration files are automatically edited based on the questions you answered in the interactive prompts during installation.  
+> Skip this section if you are using SGE.   Configuration files are automatically edited based on the questions you answered in the interactive prompts during installation.  
 
 If you are using a non-SGE job managment system, you **must** create or edit the **Job Management Template files**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). You **must** create or edit the following files:
 
@@ -291,7 +299,7 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 3. Once you have a new JMS directory specified, create and edit the `interactive.tmpl`, `start.tmpl`, and `kill.tmpl` files for your particular setup.
 
 
-###<a name="Install_StartServices"></a>Step 4: Start SMRT Analysis Services.  
+###Start SMRT Analysis Services###
 
 ####Start MySQL and Tomcat Daemons
 ```
@@ -302,7 +310,7 @@ $SMRT_ROOT/admin/bin/smrtportald-initd start
 $SMRT_ROOT/admin/bin/kodosd start
 ```
 
-###<a name="Install_SMRT_Portal_Setup"></a>Step 5: Set up SMRT Portal
+###Set Up SMRT Portal###
 
 Register the administrative user and set up the SMRT Portal GUI.
 
@@ -326,7 +334,7 @@ Register the administrative user and set up the SMRT Portal GUI.
 1. (Optional) You can delete the pre-existing instrument entry by clicking **Remove**.
 
 
-### Step 6. Verify the installation. 
+###Verify Installation### 
 
 Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
@@ -352,8 +360,8 @@ Open your web browser and clear the browser cache:
 14. Click **Save** on the bottom right, then click **Start**. The job should complete successfully.
 15. Click the **SMRT View** button. SMRT View should open with tracks displayed, and the reads displayed in the Details panel.
 
-## <a name="Optional"></a> Optional Configurations ##
-### Set up Userdata folders ###
+##Optional Configurations##
+###Set up Userdata folders###
 
 The userdata folder, `$SMRT_ROOT/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend softlinking this folder to an **external** directory with more storage: 
 
@@ -362,22 +370,6 @@ The userdata folder, `$SMRT_ROOT/userdata`, expands rapidly because it contains 
 mv /opt/smrtanalysis/userdata /path/to/NFS/mounted/offline_storage
 ln -s /path/to/NFS/mounted/offline_storage /opt/smrtanalysis/common/userdata
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-# <a name="Details"></a> Installation and Upgrade Details
-### <a name="Bookmark_InstallDetail"></a> Step 3, Option 1 Details: Run the Installation script and turn on services
-
-
 
 
 
