@@ -59,7 +59,6 @@ SMRT Analysis contains the following third-party software packages bundled withi
 
 **Note:** GATK and associated executables are **no longer** included.
 
-
 ## <a name="ENH_Protocols"></a> Enhanced Protocols in v2.2.0
 
 * ``RS_HGAP_Assembly_3`` **(BETA)**: Optimized for speed: 10-fold improvement for small- and midsize genome assembly, providing shorter turnaround time.
