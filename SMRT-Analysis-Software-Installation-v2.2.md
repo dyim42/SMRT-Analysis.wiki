@@ -44,7 +44,28 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 |   |-- smrtanalysis-2.2.0.xxxxxx
 |-- tmpdir -> /tmp
 |-- userdata -> <external storage location>
-              
+
+/opt/smrtanalysis
+├── admin -> current/admin
+├── current -> install/smrtanalysis-2.2.0.xxxxxx
+├── install
+│   ├── smrtanalysis-2.1.1.xxxxxx
+│   ├── smrtanalysis-2.2.0.xxxxxx
+│   └── smrtanalysis-2.2.0.xxxxxx-patch-0.1
+├── tmpdir -> /tmp
+└── userdata
+    ├── database
+    ├── inputs_dropbox
+    ├── jobs
+    ├── jobs_archive
+    ├── jobs_dropbox
+    ├── log
+    ├── references
+    ├── references_dropbox
+    ├── runtime
+    └── shared_dir
+
+
 ```
 
 ##Bundled Software##
