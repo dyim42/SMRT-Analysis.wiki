@@ -38,10 +38,10 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 |-- admin
 |   |-- bin
 |   |-- log
-|-- current -> ../install/smrtanalysis-2.2.0.XXXXXX
+|-- current -> ../install/smrtanalysis-2.2.0.xxxxxx
 |-- install
 |   |-- smrtanalysis-<previous versions>
-|   |-- smrtanalysis-2.2.0.XXXXXX
+|   |-- smrtanalysis-2.2.0.xxxxxx
 |-- userdata -> <external storage location>
               
 ```
@@ -67,7 +67,7 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
   sudo mkdir $SMRT_ROOT
   sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
 
-  bash smrtanalysis-2.2.0.Current_Ubuntu-8.04.run --rootdir $SMRT_ROOT
+  bash smrtanalysis-2.2.0.xxxxxx.run --rootdir $SMRT_ROOT
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
   ```
@@ -229,7 +229,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 If installing after a patch has been released for the software, you can install both the software and the patch in one command using the -p option:
 
   ```
-  bash /path/to/smrtanalysis-2.2.0.131971.run -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run --rootdir $SMRT_ROOT
+  bash /path/to/smrtanalysis-2.2.0.xxxxxx.run -p /path/to/patch/smrtanalysis-2.2.0.xxxxxx-patch-0.1.run --rootdir $SMRT_ROOT
   ```
 
 
@@ -388,7 +388,7 @@ The script performs the following:
 If you are upgrading after a patch has been released for the software, you can upgrade both the software and the patch in one command using the ``-p`` option:
 
  ```
- bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.131971-patch-0.2.run /path/to/smrtanalysis-2.2.0.131971.run
+ bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.xxxxxx-patch-0.1.run /path/to/smrtanalysis-2.2.0.xxxxxx.run
  ```
 
 ###Start SMRT Analysis Services###
