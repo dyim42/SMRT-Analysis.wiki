@@ -4,7 +4,7 @@
   * [Downloading Files] (#downloading-files)
   * [Installation] (#Quick_Install)
   * [Upgrade] (#Quick_Upgrade)
-* [Detailed Installation Guide] (#Installation_Detail)
+* [Detailed Installation Guide] (#detailed-installation-guide)
   * [System Requirements] (#system-requirements)
     * [Hardware] (#Hardware_Requirements)
   * [Operating System] (#operating-systems)
