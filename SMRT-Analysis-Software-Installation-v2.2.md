@@ -71,7 +71,7 @@ See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) for
 
 #Getting Started#
 
->This section contains a summary of the commands used for a quick installation.  Use these commands only if familiar with the installation/upgrade process.  Proceed to the [Installation Guide] (#installation-guide) for the more detailed procedure.
+**Note:** This section contains a summary of the commands used for a **quick installation**.  Use these commands **only** if you are familiar with the installation/upgrade process.  Proceed to the [Installation Guide] (#installation-guide) for the more detailed procedure.
 
 
 ##Downloading SMRT Analysis#
