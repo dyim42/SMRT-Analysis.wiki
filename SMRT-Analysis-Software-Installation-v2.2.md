@@ -35,13 +35,14 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 
 ```
 /opt/smrtanalysis/
-|-- admin
+|-- admin -> current/admin
 |   |-- bin
 |   |-- log
-|-- current -> ../install/smrtanalysis-2.2.0.xxxxxx
+|-- current -> install/smrtanalysis-2.2.0.xxxxxx
 |-- install
 |   |-- smrtanalysis-<previous versions>
 |   |-- smrtanalysis-2.2.0.xxxxxx
+|-- tmpdir -> /tmp
 |-- userdata -> <external storage location>
               
 ```
