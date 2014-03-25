@@ -76,6 +76,9 @@ See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) for
 
 ##Downloading SMRT Analysis#
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
+```
+wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.run
+```
  
 ##Installation Summary##
   ```
