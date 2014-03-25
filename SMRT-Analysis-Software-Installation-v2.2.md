@@ -25,7 +25,7 @@
   * [Upgrade Detail] (#upgrade-detail)
     * [Supported Upgrade Path](#supported-upgrade-path)
     * [Run the Upgrader] (#run-the-upgrader)
-    * [Applying Patches] (#applying-patches)
+    * [Applying Patches During Upgrade] (#applying-patches-during-upgrade)
 * [Advanced Deployment](#advanced-deployment)
   *[Using Amazon Web Services](#using-amazon-web-services)
 
