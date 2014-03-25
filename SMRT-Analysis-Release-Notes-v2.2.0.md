@@ -40,9 +40,13 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###Installation/Upgrade###
 * One tarball supplied for **all** supported operating systems.
-* Now includes the ``mySQL`` Server bundled with the tarball - no external mySQL is needed.
-* Now includes Celera® Assembler 8.1 bundled with the tarball.
-* Now includes the ``phmmer`` prebuilt binary bundled with the tarball.
+
+###Third-Party Software Packages##
+* Includes the ``mySQL`` Server bundled with the tarball - no external mySQL is needed.
+* Updated Celera® Assembler 8.1 bundled with the tarball.
+* Includes the ``phmmer`` prebuilt binary bundled with the tarball.
+* GATK and associated executables are **no longer** included.
+* Updated GMAP (2013-11-22 version) bundled with the tarball.
 
 ## <a name="ENH_Protocols"></a> Enhanced Protocols in v2.2.0
 
@@ -70,8 +74,6 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
    * Use ``RS_Subreads`` if your desired output is ``FASTQ`` files containing reads split up by barcodes.
    * Use ``RS_Resequencing_Barcode`` if your desired output is ``cmp.h5`` files containing reads split up by barcodes. 
 
-**Note:** GATK and associated executables are **no longer** included in v2.2.0.
-
 ###Protocols whose names changed:###
 * ``RS_Filter_Only``:  Use ``RS_Subreads`` instead.
 * ``RS_Resequencing_ReadsOfInsert``:  Use ``RS_ReadsOfInsert_Mapping`` instead.
@@ -89,7 +91,6 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###SMRT® Pipe###
 * Made various improvements to reduce memory in the resequencing pipeline. (24455)
 * Made the AHA algorithm work with reference sequence headers that contain space characters. (24407)
-* Updated GMAP to the 2013-11-22 version. (24181)
 * We now first cache the user environment **before** installation, then reinstall it **after** SMRT Analysis is installed. (24668, 24881) **CORRECT?**
 
 ###SMRT® Pipe - Assembly##
