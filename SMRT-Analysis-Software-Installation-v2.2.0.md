@@ -20,7 +20,7 @@
     * [Set up SMRT Portal] (#set-up-smrt-portal)
     * [Verify the Installation] (#verify-installation)
     * [Optional Configurations] (#optional-configurations)
-  * [Upgrade Detail] (#upgrade-detail)
+  * [Upgrade Details] (#upgrade-details)
     * [Supported Upgrade Path](#supported-upgrade-path)
     * [Run the Upgrader] (#run-the-upgrader)
     * [Applying Patches During Upgrade] (#applying-patches-during-upgrade)
@@ -368,7 +368,7 @@ mv $SMRT_ROOT/userdata /path/to/NFS/mounted/offline_storage
 ln -s /path/to/NFS/mounted/offline_storage $SMRT_ROOT/userdata
 ```
 
-##Upgrade Detail##
+##Upgrade Details##
 
 ###Supported Upgrade Path###
 
