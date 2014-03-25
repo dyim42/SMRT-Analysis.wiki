@@ -23,19 +23,18 @@ It is possible to install SMRT analysis on a single high-powered computer if it 
   * Only a few SMRT Analysis jobs running concurrently
 
 
-
 ## 3. Commodity laptop or desktop computer
 It is possible, but **not** recommended, to install SMRT Analysis on a commodity laptop or desktop computer as these systems typically do not meet [minimum hardware requirements] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.1#-minimum-hardware-requirements).  SMRT analysis must be installed on Ubuntu or CentOS Linux operating systems and **cannot** be installed directly on Windows or Mac OS.  However, you may use VMware Player, VirtualBox, or Vagrant to host a linux virtual machine image on top of Windows or Mac.  The experimental instructions are provided [here](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/SMRT-Analysis-Virtual-Machine-Install).  The risk is exactly the same as that described scenario 2, however, the computing resources are even more limited, and you might only be able to run one analysis job at a time.  Some jobs may not have sufficient resources to complete.
 
-> **Example Applications:**
-> * Certain SMRT Analysis protocols for genomes up to 10 Mb including:
->   - RS_HGAP_Assembly - _De novo_ Assembly with PacBio data only (E. coli)
-> * Only one SMRT Analysis job running at a time
+**Example Applications:**
+  * Certain SMRT Analysis protocols for genomes up to 10 Mb including:
+    - RS_HGAP_Assembly - _De novo_ Assembly with PacBio data only (E. coli)
+  * Only one SMRT Analysis job running at a time
 
 ## 4. Amazon Machine Instance
 If you do not have any computing resources available, consider running SMRT Analysis on the Amazon Elastic Compute Cloud (EC2) infrastructure.  We provide a publically accessible and SMRT-Analysis-specific Amazon Machine Image (AMI) for every SMRT Analysis release.  Detailed install instructions are provided [here] (https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/%22Installing%22-SMRT-Portal-the-easy-way---Launching-A-SMRT-Portal-AMI).
 
-> **Example Applications:**
-> * Certain SMRT Analysis protocols for genomes up to 10 Mb including:
->   - RS_HGAP_Assembly - _De novo_ Assembly with PacBio data only (E. coli)
-> * Only one SMRT Analysis job running at a time
+**Example Applications:**
+  * Certain SMRT Analysis protocols for genomes up to 10 Mb including:
+    - RS_HGAP_Assembly - _De novo_ Assembly with PacBio data only (E. coli)
+  * Only one SMRT Analysis job running at a time
