@@ -43,10 +43,10 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ###Third-Party Software Packages##
 * Includes the ``mySQL`` Server bundled with the tarball - no external mySQL is needed.
-* Updated Celera® Assembler 8.1 bundled with the tarball.
 * Includes the ``phmmer`` prebuilt binary bundled with the tarball.
-* GATK and associated executables are **no longer** included.
+* Updated Celera® Assembler 8.1 bundled with the tarball.
 * Updated GMAP (2013-11-22 version) bundled with the tarball.
+* GATK and associated executables are **no longer** included.
 
 ## <a name="ENH_Protocols"></a> Enhanced Protocols in v2.2.0
 
