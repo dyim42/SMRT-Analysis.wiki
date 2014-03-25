@@ -28,6 +28,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * **HGAP 3** (the PacBio genome assembly software) now incorporates a potential **10-fold** speed improvement (wall-clock time) for microbial assembly. The increased speed can dramatically reduce the time required to complete assemble a full microbial genome.  
   * HGAP 2 is now our **production** assembly software and HGAP 3 is the beta version.  
   * HGAP 1 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.0
+  * HGAP can now create output FASTA/FASTQ files **without** the control reads.
 
 * Improved documentation and examples of SMRT Pipe module interfaces.
 
@@ -36,7 +37,6 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * **Protocol Selector** helps new SMRT Portal users to choose applications and their associated protocols for their specific analysis. This simplifies navigation for new users. (The feature can be turned off by users after the first use.)
 * **N50 statistics** are now included in many of the generated reports; resequencing reports now display "Concordance" instead of "Accuracy".
 * **Improved tooltip descriptions** display when editing protocol parameters. 
-* Can now create output FASTA/FASTQ files **without** the control reads.
 
 ###Installation/Upgrade###
 * One tarball supplied for **all** supported operating systems.
