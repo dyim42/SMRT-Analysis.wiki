@@ -330,7 +330,7 @@ Open your web browser and clear the browser cache:
 4. Click **Import and Manage**.
 5. Click **Import SMRT Cells**.
 6. Click **Add**.
-7. Enter ``/opt/smrtanalysis/common/test/primary``, then click **OK**.
+7. Enter ``common/test/primary``, then click **OK**.
 8. Select the new path and click **Scan**. You should get a dialog saying “One input was scanned." 
 9. Click **Design Job**.
 10. Click **Create New**.
@@ -345,20 +345,22 @@ Open your web browser and clear the browser cache:
 
 The user data folder, `$SMRT_ROOT/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend soft linking this folder to an **external** directory with more storage: 
 ```
-mv /opt/smrtanalysis/userdata /path/to/NFS/mounted/offline_storage
-ln -s /path/to/NFS/mounted/offline_storage /opt/smrtanalysis/common/userdata
+mv $SMRT_ROOT/userdata /path/to/NFS/mounted/offline_storage
+ln -s /path/to/NFS/mounted/offline_storage $SMRT_ROOT/userdata
 ```
 
 ##Upgrade Detail##
 
 ###Supported Upgrade Path###
 
+For SMRT Analysis v2.2.0, upgrades directly from v2.1.1, or v2.1.0 are supported.
+
 Upgrading from SMRT Analysis v2.0.1 or earlier:
 SMRT Analysis does **not** support upgrades from SMRT Analysis v2.0.1 or earlier. The recommended upgrade path is to incrementally upgrade to each version, that is:
 
-``1.4 -> 2.0.0 -> 2.0.1 -> 2.1.1 -> 2.2.0``
+``1.4 -> 2.0.0 -> 2.0.1 -> 2.1.0 -> 2.2.0``
 
-Alternately, you may opt for a fresh installation of SMRT Analysis v2.2.0 and manually import old SMRT® Cells and jobs to preserve analysis history.
+Alternately, users may opt for a [fresh installation] (#installation-detail) of SMRT Analysis v2.2.0 and manually import old SMRT® Cells and jobs to preserve analysis history.
 
 See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis:
 * [[SMRT Analysis Software Installation v2.0.1]]
