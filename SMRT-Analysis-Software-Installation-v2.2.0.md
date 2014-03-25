@@ -18,7 +18,7 @@
     * [Set up Distributed Computing] (#set-up-distributed-computing)
     * [Start the SMRT Analysis Services] (#start-the-smrt-analysis-services)
     * [Set up SMRT Portal] (#set-up-smrt-portal)
-    * [Verify the Installation] (#verify-installation)
+    * [Verify the Installation] (#verify-the-installation)
     * [Optional Configurations] (#optional-configurations)
   * [Upgrade Details] (#upgrade-details)
     * [Supported Upgrade Path](#supported-upgrade-path)
@@ -102,7 +102,7 @@ wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.ru
 
 Once SMRT Portal is installed, proceed to the following sections to complete setup. 
 * [Set up SMRT Portal] (#set-up-smrt-portal) (for new installations only)
-* [Verify the Installation] (#verify-installation) (for new installations **and** upgrades)
+* [Verify the Installation] (#verify-the-installation) (for new installations **and** upgrades)
 
 
 #Installation Guide#
