@@ -58,13 +58,23 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
     └── shared_dir
 ```
 
-##Bundled Software##
-SMRT Analysis contains third-party software packages bundled within the application, and should **not** depend on what is already deployed on the system. The following are bundled with SMRT Analysis:
-* Java® 1.7.0_02
-* Python® 2.7.3
-* Tomcat™ 7.0.23
-* MySQL® 5.1.73
+###Bundled Software###
+SMRT Analysis contains the following third-party software packages bundled within the application, and should **not** depend on what is already deployed on the system.
 
+* Apache Tomcat™ 7.0.23
+* Celera® Assembler 8.1
+* Docutils 0.8.1
+* GMAP (2014-01-21)
+* HMMER 3.1b1 (May 2013)
+* Java™ SE Runtime Environment (build 1.7.0_02-b13)
+* Mono 3.0.7
+* MySQL® 5.1.73
+* Perl v5.8.8
+* Python® 2.7.3
+* SAMtools 0.1.17
+* Scala 2.9.0 RC3
+
+**Note:** GATK and associated executables are **no longer** included.
 
 ##Release Notes##
 See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
