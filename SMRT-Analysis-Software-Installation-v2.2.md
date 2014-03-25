@@ -249,7 +249,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 
 
 ###Applying Patches During Installation###
-If installing after a patch has been released for the software, you can install both the software and the patch in one command using the -p option:
+If installing **after** a patch has been released for the software, you can install **both** the software and the patch in one command using the ``-p`` option:
 
   ```
   bash /path/to/smrtanalysis-2.2.0.xxxxxx.run -p /path/to/patch/smrtanalysis-2.2.0.xxxxxx-patch-0.1.run --rootdir $SMRT_ROOT
