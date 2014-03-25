@@ -15,12 +15,12 @@ For production-level processing of multiple SMRT Cells and analyses per day, a m
 ## 2. High-powered single-node computer
 It is possible to install SMRT analysis on a single high-powered computer if it meets or exceeds the sum of the [minimum CPU and memory requirements for a multi-node cluster] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.1#-minimum-hardware-requirements). There is a risk in having multiple jobs fail at the same time when resources are exhausted.  This is because jobs are not manged by any queuing system such as SGE, PBS, or LSF.  Therefore, if users initiate many jobs at once, the computer will try to allocate all CPU and memory resources at once, causing failures on all jobs when these resources are exhausted.  
 
-> **Example Applications:**
-> * All SMRT Analysis protocols for genomes up to 100 Mb including:
->   - RS_HGAP_Assembly - _De novo_ Assembly with PacBio data only
->   - RS_AHA_ - Hybrid Scaffolding and gap filling of an existing assembly using PacBio long reads
->   - RS_CeleraAssembler - Hybrid assembly using a short read fasta file with PacBio long reads.
-> * Only a few SMRT Analysis jobs running concurrently
+**Example Applications:**
+  * All SMRT Analysis protocols for genomes up to 100 Mb including:
+    - RS_HGAP_Assembly - _De novo_ Assembly with PacBio data only
+    - RS_AHA_ - Hybrid Scaffolding and gap filling of an existing assembly using PacBio long reads
+    - RS_CeleraAssembler - Hybrid assembly using a short read fasta file with PacBio long reads.
+  * Only a few SMRT Analysis jobs running concurrently
 
 
 
