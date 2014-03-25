@@ -192,7 +192,7 @@ The installation script attempts to discover inputs when possible, and performs 
   * The ``$SGE_BINDIR`` directory that contains all the q-commands
   * The queue name
   * The parallel environment
-* Creates and configures special directories:
+* Creates and configures special directories
   * The ``$TMP`` directory
   * The ``$USERDATA`` directory 
 
