@@ -45,7 +45,7 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
               
 ```
 
-##Bundled with SMRT Analysis##
+##Bundled Software##
 The following are bundled within the application and should **not** depend on what is already deployed on the system.
 * Java® 1.7
 * Python® 2.7
