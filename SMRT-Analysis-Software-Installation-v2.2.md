@@ -133,7 +133,7 @@ For more information, see [What computing infrastructure is compatible with SMRT
 
 ####Operating Systems####
 
-* SMRT® Analysis is supported on:
+* SMRT Analysis is supported on:
     * English-language **Ubuntu: versions 12.04, 10.04, 8.04** 
     * English-language **RedHat/CentOS: versions 6.3, 5.6, 5.3**
 
