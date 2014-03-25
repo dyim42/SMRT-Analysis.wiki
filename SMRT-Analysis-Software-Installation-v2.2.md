@@ -51,23 +51,20 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 
 ##Bundled Software##
 The following are bundled within the application and should **not** depend on what is already deployed on the system.
-* Java® 1.7
-* Python® 2.7
+* Java® 1.7.0_02
+* Python® 2.7.3
 * Tomcat™ 7.0.23
-* MySQL 5
+* MySQL 5.1.73
+
 
 ##Release Notes##
-See [SMRT Analysis Release Notes v2.2.0](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Release-Notes-v2.2.0) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
-
+See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
 #Quick Start Guide#
-
 ##Downloading SMRT Analysis#
-
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
  
 ##<a name="Quick_Install"></a>Installation Summary
-
   ```
   SMRT_ROOT=/opt/smrtanalysis
   sudo mkdir $SMRT_ROOT
