@@ -63,7 +63,7 @@ SMRT Analysis contains third-party software packages bundled within the applicat
 * Java® 1.7.0_02
 * Python® 2.7.3
 * Tomcat™ 7.0.23
-* MySQL 5.1.73
+* MySQL® 5.1.73
 
 
 ##Release Notes##
@@ -123,9 +123,9 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
 For more information, see [What computing infrastructure is compatible with SMRT Analysis?](What-computing-infrastructure-is-compatible-with-SMRT-Analysis%3F)
 
 **Notes:** 
-* It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT® Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
+* It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
-* The ``RS_ReadsOfInsert`` protocol can be **compute-intensive**. If you plan to run it on every SMRT® Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
+* The ``RS_ReadsOfInsert`` protocol can be **compute-intensive**. If you plan to run it on every SMRT Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
 
 
 
@@ -322,7 +322,7 @@ Register the administrative user and set up the SMRT Portal GUI.
 1. Enter the password and confirm the password.
 1. Select **Click Here** to access **Change Settings**.
 1. To set up the mail server, enter the SMTP server information and click **Apply**. For email authentication, enter a user name and password. You can also enable Transport Layer Security.
-1. To enable automated submission from a PacBio® RS instrument, click **Add** under the Instrument Web Services URI field. Then, enter the following into the dialog box and click **OK**:
+1. To enable automated submission from a PacBio RS instrument, click **Add** under the Instrument Web Services URI field. Then, enter the following into the dialog box and click **OK**:
    ```
    http://INSTRUMENT_PAP01:8081
    ```
@@ -335,7 +335,7 @@ Register the administrative user and set up the SMRT Portal GUI.
 
 ###Verify the Installation###
 
-Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT® Cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
+Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT Cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
 Open your web browser and clear the browser cache:
 
@@ -378,7 +378,7 @@ ln -s /path/to/NFS/mounted/offline_storage $SMRT_ROOT/userdata
 
   ``1.4 -> 2.0.0 -> 2.0.1 -> 2.1.0 -> 2.2.0``
 
-Alternately, users may opt for a [fresh installation] (#installation-details) of SMRT Analysis v2.2.0 and manually import old SMRT® Cells and jobs to preserve analysis history.
+Alternately, users may opt for a [fresh installation] (#installation-details) of SMRT Analysis v2.2.0 and manually import old SMRT Cells and jobs to preserve analysis history.
 
 See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis:
 * [[SMRT Analysis Software Installation v2.0.1]]
@@ -394,7 +394,7 @@ The script performs the following:
 * Checks that the OS and hardware requirements are still met
 * Transfers computing configurations from a previous installation
 * Upgrades any references as necessary
-* Preserves SMRT® Cells, jobs, and users from a previous installation by updating smrtportal database schema changes as necessary
+* Preserves SMRT Cells, jobs, and users from a previous installation by updating smrtportal database schema changes as necessary
 * Preserves special directories settings
   * Updates the `$SMRT_ROOT/tmpdir` softlink 
   * Updates the `$SMRT_ROOT/userdata` softlink
