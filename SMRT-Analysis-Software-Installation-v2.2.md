@@ -40,9 +40,10 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 │   ├── log
 ├── current -> install/smrtanalysis-2.2.0.xxxxxx
 ├── install
+│   ├── smrtanalysis-2.1.0.xxxxxx
 │   ├── smrtanalysis-2.1.1.xxxxxx
-│   ├── smrtanalysis-2.2.0.xxxxxx
-│   └── smrtanalysis-2.2.0.xxxxxx-patch-0.1
+│   ├── smrtanalysis-2.1.1.xxxxxx-patch-0.1
+│   └── smrtanalysis-2.2.0.xxxxxx
 ├── tmpdir -> /tmp
 └── userdata
     ├── database
