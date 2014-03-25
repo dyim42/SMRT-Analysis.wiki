@@ -263,7 +263,7 @@ If installing after a patch has been released for the software, you can install 
 
 Decide on a job management system (JMS). See [Cluster Configuration] (#Cluster_Configuration) for more details. 
 
-#### Configuring Job Submission Templates 
+####Configuring Job Submission Templates####
 
 > Skip this section if you are using SGE.   Configuration files are automatically edited based on the questions you answered in the interactive prompts during installation.  
 
@@ -275,7 +275,7 @@ If you are using a non-SGE job managment system, you **must** create or edit the
 /opt/smrtanalysis/analysis/etc/cluster/<JMS>/kill.tmpl
 ```
 
-##### Specifying the PBS Job Management System
+#####Specifying the PBS Job Management System#####
 
 PBS does **not** have a ``–sync`` option, and the ``interactive.tmpl`` file runs a script named ``qsw.py`` to simulate the functionality. You must edit **both** ``interactive.tmpl`` and ``start.tmpl``. 
 
@@ -283,7 +283,7 @@ PBS does **not** have a ``–sync`` option, and the ``interactive.tmpl`` file ru
 2. Change the parallel environment to one that exists on your system. (This is the ``-pe`` option.) 
 3. Make sure that ``interactive.tmpl`` calls the ``–PBS`` option.
 
-##### Specifying the LSF Job Management System
+#####Specifying the LSF Job Management System#####
 
 The equivalent SGE `-sync` option in LSF is `-K` and this should be provided with the `bsub` command in the `interactive.tmpl` file.
 
@@ -292,7 +292,7 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 3. Make sure that ``interactive.tmpl`` calls the `–K` option.
 
 
-##### Specifying other Job Management Systems
+#####Specifying other Job Management Systems#####
 
 1. Create a new directory `smrtanalysis/current/analysis/etc/cluster/NEW_JMS`.
 2. Edit `smrtanalysis/current/analysis/etcsmrtpipe.rc`, and change the `CLUSTER_MANAGER` variable to `NEW_JMS`
@@ -301,11 +301,12 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 
 ###Start SMRT Analysis Services###
 
-####Start MySQL and Tomcat Daemons
+####Start MySQL and Tomcat Daemons####
 ```
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 ```
-####Start Kodos Daemon
+
+####Start Kodos Daemon####
 ```
 $SMRT_ROOT/admin/bin/kodosd start
 ```
@@ -334,7 +335,7 @@ Register the administrative user and set up the SMRT Portal GUI.
 1. (Optional) You can delete the pre-existing instrument entry by clicking **Remove**.
 
 
-###Verify Installation### 
+###Verify Installation###
 
 Create a test job in SMRT Portal using the provided lambda sequence data. This is data from a single SMRT cell that has been down-sampled to reduce overall tarball size. If you are upgrading, this cell will already have been imported into your system, and you can skip to step 10 below.
 
