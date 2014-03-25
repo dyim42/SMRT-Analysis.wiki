@@ -3,13 +3,13 @@ This article describes computing infrastructure considerations when installing S
 ## 1. Multi-node clusters
 For production-level processing of multiple SMRT Cells and analyses per day, a multi-node cluster is necessary.  SMRT Analysis can be configured to use SGE, PBS, or LSF job-management systems. SGE is preferred and most extensively tested.  UGE is similar enough to SGE such that it can be configured exactly the same way as SGE, though we do not do any testing on UGE.  If you are interested in large genome (> 200 Mb) assemblies, you **must** use SGE and provide a custom `.spec` file to to use with Celera Assembler.
 
-> **Example Applications:**
-> * All SMRT Analysis protocols for genomes up to 100 Mb including:
->   - RS_HGAP_Assembly - _De novo_ Assembly with PacBio data only
->   - RS_AHA_ - Hybrid Scaffolding and gap filling of an existing assembly using PacBio long reads
->   - RS_CeleraAssembler - Hybrid assembly using a short read fasta file with PacBio long reads.
-> * Multiple SMRT Analysis jobs running concurrently
-> * Experimental large genome assemblies >200Mb
+**Example Applications:**
+ * All SMRT Analysis protocols for genomes up to 100 Mb including:
+    - RS_HGAP_Assembly - _De novo_ Assembly with PacBio data only
+    - RS_AHA_ - Hybrid Scaffolding and gap filling of an existing assembly using PacBio long reads
+    - RS_CeleraAssembler - Hybrid assembly using a short read fasta file with PacBio long reads.
+ * Multiple SMRT Analysis jobs running concurrently
+ * Experimental large genome assemblies >200Mb
 
 
 ## 2. High-powered single-node computer
