@@ -7,7 +7,7 @@
   * [Upgrade Summary] (#upgrade-summary)
 * [Installation Guide] (#installation-guide)
   * [System Requirements] (#system-requirements)
-    * [Hardware Guidelines] (#hardware-guideleines)
+    * [Hardware Guidelines] (#hardware-guidelines)
   * [Operating System] (#operating-systems)
   * [Software Prerequisistes] (#software-prerequisites)
   * [Installation Detail] (#installation-detail)
@@ -85,7 +85,7 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
   ```
 
 #Installation Guide#
-##<a name="System_Requirements"></a>System Requirements##
+##System Requirements##
 
 ###Hardware Guidelines###
 
