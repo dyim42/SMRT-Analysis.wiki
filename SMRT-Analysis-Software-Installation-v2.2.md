@@ -1,5 +1,5 @@
 * [What's New?] (#whats-new)
-  * [Bundled with SMRT Analysis] (#bundled-with-smrt-analysis)
+  * [Bundled Software] (#bundled-software)
   * [Release Notes] (#release-notes)
 * [Quick Start Guide] (#quick-start-guide)
   * [Downloading SMRT Analysis] (#downloading-smrt-analysis)
@@ -7,10 +7,11 @@
   * [Upgrade Summary] (#upgrade-summary)
 * [Installation Guide] (#installation-guide)
   * [System Requirements] (#system-requirements)
-    * [Hardware Recommaendations] (#hardware)
+    * [Hardware Guidelines] (#hardware-guideleines)
   * [Operating System] (#operating-systems)
-  * [Software Requirement] (#software-requirements)
-  * [Minimum Hardware Requirements] (#HardReq)
+  * [Software Prerequisistes] (#software-prerequisites)
+
+
   * [Decide on a user and an installation directory] (#Bookmark_DecideInstallDir)
   * [Create and set the installation directory $SMRT_ROOT] (#Bookmark_CreateInstallDir)
   * [Run the install script] (#Bookmark_InstallDetail)
@@ -83,7 +84,7 @@ Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
 #Installation Guide#
 ##<a name="System_Requirements"></a>System Requirements##
 
-###<a name="Hardware_Requirements"></a>Hardware###
+###Hardware Guidelines###
 
 ####Submit Host####
 * Minimum 8 cores, with 2 GB RAM per core.
