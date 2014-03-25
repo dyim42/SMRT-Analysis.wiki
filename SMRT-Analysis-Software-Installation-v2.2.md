@@ -8,8 +8,9 @@
 * [Installation Guide] (#installation-guide)
   * [System Requirements] (#system-requirements)
     * [Hardware Guidelines] (#hardware-guidelines)
-  * [Operating System] (#operating-systems)
-  * [Software Prerequisistes] (#software-prerequisites)
+  * [Software Prerequisites] (#software-prerequisites)
+    * [Operating System] (#operating-systems)
+    * [Software Dependencies](#software-dependencies)
   * [Installation Detail] (#installation-detail)
     * [Create SMRT Analysis User] (#create-smrt-analysis-user)
     * [Create Installation Path] (#create-installation-path)
@@ -108,9 +109,9 @@ For more information, see [What computing infrastructure is compatible with SMRT
 
 
 
-###<a name="Software_Requirements"></a>Software
+###Software Prerequisites###
 
-####<a name="Operating_Systems"></a>Operating Systems
+####Operating Systems####
 
 * SMRT® Analysis is supported on:
     * English-language **Ubuntu: versions 12.04, 10.04, 8.04** 
@@ -120,7 +121,7 @@ For more information, see [What computing infrastructure is compatible with SMRT
 
 
 
-#### <a name="Software_Dependencies"></a>Software Dependencies
+####Software Dependencies####
 
 * Bash
 * Linux Standard Base (LSB)
