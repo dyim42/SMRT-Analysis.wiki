@@ -59,7 +59,7 @@ Starting with SMRT Analysis v2.1.0, a new directory structure is being used. Ins
 ```
 
 ###Bundled Software###
-SMRT Analysis includes the following third-party software packages bundled within the application; it should **not** depend on what is already deployed on the system.
+SMRT Analysis includes the following third-party software packages bundled within the application; the application should **not** depend on what is already deployed on the system.
 
 * Apache Tomcat™ 7.0.23
 * Celera® Assembler 8.1
