@@ -34,7 +34,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * **Protocol Selector** groups protocols by application and simplifies navigation for new users. (The feature can be turned off by users after the first use.)
 * **N50 statistics** are now included in many of the generated reports; resequencing reports now display "Concordance" instead of "Accuracy".
 * **Tooltip descriptions** display when editing protocol parameters. 
-* Can now create output FASTA/FASTQ files **without** the control reads.
+* Can now create output FASTA/FASTQ files **without** control reads.
 
 ###Installation/Upgrade###
 * One tarball is supplied for **all** supported operating systems.
