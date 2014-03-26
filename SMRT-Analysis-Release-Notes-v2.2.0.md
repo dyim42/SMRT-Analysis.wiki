@@ -38,39 +38,19 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###Installation/Upgrade###
 * One tarball is supplied for **all** supported operating systems.
-* The `smrtportal` database is now integrated with SMRT Portal.  Upon upgrade, external databases will be migrated to the integrated MySQL server by default.
-
-###Bundled Software###
-SMRT Analysis includes third-party software packages bundled in the suite, and should **not** depend on what is already deployed on the system.  The list below is not comprehensive. A complete list can be found in `$SMRT_ROOT/current/licences/`.
-
-* Apache Tomcat™ 7.0.23
-* Celera® Assembler 8.1
-* Docutils 0.8.1
-* GMAP (2014-01-21)
-* HMMER 3.1b1 (May 2013)
-* Java™ SE Runtime Environment (build 1.7.0_02-b13)
-* Mono 3.0.7
-* MySQL® 5.1.73
-* Perl v5.8.8
-* Python® 2.7.3
-* SAMtools 0.1.17
-* Scala 2.9.0 RC3
+* Now includes the ``mySQL`` Server bundled with the tarball - no external mySQL is needed.
+* Now includes Celera® Assembler 8.1 bundled with the tarball.
+* Now includes the ``phmmer`` prebuilt binary bundled with the tarball.
 
 **Note:** GATK and associated executables are **no longer** included.
 
 ## <a name="ENH_Protocols"></a> Enhanced Protocols in v2.2.0
 
+* ``RS_IsoSeq`` **(BETA)**: Classifies PacBio reads into full-length (FL) or non-full-length (non-FL) transcript reads, with optional clustering and mapping steps. **Replaces** the ``RS_cDNA_Mapping`` protocol.
+
 * ``RS_HGAP_Assembly_3`` **(BETA)**: Optimized for speed: 10-fold improvement for small- and midsize genome assembly, providing shorter turnaround time.
 
-* ``RS_Minor_Variant`` **(BETA)**
-  * Calls minor variants in a heterogeneous dataset against a user-provided reference sequence.
-  * **Replaces** the ``RS_Minor_and_Compound_Variants`` protocol.
-
-* ``RS_IsoSeq`` **(BETA)**
-  * Classifies, clusters, and maps cDNA sequences, and allows you to quality control cDNA reads (reads of insert).
-  * Classifies PacBio reads into chimeric or non-chimeric, full-length (FL) or non-full-length (non-FL) reads. 
-  * Predicts _de novo_ consensus isoforms of transcripts using the ICE (Iterative clustering and error correction) algorithm.
-  *  **Replaces** the ``RS_cDNA_Mapping`` protocol.
+* ``RS_Minor_Variant`` **(BETA)**: Calls minor variants in a heterogeneous dataset against a user-provided reference sequence, with frequencies down to .5%. **Replaces** the ``RS_Minor_and_Compound_Variants`` protocol.
 
 * ``RS_Long_Amplicon_Analysis``: Includes enhanced chimera filtering. 
 
