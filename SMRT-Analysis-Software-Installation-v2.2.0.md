@@ -384,7 +384,7 @@ Open your web browser and clear the browser cache:
 ##Optional Configurations##
 ###Set Up User Data Directory###
 
-The user data folder, `$SMRT_ROOT/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend soft linking this folder to an **external** directory with more storage: 
+The user data folder, `$SMRT_ROOT/userdata`, expands rapidly because it contains all jobs, references, and drop boxes.  We recommend softlinking this folder to an **external** directory with more storage: 
 ```
 mv $SMRT_ROOT/userdata /path/to/NFS/mounted/offline_storage
 ln -s /path/to/NFS/mounted/offline_storage $SMRT_ROOT/userdata
