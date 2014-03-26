@@ -17,29 +17,27 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* New **IsoSeq™** software module supports applications in transcriptomics. 
-  * Performs structural characterization of transcripts and splice variants analyzed from the PacBio platform.  
-  * Performs identification of full-length and/or chimeric transcripts in genomic samples, followed by optional steps to cluster similar isoforms and map them back to a reference genome.
+* **IsoSeq™** module adds full-length transcript Q/C and clustering steps, in addition to mapping to a reference genome using the GMAP tool.
 
-* The **Long amplicon Analysis** software module now includes enhanced chimera filtering, providing greater confidence in genotyping results.
+* The **Long amplicon Analysis** module now includes enhanced chimera filtering, providing greater confidence in genotyping results.
 
-* The **Minor Variant Analysis** software module now uses a more sophisticated model tuned to PacBio reads; the same as used with Quiver. 
+* The **Minor Variant Analysis** module now uses a more sophisticated model tuned to PacBio reads; the same as used with Quiver. 
 
-* **HGAP 3** (the PacBio genome assembly software) now incorporates a potential **10-fold** speed improvement (wall-clock time) for microbial assembly. The increased speed can dramatically reduce the time required to complete assemble a full microbial genome.  
-  * HGAP 2 is now our **production** assembly software and HGAP 3 is the beta version.  
+* **HGAP 3** (PacBio genome assembly software) now incorporates a potential **10-fold** speed improvement (wall-clock time) for microbial assembly. The increased speed can dramatically reduce the time required to completely assemble a full microbial genome.  
+  * HGAP 2 is now our **production** assembly version and HGAP 3 is the beta version.  
   * HGAP 1 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.0
-  * HGAP can now create output FASTA/FASTQ files **without** the control reads.
 
-* Improved documentation and examples of SMRT Pipe module interfaces.
+* Improved SMRT Pipe module interface documentation and examples.
 
 ###SMRT Portal###
 
-* **Protocol Selector** helps new SMRT Portal users to choose applications and their associated protocols for their specific analysis. This simplifies navigation for new users. (The feature can be turned off by users after the first use.)
+* **Protocol Selector** groups protocols by application and simplifies navigation for new users. (The feature can be turned off by users after the first use.)
 * **N50 statistics** are now included in many of the generated reports; resequencing reports now display "Concordance" instead of "Accuracy".
-* **Improved tooltip descriptions** display when editing protocol parameters. 
+* **Tooltip descriptions** display when editing protocol parameters. 
+* Can now create output FASTA/FASTQ files **without** the control reads.
 
 ###Installation/Upgrade###
-* A single SMRT Analysis tarball is supplied for **all** supported operating systems.
+* One tarball is supplied for **all** supported operating systems.
 * The `smrtportal` database is now integrated with SMRT Portal.  Upon upgrade, external databases will be migrated to the integrated MySQL server by default.
 
 ###Bundled Software###
