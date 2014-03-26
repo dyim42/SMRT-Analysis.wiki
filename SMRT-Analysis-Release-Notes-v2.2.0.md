@@ -37,8 +37,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Can now create output FASTA/FASTQ files **without** control reads.
 
 ###Installation/Upgrade###
-* One tarball is supplied for **all** supported operating systems.
-* Now includes the ``mySQL`` Server bundled with the tarball - no external mySQL is needed.
+* One tarball supplied for **all** supported operating systems.
+* Now includes the ``mySQL`` Server bundled with the tarball - no external mySQL needed.
 * Now includes Celera® Assembler 8.1 bundled with the tarball.
 * Now includes the ``phmmer`` prebuilt binary bundled with the tarball.
 
