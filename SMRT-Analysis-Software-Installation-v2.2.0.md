@@ -10,7 +10,7 @@
     * [Hardware Guidelines] (#hardware-guidelines)
     * [Software Prerequisites] (#software-prerequisites)
   * [Installation Details] (#installation-details)
-    * [Downloading SMRT Analysis] (#download-smrt-analysis)
+    * [Downloading SMRT Analysis] (#downloading-smrt-analysis)
     * [Create the SMRT Analysis User] (#create-the-smrt-analysis-user)
     * [Create the Installation Path] (#create-the-installation-path)
     * [Run the Installer] (#run-the-installer)
