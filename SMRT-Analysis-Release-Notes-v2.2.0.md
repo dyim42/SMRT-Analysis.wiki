@@ -79,7 +79,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Changed to the "Reads of Insert" labeling in the Protocols Details dialog. (24675)
 
 ###SMRT Pipe###
-* Various improvements to reduce memory in the resequencing pipeline. (24455)
+* Various improvements to reduce memory usage in the resequencing pipeline. (24455)
 * AHA algorithm works with reference sequence headers that contain space characters. (24407)
 * User environment is now cached **before** installation, then reinstalled **after** SMRT Analysis is installed. (24668, 24881)
 
