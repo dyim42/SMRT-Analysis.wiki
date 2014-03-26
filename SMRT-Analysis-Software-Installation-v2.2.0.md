@@ -113,8 +113,9 @@ wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.ru
   ```
 
 Once SMRT Portal is installed, proceed to the following sections to complete setup:
+
 1. [Set up SMRT Portal] (#set-up-smrt-portal) (for new installations only)
-2. [Verify the Installation] (#verify-the-installation) (for new installations **and** upgrades)
+1. [Verify the Installation] (#verify-the-installation) (for new installations **and** upgrades)
 
 
 #Installation Guide#
