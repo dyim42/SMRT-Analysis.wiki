@@ -174,8 +174,8 @@ We recommend using the Google Chrome® 21 web browser to run SMRT Portal for con
 
 ####Client Java####
 To run SMRT View, we recommend:
-* Oracle Java: Java Version 7 Update 45 or later for Linux, Windows, and Mac OS X. 
-* Apple Java: Java for OS X 2013-004 (1.6.0_51-b11-457-10M4509) or later.
+* **Oracle Java:** Java Version 7 Update 45 or later for Linux, Windows, and Mac OS X. 
+* **Apple Java:** Java for OS X 2013-004 (1.6.0_51-b11-457-10M4509) or later.
 
 
 ###Network Configuration###
@@ -334,7 +334,7 @@ $SMRT_ROOT/admin/bin/kodosd start
 
 ###Set Up SMRT Portal###
 
-Register the administrative user and set up the SMRT Portal GUI.
+Register the administrative user and set up the SMRT Portal GUI:
 
 1. Use a web browser to launch SMRT Portal: `http://hostname:port/smrtportal`
 1. Click **Register** at the top right.
