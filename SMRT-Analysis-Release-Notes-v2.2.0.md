@@ -43,7 +43,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * The `smrtportal` database is now integrated with SMRT Portal.  Upon upgrade, external databases will be migrated to the integrated MySQL server by default.
 
 ###Bundled Software###
-SMRT Analysis contains the following third-party software packages bundled within the application, and should **not** depend on what is already deployed on the system.
+SMRT Analysis contains the following third-party software packages bundled within the application, and should **not** depend on what is already deployed on the system.  The list below is not comprehensive. A complete list can be found in `SMRT_ROOT/current/licences/`.
+
 * Apache Tomcat™ 7.0.23
 * Celera® Assembler 8.1
 * Docutils 0.8.1
