@@ -46,7 +46,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * ``RS_IsoSeq`` **(BETA)**: Classifies PacBio reads into full-length (FL) or non-full-length (non-FL) transcript reads, with optional clustering and mapping steps. **Replaces** the ``RS_cDNA_Mapping`` protocol.
 
-* ``RS_HGAP_Assembly_3`` **(BETA)**: Optimized for speed: 10-fold improvement for small- and midsize genome assembly, providing shorter turnaround time.
+* ``RS_HGAP_Assembly.3`` **(BETA)**: Optimized for speed: 10-fold improvement for small- and midsize genome assembly, providing shorter turnaround time.
 
 * ``RS_Minor_Variant`` **(BETA)**: Calls minor variants in a heterogeneous dataset against a user-provided reference sequence, with frequencies down to .5%. **Replaces** the ``RS_Minor_and_Compound_Variants`` protocol.
 
