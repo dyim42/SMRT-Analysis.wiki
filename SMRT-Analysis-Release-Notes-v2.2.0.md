@@ -23,7 +23,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **Minor Variant Analysis** module now uses a more sophisticated model tuned to PacBio reads; the same as used with Quiver. 
 
-* **HGAP 3** (PacBio genome assembly software) now incorporates a potential **10-fold** speed improvement (wall-clock time) for microbial assembly. The increased speed can dramatically reduce the time required to completely assemble a full microbial genome.  
+* **HGAP 3** (PacBio genome assembly tool) now incorporates a potential **10-fold** speed improvement (wall-clock time) for microbial assembly. The increased speed can dramatically reduce the time required to completely assemble a full microbial genome.  
   * HGAP 2 is now our **production** assembly version and HGAP 3 is the beta version.  
   * HGAP 1 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.0
 
