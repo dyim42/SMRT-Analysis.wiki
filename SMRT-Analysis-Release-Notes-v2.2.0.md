@@ -19,9 +19,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **IsoSeq™** module adds full-length transcript Q/C and clustering steps, in addition to mapping to a reference genome using the GMAP tool.
 
-* The **Long amplicon Analysis** module now includes enhanced chimera filtering, providing greater confidence in genotyping results.
+* **Long amplicon Analysis** module now includes enhanced chimera filtering, providing greater confidence in genotyping results.
 
-* The **Minor Variant Analysis** module now uses a more sophisticated model tuned to PacBio reads; the same as used with Quiver. 
+* **Minor Variant Analysis** module now uses a more sophisticated model tuned to PacBio reads; the same as used with Quiver. 
 
 * **HGAP 3** (PacBio genome assembly software) now incorporates a potential **10-fold** speed improvement (wall-clock time) for microbial assembly. The increased speed can dramatically reduce the time required to completely assemble a full microbial genome.  
   * HGAP 2 is now our **production** assembly version and HGAP 3 is the beta version.  
