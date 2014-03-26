@@ -10,7 +10,7 @@
     * [Hardware Guidelines] (#hardware-guidelines)
     * [Software Prerequisites] (#software-prerequisites)
   * [Installation Details] (#installation-details)
-    * [Download SMRT Analysis] (#download-smrt-analysis)
+    * [Downloading SMRT Analysis] (#download-smrt-analysis)
     * [Create the SMRT Analysis User] (#create-the-smrt-analysis-user)
     * [Create the Installation Path] (#create-the-installation-path)
     * [Run the Installer] (#run-the-installer)
@@ -199,6 +199,12 @@ See also [What data storage is compatible with SMRT Analysis?](What-data-storage
 Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and provides job submission templates for **LSF** and **PBS**. You only need to configure the software **once** during initial install. 
 
 ##Installation Details##
+
+###Downloading SMRT Analysis#
+Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
+```
+wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.run
+```
 
 ###Create the SMRT Analysis User###
 We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own **all** SMRT Analysis files, daemon processes, and smrtpipe jobs.   
