@@ -114,8 +114,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Robust validation of input ``bax.h5`` and ``bas.h5`` files is required when creating a job. (23246)
 * SAM files output by BLASR do **not** conform to the SAM format. (23264)
 * Robust path validation in python is required to avoid NFS issues. (24549)
-* ``pbalign.py`` incorrectly treats a multipart bas.h5 file as a CCS file, and aborts when it can't find data it needs. (24173)
-* Motif Finder software not yet optimized for high-GC genome base modifications.  (24315)
+* ``pbalign.py`` incorrectly treats a multipart ``bas.h5`` file as a CCS file, and aborts when it can't find data it needs. (24173)
+* Motif Finder software is not yet optimized for high-GC genome base modifications.  (24315)
 
 ***
 
