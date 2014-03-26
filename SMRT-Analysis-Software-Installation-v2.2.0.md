@@ -2,7 +2,7 @@
   * [Bundled Software] (#bundled-software)
   * [Release Notes] (#release-notes)
 * [Getting Started] (#getting-started)
-  * [Downloading SMRT Analysis] (#downloading-smrt-analysis)
+  * [Download SMRT Analysis] (#download-smrt-analysis)
   * [Installation Summary] (#installation-summary)
   * [Upgrade Summary] (#upgrade-summary)
 * [Installation Guide] (#installation-guide)
@@ -10,11 +10,11 @@
     * [Hardware Guidelines] (#hardware-guidelines)
     * [Software Prerequisites] (#software-prerequisites)
   * [Installation Details] (#installation-details)
-    * [Downloading SMRT Analysis] (#downloading-smrt-analysis)
+    * [Download SMRT Analysis] (#download-smrt-analysis)
     * [Create the SMRT Analysis User] (#create-the-smrt-analysis-user)
     * [Create the Installation Path] (#create-the-installation-path)
     * [Run the Installer] (#run-the-installer)
-    * [Applying Patches During Installation] (#applying-patches-during-installation)
+    * [Apply Patches During Installation] (#apply-patches-during-installation)
     * [Set up Distributed Computing] (#set-up-distributed-computing)
     * [Start the SMRT Analysis Services] (#start-the-smrt-analysis-services)
     * [Set up SMRT Portal] (#set-up-smrt-portal)
@@ -31,7 +31,7 @@
 
 #What's New?#
 
-Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``, and it will **not** need to specify it explicitly in any setup.sh files or elsewhere, such as in user ``.bash*`` files.  We still recommend that ``$SMRT_ROOT`` be set to `/opt/smrtanalysis/`, but the underlying folders will be as follows (arrows indicate softlinks):
+Starting with SMRT Analysis v2.1.0, a new directory structure is being used. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``.  You do **not** need to specify it explicitly in any ``setup.sh`` files or elsewhere, such as in user ``.bash*`` files.  We still recommend that you set ``$SMRT_ROOT`` to `/opt/smrtanalysis/`, but the underlying folders will be as follows (arrows indicate softlinks):
 
 ```
 /opt/smrtanalysis
@@ -59,7 +59,7 @@ Beginning with SMRT Analysis v2.1.0, a new directory structure is being used. In
 ```
 
 ###Bundled Software###
-SMRT Analysis contains the following third-party software packages bundled within the application, and should **not** depend on what is already deployed on the system.
+SMRT Analysis includes the following third-party software packages bundled within the application; it should **not** depend on what is already deployed on the system.
 
 * Apache Tomcat™ 7.0.23
 * Celera® Assembler 8.1
@@ -77,15 +77,17 @@ SMRT Analysis contains the following third-party software packages bundled withi
 **Note:** GATK and associated executables are **no longer** included.
 
 ##Release Notes##
-See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) for changes and known issues. The latest version of this document resides on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
+See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) for changes and known issues. You can find the latest version of this document on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
 #Getting Started#
 
-**Note:** This section contains a summary of the commands used for a **quick installation**.  Use these commands **only** if you are familiar with the installation/upgrade process.  Proceed to the [Installation Guide] (#installation-guide) for the more detailed procedure.
+**Note:** This section contains a summary of the commands used for a **quick installation**.  
 
+* Use these commands **only** if you are familiar with the installation/upgrade process.  
+* Proceed to the [Installation Guide] (#installation-guide) for the more detailed procedure.
 
-##Downloading SMRT Analysis#
-Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com)
+##Download SMRT Analysis#
+Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
 ```
 wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.run
 ```
