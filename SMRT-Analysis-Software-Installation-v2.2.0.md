@@ -112,9 +112,9 @@ wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.ru
   $SMRT_ROOT/admin/bin/kodosd start
   ```
 
-Once SMRT Portal is installed, proceed to the following sections to complete setup. 
-* [Set up SMRT Portal] (#set-up-smrt-portal) (for new installations only)
-* [Verify the Installation] (#verify-the-installation) (for new installations **and** upgrades)
+Once SMRT Portal is installed, proceed to the following sections to complete setup:
+1. [Set up SMRT Portal] (#set-up-smrt-portal) (for new installations only)
+2. [Verify the Installation] (#verify-the-installation) (for new installations **and** upgrades)
 
 
 #Installation Guide#
@@ -127,10 +127,10 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
 * Minimum 250 GB of disk space.
 
 ####Execution Hosts####
-* Minimum 3 nodes. We recommend 5 nodes for high utilization focused on _de novo_ assemblies.
-* Minimum 8 cores per node, with 2 GB RAM per core. We recommend 16 cores per node with 4 GB RAM per core.
-* Minimum 250 GB of disk space per node.
-* To perform _de novo_ assembly of large genomes using the Celera® Assembler, **one** of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
+* Minimum of 3 nodes. We **recommend** 5 nodes for high utilization focused on _de novo_ assemblies.
+* Minimum of 8 cores per node, with 2 GB RAM per core. We **recommend** 16 cores per node with 4 GB RAM per core.
+* Minimum of 250 GB of disk space per node.
+* To perform _de novo_ assembly of large genomes using Celera® Assembler, **one** of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
 For more information, see [What computing infrastructure is compatible with SMRT Analysis?](What-computing-infrastructure-is-compatible-with-SMRT-Analysis%3F)
 
@@ -138,7 +138,6 @@ For more information, see [What computing infrastructure is compatible with SMRT
 * It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
 * The ``RS_ReadsOfInsert`` protocol can be **compute-intensive**. If you plan to run it on every SMRT Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
-
 
 
 ###Software Prerequisites###
@@ -158,7 +157,7 @@ For more information, see [What computing infrastructure is compatible with SMRT
 * Bash
 * Linux Standard Base (LSB)
 
-These are probably installed by default on most systems. If necessary, use the following commands to ensure that these packages are installed.
+These are usually installed by default on most systems. If necessary, use the following commands to ensure that these packages are installed.
 
 **CentOS:**
 
@@ -173,7 +172,9 @@ These are probably installed by default on most systems. If necessary, use the f
 We recommend using the Google Chrome® 21 web browser to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
 
 ####Client Java####
-To run SMRT View, we recommend using Java 7 for Windows (Java 7 64 bit for users with 64 bit OS), and Java 6 for the Mac OS.
+To run SMRT View, we recommend:
+* Oracle Java: Java Version 7 Update 45 or later for Linux, Windows, and Mac OS X. 
+* Apple Java: Java for OS X 2013-004 (1.6.0_51-b11-457-10M4509) or later.
 
 
 ###Network Configuration###
@@ -182,16 +183,16 @@ Please refer to the **IT Site Prep** guide provided with your instrument purchas
 
 See also [What data storage is compatible with SMRT Analysis?](What-data-storage-is-compatible-with-SMRT-Analysis%3F)
 
-####Data storage####
+####Data Storage####
 * 10 TB (Actual storage depends on usage.)
 
-1. The **SMRT Analysis software directory** (we recommend `$SMRT_ROOT=/opt/smrtanalysis`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
+* The **SMRT Analysis software directory** (we recommend `$SMRT_ROOT=/opt/smrtanalysis`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
 
-2. The **SMRT Cell input directory**  (we recommend `$SMRT_ROOT/pacbio_instrument_data/`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This directory contains data from the instrument and can either be a directory configured by RS Remote during instrument installation, or a directory you created when you received data from a core lab. 
+* The **SMRT Cell input directory**  (we recommend `$SMRT_ROOT/pacbio_instrument_data/`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This directory contains data from the instrument and can either be a directory configured by RS Remote during instrument installation, or a directory you created when you received data from a core lab. 
 
-3. The **SMRT Analysis output directory** (we recommend `$SMRT_ROOT/userdata`) **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This directory is usually soft-linked to a large storage volume.
+* The **SMRT Analysis output directory** (we recommend `$SMRT_ROOT/userdata`) **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This directory is usually softlinked to a large storage volume.
 
-4. The **SMRT Analysis temporary directory** is used for fast I/O operations during runtime.  The software accesses this directory from `$SMRT_ROOT/tmpdir` and you can softlink this directory manually or using the install script.  This directory should be a local directory (**not** NFS-mounted) and be writable by the `smrtanalysis` user and exist as independent directories on all compute nodes. 
+* The **SMRT Analysis temporary directory** is used for fast I/O operations during runtime.  The software accesses this directory from `$SMRT_ROOT/tmpdir` and you can softlink this directory manually or using the install script.  This directory should be a local directory (**not** NFS-mounted) and be writable by the `smrtanalysis` user and exist as independent directories on all compute nodes. 
 
 ###Cluster Configuration###
 
@@ -200,11 +201,11 @@ Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and prov
 ##Installation Details##
 
 ###Create the SMRT Analysis User###
-We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own all SMRT Analysis files, daemon processes, and smrtpipe jobs.   
+We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own **all** SMRT Analysis files, daemon processes, and smrtpipe jobs.   
 
 
 ###Create the Installation Path###
-The SMRT Analysis top-level directory, `$SMRT_ROOT`, can be **any** directory as long as the `smrtanalysis` user has read, write, and execute permissions in that directory.  Historically we have referred to `$SMRT_ROOT` as `/opt/smrtanalysis`.  
+The SMRT Analysis top-level directory, `$SMRT_ROOT`, can be **any** directory as long as the `smrtanalysis` user has read, write, and execute permissions in that directory.  Historically, we referred to `$SMRT_ROOT` as `/opt/smrtanalysis`.  
 
 If the parent directory `$SMRT_ROOT` is **not** writable by the SMRT Analysis user, the `$SMRT_ROOT` directory **must** be pre-created with read/write/execute permissions for the SMRT Analysis user.  
 
@@ -214,25 +215,26 @@ The installation script attempts to discover inputs when possible, and performs 
 
 * Looks for valid hostnames (DNS) and IP Addresses. You must choose one from the list.   
 * Assumes that the user running the script is the designated smrtanalysis user.
-* Installs the Tomcat web server. You will be prompted for:
+* Installs the Tomcat web server. You are prompted for:
   * The **port number** that the tomcat service will run under. (Default: ``8080``)
-  * The **port number** that the tomcat service will use to shutdown. (Default: ``8005``)
-* Creates the smrtportal database in mysql. You will be prompted for:
+  * The **port number** that the tomcat service will use to shut down. (Default: ``8005``)
+* Creates the smrtportal database in mysql. You are prompted for:
   * The mysql administrative user name. (Default: ``root``)
   * The mysql password. (Default:  no password)
   * The mysql port number. (Default: ``53306``)
 * Attempts to configure the Job Management System (``SGE``, ``LSF``, ``PBS``, or ``NONE``)
-  * The ``$SGE_ROOT`` directory
-  * The ``$SGE_CELL`` directory name
-  * The ``$SGE_BINDIR`` directory that contains all the q-commands
-  * The queue name
-  * The parallel environment
-* Creates and configures special directories
-  * The ``$TMP`` directory
-  * The ``$USERDATA`` directory 
+  * The ``$SGE_ROOT`` directory.
+  * The ``$SGE_CELL`` directory name.
+  * The ``$SGE_BINDIR`` directory that contains all the q-commands.
+  * The queue name.
+  * The parallel environment.
+* Creates and configures special directories:
+  * The ``$TMP`` directory.
+  * The ``$USERDATA`` directory.
 
 
-* **Option 1:** The SMRT Analysis user has sudo privileges.
+**Option 1:** The SMRT Analysis user has sudo privileges.
+
 For example, if `$SMRT_ROOT` is `/opt/smrtanalysis`, `/opt` is only writable by root, and the SMRT Analysis user is `smrtanalysis` belonging to the group `smrtanalysis`.  
 
   ```
@@ -241,7 +243,8 @@ For example, if `$SMRT_ROOT` is `/opt/smrtanalysis`, `/opt` is only writable by 
   sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
   ```
 
-* **Option 2:** The SMRT Analysis user does **not** have sudo privileges.
+**Option 2:** The SMRT Analysis user does **not** have sudo privileges.
+
 For example, if you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory.
 
   ```
@@ -260,7 +263,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   ```
 
 
-###Applying Patches During Installation###
+###Apply Patches During Installation###
 If installing **after** a patch has been released for the software, you can install **both** the software and the patch in one command using the ``-p`` option:
 
   ```
@@ -272,7 +275,7 @@ If installing **after** a patch has been released for the software, you can inst
 ####Configuring Job Submission Templates####
 **Note:** **Skip this section** if you are using SGE.  Configuration files are automatically edited based on the questions you answered in the interactive prompts during installation.  
 
-If you are using a non-SGE job managment system, you **must** create or edit the **Job Management Template files**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). You **must** create or edit the following files:
+If you are using a **non-SGE job managment system**, you **must** create or edit the **Job Management Template files**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). You **must** create or edit the following files:
 
 ```
 $SMRT_ROOT/current/analysis/etc/cluster/<JMS>/start.tmpl
@@ -297,7 +300,7 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 
 #####Specifying other Job Management Systems#####
 1. Create a new directory `$SMRT_ROOT/current/analysis/etc/cluster/NEW_JMS`.
-2. Edit `$SMRT_ROOT/current/analysis/etcsmrtpipe.rc`, and change the `CLUSTER_MANAGER` variable to `NEW_JMS`
+2. Edit `$SMRT_ROOT/current/analysis/etcsmrtpipe.rc`, and change the `CLUSTER_MANAGER` variable to `NEW_JMS`.
 3. Once you have a new JMS directory specified, create and edit the `interactive.tmpl`, `start.tmpl`, and `kill.tmpl` files for your particular setup.
 
 
@@ -308,7 +311,7 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 ```
 
-MySQL and Tomcat can also be controlled individually
+MySQL and Tomcat can also be controlled individually:
 ```
 $SMRT_ROOT/admin/bin/mysqld start
 ```
@@ -328,10 +331,10 @@ Register the administrative user and set up the SMRT Portal GUI.
 
 1. Use a web browser to launch SMRT Portal: `http://hostname:port/smrtportal`
 1. Click **Register** at the top right.
-1. Create a user named ``administrator`` (all lowercase). This user is special, as it is the only user that does not require activation on creation.
+1. Create a user named ``administrator`` (all lowercase). This user is special, as it is the only user that does **not** require activation on creation.
 1. Enter the user name ``administrator``.
-1. Enter an email address. All administrative emails, such as new user registrations, will be sent to this address.
-1. Enter the password and confirm the password.
+1. Enter an email address. All administrative emails, such as new user registrations, are sent to this address.
+1. Enter, then confirm the password.
 1. Select **Click Here** to access **Change Settings**.
 1. To set up the mail server, enter the SMTP server information and click **Apply**. For email authentication, enter a user name and password. You can also enable Transport Layer Security.
 1. To enable automated submission from a PacBio RS instrument, click **Add** under the Instrument Web Services URI field. Then, enter the following into the dialog box and click **OK**:
@@ -356,7 +359,7 @@ Open your web browser and clear the browser cache:
 * **Firefox**: Choose **Tools > Options > Advanced**, then click the **Network** tab. In the Cached Web Content section, click **Clear Now**.
 
 1. Refresh the current page by pressing **F5**.
-2. Log into SMRT Portal by navigating to ``http://HOST:PORT/smrtportal``.
+2. Nagigate to SMRT Portal at ``http://HOST:PORT/smrtportal``, then log in.
 3. Click **Design Job**.
 4. Click **Import and Manage**.
 5. Click **Import SMRT Cells**.
@@ -384,13 +387,13 @@ ln -s /path/to/NFS/mounted/offline_storage $SMRT_ROOT/userdata
 
 ###Supported Upgrade Path###
 
-* For SMRT Analysis v2.2.0, upgrades directly from **v2.1.1** or **v2.1.0** are supported.
+* For SMRT Analysis v2.2.0, **only** upgrades directly from **v2.1.1** or **v2.1.0** are supported.
 
 * SMRT Analysis does **not** support upgrades from SMRT Analysis v2.0.1 or earlier. The recommended upgrade path is to incrementally upgrade to each version, that is:
 
   ``1.4 -> 2.0.0 -> 2.0.1 -> 2.1.0 -> 2.2.0``
 
-Alternately, users may opt for a [fresh installation] (#installation-details) of SMRT Analysis v2.2.0 and manually import old SMRT Cells and jobs to preserve analysis history.
+Alternately, you may opt for a [fresh installation] (#installation-details) of SMRT Analysis v2.2.0 and then manually import old SMRT Cells and jobs to preserve analysis history.
 
 See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis:
 * [[SMRT Analysis Software Installation v2.0.1]]
