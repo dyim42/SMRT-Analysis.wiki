@@ -366,7 +366,7 @@ Open your web browser and clear the browser cache:
 * **Firefox**: Choose **Tools > Options > Advanced**, then click the **Network** tab. In the Cached Web Content section, click **Clear Now**.
 
 1. Refresh the current page by pressing **F5**.
-2. Nagigate to SMRT Portal at ``http://HOST:PORT/smrtportal``, then log in.
+2. Navigate to SMRT Portal at ``http://HOST:PORT/smrtportal``, then log in.
 3. Click **Design Job**.
 4. Click **Import and Manage**.
 5. Click **Import SMRT Cells**.
