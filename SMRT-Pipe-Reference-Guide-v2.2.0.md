@@ -1301,20 +1301,18 @@ Variants may not only coexist on the same molecule, but they may also be co-sele
 
 * ``results/topRareVariants.xml``: Viewable report based on the contents of the GFF file.
 
-* ``results/topRareVariants.xml``: Viewable report based on the contents of the GFF file.
-
 * CSV file containing the location and count of co-variants. Example:
 
-```
-ref,haplotype,frequency,coverage,percent,mutinf
-ref000001,285-G|297-G,133,2970,4.48,0.263799623501
-ref000001,285-T|286-T,128,2971,4.31,0.256253924909
-ref000001,285-G|406-G,103,2963,3.48,0.217737973781
-ref000001,99-C|285-G,45,2963,1.52,0.113489812305
-ref000001,286-T|406-G,43,2963,1.45,0.109404796397
-ref000001,285-G|286-T,38,2971,1.28,0.0987697454578
-ref000001,99-C|286-T,31,2963,1.05,0.0838430015349
-```
+    ```
+    ref,haplotype,frequency,coverage,percent,mutinf
+    ref000001,285-G|297-G,133,2970,4.48,0.263799623501
+    ref000001,285-T|286-T,128,2971,4.31,0.256253924909
+    ref000001,285-G|406-G,103,2963,3.48,0.217737973781
+    ref000001,99-C|285-G,45,2963,1.52,0.113489812305
+    ref000001,286-T|406-G,43,2963,1.45,0.109404796397
+    ref000001,285-G|286-T,38,2971,1.28,0.0987697454578
+    ref000001,99-C|286-T,31,2963,1.05,0.0838430015349
+    ```
 
 
 ## <a name="P_Motif"></a> P_MotifFinder (Motif Analysis) Module
