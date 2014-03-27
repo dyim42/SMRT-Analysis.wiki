@@ -492,7 +492,7 @@ The ``shortReadType`` option selects the type of QV encoding (``sanger``, ``sole
 
 ####Output:####
 
-**Note:** Some of the worklflow outputs are produced by the Celera Assembler, and some by Pacific Biosciences’ software.
+**Note:** Some of the worklflow outputs are produced by Celera® Assembler, and some by Pacific Biosciences’ software.
 
 * ``data/runCa.spec``: The specification file used to run the assembly program. The ``P_CeleraAssembler`` module auto-generates the specification file based on the input data and selected parameters. Alternatively, you can provide an explicit specification file.
 
