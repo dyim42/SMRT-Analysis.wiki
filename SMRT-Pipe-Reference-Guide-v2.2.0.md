@@ -897,15 +897,15 @@ filtered subreads module. Auto-seed cutoff still targets 30x seed reads.
 
 ###Parameters:###
 
-* ``targetChunks`` How many chunks to split the seed reads (target) into. In the example below
+* ``targetChunks``: How many chunks to split the seed reads (target) into. In the example below
 the value is set to ``6``, which generates approximately 5x (30x/6) worth of sequence per split file,
  or chunk. If set to ``1``, then set ``splitBestn`` to the same value as ``totalBestn``.
 
-* ``splitBestn`` Must be adjusted based on ``targetChunk``.  Roughly 1.5 - 2 the coverage found in a 
+* ``splitBestn``: Must be adjusted based on ``targetChunk``.  Roughly 1.5 - 2 the coverage found in a 
 given split file, though may produce false positives in some cases, affecting correction so be 
 careful. 
 
-* ``totalBestn`` Default value = ``24``.  Based on the total coverage of 30x.  Default is sensible 
+* ``totalBestn``: Default value = ``24``.  Based on the total coverage of 30x.  Default is sensible 
 in most cases.
 
 ###Sample input.xml,bas.h5-only input mode###
