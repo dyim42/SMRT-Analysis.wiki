@@ -340,7 +340,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2.0,
 
 ### <a name="PRO_AHA"></a> RS_AHA_Scaffolding:
 
-* Used for hybrid assembly of genomes up to 10 Mbp.
+* Used for hybrid assembly of genomes up to 200 Mb in size with PacBio reads.
 * Improve existing assemblies up to 200 Mb in size by scaffolding with PacBio long reads to join contigs. 
 * Reads are filtered and assembled with high confidence contigs into scaffolds using a combination of algorithms developed by Pacific Biosciences and the AMOS open-source project.
 ```
@@ -350,7 +350,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2.0,
 
 ### <a name="PRO_BM"></a> RS_BridgeMapper:
 
-* Used for whole-genome or targeted resequencing.
+* Used for troubleshooting _de novo_ assemblies, variants, indels, and so on.
 * Returns split alignments of PacBio reads using BLASR. 
 * Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified versus this reference using the Quiver algorithm.
 ```
@@ -362,7 +362,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2.0,
 
 ### <a name="PRO_CEL"></a> RS_CeleraAssembler:
 
-* Performs _de novo_ assembly of genomes up to 200 Mbp using ``pacBioToCA`` for error correction and Celera® Assembler 7.0 for assembly.
+* Performs _de novo_ assembly of genomes up to 200 Mbp using ``pacBioToCA`` for error correction and Celera® Assembler 8.1 for assembly.
 * Combines long reads (ideally from a 10 kb or longer insert library) with shorter, high-accuracy reads (Reads of Insert reads or reads from another sequencing technology).
 * This workflow (comprised of the ``P_PacBioToCA`` and ``P_CeleraAssembler`` modules) wraps the Celera® Assembler’s error correction and assembly programs. For full documentation of pacBioToCA and the Celera Assembler, see http://sourceforge.net/apps/mediawiki/wgs-assembler/index.php?title=Main_Page.
 * The error correction may be run with external high confidence reads, such as those from Illumina® data, or from internally generated Reads of Insert reads.
@@ -564,7 +564,7 @@ smrtpipe.py --examples
 ### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (Beta):
 
 * Used to determine phased consensus sequences for pooled amplicon data. 
-* Up to 20 distinct amplicons can be pooled. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
+* Can pool up to 20 distinct amplicons. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
 * Optionally splits reads by barcode if the sample is barcoded.
 ```
 * P_LongAmpliconAnalysis
@@ -573,7 +573,7 @@ smrtpipe.py --examples
 
 ### <a name="PRO_MINOR"></a> RS_Minor_Variant (Beta):
 
-* Use to call variants against a user-provided reference sequence.
+* Used to call minor variants in a heterogeneous data set against a user-provided reference sequence.
 ```
 * P_Filter
 * P_Mapping
@@ -605,7 +605,7 @@ smrtpipe.py --examples
 
 ### <a name="PRO_PRE"></a> RS_PreAssembler:
 
-* Used to construct a set of highly accurate long reads for use in _de novo_ assembly, using the hierarchical genome assembly process (HGAP).
+* Used to build a set of highly accurate long reads for use in _de novo_ assembly, using the hierarchical genome assembly process (HGAP).
 * Takes each read exceeding a minimum length, aligns all reads against it, trims the edges, and then takes the consensus.
 ```
 * PreAssemblerSFilter
@@ -614,10 +614,10 @@ smrtpipe.py --examples
 
 ### <a name="PRO_ROI"></a> RS_ReadsOfInsert:
 
+* Used to estimate the length of the insert sequence loaded onto a SMRT Cell. 
 * Generates reads from the insert sequence of single molecules, optionally splitting by barcode.
-* Used to estimate the length of the insert sequence loaded onto a SMRT® Cell. 
 * Replaces the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument. 
-* To obtain the closest approximation of CCS as it existed on-instrument, specify ``MinCompletePasses = 2`` and ``MinPredictedAccuracy = 0.9`` in the SMRT® Portal Reads of Insert protocol dialog box.
+* To obtain the closest approximation of CCS as it existed on-instrument, specify ``MinCompletePasses = 2`` and ``MinPredictedAccuracy = 0.9`` in the SMRT Portal Reads of Insert protocol dialog box.
 
 ```
 * P_CCS
@@ -991,10 +991,10 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 ## <a name="P_ISO"></a> P_IsoSeq Module
 
-This module is used for cDNA analysis, including cDNA reads quality control and de novo consensus isoforms prediction. It **replaces** the ``RS_cDNA_Mapping`` protocol.
+This module is used for cDNA analysis, including cDNA reads quality control and _de novo_ consensus isoforms prediction. It **replaces** the ``RS_cDNA_Mapping`` protocol.
 
 1. The module generates reads of insert from SMRT Cell cDNA molecules, removes cDNA primers and poly-As from reads, and then classifies reads of insert into full-length or non-full-length, chimeric or non-chimeric reads. 
-2. The module **optionally** predicts de novo consensus isoforms from classified reads. 
+2. The module **optionally** predicts _de novo_ consensus isoforms from classified reads. 
 3. Finally, the module maps classified reads and predicted consensus isoforms to a provided reference sequence.
 
 ###Input:###
@@ -1027,7 +1027,7 @@ This module is used for cDNA analysis, including cDNA reads quality control and 
 
 * ``minScore``: Default value = ``10``,  The minimum phmmer score to detect a primer in a read.
 
-* ``cluster``: Default value = ``False``,  Specifies whether or not to predict de novo consensus isoforms using the ICE (Iterative Clustering and Error correction) algorithm.
+* ``cluster``: Default value = ``False``,  Specifies whether or not to predict _de novo_ consensus isoforms using the ICE (Iterative Clustering and Error correction) algorithm.
 
 * ``cDNASize``: Default value = ``under1k``,  The estimated cDNA size. Values are {“under1k”|”between1k2k”|”between2k3k”|”above3k”}
 
