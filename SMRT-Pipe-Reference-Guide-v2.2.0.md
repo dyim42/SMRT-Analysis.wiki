@@ -660,7 +660,7 @@ smrtpipe.py --examples
 
 ### <a name="PRO_SUB"></a> RS_Subreads:
 
-* Filters reads based on the minimum read length and read quality specified. No additional analysis is performed.
+* Filters reads based on the minimum read length and read quality specified.
 ```
 * P_Filter
 ```
