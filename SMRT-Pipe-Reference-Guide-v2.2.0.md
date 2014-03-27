@@ -1245,7 +1245,7 @@ The module also provides a pre-calibrated **Predicted Kinetic Background Control
 
 * ``aligned_reads.cmp.h5``: A standard cmp.h5 file with alignments and IPD information that supplies the kinetic data for modification detection.
 
-* Reference Sequence: The path to a SMRT Portal reference repository entry for the reference sequence used to perform alignments.
+* ``Reference Sequence``: The path to a SMRT Portal reference repository entry for the reference sequence used to perform alignments.
 
 ###Output:###
 
