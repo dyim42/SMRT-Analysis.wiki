@@ -19,13 +19,13 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **IsoSeq™** module adds full-length transcript Q/C and clustering steps, in addition to mapping to a reference genome using the GMAP tool.
 
-* **Long Amplicon Analysis** module now includes enhanced chimera filtering, providing greater confidence in genotyping results.
+* **Long-Amplicon Analysis** module now includes enhanced chimera filtering, providing greater confidence in genotyping results.
 
-* **Minor Variant Analysis** module now uses a more sophisticated model tuned to PacBio reads; the same as used with Quiver. 
+* **Minor-Variant Analysis** module now uses a more sophisticated model tuned to PacBio reads; the same as used with Quiver. 
 
 * **HGAP 3** (PacBio genome assembly tool) now incorporates a potential **10-fold** speed improvement (wall-clock time) for microbial assembly. The increased speed can dramatically reduce the time required to completely assemble a full microbial genome.  
   * HGAP 2 is now our **production** assembly version and HGAP 3 is the beta version.  
-  * HGAP 1 is **no longer supported**. We encouraged you to migrate to SMRT Analysis v2.2.0
+  * HGAP 1 is **no longer supported**. We encourage you to migrate to SMRT Analysis v2.2.0.
 
 * Improved SMRT Pipe module interface documentation and examples.
 
@@ -38,7 +38,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###Installation/Upgrade###
 * One tarball supplied for **all** supported operating systems.
-* Now includes the ``mySQL`` Server bundled with the tarball - no external mySQL needed.
+* Now includes the ``mySQL`` Server bundled with the tarball - no external MySQL® server needed.
 * Now includes Celera® Assembler 8.1 bundled with the tarball.
 * Now includes the ``phmmer`` prebuilt binary bundled with the tarball.
 
@@ -48,7 +48,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * ``RS_HGAP_Assembly.3`` **(BETA)**: Optimized for speed: 10-fold improvement for small- and midsize genome assembly, providing shorter turnaround time.
 
-* ``RS_Minor_Variant`` **(BETA)**: Calls minor variants in a heterogeneous dataset against a user-provided reference sequence, with frequencies down to .5%. **Replaces** the ``RS_Minor_and_Compound_Variants`` protocol.
+* ``RS_Minor_Variant`` **(BETA)**: Calls minor variants in a heterogeneous dataset against a user-provided reference sequence, with frequencies down to 0.5%. **Replaces** the ``RS_Minor_and_Compound_Variants`` protocol.
 
 * ``RS_Long_Amplicon_Analysis``: Includes enhanced chimera filtering. 
 
@@ -98,7 +98,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Pipe - Base Modifications###
 * Made many general scaling improvements; now works with medium-scale genomes, such as Arabadopsis. (24059)
 
-###SMRT Pipe - Long Amplicon Analysis###
+###SMRT Pipe - Long-Amplicon Analysis###
 * Improved chimera detection. (24565)
 
 ###SMRT Pipe - Mapping###
@@ -108,7 +108,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* SMRT Analysis has **not** been tested with all Job Management system, and may not work correctly with glusterFS. (22571, 23220)
+* SMRT Analysis has **not** been tested with all Job Management systems, and may not work correctly with glusterFS. (22571, 23220)
 * SMRT Analysis was designed to work with **known supported workflows**; that is, the included ``RS_`` protocols. Memory constraints should be considered for non-supported command-line workflows. (24090)
 * ``ReferenceUploader`` fails if there are illegal ``>`` characters in the FASTA file header. (24236)
 * Robust validation of input ``bax.h5`` and ``bas.h5`` files is required when creating a job. (23246)
