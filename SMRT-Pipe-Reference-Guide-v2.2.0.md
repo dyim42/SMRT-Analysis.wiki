@@ -528,7 +528,7 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 ### <a name="PRO_HGAP3"></a> RS_HGAP_Assembly_3 (Beta):
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
-* HGAP consists of pre-assembly, _de novo_ assembly with Celera® Assembler, and assembly polishing with Quiver.
+* HGAP consists of pre-assembly, _de novo_ assembly with PacBio's ``AssembleUnitig``, and assembly polishing with Quiver.
 * The protocol is optimized for **speed.**  It introduces a new unitig consensus caller that is substantially faster than the one included with ``P_CeleraAssembler``.  This protocol is designed with larger genomes in mind, but can also be used as a replacement for ``RS_HGAP_Assembly_2``, which will eventually be deprecated.
 
 To see an example on how to setup and run ``RS_HGAP_Assembly_3`` using ``smrtpipe.py``, take a look at the ``smrtpipe_assembly_hgap3`` example included with ``smrtpipe.py``.
