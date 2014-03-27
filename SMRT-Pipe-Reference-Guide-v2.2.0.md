@@ -712,7 +712,7 @@ This module filters and trims the raw reads produced by Pacific Biosciences’ p
 
 ###Input:###
 
-* bas.h5 files (pre v2.1) or bax.h5 files (post v2.1)
+* ``bas.h5`` files (pre v2.1) or ``bax.h5`` files (post v2.1)
 
 ###Output:###
 
