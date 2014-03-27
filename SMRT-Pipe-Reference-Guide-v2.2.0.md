@@ -77,7 +77,7 @@ Invoke the ``smrtpipe.py`` script in by executing:
 . /path/to/smrtanalysis/etc/setup.sh && smrtpipe.py [--help] [options] --params=settings.xml xml:input.xml
 ```
 
-Replace ``/path/to/smrtanalysis/`` with the path to your SMRT Analysis installation. The is the same way smrtpipe.py is invoked in SMRT Portal using the `job.sh` script.
+Replace ``/path/to/smrtanalysis/`` with the path to your SMRT Analysis installation. The is the same way ``smrtpipe.py`` is invoked in SMRT Portal using the `job.sh` script.
 
 Logging messages are printed to stderr as well as a log file (``log/smrtpipe.log``). It is standard practice to pipe the stderr messages to a file using redirection in your shell, for example appending 
 ``&> smrtpipe.err`` to the command line if running under bash.
