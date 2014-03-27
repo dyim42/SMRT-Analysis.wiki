@@ -82,7 +82,7 @@ Replace ``/path/to/smrtanalysis/`` with the path to your SMRT Analysis installat
 Logging messages are printed to stderr as well as a log file (``log/smrtpipe.log``). It is standard practice to pipe the stderr messages to a file using redirection in your shell, for example appending 
 ``&> smrtpipe.err`` to the command line if running under bash.
 
-### <a name="CommandLineOptions"></a> Command Line Options
+### <a name="CommandLineOptions"></a> Command-Line Options
 
 Following are some of the available options for invoking ``smrtpipe.py``:
 
