@@ -1568,7 +1568,7 @@ where:
 
 * The FASTA header should **not** be processed in any way when imported into the
 reference repository. 
-* The FASTA header **cannot** contain any tab characters, colons, double quotes, or additional ‘>’ characters beyond the standard demarcation of the start of the header. 
+* The FASTA header **cannot** contain any tab characters, colons, double quotes, or additional ``>`` characters beyond the standard demarcation of the start of the header. 
 * Within a multi-sequence FASTA file, the header must be **unique**.
 
 
@@ -1579,7 +1579,7 @@ referenceUploader -c -p/path/to/repository -nHumanGenome -fhuman.fasta --saw='sa
 
 There are many more options for reference management. Consult the MAN page entry for referenceUploader by entering ``referenceUploader -h``.
 
-To learn more about what is being stored in the reference entries, look at the directory containing a reference entry. You will find a metadata description (reference.info.xml) of the reference and its associated files. For example, various static indices for BLASR and SMRT View are stored in the sequence directory along with the FASTA sequence.
+To learn more about what is being stored in the reference entries, look at the directory containing a reference entry. You will find a metadata description (``reference.info.xml``) of the reference and its associated files. For example, various static indices for BLASR and SMRT View are stored in the sequence directory along with the FASTA sequence.
 
 
 ***
