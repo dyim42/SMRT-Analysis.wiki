@@ -1371,7 +1371,6 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 <param name="insertSidePad">
    <value>2</value>
 </param>
-
     ```
 
 ###Output:###
