@@ -575,9 +575,9 @@ smrtpipe.py --examples
 
 * Used to call minor variants in a heterogeneous data set against a user-provided reference sequence.
 ```
-* P_Filter
+* P_CCS
 * P_Mapping
-* ??
+* P_CorrelatedVariants
 ```
 
 ### <a name="PRO_MOD"></a> RS_Modification_Detection:
