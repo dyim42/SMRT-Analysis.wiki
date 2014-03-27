@@ -1412,7 +1412,7 @@ This module finds _de novo_ phased consensus sequences from a pooled set of (pos
 
 ## <a name="P_CCS"></a> P_CCS (Reads of Insert) Module
 
-This module computes Read of Insert/CCS sequences from single-molecule reads. It is used to estimate the length of the insert sequence loaded onto a SMRT® Cell. Reads of Insert **replaces** the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument. 
+This module computes Read of Insert/CCS sequences from single-molecule reads. It is used to estimate the length of the insert sequence loaded onto a SMRT Cell. Reads of Insert **replaces** the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument. 
 
 ###Input:###
 
