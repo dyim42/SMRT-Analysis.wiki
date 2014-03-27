@@ -100,7 +100,7 @@ Following are some of the available options for invoking ``smrtpipe.py``:
 ```
 --distribute
 ```
-* Distributes the computation across a compute cluster. For information on onfiguring SMRT Pipe for a distributed computation environment, see [SMRT Analysis Software Installation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0).
+* Distributes the computation across a compute cluster. For information on configuring SMRT Pipe for a distributed computation environment, see [SMRT Analysis Software Installation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0).
 
 ```
 --help
