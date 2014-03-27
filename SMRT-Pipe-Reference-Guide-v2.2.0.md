@@ -1343,28 +1343,27 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 
 * Complete barcode FASTA file: A standard FASTA file with barcodes less than 48 bp in length. Based on the score mode you specify, the barcode file might need to contain an even number of barcodes. **Example:**
 
-```
+  ```
 <param name="barcode.fasta">
   <value>/mnt/secondary/Smrtpipe/martin/prod/data/workflows/barcode_complete.fasta</value>
 </param>
-```
+  ```
 
 * Barcode scoring method: This directly relates to the particular sample preparation used to construct the molecules. Depending on the scoring mode, the barcodes are grouped together in different ways. Valid options are:
 
   *  ``symmetric``: Supports barcode designs with two identical barcodes on both sides of a SMRTbell™ template. Example: For barcodes (A, B), molecules are labeled as A--A or B--B.
 
-  * ``paired``: Supports barcode designs with two distinct barcodes on each side of the molecule, with neither barcode appearing without its mate. Minimum example: (ALeft, ARight, BLeft, BRight), where the following barcode sets are checked: ALeft--ARight, BLeft--BRight.
+  * ``paired``: Supports barcode designs with two distinct barcodes on each side of the molecule, with neither barcode appearing without its mate. Minimum example: (ALeft, ARight, BLeft, BRight), where the following barcode sets are checked: ALeft--ARight, BLeft--BRight. **Example:** 
 
-**Example:**
-```
+    ```
 <param name="mode">
   <value>symmetric</value>
 </param>
-```
+    ```
 
   * Pad arguments: Defines how many bases to include from the adapter, and how many bases to include from the insert. Ideally, this is ``0`` and ``0``. This produces shorter alignments; however, if the adapter-calling algorithm slips a little one might lose a little sensitivity and/or specificity because of this. Do **not** set these unless you have a compelling use case. **Examples:**
 
-```
+    ```
 <param name="adapterSidePad">
    <value>2</value>
 </param>
@@ -1372,7 +1371,7 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 <param name="insertSidePad">
    <value>2</value>
 </param>
-```
+    ```
 
 ###Output:###
 
