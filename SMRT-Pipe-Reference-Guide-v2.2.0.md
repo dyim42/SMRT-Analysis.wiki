@@ -298,7 +298,7 @@ For example, to set the parameter named ``reference``, you specify:
 </param>
 ```
 
-**Note**: To reference a parameter value in other parameters, use the notation ``${variable}`` when specifying a value. For example, to reference a global parameter named home, use it in other parameters as ``${home}``.  SMRT Pipe supports arbitrary parameters in the settings XML file, so the use of temporary variables like this can help readability and maintainability.
+**Note**: To reference a parameter value in other parameters, use the notation ``${variable}`` when specifying a value. For example, to reference a global parameter named ``home``, use it in other parameters as ``${home}``.  SMRT Pipe supports arbitrary parameters in the settings XML file, so the use of temporary variables like this can help readability and maintainability.
 
 Following is a complete example of a settings file for running filtering, mapping, and consensus steps against the E. coli reference genome:
 ```
