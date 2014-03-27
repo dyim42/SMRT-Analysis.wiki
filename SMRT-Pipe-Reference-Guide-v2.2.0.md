@@ -1550,7 +1550,7 @@ The **reference repository** is a file-based data store used by SMRT Analysis to
 
 It is simple to create and use a reference repository:
 
-* A reference repository can be any directory on your system. You can have as many reference repositories as you wish; the input to SMRT Pipe is a fully resolved path to a reference entry, so this can live in any accessible reference repository.
+* A reference repository can be **any** directory on your system. You can have as many reference repositories as you wish; the input to SMRT Pipe is a fully resolved path to a reference entry, so this can live in any accessible reference repository.
 
 Starting with the FASTA sequence ``genome.fasta``, you upload the sequence to your reference repository using the following command:
 ```
