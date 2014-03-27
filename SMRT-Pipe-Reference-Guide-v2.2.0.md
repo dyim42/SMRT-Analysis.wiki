@@ -1191,7 +1191,9 @@ This module scaffolds high-confidence contigs, such as those from Illumina® dat
 
 * ``blasrOpts``: Default value = ``-minMatch 10 -minPctIdentity 60 -bestn 10 -noSplitSubreads``  Options passed directly to BLASR for aligning reads to contigs.
 
-* ``maxIterations``: Default value = ``6``  Specifies the maximum number of iterations to use from ``paramSchedule``. If ``paramSchedule`` has more than ``maxIterations``, it will be truncated at ``maxIterations``. If ``paramSchedule`` has less than ``maxIterations``, the last iteration of ``paramSchedule`` is repeated.
+* ``maxIterations``: Default value = ``6``  Specifies the maximum number of iterations to use from ``paramSchedule``. 
+  * If ``paramSchedule`` is **larger** than ``maxIterations``, it will be truncated at ``maxIterations``. 
+  * If ``paramSchedule`` is **smaller** than ``maxIterations``, the last iteration of ``paramSchedule`` is repeated.
 
 * ``cleanup``: Default value = ``True``  Specifies whether to clean up intermediate files. This can be useful for debugging purposes.
 
