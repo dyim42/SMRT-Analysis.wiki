@@ -158,7 +158,7 @@ smrtpipe.py --examples
 5   smrtpipe_resequencing              /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
 6   smrtpipe_hybrid_aha                /srv/depot/jdrake/build/doc/examples/smrtpipe_hybrid_aha
 ```
-* Display the SMRTPipe example jobs.  A useful reference for how different workflows are configured and run through SMRT Pipe.
+* Display the SMRT Pipe example jobs.  A useful reference for how different workflows are configured and run through SMRT Pipe.
 
 ### <a name="UtilityScripts"></a> Utility Scripts
 
