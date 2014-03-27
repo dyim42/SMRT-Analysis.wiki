@@ -1476,7 +1476,7 @@ Use the ``--help`` option to see usage information for each tool. (Some tools ar
 ## <a name="Build_SPTools"></a> Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos
 
 
-It is currently not possible to build the SMRT Pipe tools without SMRT Portal, SMRT View, or Kodos.
+It is currently **not** possible to build the SMRT Pipe tools without SMRT Portal, SMRT View, or Kodos.
 
 
 ## <a name="Files"></a> SMRT Pipe File Structure
