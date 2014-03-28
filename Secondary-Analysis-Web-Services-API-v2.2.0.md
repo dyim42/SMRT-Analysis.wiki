@@ -112,20 +112,20 @@ Secondary Analysis Web Services follow the **REST** (Representational State Tran
 
 * Run as the server-side layer for managing secondary analysis jobs.
 * Maintain data integrity in the secondary analysis database and file system.
-* Act as a layer on top of SMRT® Pipe, the lower-level code that performs secondary analysis processing.
+* Act as a layer on top of SMRT Pipe, the lower-level code that performs secondary analysis processing.
 * Support AJAX access from web clients and can be used from the command line with wget or curl; from scripting languages (PHP, Python, PERL), and from Java and C Sharp.
 
 The API includes functions for:
 * Managing **reference sequences**
 * Managing **user accounts** and **passwords**
 * Managing **groups of users**
-* Managing **instrument output** (SMRT® Cell data)
+* Managing **instrument output** (SMRT Cell data)
 * Managing secondary analysis **jobs**
 * Managing **protocols**
 * Validating **sample sheets**
 * Managing **settings**
 
-The latest version of the API and this documentation are available from the PacBio® Developer’s Network at http://www.pacbiodevnet.com.
+The latest version of the API and this documentation are available from the PacBio Developer’s Network at http://www.pacbiodevnet.com.
 
 ## <a name="Sec"></a> Security
 
@@ -140,9 +140,9 @@ The latest version of the API and this documentation are available from the PacB
 Secondary Analysis Web Services API:
 
 * Run in or under a standard Linux/Apache environment, and can be accessed from Windows, Mac OS or Linux.
-* Require MySQL.
-* Are installed as part of the secondary analysis system, and require a one-time configuration. Any additional changes can be made using SMRT® Portal.
-* Require that SMRT® Pipe be correctly configured and working.
+* Require MySQL®.
+* Are installed as part of the secondary analysis system, and require a one-time configuration. Any additional changes can be made using SMRT Portal.
+* Require that SMRT Pipe be correctly configured and working.
 
 ## <a name="WSB"></a> Web Services Behavior
 
@@ -251,7 +251,7 @@ The set of search and filtering parameters available is extensive, flexible, and
 Arguments can be passed as JSON objects. For example: ``options={“sortOrder”:“asc”, “sortBy”:“name”, “page”:1}``
 
 ## <a name="EX"></a> Examples
-Commonly-used methods include sample curl commands and sample returned values. The examples include a user named ``administrator`` and a PacBio® instrument located at ``http://pssc1:8080/``.
+Commonly-used methods include sample curl commands and sample returned values. The examples include a user named ``administrator`` and a PacBio instrument located at ``http://pssc1:8080/``.
 
 ## <a name="REF_SVC"></a> Reference Service
 The References Service includes functions that you use to manage the reference sequences used in secondary analysis. (Reference sequences are used to map reads against a reference genome for resequencing and for filtering reads.)
@@ -410,7 +410,7 @@ Use this function to obtain a list of the names of **user-defined fields**. Thes
 * **Returns:** ``List<String>``
 
 ## <a name="SA_SVC"></a> Secondary Analysis Input Service
-The Secondary Analysis Input Service includes functions used to manage the data associated with each SMRT® Cell that is included in a secondary analysis job.
+The Secondary Analysis Input Service includes functions used to manage the data associated with each SMRT Cell that is included in a secondary analysis job.
 
 ### <a name="SA_LInput"></a> List Secondary Inputs Function
 Use this function to obtain a list of secondary analysis input.
@@ -586,7 +586,7 @@ Use this function to **delete** specified secondary analysis input. **(Scientist
 * **Returns:** ``A notice message object.``
 
 ### <a name="SA_Comp"></a> Compatibility Function
-Use this function to return information specifying whether the SMRT® Cell inputs for the job are compatible. Mixing data that was generated using v1.2.1 primary analysis software with data generated with later versions may fail. (v1.2.1 calculated Quality Values differently than later versions.)
+Use this function to return information specifying whether the SMRT Cell inputs for the job are compatible.
 
 * **URL:**  ``/inputs/compatibility``
 * **Method:** ``GET``
@@ -603,7 +603,7 @@ Use this function to add group information to secondary analysis input.
 
 ### <a name="SA_Clean"></a> Cleanup Function
 Use this function to delete any input that is **unassociated** with a job and has an invalid
-or empty collectionPathUri. This is useful for cleaning up duplicate SMRT® Cells located at different paths. When you scan and import SMRT® Cells from SMRT® Portal and the same SMRT® Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created. **(Scientists and administrators only)**
+or empty collectionPathUri. This is useful for cleaning up duplicate SMRT Cells located at different paths. When you scan and import SMRT Cells from SMRT Portal and the same SMRT Cell ID already exists, the existing path is updated to the new location. No duplicate entries are created. **(Scientists and administrators only)**
 
 * **URL:**  ``/inputs/{INPUT_ID}/cleanup``
 * **Method:** ``DELETE``
@@ -835,7 +835,7 @@ http://localhost:8080/smrtportal/api/jobs/16454/protocol
 ```
 
 ### <a name="JOB_Input"></a> Get Job Inputs Function
-Use this function to return information about the SMRT® Cell data used for a secondary analysis job.
+Use this function to return information about the SMRT Cell data used for a secondary analysis job.
 
 * **URL:**  ``/jobs/{id}/inputs``
 * **Method:** ``GET``
@@ -961,7 +961,7 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/log
 ```
 
 ### <a name="JOB_TOC"></a> Analysis Table of Content Function
-Use this function to returns a JSON object listing the reports and data files that were generated for a secondary analysis job. This function is used primarily for SMRT® Portal to display the report and data links in the View Data/Job Details page.
+Use this function to returns a JSON object listing the reports and data files that were generated for a secondary analysis job. This function is used primarily for SMRT Portal to display the report and data links in the View Data/Job Details page.
 
 * **URL:**  ``/jobs/{id}/contents``
 * **Method:** ``GET``
@@ -1005,7 +1005,7 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/contents/results/overview.xml
 ```
 
 ### <a name="JOB_COmplete"></a> Mark Job Complete Function
-Use this function to specify that a job using more than one SMRT® Cell is complete
+Use this function to specify that a job using more than one SMRT Cell is complete.
 
 * **URL:**  ``/jobs/{id}/complete``
 * **Method:** ``GET``
@@ -1141,7 +1141,7 @@ The Sample Sheet Service includes a function to validate a specified sample shee
 * **Returns:** ``A notice message object.``
 
 ## <a name="SET_SVC"></a> Settings Service
-The Settings Service includes functions that you use to manage the SMTP host, send test email, manage instrument URIs, and manage the file input paths where SMRT® Portal looks for secondary analysis input, reference sequences, and jobs to import.
+The Settings Service includes functions that you use to manage the SMTP host, send test email, manage instrument URIs, and manage the file input paths where SMRT Portal looks for secondary analysis input, reference sequences, and jobs to import.
 
 ### <a name="SET_CheckSpace"></a> Check Free Disk Space Function
 Use this function to check how much free space resides on the disk containing the jobs directory, by default located at ``/opt/smrtanalysis/common/jobs``.
@@ -1151,14 +1151,14 @@ Use this function to check how much free space resides on the disk containing th
 * **Returns:** ``Floating point value between 0 and 1, representing the fraction of disk space that is free.``
 
 ### <a name="SET_GetDrop"></a> Get Job Dropbox Function
-Use this function to obtain the location of the dropbox where SMRT® Portal looks for jobs to import.
+Use this function to obtain the location of the dropbox where SMRT Portal looks for jobs to import.
 
 * **URL:**  ``/settings/job-dropbox``
 * **Method:** ``GET``
 * **Returns:** ``The path for the job dropbox directory.``
 
 ### <a name="SET_SetDrop"></a> Set Job Dropbox Function
-Use this function to **specify** the location of the Job Import Dropbox where SMRT® Portal looks for jobs to import.
+Use this function to **specify** the location of the Job Import Dropbox where SMRT Portal looks for jobs to import.
 
 * **URL:**  ``/settings/job-dropbox``
 * **Method:** ``POST``, ``PUT``
@@ -1166,14 +1166,14 @@ Use this function to **specify** the location of the Job Import Dropbox where SM
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_GetRefDrop"></a> Get Reference Sequence Dropbox Function
-Use this function to obtain the location of the Reference Sequence Dropbox where SMRT® Portal looks for reference sequences.
+Use this function to obtain the location of the Reference Sequence Dropbox where SMRT Portal looks for reference sequences.
 
 * **URL:**  ``/settings/reference-dropbox``
 * **Method:** ``GET``
 * **Returns:** ``The path for the reference sequence dropbox directory.``
 
 ### <a name="SET_SetRefDrop"></a> Set Reference Sequence Dropbox Function
-Use this function to **specify** the location of the Reference Sequence Dropbox where SMRT® Portal looks for reference sequences.
+Use this function to **specify** the location of the Reference Sequence Dropbox where SMRT Portal looks for reference sequences.
 
 * **URL:**  ``/settings/reference-dropbox``
 * **Method:** ``POST``, ``PUT``
@@ -1204,14 +1204,14 @@ Use this function to send a test email to the administrator, using the specified
 * **Returns:** ``A notice message object, then sends an email to the administrator.``
 
 ### <a name="SET_GetPath"></a> Get Input Paths Function
-Use this function to obtain the file input paths where SMRT® Portal looks for secondary analysis input.
+Use this function to obtain the file input paths where SMRT Portal looks for secondary analysis input.
 
 * **URL:**  ``/settings/input-paths``
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
 
 ### <a name="SET_AddPath"></a> Add Input Paths Function
-Use this function to **add** file input paths where SMRT® Portal looks for secondary analysis input.
+Use this function to **add** file input paths where SMRT Portal looks for secondary analysis input.
 
 * **URL:**  ``/settings/input-paths``
 * **Method:** ``POST``, ``PUT``
@@ -1219,7 +1219,7 @@ Use this function to **add** file input paths where SMRT® Portal looks for seco
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_AddPath"></a> Remove Input Paths Function
-Use this function to **remove** file input paths where SMRT® Portal looks for secondary analysis input.
+Use this function to **remove** file input paths where SMRT Portal looks for secondary analysis input.
 
 * **URL:**  ``/settings/input-paths``
 * **Method:** ``DELETE``
@@ -1235,14 +1235,14 @@ Use this function to validate the URI (Universal Resource Identifier) path that 
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_GetURI"></a> Get Instrument URIs Function
-Use this function to obtain the URI (Universal Resource Identifier) that specifies the location of the PacBio® instrument(s) running the Instrument Control Web Services.
+Use this function to obtain the URI (Universal Resource Identifier) that specifies the location of the PacBio instrument(s) running the Instrument Control Web Services.
 
 * **URL:**  ``/settings/instrument-uris``
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
 
 ### <a name="SET_SetURI"></a> Add Instrument URIs Function
-Use this function to **specify** the URI (Universal Resource Identifier) that specifies the location of the PacBio® instrument(s) running the Instrument Control Web Services.
+Use this function to **specify** the URI (Universal Resource Identifier) that specifies the location of the PacBio instrument(s) running the Instrument Control Web Services.
 
 * **URL:**  ``/settings/instrument-uris``
 * **Method:** ``POST``,  ``PUT``
@@ -1250,7 +1250,7 @@ Use this function to **specify** the URI (Universal Resource Identifier) that sp
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_DelURI"></a> Remove Instrument URIs Function
-Use this function to **remove** the URI (Universal Resource Identifier) that specifies the location of the PacBio® instrument(s) running the Instrument Control Web Services.
+Use this function to **remove** the URI (Universal Resource Identifier) that specifies the location of the PacBio instrument(s) running the Instrument Control Web Services.
 
 * **URL:**  ``/settings/instrument-uris``
 * **Method:** ``DELETE``
@@ -1258,7 +1258,7 @@ Use this function to **remove** the URI (Universal Resource Identifier) that spe
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_TestURI"></a> Test Instrument URIs Function
-Use this function to **test** the URI (Universal Resource Identifier) that specifies the location of the PacBio® instrument(s) running the Instrument Control Web Services.
+Use this function to **test** the URI (Universal Resource Identifier) that specifies the location of the PacBio instrument(s) running the Instrument Control Web Services.
 
 * **URL:**  ``settings/instrument-uris/test``
 * **Method:** ``POST``
@@ -1266,14 +1266,14 @@ Use this function to **test** the URI (Universal Resource Identifier) that speci
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_CheckUI"></a> Check Anonymous UI Access Function
-Use this function to check whether users have read-only access to SMRT® Portal without logging in. (Users must still log in to **create** or **modify** jobs.)
+Use this function to check whether users have read-only access to SMRT Portal without logging in. (Users must still log in to **create** or **modify** jobs.)
 
 * **URL:**  ``/settings/restrict-web-access``
 * **Method:** ``GET``
 * **Returns:** ``True/False``
 
 ### <a name="SET_SetUI"></a> Set Anonymous UI Access Function
-Use this function to **specify** whether users have read-only access to SMRT® Portal without logging in. (Users must still log in to **create** or **modify** jobs.)
+Use this function to **specify** whether users have read-only access to SMRT Portal without logging in. (Users must still log in to **create** or **modify** jobs.)
 
 * **URL:**  ``/settings/restrict-web-access``
 * **Method:** ``POST``, ``PUT``
@@ -1281,14 +1281,14 @@ Use this function to **specify** whether users have read-only access to SMRT® P
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_CheckWS"></a> Check Anonymous Web Services Access Function
-Use this function when your organization has written custom software to access SMRT® Pipe, or integrate with a LIMS system. The function checks whether software can have access to certain web services methods **without** authentication.
+Use this function when your organization has written custom software to access SMRT Pipe, or integrate with a LIMS system. The function checks whether software can have access to certain web services methods **without** authentication.
 
 * **URL:**  ``/settings/restrict-service-access``
 * **Method:** ``GET``
 * **Returns:** ``True/False``
 
 ### <a name="SET_SetWS"></a> Set Anonymous Web Services Access Function
-Use this function when your organization has written custom software to access SMRT® Pipe, or integrate with a LIMS system. The function specifies whether software can have access to certain web services methods **without** authentication. (The software would supply the credentials programmatically.)
+Use this function when your organization has written custom software to access SMRT Pipe, or integrate with a LIMS system. The function specifies whether software can have access to certain web services methods **without** authentication. (The software would supply the credentials programmatically.)
 
 * **URL:**  ``/settings/restrict-service-access``
 * **Method:** ``POST``, ``PUT``
@@ -1296,7 +1296,7 @@ Use this function when your organization has written custom software to access S
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_SetUIWS"></a> Set Anonymous Web and UI Access Function
-Use this function to specify 1) Whether a user has read-only access to SMRT® Portal and 2) Whether software can use certain web services methods without authentication.
+Use this function to specify 1) Whether a user has read-only access to SMRT Portal and 2) Whether software can use certain web services methods without authentication.
 
 * **URL:**  ``/settings/restrict-access``
 * **Method:** ``POST``
@@ -1326,7 +1326,7 @@ Use this function to **enable** or **disable** the Protocol Selector wizard.
 * **Returns:** ``A notice message object.``
 
 ## <a name="GR_SVC"></a> Group Service
-The Group Service includes functions that you use to manage groups of SMRT® Portal users.
+The Group Service includes functions that you use to manage groups of SMRT Portal users.
 
 ### <a name="GR_CR"></a> Create Group Function
 Use this function to **create** a new group of users. **(Administrators only)**
