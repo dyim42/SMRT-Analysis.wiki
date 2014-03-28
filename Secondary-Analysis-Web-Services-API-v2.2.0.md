@@ -95,7 +95,7 @@
   * [Set Anonymous Web and UI Access Function] (#SET_SetUIWS)
   * [Get Job Archive Directory Function] (#SET_GetArch)
   * [Set Job Archive Directory Path Function] (#SET_SetArch)
-  * [Set Enable/Disable Wizards] (#SET_EnableWizard)
+  * [Set Enable Wizards] (#SET_EnableWizard)
 * [Groups Service] (#GR_SVC)
   * [Create Group Function] (#GR_CR)
   * [Save Group Function] (#GR_Save)
