@@ -66,7 +66,6 @@
 * [Protocol Service] (#PRO_SVC)
   * [List Protocols Function] (#PRO_List)
   * [Protocol Details Function] (#PRO_Det)
-  * [Create Protocol Function] (#PRO_CR)
   * [Update Protocol Function] (#PRO_UP)
   * [Delete Protocol Function] (#PRO_Del)
 * [Sample Sheet Service] (#SAM_SVC)
@@ -1196,14 +1195,6 @@ You can also return a protocol as a `json` object by specifying a header item:
 curl --verbose  -H "accept:application/json" 
 http://localhost:8080/smrtportal/api/jobs/16454/protocol
 ```
-
-### <a name="PRO_CR"></a> Create Protocol Function
-Use this function to **add** a new protocol to the system.
-
-* **URL:**  ``/protocols/create`` (Using POST), ``/protocols`` (Using PUT)
-* **Method:** ``POST``, ``PUT``
-* **Parameters:**  ``data=Xml(escaped)`` (Using POST), ``Xml`` (Using PUT). ``Xml`` a function used for transmission from a web browser, such as the Javascript escape function.
-* **Returns:** ``PrimaryKey``
 
 ### <a name="PRO_UP"></a> Update Protocol Function
 Use this function to **update** a protocol.
