@@ -790,100 +790,12 @@ curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/s
 ```
 
 ### <a name="JOB_Metrics"></a> Get Job Metrics Function
-Use this function to retrieve **metrics** for one or more secondary analysis jobs, in CSV format.
+Use this function to retrieve **metrics** for a secondary analysis jobs.
 
-* **URL:**  ``/jobs/{id}/metrics`` (Using GET), ``/jobs/metrics`` (Using POST)
-* **Method:** ``GET``, ``POST``
-* **Parameters:**  ``id=int``  (Using GET),  ``ids=int[]``  (Using POST)
-* **Returns:** ``A notice message object`` containing the following fields:
- * **Job ID:** Numeric ID for the job.
- * **Job Name:** Name given to the job when created in SMRT® Portal.
- * **Adapter Dimers (%):** The % of pre-filter ZMWs which have observed inserts of 0-10 bp. These are likely adapter dimers.
- * **Short Inserts (%):** The % of pre-filter ZMWs which have observed inserts of 11-100 bp. These are likely short fragment contamination.
- * **Medium Insert (%):**
- * **Pre-Filter Polymerase Read Bases:** The number of bases in the polymerase reads before filtering, including adaptors.
- * **Post-Filter Polymerase Read Bases:** The number of bases in the polymerase reads after filtering, including adaptors.
- * **Pre-Filter Polymerase Reads:** The number of polymerases generating trimmed reads before filtering. Polymerase reads include bases from adaptors and multiple passes around a circular template.
- * **Post-Filter Polymerase Reads:** The number of polymerases generating trimmed reads after filtering. Polymerase reads include bases from adaptors and multiple passes around a circular template.
- * **Pre-Filter Polymerase Read Length:** The mean trimmed read length of all polymerase reads before filtering. The value includes bases from adaptors as well as multiple passes around a circular template.
- * **Post-Filter Polymerase Read Length:** The mean trimmed read length of all polymerase reads after filtering. The value includes bases from adaptors as well as multiple passes around a circular template.
- * **Pre-Filter Polymerase Read Quality:** The mean single-pass read quality of all polymerase reads before filtering.
- * **Post-Filter Polymerase Read Quality:** The mean single-pass read quality of all polymerase reads after filtering.
- * **Coverage:** The mean depth of coverage across the reference sequence.
- * **Missing Bases (%):** The percentage of the reference sequence that has zero coverage.
- * **Post-Filter Reads:**  The number of reads that passed filtering.
- * **Mapped Subread Accuracy:** The mean accuracy of post-filter subreads that mapped to the reference sequence.
- * **Mapped Reads:** The number of post-filter reads that mapped to the reference sequence.
- * **Mapped Subreads:** The number of post-filter subreads that mapped to the reference sequence.
- * **Mapped Polymerase Bases:** The number of post-filter bases that mapped to the reference sequence. 
- * **Mapped Subread Bases:** The number of post-filter bases that mapped to the reference sequence. This does not include adapters.
- * **Mapped Polymerase Read Length:** The mean trimmed read length of all polymerase reads. The value includes bases from adaptors as well as multiple passes around a circular template.
- * **Mapped Subread Length:** The mean read length of post-filter subreads that mapped to the reference sequence. This does not include adapters.
- * **Mapped Polymerase Read Length 95%:** The 95th percentile of read length of post-filter polymerase reads that mapped to the reference sequence.
- * **Mapped Read Length of Insert:** The average length of the Read of Insert, which is a representative read of a DNA molecule from a single ZMW; that is, the sequence of a DNA molecule read from a single ZMW. On circularized SMRTbell™  templates that are shorter than the read length, a Read of Insert length distribution will closely resemble the insert size distribution.
- * **Mapped Polymerase Read Length Max:** The maximum read length of post-filter polymerase reads that mapped to the reference sequence.
- * **Mapped Full Subread Length:**  The lengths of full subreads, which includes only mapped subreads. Full subreads are subreads flanked by two adapters.
- * **First Subread Length:**
- * **Reads Starting Within 50 bp (%):**
- * **Reads Starting Within 100 bp (%):**
- * **Reference Length:** The length of the reference sequence.
- * **Bases Called (%):** The percentage of reference sequence that has ≥ 1x coverage. % Bases Called + % Missing Bases should equal 100.
- * **Consensus Accuracy:** The accuracy of the consensus sequence compared to the reference.
- * **Coverage:** The mean depth of coverage across the reference sequence.
- * **SMRT Cells:** The number of SMRT® Cells used in the job.
- * **Movies:** The number of movies generated in the job.
-* **Example Notice Message Object returned:**
-```
-{
-  "Job ID" : 58765,
-  "Job Name" : "20130404_891_Final_v2_q1",
-  "Adapter Dimers (%)" : "0.46",
-  "Short Inserts (%)" : "0.04",
-  "Medium Insert (%)" : "0.03",
-  "Pre-Filter Polymerase Read Bases" : "342682225",
-  "Post-Filter Polymerase Read Bases" : "321587405",
-  "Pre-Filter Polymerase Reads" : "450918",
-  "Post-Filter Polymerase Reads" : "103439",
-  "Pre-Filter Polymerase Read Length" : "760",
-  "Post-Filter Polymerase Read Length" : "3109",
-  "Pre-Filter Polymerase Read Quality" : "0.203",
-  "Post-Filter Polymerase Read Quality" : "0.844",
-  "Coverage" : "137.94",
-  "Missing Bases (%)" : "0.00",
-  "Post-Filter Reads" : "103439",
-  "Mapped Subread Accuracy" : "86.49",
-  "Mapped Reads" : "95308",
-  "Mapped Subreads" : "117348",
-  "Mapped Polymerase Bases" : "278385730",
-  "Mapped Subread Bases" : "274408990",
-  "Mapped Polymerase Read Length" : "2921",
-  "Mapped Subread Length" : "2338",
-  "Mapped Polymerase Read Length 95%" : "7997",
-  "Mapped Read Length of Insert" : "2564",
-  "Mapped Polymerase Read Length Max" : "15085",
-  "Mapped Full Subread Length" : "2025",
-  "First Subread Length" : "2488",
-  "Reads Starting Within 50 bp (%)" : "0.06",
-  "Reads Starting Within 100 bp (%)" : "0.06",
-  "Reference Length - Campylobacter_891_8523_chromosome|quiver" : "1853005",
-  "Bases Called (%) - Campylobacter_891_8523_chromosome|quiver" : "100.00",
-  "Consensus Accuracy - Campylobacter_891_8523_chromosome|quiver" : "100.0000",
-  "Coverage - Campylobacter_891_8523_chromosome|quiver" : "137.94",
-  "SMRT Cells" : "6",
-  "Movies" : "6"
-}
-```
-* **Example command to call the function:**
-```
-curl -u administrator:administrator#1 -d 'ids=[16437,16438]' http://pssc1:8080/smrtportal/api/jobs/metrics
-[ {
-"Job ID" : 16437,
-"Job Name" : "2311084_0002",
-...
-},{
-...
-}]
-```
+* **URL:**  ``/jobs/{id}/metrics2``
+* **Method:** ``GET``
+* **Parameter:**  ``id=int``
+* **Returns:** ``List<String>``
 
 ### <a name="JOB_Prot"></a> Get Job Protocol Function
 Use this function to **return the protocol** used by a secondary analysis job.
