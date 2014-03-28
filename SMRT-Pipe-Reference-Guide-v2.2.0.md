@@ -380,16 +380,6 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.2.0,
   <description>This module wraps pacBioToCA, the error correction pipeline of Celera Assembler v7.0</description>
 ```
 
-If ``useCCSFastq`` is set to ``True``, CSS reads are used as the high-confidence reads:
-
-```
-  <param name="useCCSFastq" label="Correct With CCS">
-     <title>Use CCS reads to correct long reads</title>
-     <value>True</value>
-     <input type="checkbox" />
-  </param>
-```
-
 To use a FASTQ file, set the value of ``shortReadFastqA`` to the full path.
 
 ```
@@ -537,11 +527,9 @@ To see an example on how to setup and run ``RS_HGAP_Assembly.3`` using ``smrtpip
 smrtpipe.py --examples
     Name                               Directory
 1   smrtpipe_basemods                  /srv/depot/jdrake/build/doc/examples/smrtpipe_basemods
-2   smrtpipe_assembly_allora           /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_allora
-3   smrtpipe_assembly_hgap3            /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_hgap3
-4   smrtpipe_resequencing_barcode      /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
-5   smrtpipe_resequencing              /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
-6   smrtpipe_hybrid_aha                /srv/depot/jdrake/build/doc/examples/smrtpipe_hybrid_aha
+2   smrtpipe_assembly_hgap3            /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_hgap3
+3   smrtpipe_resequencing_barcode      /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
+4   smrtpipe_resequencing              /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
 ```
 
 
@@ -627,7 +615,7 @@ smrtpipe.py --examples
 ### <a name="PRO_ROI_MAP"></a> RS_ReadsOfInsert_Mapping:
 
 * Used for whole-genome or targeted resequencing.
-* Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
+* Reads are filtered, then mapped to a provided reference sequence.
 * Haploid variants and small indels, but **not** diploid variants, are called during consensus.
 * Uses Reads of Insert (formerly known as CCS) data during mapping.
 ```
