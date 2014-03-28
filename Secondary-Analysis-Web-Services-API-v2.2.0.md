@@ -113,7 +113,7 @@ Secondary Analysis Web Services follow the **REST** (Representational State Tran
 * Run as the server-side layer for managing secondary analysis jobs.
 * Maintain data integrity in the secondary analysis database and file system.
 * Act as a layer on top of SMRT Pipe, the lower-level code that performs secondary analysis processing.
-* Support AJAX access from web clients and can be used from the command line with wget or curl; from scripting languages (PHP, Python, PERL), and from Java and C Sharp.
+* Support AJAX access from web clients and can be used from the command line with wget or curl; from scripting languages (PHP, Python, PERL), and from Java® and C#® programming languages.
 
 The API includes functions for:
 * Managing **reference sequences**
@@ -139,8 +139,8 @@ The latest version of the API and this documentation are available from the PacB
 
 Secondary Analysis Web Services API:
 
-* Run in or under a standard Linux/Apache environment, and can be accessed from Windows, Mac OS or Linux.
-* Require MySQL®.
+* Run in or under a standard Linux®/Apache™ environment, and can be accessed from Windows®, Mac OS® or Linux® operating systems.
+* Require MySQL® software.
 * Are installed as part of the secondary analysis system, and require a one-time configuration. Any additional changes can be made using SMRT Portal.
 * Require that SMRT Pipe be correctly configured and working.
 
