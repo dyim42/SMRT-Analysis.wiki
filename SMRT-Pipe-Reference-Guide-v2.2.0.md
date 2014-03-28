@@ -542,7 +542,6 @@ smrtpipe.py --examples
 
 ### <a name="PRO_ISO"></a> RS_IsoSeq (Beta):
 
-* Aligns reads from cDNA to a genomic DNA reference using the third-party software tool GMAP.
 * Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
 ```
 * P_CCS
@@ -553,6 +552,7 @@ smrtpipe.py --examples
 
 * Used to determine phased consensus sequences for pooled amplicon data. 
 * Can pool up to 20 distinct amplicons. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
+* Filters chimeric sequences.
 * Optionally splits reads by barcode if the sample is barcoded.
 ```
 * P_LongAmpliconAnalysis
