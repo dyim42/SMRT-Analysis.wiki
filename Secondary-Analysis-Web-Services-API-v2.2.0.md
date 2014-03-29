@@ -113,7 +113,7 @@ Secondary Analysis Web Services follow the **REST** (Representational State Tran
 * Run as the server-side layer for managing secondary analysis jobs.
 * Maintain data integrity in the secondary analysis database and file system.
 * Act as a layer on top of SMRT Pipe, the lower-level code that performs secondary analysis processing.
-* Support AJAX access from web clients and can be used from the command line with ``wget`` or ``curl``; from scripting languages (PHP, Python, PERL), and from Java® and C#® programming languages.
+* Support AJAX access from web clients and can be used from the command line with ``wget`` or ``curl``; from scripting languages (PHP, Python® , PERL), and from Java® and C#® programming languages.
 
 The API includes functions for:
 * Managing **reference sequences**
@@ -488,7 +488,7 @@ Use this function to **scan** for secondary analysis input.
 * **Returns:** ``List<Input>``
 * **Example:** ``curl -u administrator:administrator#1 -d 'paths=["/data/smrta/smrtanalysis/common/inputs_dropbox"]'
 http://secondary_host:8088/smrtportal/api/inputs/scan``
-* **Python code example:**
+* **Python® code example:**
 
 ```
 import os
