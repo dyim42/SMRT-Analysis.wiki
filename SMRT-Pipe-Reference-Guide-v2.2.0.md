@@ -51,7 +51,7 @@
 
 This document describes the underlying command-line interface to SMRT Pipe, and is for use by bioinformaticians working with secondary analysis results.
 
-**SMRT Pipe** is Pacific Biosciences’ underlying analysis framework for secondary analysis functions.  SMRT Pipe is a python-based general-purpose workflow engine. It is easily extensible, and supports logging, distributed computation, error handling, analysis parameters, and temporary files.
+**SMRT Pipe** is Pacific Biosciences’ underlying analysis framework for secondary analysis functions.  SMRT Pipe is a Python®-based general-purpose workflow engine. It is easily extensible, and supports logging, distributed computation, error handling, analysis parameters, and temporary files.
 
 In a typical installation of the SMRT Analysis Software, the SMRT Portal web application calls SMRT Pipe when a job is started. SMRT Portal provides a convenient and user-friendly way to analyze Pacific Biosciences’ sequencing data through SMRT Pipe. Power users will find that there is more flexibility and customization available by instead running SMRT Pipe analyses from the command line.
 
@@ -300,7 +300,7 @@ For example, to set the parameter named ``reference``, you specify:
 
 **Note**: To reference a parameter value in other parameters, use the notation ``${variable}`` when specifying a value. For example, to reference a global parameter named ``home``, use it in other parameters as ``${home}``.  SMRT Pipe supports arbitrary parameters in the settings XML file, so the use of temporary variables like this can help readability and maintainability.
 
-Following is a complete example of a settings file for running filtering, mapping, and consensus steps against the E. coli reference genome:
+Following is a complete example of a settings file for running filtering, mapping, and consensus steps against the _E. coli_ reference genome:
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <smrtpipeSettings>
@@ -656,7 +656,7 @@ smrtpipe.py --examples
 ## <a name="Modules"></a>  SMRT Pipe Modules and their Parameters
 Following is an overview of some of the common modules included in SMRT Pipe and their parameters. Not all modules or parameters are listed here. 
 
-Developers interested in even finer control should look inside the ``validateSettings`` method for each python analysis module. By convention, **all** of the settings known to the analysis module are referenced in this method.
+Developers interested in even finer control should look inside the ``validateSettings`` method for each Python analysis module. By convention, **all** of the settings known to the analysis module are referenced in this method.
 
 ## <a name="Global"></a> Global Parameters
 
@@ -981,7 +981,7 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 This module is used for cDNA analysis, including cDNA reads quality control and _de novo_ consensus isoforms prediction.
 
-1. The module generates reads of insert from SMRT Cell cDNA molecules, removes cDNA primers and poly-As from reads, and then classifies reads of insert into full-length or non-full-length, chimeric or non-chimeric reads. 
+1. The module generates reads of insert from SMRT Cell cDNA molecules, removes cDNA primers and poly(A) sequences from reads, and then classifies reads of insert into full-length or non-full-length, chimeric or non-chimeric reads. 
 2. The module **optionally** predicts _de novo_ consensus isoforms from classified reads. 
 3. Finally, the module maps classified reads and predicted consensus isoforms to a provided reference sequence.
 
@@ -1161,7 +1161,7 @@ This module scaffolds high-confidence contigs, such as those from Illumina® dat
 
 ###Output:###
 
-* ``data/scaffold.gml``: A GraphML file that contains the final scaffold. This file can be readily parsed in python using the ``networkx`` package.
+* ``data/scaffold.gml``: A GraphML file that contains the final scaffold. This file can be readily parsed in Python using the ``networkx`` package.
 
 * ``data/scaffold.fasta``: A FASTA file with a single entry for each scaffold.
 
@@ -1249,7 +1249,7 @@ Results are generally indexed by reference position and reference strand. In all
 
 * ``identifyModifications``: Default value = ``False``, Specifies whether to use a multi-site model to identify the modification type.
 
-* ``tetTreated``: Default value = ``False``, Specifies whether the sample was TET-treated to amplify the signal of m5C modifications.
+* ``tetTreated``: Default value = ``False``, Specifies whether the sample was TET-treated to amplify the signal of 5-mC modifications.
 
 ## <a name="P_Cor"></a> P_CorrelatedVariants (Minor and Compound Variants) Module
 
