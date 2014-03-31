@@ -1,8 +1,6 @@
 ## Release Documentation - Release v2.2.0
-* [[SMRT Analysis Release Notes v2.2.0]
-* [[SMRT Analysis Software Installation v2.2.0]
-* [[Secondary Analysis Web Services API v2.2.0]
-* [[SMRT Pipe Reference Guide v2.2.0] 
+* [[SMRT Analysis Release Notes v2.2.0]]
+* [[SMRT Analysis Software Installation v2.2.0]]
 
 ## Release Documentation - Release v2.1
 * [[SMRT Analysis Release Notes v2.1]]
