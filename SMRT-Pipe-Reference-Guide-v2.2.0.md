@@ -51,7 +51,7 @@
 
 This document describes the underlying command-line interface to SMRT Pipe, and is for use by bioinformaticians working with secondary analysis results.
 
-**SMRT Pipe** is Pacific Biosciences’ underlying analysis framework for secondary analysis functions.  SMRT Pipe is a Python®-based general-purpose workflow engine. It is easily extensible, and supports logging, distributed computation, error handling, analysis parameters, and temporary files.
+**SMRT Pipe** is Pacific Biosciences’ underlying analysis framework for secondary analysis functions.  SMRT Pipe is a general-purpose workflow engine based on the Python® programming language. SMRT Pipe is easily extensible, and supports logging, distributed computation, error handling, analysis parameters, and temporary files.
 
 In a typical installation of the SMRT Analysis Software, the SMRT Portal web application calls SMRT Pipe when a job is started. SMRT Portal provides a convenient and user-friendly way to analyze Pacific Biosciences’ sequencing data through SMRT Pipe. Power users will find that there is more flexibility and customization available by instead running SMRT Pipe analyses from the command line.
 
@@ -656,7 +656,7 @@ smrtpipe.py --examples
 ## <a name="Modules"></a>  SMRT Pipe Modules and their Parameters
 Following is an overview of some of the common modules included in SMRT Pipe and their parameters. Not all modules or parameters are listed here. 
 
-Developers interested in even finer control should look inside the ``validateSettings`` method for each Python® analysis module. By convention, **all** of the settings known to the analysis module are referenced in this method.
+Developers interested in even finer control should look inside the ``validateSettings`` method for each Python analysis module. By convention, **all** of the settings known to the analysis module are referenced in this method.
 
 ## <a name="Global"></a> Global Parameters
 
@@ -1161,7 +1161,7 @@ This module scaffolds high-confidence contigs, such as those from Illumina® dat
 
 ###Output:###
 
-* ``data/scaffold.gml``: A GraphML file that contains the final scaffold. This file can be readily parsed in the Python® programming language using the ``networkx`` package.
+* ``data/scaffold.gml``: A GraphML file that contains the final scaffold. This file can be readily parsed in the Python programming language using the ``networkx`` package.
 
 * ``data/scaffold.fasta``: A FASTA file with a single entry for each scaffold.
 
