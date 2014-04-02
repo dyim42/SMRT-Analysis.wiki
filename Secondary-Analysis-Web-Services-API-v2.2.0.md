@@ -594,7 +594,7 @@ Use this function to return information specifying whether the SMRT Cell inputs 
 * **Returns:** ``JSON object specifying whether or not the inputs are compatible.``
 
 ### <a name="SA_Group"></a> Groups Function
-Use this function to add group information to secondary analysis input.
+Use this function to update group information for SMRT Cell inputs.
 
 * **URL:**  ``/inputs/{INPUT_ID}/groups``
 * **Method:** ``POST``
