@@ -40,7 +40,7 @@ Starting with SMRT Analysis v2.1.0, a new directory structure is being used. Ins
 /opt/smrtanalysis
 ├── admin -> current/admin
 │   ├── bin
-│   ├── log
+│   └── log
 ├── current -> install/smrtanalysis-2.2.0.133377
 ├── install
 │   ├── smrtanalysis-2.1.0.128013
