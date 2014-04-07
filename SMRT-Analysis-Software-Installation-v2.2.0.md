@@ -62,7 +62,7 @@ Starting with SMRT Analysis v2.1.0, a new directory structure is being used. Ins
 ```
 
 ###Embedded SMRT Portal Application Database###
-MySQL Server is now bundled with the SMRT Analysis suite, providing a standalone, isolated environment, free of external system dependencies for the SMRT Portal application database.  This new architecture allows a more seamless installation and upgrade process and provides a measure of data security with regular backups.
+MySQL Server is now bundled with the SMRT Analysis suite, providing a standalone, isolated environment, free of external system dependencies for the SMRT Portal application database.  This new architecture allows a more seamless installation and upgrade process and provides an additional measure of data security with automated schema backups.
 
 Upon install/upgrade, the default behavior is to embed the database.  All data from the external `smrtportal` database will be migrated to the embedded server.
 
