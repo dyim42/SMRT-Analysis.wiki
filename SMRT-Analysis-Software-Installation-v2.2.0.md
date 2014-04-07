@@ -66,7 +66,7 @@ MySQL Server is now bundled with the SMRT Analysis suite, providing a standalone
 
 Upon install/upgrade, the default behavior is to embed the database.  All data from the external `smrtportal` database will be migrated to the embedded server.
 
-The default behavior can overridden by using the ``--no-bundled-db`` option during install/upgrade.  However, users opting to run an external MySQL instance may have limited support options, and are discouraged from doing so.
+The default behavior can overridden by using the ``--no-bundled-db`` option during install/upgrade.  However, users opting to run an external MySQL instance may have limited support options, and are discouraged from doing so.  Examples of command syntax are provided below:
 
 ```
 bash smrtanalysis-2.2.0.133377.run --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
