@@ -72,7 +72,7 @@ bash smrtanalysis-2.2.0.133377.run --no-bundled-db -p smrtanalysis-2.2.0.133377-
 ```
 
 ```
-$SMRT_ROOT/admin/bin/smrtupdater --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
+bash $SMRT_ROOT/admin/bin/smrtupdater --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
 ```
 
 ###Bundled Software###
