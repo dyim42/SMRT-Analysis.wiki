@@ -31,19 +31,19 @@
 
 #What's New?#
 
-Starting with SMRT Analysis v2.1.0, a new directory structure is being used. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``.  You do **not** need to specify it explicitly in any ``setup.sh`` files or elsewhere, such as in user ``.bash*`` files.  We still recommend that you set ``$SMRT_ROOT`` to `/opt/smrtanalysis/`, but the underlying folders will be as follows (arrows indicate softlinks):
+Starting with SMRT Analysis v2.1.0, a new directory structure is being used. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``.  You do **not** need to specify it explicitly in any ``setup.sh`` files or elsewhere, such as in user ``.bash*`` files.  We still recommend that ``$SMRT_ROOT`` is set to ``/opt/smrtanalysis/``, but the underlying folders will follow the hierarchy below (arrows indicate softlinks):
 
 ```
 /opt/smrtanalysis
 ├── admin -> current/admin
 │   ├── bin
 │   ├── log
-├── current -> install/smrtanalysis-2.2.0.xxxxxx
+├── current -> install/smrtanalysis-2.2.0.133377
 ├── install
-│   ├── smrtanalysis-2.1.0.xxxxxx
-│   ├── smrtanalysis-2.1.1.xxxxxx
-│   ├── smrtanalysis-2.1.1.xxxxxx-patch-0.1
-│   └── smrtanalysis-2.2.0.xxxxxx
+│   ├── smrtanalysis-2.1.0.128013
+│   ├── smrtanalysis-2.1.1.128514
+│   ├── smrtanalysis-2.1.1.128514-patch-0.1
+│   └── smrtanalysis-2.2.0.133377
 ├── tmpdir -> /tmp
 └── userdata
     ├── database
@@ -89,7 +89,8 @@ See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) for
 ##Download SMRT Analysis#
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
 ```
-wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377-patch-0.0.run
 ```
  
 ##Installation Summary##
@@ -98,7 +99,8 @@ wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.ru
   sudo mkdir $SMRT_ROOT
   sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
 
-  bash smrtanalysis-2.2.0.xxxxxx.run --rootdir $SMRT_ROOT
+  bash smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
+
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
   ```
@@ -107,7 +109,7 @@ wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.ru
 
   ```
   SMRT_ROOT=/opt/smrtanalysis
-  bash $SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.2.0.xxxxxx.run
+  bash $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
   ```
@@ -204,7 +206,11 @@ Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and prov
 ###Downloading SMRT Analysis#
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
 ```
-wget http://programs.pacificbiosciences.com/path/to/smrtanalysis-2.2.0.xxxxxx.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377.run
+```
+Download the latest patch available for your version:
+```
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377-patch-0.0.run
 ```
 
 ###Create the SMRT Analysis User###
@@ -260,13 +266,13 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   chown smrtanalysis:smrtanalysis $SMRT_ROOT
   ```
   ```
-  bash smrtanalysis-2.2.0.xxxxxx.run --rootdir $SMRT_ROOT
+  bash smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
   ```
   
   If you cancelled out of the install prompt and want to rerun the script without extracting again, you can rerun using the `--no-extract` option:
 
   ```
-  bash smrtanalysis-2.2.0.xxxxxx.run --rootdir $SMRT_ROOT --no-extract
+  bash smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT --no-extract
   ```
 
 
@@ -274,7 +280,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 If installing **after** a patch has been released for the software, you can install **both** the software and the patch in one command using the ``-p`` option:
 
   ```
-  bash /path/to/smrtanalysis-2.2.0.xxxxxx.run -p /path/to/patch/smrtanalysis-2.2.0.xxxxxx-patch-0.1.run --rootdir $SMRT_ROOT
+  bash smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
   ```
 
 
@@ -423,7 +429,7 @@ The script performs the following:
 * The upgrade script does **not** port over protocols that were defined in previous versions of SMRT Analysis. This is because protocol files can vary a great deal between versions due to rapid code development and change. Please **recreate** any custom protocols you may have.
 
   ```
-  bash $SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.2.0.xxxxxx.run
+  bash $SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.2.0.133377.run
   ```
 
 ####Applying Patches During Upgrade####
@@ -431,7 +437,7 @@ The script performs the following:
 If you are upgrading **after** a patch has been released for the software, you can upgrade **both** the software and the patch in one command using the ``-p`` option:
 
  ```
- bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.xxxxxx-patch-0.1.run /path/to/smrtanalysis-2.2.0.xxxxxx.run
+ bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.133377-patch-0.0.run /path/to/smrtanalysis-2.2.0.133377.run
  ```
 
 ###Start the SMRT Analysis Services###
