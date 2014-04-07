@@ -1,4 +1,6 @@
 * [What's New?] (#whats-new)
+  * [Reorganized Directory Structure] (#reorganized-directory-structure)
+  * [Embedded SMRT Portal Application Database] (#embedded-smrt-portal-application-database)
   * [Bundled Software] (#bundled-software)
   * [Release Notes] (#release-notes)
 * [Getting Started] (#getting-started)
@@ -31,6 +33,7 @@
 
 #What's New?#
 
+###Reorganized Directory Structure###
 Starting with SMRT Analysis v2.1.0, a new directory structure is being used. Instead of ``$SEYMOUR_HOME``, we are now using ``$SMRT_ROOT``.  You do **not** need to specify it explicitly in any ``setup.sh`` files or elsewhere, such as in user ``.bash*`` files.  We still recommend that ``$SMRT_ROOT`` is set to ``/opt/smrtanalysis/``, but the underlying folders will follow the hierarchy below ("`->`" = symbolic link):
 
 ```
@@ -56,6 +59,20 @@ Starting with SMRT Analysis v2.1.0, a new directory structure is being used. Ins
     ├── references_dropbox
     ├── runtime
     └── shared_dir
+```
+
+###Embedded SMRT Portal Application Database###
+MySQL database server is now bundled with the SMRT Analysis suite, providing a standalone, isolated environment for the application database free of external system dependencies.  This new architecture allows a more seamless installation, and enables multiple SMRT Analysis installations to be run on the same server.
+
+Upon install/upgrade, the default behavior is to embed the database. All data from the external database will be migrated to the new server.
+The default behavior can overridden to keep using the external database by using ``--no-bundled-db`` option during install/upgrade:
+
+```
+bash smrtanalysis-2.2.0.133377.run --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
+```
+
+```
+$SMRT_ROOT/admin/bin/smrtupdater --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
 ```
 
 ###Bundled Software###
