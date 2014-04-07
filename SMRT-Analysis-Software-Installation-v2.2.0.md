@@ -48,7 +48,7 @@ Starting with SMRT Analysis v2.1.0, a new directory structure is being used. Ins
 │   ├── smrtanalysis-2.1.1.128514-patch-0.1
 │   └── smrtanalysis-2.2.0.133377
 ├── tmpdir -> /tmp
-└── userdata
+└── userdata -> /path/to/NFS/mounted/offline_storage
     ├── database
     ├── inputs_dropbox
     ├── jobs
