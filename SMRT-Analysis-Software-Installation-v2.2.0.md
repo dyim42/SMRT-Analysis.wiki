@@ -245,26 +245,16 @@ If the parent directory `$SMRT_ROOT` is **not** writable by the SMRT Analysis us
 
 
 ###Run the Installer###
-The installation script attempts to discover inputs when possible, and performs the following: 
+The installation script attempts to discover inputs when possible, and performs the following configurations: 
 
-* Looks for valid hostnames (DNS) and IP Addresses. You must choose one from the list.   
-* Assumes that the user running the script is the designated smrtanalysis user.
-* Installs the Tomcat web server. You are prompted for:
-  * The **port number** that the tomcat service will run under. (Default: ``8080``)
-  * The **port number** that the tomcat service will use to shut down. (Default: ``8005``)
-* Creates the smrtportal database in mysql. You are prompted for:
-  * The mysql administrative user name. (Default: ``root``)
-  * The mysql password. (Default:  no password)
-  * The mysql port number. (Default: ``53306``)
-* Attempts to configure the Job Management System (``SGE``, ``LSF``, ``PBS``, or ``NONE``)
-  * The ``$SGE_ROOT`` directory.
-  * The ``$SGE_CELL`` directory name.
-  * The ``$SGE_BINDIR`` directory that contains all the q-commands.
-  * The queue name.
-  * The parallel environment.
-* Creates and configures special directories:
-  * The ``$TMP`` directory.
-  * The ``$USERDATA`` directory.
+1. Confirms valid non-root user that will own SMRT Pipe jobs and daemon processes.
+1. Performs system hardware, OS, and software prerequisite check.
+1. Identifies valid host names and IP addresses recognized by DNS.
+1. Tomcat web server **main** port and **shutdown** port numbers.
+1. Creates and verifies symbolic links to TMP and USERDATA directories.
+1. MySQL server settings and initializes SMRT Portal database.
+1. Distributed/non-distributed SMRT Pipe jobs
+1. Job Management System and related parameters for queues and parallel environments.
 
 
 **Option 1:** The SMRT Analysis user has sudo privileges.
@@ -307,9 +297,9 @@ If installing **after** a patch has been released for the software, you can inst
 
 ###Set up Distributed Computing###
 ####Configuring Job Submission Templates####
-**Note:** **Skip this section** if you are using SGE.  Configuration files are automatically edited based on the questions you answered in the interactive prompts during installation.  
+**Note:** **Skip this section** if you are using SGE.  Configuration files are automatically edited based on the inputs provided in the interactive installation scripts.  
 
-If you are using a **non-SGE job managment system**, you **must** create or edit the **Job Management Template files**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). You **must** create or edit the following files:
+If you are using a **non-SGE job management system**, you **must** create or edit the **Job Management Template files**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). You **must** create or edit the following files:
 
 ```
 $SMRT_ROOT/current/analysis/etc/cluster/<JMS>/start.tmpl
@@ -341,6 +331,7 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 ###Start the SMRT Analysis Services###
 
 ####Start the MySQL and Tomcat Daemons####
+
 ```
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 ```
