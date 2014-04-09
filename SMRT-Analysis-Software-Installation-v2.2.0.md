@@ -70,12 +70,12 @@ The default behavior can overridden by using the ``--no-bundled-db`` option duri
 
 Installation:
 ```
-bash smrtanalysis-2.2.0.133377.run --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
+smrtanalysis-2.2.0.133377.run --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
 ```
 
 Upgrade:
 ```
-bash $SMRT_ROOT/admin/bin/smrtupdater --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
+$SMRT_ROOT/admin/bin/smrtupdater --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
 ```
 
 
@@ -120,7 +120,7 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
   sudo mkdir $SMRT_ROOT
   sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
 
-  bash smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
+  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
 
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
@@ -130,7 +130,7 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
 
   ```
   SMRT_ROOT=/opt/smrtanalysis
-  bash $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
+  $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
   ```
@@ -277,13 +277,13 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   chown smrtanalysis:smrtanalysis $SMRT_ROOT
   ```
   ```
-  bash smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
+  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
   ```
   
   If you cancelled out of the install prompt and want to rerun the script without extracting again, you can rerun using the `--no-extract` option:
 
   ```
-  bash smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT --no-extract
+  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT --no-extract
   ```
 
 
@@ -291,7 +291,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 If installing **after** a patch has been released for the software, you can install **both** the software and the patch in one command using the ``-p`` option:
 
   ```
-  bash smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
+  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
   ```
 
 
@@ -441,7 +441,7 @@ The script performs the following:
 * The upgrade script does **not** port over protocols that were defined in previous versions of SMRT Analysis. This is because protocol files can vary a great deal between versions due to rapid code development and change. Please **recreate** any custom protocols you may have.
 
   ```
-  bash $SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.2.0.133377.run
+  $SMRT_ROOT/admin/bin/smrtupdater /path/to/smrtanalysis-2.2.0.133377.run
   ```
 
 ####Applying Patches During Upgrade####
@@ -449,7 +449,7 @@ The script performs the following:
 If you are upgrading **after** a patch has been released for the software, you can upgrade **both** the software and the patch in one command using the ``-p`` option:
 
  ```
- bash $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.133377-patch-0.0.run /path/to/smrtanalysis-2.2.0.133377.run
+ $SMRT_ROOT/admin/bin/smrtupdater -p /path/to/patch/smrtanalysis-2.2.0.133377-patch-0.0.run /path/to/smrtanalysis-2.2.0.133377.run
  ```
 
 ###Start the SMRT Analysis Services###
