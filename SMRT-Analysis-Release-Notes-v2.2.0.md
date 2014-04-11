@@ -17,7 +17,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* **IsoSeq™** module adds full-length transcript Q/C and clustering steps, in addition to mapping to a reference genome using the GMAP tool.
+* **Iso-Seq™** module adds full-length transcript Q/C and clustering steps, in addition to mapping to a reference genome using the GMAP tool.
 
 * **Long-Amplicon Analysis** module now includes enhanced chimera filtering, providing greater confidence in genotyping results.
 
