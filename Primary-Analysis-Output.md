@@ -33,6 +33,9 @@ Below is a typical directory hierarchy of files transferred from the primary ana
 1 directory, 20 files
 ```
 
+
+##What files are required for importing SMRT Cells into SMRT Portal?##
+
 To import SMRT Cells into SMRT Portal, the above directory structure must be preserved.  The minimum requirement for SMRT Cells to be recognized by SMRT Portal is the ``*.metadata.xml`` file and all ``*.bax.h5`` and ``*.bas.h5`` files. The bax.h5 files contain base call information from the sequencing run, and the bas.h5 file is essentially a pointer to the three bax.h5 files. The ``*.metadata.xml`` contains top level information about the data, including what sequencing enzyme and chemistry were used, sample name, and other metadata. The ``*.mcd.h5`` file is not strictly required. 
 
 
