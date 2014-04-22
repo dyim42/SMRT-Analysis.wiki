@@ -7,6 +7,7 @@
   * [Download SMRT Analysis] (#download-smrt-analysis)
   * [Installation Summary] (#installation-summary)
   * [Upgrade Summary] (#upgrade-summary)
+  * [Patch Summary] (#patch-summary)
 * [Installation Guide] (#installation-guide)
   * [System Requirements] (#system-requirements)
     * [Hardware Guidelines] (#hardware-guidelines)
@@ -130,16 +131,28 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
 
   ```
   SMRT_ROOT=/opt/smrtanalysis
-  $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
+ $SMRT_ROOT/admin/bin/smrtportald-initd stop 
+ $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
   $SMRT_ROOT/admin/bin/smrtportald-initd start
-  $SMRT_ROOT/admin/bin/kodosd start
   ```
 
 Once SMRT Portal is installed, proceed to the following sections to complete setup:
 
 1. [Set up SMRT Portal] (#set-up-smrt-portal) (for new installations only)
-1. [Verify the Installation] (#verify-the-installation) (for new installations **and** upgrades)
+2. [Verify the Installation] (#verify-the-installation) (for new installations **and** upgrades)
 
+
+##Patch Summary##
+
+  ```
+  SMRT_ROOT=/opt/smrtanalysis
+  $SMRT_ROOT/admin/bin/smrtportald-initd stop
+  sudo rm /tmp/mysql_XXXXX.sock 
+  sudo rm $SMRT_ROOT/userdata/database/../../error.log 
+  $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-2.2.0.133377-patch-0.1.run
+  $SMRT_ROOT/admin/bin/smrtportald-initd start
+
+  ```
 
 #Installation Guide#
 ##System Requirements##
