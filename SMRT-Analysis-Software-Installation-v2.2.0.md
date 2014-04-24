@@ -69,17 +69,6 @@ Upon install/upgrade, the default behavior is to embed the database.  All data f
 
 The default behavior can overridden by using the ``--no-bundled-db`` option during install/upgrade.  However, users opting to run an external MySQL instance may have limited support options, and are discouraged from doing so.  Examples of command syntax are provided below:
 
-Installation:
-```
-smrtanalysis-2.2.0.133377.run --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run --rootdir $SMRT_ROOT
-```
-
-Upgrade:
-```
-$SMRT_ROOT/admin/bin/smrtupdater --no-bundled-db -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
-```
-
-
 ###Bundled Software###
 SMRT Analysis includes the following third-party software packages bundled within the application; the application should **not** depend on what is already deployed on the system.
 
