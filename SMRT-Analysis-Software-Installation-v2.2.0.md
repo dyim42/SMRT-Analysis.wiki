@@ -67,7 +67,7 @@ Pre-built binaries for MySQL Server are now bundled with the SMRT Analysis suite
 
 Upon install/upgrade, the default behavior is to embed the database.  All data from the remote database will be migrated to the embedded server.
 
-The default behavior can overridden by using the ``--no-bundled-db`` option during install/upgrade.  However, users opting to run an external MySQL instance may have limited support options, and are discouraged from doing so.  Examples of command syntax are provided below:
+The default behavior can overridden by using the ``--no-bundled-db`` option during install/upgrade.  However, users opting to run an external MySQL instance may have limited support options, and are discouraged from doing so.
 
 ###Bundled Software###
 SMRT Analysis includes the following third-party software packages bundled within the application; the application should **not** depend on what is already deployed on the system.
