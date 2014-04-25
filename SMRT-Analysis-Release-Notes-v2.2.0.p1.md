@@ -11,18 +11,19 @@ The SMRT® Analysis software suite performs assembly and variant detection analy
 For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0).
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2.0.p1
-
 * Fixed an issue that caused long Quiver jobs to fail. (25124)
 * Fixed a tmp file issue that caused SMRT Pipe jobs to fail. (25074)
 * Fixed an issue where ``qstat`` could not be found in HGAP ``CeleraAssembler``. (25055)
 * Fixed an issue that caused BLASR to fail if the SMRT Cell path included white spaces. (25012)
-* Fixed an issue where SMRT Portal did no start correctly on server reboot. Please see section XXXX of [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0) for details. (25067)
-* The SMRT Portal **About** box now includes patch information. (25129)
 * Fixed an issue where CCS execution would fail due to a mono memory error. (25034)
 * Fixed an issue where ``SEYMOUR_HOME=/opt/smrtanalysis`` was still hard-coded for distributed jobs. (25076)
+* The deleted job service ``fail-orphans`` is now included in the installation. (25049)
+
+###SMRT® Portal###
+* Fixed an issue where SMRT Portal did no start correctly on server reboot. Please see section XXXX of [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0) for details. (25067)
+* The SMRT Portal **About** box now includes patch information. (25129)
 * When exporting metrics from SMRT Portal, the .csv output file is now organized with metrics as columns and
 jobs as rows. (25030)
-* The deleted job service ``fail-orphans`` is now included in the installation. (25049)
 
 ***
 
