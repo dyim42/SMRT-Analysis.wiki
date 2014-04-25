@@ -10,9 +10,14 @@ The SMRT® Analysis software suite performs assembly and variant detection analy
 
 For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0).
 
-## <a name="Fixed"></a> Fixed Issues in vv2.2.0.p1
+## <a name="Fixed"></a> Fixed Issues in v2.2.0.p1
 
-* Fixed an issue that caused the ``RS_HGAP.1`` and ``RS_PreAssembler`` protocols to fail when processing v2.1 data. (24154)
+* Fixed an issue that caused long Quiver jobs to fail. (25124)
+
+* Fixed an issue involving tmp files that cause SMRT Pipe jobs to fail. (25074)
+
+
+
 * Fixed an issue that caused the ``RS_AHA_Scaffolding`` protocol to fail when the ``gapFill`` option is set to ``True``. (24140) 
 * Fixed an issue in SMRT® Portal which caused the wrong reference to be used after a job was saved. (24146) 
 * Fixed an installation issue where a directory was not correctly created. (24135)
