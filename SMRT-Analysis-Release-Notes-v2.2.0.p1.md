@@ -16,14 +16,18 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * Fixed an issue involving tmp files that cause SMRT® Pipe jobs to fail. (25074)
 
-* Fixed an issue involving distributed computing ``qstat`` calls. (??) (25055)
+* Fixed an issue involving distributed computing ``qstat`` calls. (**??**) (25055)
 
 * Fixed an issue that caused BLASR to fail if the SMRT Cell path includes white spaces. (25012)
+
+* Fixed an issue where a SMRT Analysis script was not correctly recognizing the user. (**??**) (25067)
+
+* The SMRT® Portal **About** box now includes patch information. (25129)
 
 
 
 
 ***
 
-For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2013, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
+For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
 **P/N xxx-xxx-xxx**
