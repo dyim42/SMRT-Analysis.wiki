@@ -16,7 +16,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * Fixed a tmp file issue that caused SMRT Pipe jobs to fail. (25074)
 * Fixed an issue where ``qstat`` could not be found in HGAP ``CeleraAssembler``. (25055)
 * Fixed an issue that caused BLASR to fail if the SMRT Cell path included white spaces. (25012)
-* Fixed an issue where SMRT Portal did no start correctly on server reboot. Please see section XXXX of the installation guide for details. (25067)
+* Fixed an issue where SMRT Portal did no start correctly on server reboot. Please see section XXXX of [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0) for details. (25067)
 * The SMRT Portal **About** box now includes patch information. (25129)
 * Fixed an issue where CCS execution would fail due to a mono memory error. (25034)
 * Fixed an issue where ``SEYMOUR_HOME=/opt/smrtanalysis`` was still hard-coded for distributed jobs. (25076)
