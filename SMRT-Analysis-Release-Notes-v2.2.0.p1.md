@@ -14,13 +14,14 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * Fixed an issue that caused long Quiver jobs to fail. (25124)
 
-* Fixed an issue involving tmp files that cause SMRT Pipe jobs to fail. (25074)
+* Fixed an issue involving tmp files that cause SMRT® Pipe jobs to fail. (25074)
+
+* Fixed an issue involving distributed computing ``qstat`` calls. (??) (25055)
+
+* Fixed an issue that caused BLASR to fail if the SMRT Cell path includes white spaces. (25012)
 
 
 
-* Fixed an issue that caused the ``RS_AHA_Scaffolding`` protocol to fail when the ``gapFill`` option is set to ``True``. (24140) 
-* Fixed an issue in SMRT® Portal which caused the wrong reference to be used after a job was saved. (24146) 
-* Fixed an installation issue where a directory was not correctly created. (24135)
 
 ***
 
