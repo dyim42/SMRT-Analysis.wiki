@@ -119,10 +119,10 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
 ##Upgrade Summary##
 
   ```
-  SMRT_ROOT=/opt/smrtanalysis
+ SMRT_ROOT=/opt/smrtanalysis
  $SMRT_ROOT/admin/bin/smrtportald-initd stop 
  $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-2.2.0.133377-patch-0.0.run smrtanalysis-2.2.0.133377.run
-  $SMRT_ROOT/admin/bin/smrtportald-initd start
+ $SMRT_ROOT/admin/bin/smrtportald-initd start
   ```
 
 Once SMRT Portal is installed, proceed to the following sections to complete setup:
