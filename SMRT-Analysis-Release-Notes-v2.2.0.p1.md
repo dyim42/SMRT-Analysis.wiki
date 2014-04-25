@@ -16,14 +16,21 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * Fixed an issue involving tmp files that cause SMRT® Pipe jobs to fail. (25074)
 
-* Fixed an issue involving distributed computing ``qstat`` calls. (**??**) (25055)
+* Fixed an issue involving distributed computing ``qstat`` calls. **(???)** (25055)
 
 * Fixed an issue that caused BLASR to fail if the SMRT Cell path includes white spaces. (25012)
 
-* Fixed an issue where a SMRT Analysis script was not correctly recognizing the user. (**??**) (25067)
+* Fixed an issue where a SMRT Analysis script was not correctly recognizing the user. **(???)** (25067)
 
 * The SMRT® Portal **About** box now includes patch information. (25129)
 
+* Fixed an issue where CCS would fail. **(???)** (25034)
+
+* Fixed an issue where SEYMOUR_HOME=/opt/smrtanalysis was still hard-coded for distributed jobs. (25076)
+
+* When exporting metrics from SMRT Portal, the .csv output file is now organized withmetrics as columns and
+rows as jobs. (25030)
+	
 
 
 
