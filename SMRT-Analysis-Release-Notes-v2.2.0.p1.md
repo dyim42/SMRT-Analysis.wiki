@@ -21,7 +21,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * Fixed an issue where CCS would fail. **(???)** (25034)
 * Fixed an issue where ``SEYMOUR_HOME=/opt/smrtanalysis`` was still hard-coded for distributed jobs. (25076)
 * When exporting metrics from SMRT Portal, the .csv output file is now organized with metrics as columns and
-rows as jobs. (25030)
+jobs as rows. (25030)
 * The deleted job service ``fail-orphans`` is now included in the installation. (25049)
 
 ***
