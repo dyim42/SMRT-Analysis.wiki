@@ -188,12 +188,16 @@ These are usually installed by default on most systems. If necessary, use the fo
 
 **CentOS:**
 
-  ```sudo yum groupinstall "Development Tools"```
-  ```sudo yum install redhat-lsb```
+```
+sudo yum groupinstall "Development Tools"
+sudo yum install redhat-lsb
+```
 
 **Ubuntu:**
 
-  ```sudo apt-get install build-essential lsb-release```
+```
+sudo apt-get install build-essential lsb-release
+```
 
 ####Client Web Browser####
 We recommend using the Google Chrome® 21 web browser to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
