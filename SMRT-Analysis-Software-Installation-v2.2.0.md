@@ -141,7 +141,7 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
   $SMRT_ROOT/admin/bin/smrtportald-initd stop
   ```
   
-**These two commands must be run as `sudo`.  The remaining commands are run as `smrtanalysis` user.**
+**These two commands must be run as `root` (e.x. using `sudo`).**
   ```
   sudo rm /tmp/mysql_XXXXX.sock 
   sudo rm $SMRT_ROOT/userdata/database/../../error.log 
