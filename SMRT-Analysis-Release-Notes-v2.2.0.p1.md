@@ -12,15 +12,15 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2.0.p1
 * Fixed an issue that caused Quiver jobs for large genomes to fail. (25124)
-* Fixed a tmp file issue that caused SMRT Pipe jobs to fail. (25074)
+* Fixed an issue that caused SMRT Pipe jobs to fail when trying to clean up temp files. (25074)
 * Fixed an issue where ``qstat`` could not be found in HGAP ``CeleraAssembler``. (25055)
 * Fixed an issue that caused BLASR to fail if the SMRT Cell path included any white spaces. (25012)
-* Fixed an issue where CCS execution failed due to an operation system memory error. (25034)
+* Fixed an issue where Reads of Insert execution failed due to an operating system memory error. (25034)
 * Fixed an issue where ``SEYMOUR_HOME=/opt/smrtanalysis`` was still hard-coded for distributed jobs. (25076)
 * The deleted job service ``fail-orphans`` is now included in the installation. (25049)
 
 ###SMRT® Portal###
-* Fixed an issue where SMRT Portal did no start correctly on server reboot. (25067)
+* Fixed an issue where SMRT Portal did not start correctly on server reboot. (25067)
 * The **About** box now includes patch information. (25129)
 * When exporting metrics, the .csv output file is now organized with metrics as columns and jobs as rows. (25030)
 
