@@ -135,11 +135,20 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
 
 ##Patch Summary##
 
+**These two commands must be run as `smrtanalysis` user.**
   ```
   SMRT_ROOT=/opt/smrtanalysis
   $SMRT_ROOT/admin/bin/smrtportald-initd stop
+  ```
+  
+**These two commands must be run as `sudo`.  The remaining commands are run as `smrtanalysis` user.**
+  ```
   sudo rm /tmp/mysql_XXXXX.sock 
   sudo rm $SMRT_ROOT/userdata/database/../../error.log 
+  ```  
+
+**These two commands must be run as `smrtanalysis` user.**
+  ```
   $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-2.2.0.133377-patch-0.1.run
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   ```
