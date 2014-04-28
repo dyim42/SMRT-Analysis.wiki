@@ -20,7 +20,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * The deleted job service ``fail-orphans`` is now included in the installation. (25049)
 
 ###SMRT® Portal###
-* Fixed an issue where SMRT Portal did no start correctly on server reboot. Please see section XXXX of [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0) for details. (25067)
+* Fixed an issue where SMRT Portal did no start correctly on server reboot. (25067)
 * The **About** box now includes patch information. (25129)
 * When exporting metrics, the .csv output file is now organized with metrics as columns and jobs as rows. (25030)
 
