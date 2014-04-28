@@ -439,7 +439,7 @@ The script performs the following:
 1. Reference Repository Upgrade Check.
 1. Confirms and validates symbolic links to TMP and USERDATA directories.
 1. MySQL Database Upgrade.
-
+ 
 * The upgrade script does **not** port over protocols that were defined in previous versions of SMRT Analysis. This is because protocol files can vary a great deal between versions due to rapid code development and change. Please **recreate** any custom protocols you may have.
 
   ```
