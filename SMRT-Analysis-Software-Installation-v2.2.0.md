@@ -90,7 +90,7 @@ SMRT Analysis includes the following third-party software packages bundled withi
 **Note:** GATK and associated executables are **no longer** included.
 
 ##Release Notes##
-See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) and [SMRT Analysis Release Notes v2.2.0.p1](SMRT-Analysis-Release-Notes-v2.2.0.p1)for changes and known issues. You can find the latest version of this document on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
+See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) and [SMRT Analysis Release Notes v2.2.0.p1](SMRT-Analysis-Release-Notes-v2.2.0.p1) for changes and known issues. You can find the latest version of this document on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
 #Getting Started#
 
