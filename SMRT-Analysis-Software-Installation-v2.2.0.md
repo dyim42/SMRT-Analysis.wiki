@@ -378,7 +378,7 @@ Register the administrative user and set up the SMRT Portal GUI:
 1. Enter, then confirm the password.
 1. Select **Click Here** to access **Change Settings**.
 1. To set up the mail server, enter the SMTP server information and click **Apply**. For email authentication, enter a user name and password. You can also enable Transport Layer Security.
-1. To enable automated submission from a PacBio RS instrument, click **Add** under the Instrument Web Services URI field. Then, enter the following into the dialog box and click **OK**:
+1. To enable automated submission from a PacBio instrument, click **Add** under the Instrument Web Services URI field. Then, enter the following into the dialog box and click **OK**:
    ```
    http://INSTRUMENT_PAP01:8081
    ```
