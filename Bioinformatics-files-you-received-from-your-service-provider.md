@@ -49,4 +49,4 @@ All files for a specific job reside in one directory, which includes the job nam
 
 ##SMRT Portal Reports##
 
-Your service provider included secondary analysis reports generated using SMRT Portal. For an explanation of the report fields, click here. 
+Your service provider included secondary analysis reports generated using SMRT Portal. For an explanation of the report fields, click [here] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/Reports+-+Terminology.pdf) **(PDF)**. 
