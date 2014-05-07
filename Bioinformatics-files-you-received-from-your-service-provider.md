@@ -19,16 +19,16 @@ Primary
 
 For information on the main files of interest, see: 
 
-* [bas.h5 Reference Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/bas.h5+Reference+Guide.pdf) **(PDF)**  
-Describes the main output files produced by the primary analysis pipeline on the PacBio® RS II. These are located in the ``Results`` directory: 
+* [bas.h5 Reference Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/bas.h5+Reference+Guide.pdf) **(PDF)**:  
+Describes the main output files produced by the primary analysis pipeline on the PacBio RS II. These files are located in the ``Results`` directory: 
    * ``[ProjectID]bas.h5``
    * ``[ProjectID].1.bax.h5, .2.bax.h5, .3.bax.h5``
 
-* [Metadata Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/Metadata+Output+Guide.pdf) **(PDF)** Describes the file ``[ProjectID]Metadata.xml`` in the ``Results`` directory, which contains instrument information related to the conditions present during one movie acquisition.
+* [Metadata Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/Metadata+Output+Guide.pdf) **(PDF)**: Describes the file ``[ProjectID]Metadata.xml``, which contains instrument information related to the conditions present during one movie acquisition.  This file islocated in the ``Results`` directory.
 
-* [Statistics Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/1.3.1/Statistics+Output+Guide.pdf) **(PDF)** Describes the file ``stats.xml``, which packages summary statistics from a single movie acquisition.
+* [Statistics Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/1.3.1/Statistics+Output+Guide.pdf) **(PDF)**: Describes the file ``stats.xml``, which packages summary statistics from a single movie acquisition.
 
-* [cmp.h5 Reference Guide](https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/1.4/doc/cmp.h5+Reference+Guide.pdf) **(PDF)** Describes the file ``cmp.h5``, which is the primary sequence alignment file for SMRT sequencing data. 
+* [cmp.h5 Reference Guide](https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/1.4/doc/cmp.h5+Reference+Guide.pdf) **(PDF)**: Describes the file ``cmp.h5``, which is the primary sequence alignment file for SMRT sequencing data. 
 
 ##Secondary Analysis Data##
 
@@ -36,13 +36,13 @@ This is data produced by secondary analysis, which is performed on the primary a
 
 All files for a specific job reside in one directory, which includes the job name. Within the job directory are included several types of output files, depending on the analysis type:
 
-* **H5:** Hierarchical Data Format; a file-system-like data format. (Click [here] (http://www.hdfgroup.org/HDF5/doc/H5.intro.html) for further details.)
-* **SAM:** Sequence Alignment Map is a generic nucleotide alignment format that describes the alignment of query sequences or sequencing reads to a reference sequence or assembly. (Click [here] (http://samtools.sourceforge.net/) for further details.)
-* **BAM:** Binary version of the Sequence Alignment Map (SAM) format. (Click [here] (http://genome.ucsc.edu/goldenPath/help/bam.html) for further details.)
+* **H5:** ``Hierarchical Data Format``; a file-system-like data format. (Click [here] (http://www.hdfgroup.org/HDF5/doc/H5.intro.html) for further details.)
+* **SAM:** ``Sequence Alignment Map`` is a generic nucleotide alignment format that describes the alignment of query sequences or sequencing reads to a reference sequence or assembly. (Click [here] (http://samtools.sourceforge.net/) for further details.)
+* **BAM:** Binary version of the ``Sequence Alignment Map (SAM)`` format. (Click [here] (http://genome.ucsc.edu/goldenPath/help/bam.html) for further details.)
 * **BAI:** The index file for a file generated in the BAM format. (This is a non-standard file type.)
 * **FASTA:** FASTA-formatted sequence files contains either nucleic acid sequence (such as DNA) or protein sequence information. FASTA files store multiple sequences in a single file. (Click [here] (http://en.wikipedia.org/wiki/FASTA_format) for further details.)
-* **GFF:** General Feature Format, used for describing genes and other features associated with DNA, RNA and Protein sequences. (Click [here] (http://genome.ucsc.edu/FAQ/FAQformat#format3) for further details.)
-* **VCF:** Variant Call Format, for use with the molecular visualization and analysis program VMD. (Click [here] (http://en.wikipedia.org/wiki/Variant_Call_Format) for further details.)
+* **GFF:** ``General Feature Format``, used for describing genes and other features associated with DNA, RNA and Protein sequences. (Click [here] (http://genome.ucsc.edu/FAQ/FAQformat#format3) for further details.)
+* **VCF:** ``Variant Call Format``, for use with the molecular visualization and analysis program VMD. (Click [here] (http://en.wikipedia.org/wiki/Variant_Call_Format) for further details.)
 * **BED:** Format that defines the data lines displayed in an annotation track. (Click [here] (http://genome.ucsc.edu/FAQ/FAQformat#format1) for further details.)
 * **CSV:** Comma-Separated Values file. Can be viewed using Microsoft Excel or a text editor.
 * **GML:** An XML representation of the scaffold graph that results from scaffolding contigs using the AHA hybrid assembly algorithm.
