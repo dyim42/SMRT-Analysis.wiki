@@ -28,7 +28,7 @@ Describes the main output files produced by the primary analysis pipeline on the
 
 * [Statistics Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/1.3.1/Statistics+Output+Guide.pdf) **(PDF)** Describes the file ``stats.xml``, which packages summary statistics from a single movie acquisition.
 
-* [cmp.h5 Reference Guide](https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/1.4/doc/cmp.h5+Reference+Guide.pdf) **(PDF)**
+* [cmp.h5 Reference Guide](https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/1.4/doc/cmp.h5+Reference+Guide.pdf) **(PDF)** Describes the file ``cmp.h5``, which is the primary sequence alignment file for SMRT sequencing data. 
 
 ##Secondary Analysis Data##
 
