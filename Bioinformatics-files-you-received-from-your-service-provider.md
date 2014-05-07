@@ -24,7 +24,7 @@ Describes the main output files produced by the primary analysis pipeline on the
    * ``[ProjectID]bas.h5``
    * ``[ProjectID].1.bax.h5, .2.bax.h5, .3.bax.h5``
 
-* [Metadata Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/Metadata+Output+Guide.pdf) **(PDF)**: Describes the file ``[ProjectID]Metadata.xml``, which contains instrument information related to the conditions present during one movie acquisition.  This file islocated in the ``Results`` directory.
+* [Metadata Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/Metadata+Output+Guide.pdf) **(PDF)**: Describes the file ``[ProjectID]Metadata.xml``, which contains instrument information related to the conditions present during one movie acquisition.  This file is located in the ``Results`` directory.
 
 * [Statistics Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/1.3.1/Statistics+Output+Guide.pdf) **(PDF)**: Describes the file ``stats.xml``, which packages summary statistics from a single movie acquisition.
 
@@ -49,4 +49,4 @@ All files for a specific job reside in one directory, which includes the job nam
 
 ##SMRT Portal Reports##
 
-Your service provider included reports generated from the secondary analysis processing. For an explanation of the report fields, click here.  <PDF file of SMRT Portal report terminology>
+Your service provider included secondary analysis reports generated using SMRT Portal. For an explanation of the report fields, click here. 
