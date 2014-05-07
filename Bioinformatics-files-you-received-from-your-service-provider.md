@@ -36,14 +36,14 @@ This is data produced by secondary analysis, which is performed on the primary a
 
 All files for a specific job reside in one directory, which includes the job name. Within the job directory are included several types of output files, depending on the analysis type:
 
-* **H5:** Hierarchical Data Format; a file-system-like data format. (Click [here] (http://www.hdfgroup.org/HDF5/doc/H5.intro.html)for further details.)
-* **SAM:** Sequence Alignment Map is a generic nucleotide alignment format that describes the alignment of query sequences or sequencing reads to a reference sequence or assembly. (Click [here] for further details.)
-* **BAM:** Binary version of the Sequence Alignment Map (SAM) format. (Click [here] for further details.)
+* **H5:** Hierarchical Data Format; a file-system-like data format. (Click [here] (http://www.hdfgroup.org/HDF5/doc/H5.intro.html) for further details.)
+* **SAM:** Sequence Alignment Map is a generic nucleotide alignment format that describes the alignment of query sequences or sequencing reads to a reference sequence or assembly. (Click [here] (http://samtools.sourceforge.net/) for further details.)
+* **BAM:** Binary version of the Sequence Alignment Map (SAM) format. (Click [here] (http://genome.ucsc.edu/goldenPath/help/bam.html) for further details.)
 * **BAI:** The index file for a file generated in the BAM format. (This is a non-standard file type.)
-* **FASTA:** FASTA-formatted sequence files contains either nucleic acid sequence (such as DNA) or protein sequence information. FASTA files store multiple sequences in a single file. (Click [here] for further details.)
-* **GFF:** General Feature Format, used for describing genes and other features associated with DNA, RNA and Protein sequences. (Click [here] for further details.)
-* **VCF:** Variant Call Format, for use with the molecular visualization and analysis program VMD. (Click [here] for further details.)
-* **BED:** Format that defines the data lines displayed in an annotation track. (Click [here] for further details.)
+* **FASTA:** FASTA-formatted sequence files contains either nucleic acid sequence (such as DNA) or protein sequence information. FASTA files store multiple sequences in a single file. (Click [here] (http://en.wikipedia.org/wiki/FASTA_format) for further details.)
+* **GFF:** General Feature Format, used for describing genes and other features associated with DNA, RNA and Protein sequences. (Click [here] (http://genome.ucsc.edu/FAQ/FAQformat#format3) for further details.)
+* **VCF:** Variant Call Format, for use with the molecular visualization and analysis program VMD. (Click [here] (http://en.wikipedia.org/wiki/Variant_Call_Format) for further details.)
+* **BED:** Format that defines the data lines displayed in an annotation track. (Click [here] (http://genome.ucsc.edu/FAQ/FAQformat#format1) for further details.)
 * **CSV:** Comma-Separated Values file. Can be viewed using Microsoft Excel or a text editor.
 * **GML:** An XML representation of the scaffold graph that results from scaffolding contigs using the AHA hybrid assembly algorithm.
 
