@@ -24,7 +24,7 @@ Describes the main output files produced by the primary analysis pipeline on the
    * ``[ProjectID]bas.h5``
    * ``[ProjectID].1.bax.h5, .2.bax.h5, .3.bax.h5``
 
-* [Metadata Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/Metadata+Output+Guide.pdf) **(PDF)** Describes the file ``[ProjectID]Metadata.xml`` in the ``Results`` directory.
+* [Metadata Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/Metadata+Output+Guide.pdf) **(PDF)** Describes the file ``[ProjectID]Metadata.xml`` in the ``Results`` directory, which contains instrument information related to the conditions present during one movie acquisition.
 
 * [Statistics Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/1.3.1/Statistics+Output+Guide.pdf) **(PDF)** Describes the file ``stats.xml``.
 
