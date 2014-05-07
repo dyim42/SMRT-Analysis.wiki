@@ -24,7 +24,8 @@ Describes the following files in the ``Results`` directory:
    * ``[ProjectID]bas.h5``
    * ``[ProjectID].1.bax.h5, .2.bax.h5, .3.bax.h5``
 
-* Metadata Output Guide: Describes the file ``[ProjectID]Metadata.xml`` in the ``Results`` directory.
+* [Metadata Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/Metadata+Output+Guide.pdf) **(PDF)** Describes the file ``[ProjectID]Metadata.xml`` in the ``Results`` directory.
+
 * Statistics Output Guide: Describes the file ``stats.xml``.
 
 * [cmp.h5 Reference Guide](https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.0.0/doc/Running SMRT Analysis on Amazon.pdf)  **(PDF)**
