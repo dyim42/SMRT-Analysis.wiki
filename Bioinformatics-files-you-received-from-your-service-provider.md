@@ -26,7 +26,7 @@ Describes the main output files produced by the primary analysis pipeline on the
 
 * [Metadata Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/2.0.0/Metadata+Output+Guide.pdf) **(PDF)** Describes the file ``[ProjectID]Metadata.xml`` in the ``Results`` directory, which contains instrument information related to the conditions present during one movie acquisition.
 
-* [Statistics Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/1.3.1/Statistics+Output+Guide.pdf) **(PDF)** Describes the file ``stats.xml``.
+* [Statistics Output Guide] (https://s3.amazonaws.com/files.pacb.com/software/instrument/1.3.1/Statistics+Output+Guide.pdf) **(PDF)** Describes the file ``stats.xml``, which packages summary statistics from a single movie acquisition.
 
 * [cmp.h5 Reference Guide](https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/1.4/doc/cmp.h5+Reference+Guide.pdf) **(PDF)**
 
