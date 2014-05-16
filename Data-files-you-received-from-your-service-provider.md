@@ -62,7 +62,7 @@ This is data produced by secondary analysis, which is performed on the primary a
 
 For a more complete listing of secondary analysis files, click [here] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Import-and-Manage-SMRT-Cell-Data-to-SMRT-Portal#smrt-pipe-job-directory-hierarchy).
 
-Within the ``data`` directory are several types of output files. You can use these data files as input for further downstream processing, pass on to collaborators, or upload to public genome sites. Depending on the protocol being performed, the data directory contain files in the following formats:
+Within the ``data`` directory are several types of output files. You can use these data files as input for further downstream processing, pass on to collaborators, or upload to public genome sites. Depending on the protocol being performed, the ``data`` directory contain files in the following formats:
 
 * **cmp.h5:**  The primary sequence alignment file for SMRT sequencing data. (Click [here] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/1.4/doc/cmp.h5+Reference+Guide.pdf) **(PDF)** for further details.)  
 * **H5:** ``Hierarchical Data Format``; a file-system-like data format. (Click [here] (http://www.hdfgroup.org/HDF5/doc/H5.intro.html) for further details.)
