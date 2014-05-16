@@ -53,11 +53,11 @@ This is data produced by secondary analysis, which is performed on the primary a
 
 ```
 /path/to/smrtanalysis/userdata/jobs/016/016234
-	data - A directory that contains intermediate and final data files for the analysis job.
-        results – A directory that contains summary statistics and plots for the analysis job.
-	input.xml – A list of input bax.h5 files to run in the analysis.
-        job.sh - An executable file used by SMRT Portal to run the smrtpipe.py job.
-	settings.xml – Contains all run parameters needed to perform analysis.	
+    data - A directory that contains intermediate and final data files for the analysis job.
+    results – A directory that contains summary statistics and plots for the analysis job.
+    input.xml – A list of input bax.h5 files to run in the analysis.
+    job.sh - An executable file used by SMRT Portal to run the smrtpipe.py job.
+    settings.xml – Contains all run parameters needed to perform analysis.    
 ```
 
 For a more complete listing of secondary analysis files, click [here] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Import-and-Manage-SMRT-Cell-Data-to-SMRT-Portal#smrt-pipe-job-directory-hierarchy).
