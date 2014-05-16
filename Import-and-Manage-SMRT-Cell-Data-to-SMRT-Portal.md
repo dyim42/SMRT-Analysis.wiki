@@ -42,82 +42,25 @@ To import SMRT Cells into SMRT Portal, the above directory structure must be pre
 ###SMRT Pipe Job Directory Hierarchy###
 
 ```
-
-jkaralius@mp-f055:/net/usmp-data3-10g/ifs/data/vol53/fas/secondary/opt/smrtanalysis/current/common/jobs/018$ tree -F -L 1 --dirsfirst ./018113
-./018113
+$SMRT_ROOT/current/common/jobs/<JOB_PREFIX>/<JOB_ID>/
 ├── data/
 ├── log/
 ├── movie_metadata/
 ├── reference/
 ├── results/
 ├── workflow/
-├── filtered_longreads.fasta
-├── filtered_longreads.fasta.cutoff
 ├── index.html
 ├── input.fofn
 ├── input.xml
 ├── job.sh
 ├── metadata.rdf
-├── seeds.m4
-├── seeds.m4.fofn
 ├── settings.xml
-├── smrtpipe.stderr
-├── smrtpipe.stdout
-├── toc.xml
 └── vis.jnlp
-
-
 ```
 
 ```
-
-jkaralius@mp-f055:/net/usmp-data3-10g/ifs/data/vol53/fas/secondary/opt/smrtanalysis/current/common/jobs/018$ tree -F -L 2 --dirsfirst ./018113
-./018113
+$SMRT_ROOT/current/common/jobs/<JOB_PREFIX>/<JOB_ID>/
 ├── data/
-│   ├── 0-mercounts/
-│   ├── 0-mertrim/
-│   ├── 0-overlaptrim/
-│   ├── 0-overlaptrim-overlap/
-│   ├── 1-overlapper/
-│   ├── 3-overlapcorrection/
-│   ├── 4-unitigger/
-│   ├── celera-assembler.gkpStore/
-│   ├── celera-assembler.ovlStore/
-│   ├── celera-assembler.tigStore/
-│   ├── filtered_regions/
-│   ├── runCA-logs/
-│   ├── aligned_reads.bam
-│   ├── aligned_reads.bam.bai
-│   ├── aligned_reads.cmp.h5
-│   ├── aligned_reads.sam
-│   ├── alignment_summary.gff
-│   ├── ca_finished
-│   ├── celera-assembler.gkpStore.err
-│   ├── celera-assembler.gkpStore.errorLog
-│   ├── celera-assembler.gkpStore.fastqUIDmap
-│   ├── celera-assembler.gkpStore.info
-│   ├── celera-assembler.ovlStore.err
-│   ├── celera-assembler.ovlStore.list
-│   ├── chemistry_mapping.xml
-│   ├── corrected.fasta
-│   ├── corrected.fastq
-│   ├── corrected.frg
-│   ├── corrections.gff
-│   ├── coverage.bed
-│   ├── data.items.json
-│   ├── data.items.pickle
-│   ├── draft_assembly.fasta
-│   ├── filtered_regions.fofn
-│   ├── filtered_subreads.fasta
-│   ├── filtered_subreads.fastq
-│   ├── filtered_subread_summary.csv
-│   ├── filtered_summary.csv
-│   ├── polished_assembly.fasta.gz
-│   ├── polished_assembly.fastq.gz
-│   ├── runCA.spec
-│   ├── slots.pickle
-│   ├── unitigs.lst
-│   └── unmappedSubreads.fasta
 ├── log/
 │   ├── P_AssembleUnitig/
 │   ├── P_AssemblyPolishing/
@@ -136,56 +79,8 @@ jkaralius@mp-f055:/net/usmp-data3-10g/ifs/data/vol53/fas/secondary/opt/smrtanaly
 │   ├── sequence/
 │   └── reference.info.xml
 ├── results/
-│   ├── adapter_observed_insert_length_distribution.png
-│   ├── adapter_observed_insert_length_distribution_thumb.png
-│   ├── corrections.html
-│   ├── corrections.json
-│   ├── coverage_histogram.png
-│   ├── coverage_histogram_thumb.png
-│   ├── coverage_plot_b9c24724c0f58d73b9ceadef52bdabd1.png
-│   ├── coverage_plot_b9c24724c0f58d73b9ceadef52bdabd1_thumb.png
-│   ├── filtered_subread_report.png
-│   ├── filtered_subread_report_thmb.png
-│   ├── filter_reports_adapters.html
-│   ├── filter_reports_adapters.json
-│   ├── filter_reports_filter_stats.html
-│   ├── filter_reports_filter_stats.json
-│   ├── filter_reports_filter_subread_stats.html
-│   ├── filter_reports_filter_subread_stats.json
-│   ├── filter_reports_loading.html
-│   ├── filter_reports_loading.json
-│   ├── mapped_readlength_histogram.png
-│   ├── mapped_readlength_histogram_thumb.png
-│   ├── mapped_subread_accuracy_histogram.png
-│   ├── mapped_subread_accuracy_histogram_thumb.png
-│   ├── mapped_subreadlength_histogram.png
-│   ├── mapped_subreadlength_histogram_thumb.png
-│   ├── mapping_coverage_report.html
-│   ├── mapping_coverage_report.json
-│   ├── mapping_stats_report.html
-│   ├── mapping_stats_report.json
 │   ├── overview.html
-│   ├── overview.json
-│   ├── polished_coverage_vs_quality.csv
-│   ├── polished_coverage_vs_quality.png
-│   ├── polished_coverage_vs_quality_thumb.png
-│   ├── polished_report.html
-│   ├── polished_report.json
-│   ├── post_filter_readlength_histogram.png
-│   ├── post_filter_readlength_histogram_thumb.png
-│   ├── post_filterread_score_histogram.png
-│   ├── post_filterread_score_histogram_thumb.png
-│   ├── preassembler_report.html
-│   ├── preassembler_report.json
-│   ├── pre_filter_readlength_histogram.png
-│   ├── pre_filter_readlength_histogram_thumb.png
-│   ├── pre_filterread_score_histogram.png
-│   ├── pre_filterread_score_histogram_thumb.png
-│   ├── top_corrections_report.html
-│   ├── top_corrections_report.json
-│   ├── variants_plot_b9c24724c0f58d73b9ceadef52bdabd1.png
-│   ├── variants_plot_b9c24724c0f58d73b9ceadef52bdabd1_thumb.png
-│   └── variants_plot_legend.png
+│   └── overview.json
 ├── workflow/
 │   ├── P_AssembleUnitig/
 │   ├── P_AssemblyPolishing/
@@ -204,24 +99,15 @@ jkaralius@mp-f055:/net/usmp-data3-10g/ifs/data/vol53/fas/secondary/opt/smrtanaly
 │   ├── Workflow.summary.dot
 │   ├── Workflow.summary.html
 │   └── Workflow.summary.svg
-├── filtered_longreads.fasta
-├── filtered_longreads.fasta.cutoff
-├── index.html
 ├── input.fofn
 ├── input.xml
 ├── job.sh
 ├── metadata.rdf
-├── seeds.m4
-├── seeds.m4.fofn
 ├── settings.xml
 ├── smrtpipe.stderr
 ├── smrtpipe.stdout
 ├── toc.xml
 └── vis.jnlp
-
-37 directories, 108 files
-jkaralius@mp-f055:/net/usmp-data3-10g/ifs/data/vol53/fas/secondary/opt/smrtanalysis/current/common/jobs/018$
-
 ```
 
 
