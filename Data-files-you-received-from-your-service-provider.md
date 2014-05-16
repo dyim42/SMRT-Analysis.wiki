@@ -51,16 +51,16 @@ This is data produced by secondary analysis, which is performed on the primary a
   * All files for a specific job reside in **one** directory; the directory name includes the job name. 
   * Every SMRT Portal job has the following structure. **Example:**
 
-```
-/path/to/smrtanalysis/userdata/jobs/016/016234
-    data - A directory that contains intermediate and final data files for the analysis job.
-    results – A directory that contains summary statistics and plots for the analysis job.
-    input.xml – A list of input bax.h5 files to run in the analysis.
-    job.sh - An executable file used by SMRT Portal to run the smrtpipe.py job.
-    settings.xml – Contains all run parameters needed to perform analysis.    
-```
+    ```
+    /path/to/smrtanalysis/userdata/jobs/016/016234
+        data - A directory that contains intermediate and final data files for the analysis job.
+        results – A directory that contains summary statistics and plots for the analysis job.
+        input.xml – A list of input bax.h5 files to run in the analysis.
+        job.sh - An executable file used by SMRT Portal to run the smrtpipe.py job.
+        settings.xml – Contains all run parameters needed to perform analysis.    
+    ```
 
-For a more complete listing of secondary analysis files, click [here] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Import-and-Manage-SMRT-Cell-Data-to-SMRT-Portal#smrt-pipe-job-directory-hierarchy).
+  * For a more complete listing of secondary analysis files, click [here] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Import-and-Manage-SMRT-Cell-Data-to-SMRT-Portal#smrt-pipe-job-directory-hierarchy).
 
 Within the ``data`` directory are several types of output files. You can use these data files as input for further downstream processing, pass on to collaborators, or upload to public genome sites. Depending on the protocol being performed, the ``data`` directory contain files in the following formats:
 
