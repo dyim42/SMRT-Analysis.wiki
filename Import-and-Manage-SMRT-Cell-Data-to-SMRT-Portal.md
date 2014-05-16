@@ -41,9 +41,9 @@ To import SMRT Cells into SMRT Portal, the above directory structure must be pre
 
 ###SMRT Pipe Job Directory Hierarchy###
 
-This is the basic top-level view:
+SMRT Pipe job output directories all have a basic top-level view.
 ```
-$SMRT_ROOT/current/common/jobs/<JOB_PREFIX>/<JOB_ID>/
+$SMRT_ROOT/userdata/jobs/<JOB_PREFIX>/<JOB_ID>/
 ├── data/
 ├── log/
 ├── movie_metadata/
@@ -59,63 +59,9 @@ $SMRT_ROOT/current/common/jobs/<JOB_PREFIX>/<JOB_ID>/
 └── vis.jnlp
 ```
 
-Digging a little deeper:
+Digging a little deeper, we see an increasing level of detail.  This is an aggregated view of different jobs:
 ```
-$SMRT_ROOT/current/common/jobs/<JOB_PREFIX>/<JOB_ID>/
-├── data/
-├── log/
-│   ├── P_AssembleUnitig/
-│   ├── P_AssemblyPolishing/
-│   ├── P_Fetch/
-│   ├── P_Filter/
-│   ├── P_FilterReports/
-│   ├── P_Mapping/
-│   ├── P_MappingReports/
-│   ├── P_PreAssemblerDagcon/
-│   ├── P_ReferenceUploader/
-│   ├── master.log
-│   └── smrtpipe.log
-├── movie_metadata/
-│   └── m130802_062611_ethan_c100542982550000001823084811241306_s1_p0.metadata.xml
-├── reference/
-│   ├── sequence/
-│   └── reference.info.xml
-├── results/
-│   ├── overview.html
-│   └── overview.json
-├── workflow/
-│   ├── P_AssembleUnitig/
-│   ├── P_AssemblyPolishing/
-│   ├── P_Fetch/
-│   ├── P_Filter/
-│   ├── P_FilterReports/
-│   ├── P_Mapping/
-│   ├── P_MappingReports/
-│   ├── P_PreAssemblerDagcon/
-│   ├── P_ReferenceUploader/
-│   ├── Workflow.details.dot
-│   ├── Workflow.details.html
-│   ├── Workflow.details.svg
-│   ├── Workflow.profile.html
-│   ├── Workflow.rdf
-│   ├── Workflow.summary.dot
-│   ├── Workflow.summary.html
-│   └── Workflow.summary.svg
-├── input.fofn
-├── input.xml
-├── job.sh
-├── metadata.rdf
-├── settings.xml
-├── smrtpipe.stderr
-├── smrtpipe.stdout
-├── toc.xml
-└── vis.jnlp
-```
-
-
-A bit too much detail here:
-```
-./<JOB_ID>
+$SMRT_ROOT/userdata/jobs/<JOB_PREFIX>/<JOB_ID>/
 ├── data/
 │   ├── filtered_regions/
 │   │   ├── m131202_231109_42175_c100604982550000001823112706171427_s1_p0.1.rgn.h5*
@@ -148,6 +94,8 @@ A bit too much detail here:
 │   ├── variants.gff.gz*
 │   └── variants.vcf*
 ├── log/
+│   ├── P_AssembleUnitig/
+│   ├── P_AssemblyPolishing/
 │   ├── P_ConsensusReports/
 │   │   ├── topVariants.log*
 │   │   └── variantsRpt.log*
@@ -197,10 +145,15 @@ A bit too much detail here:
 │   │   ├── findMotifs.log*
 │   │   ├── makeMotifGff.log*
 │   │   └── makeMotifPlot.log*
+│   ├── P_PreAssemblerDagcon/
+│   ├── P_ReferenceUploader/
 │   ├── master.log*
 │   └── smrtpipe.log*
 ├── movie_metadata/
-│   └── m131202_231109_42175_c100604982550000001823112706171427_s1_p0.metadata.xml*
+│   └── m130802_062611_ethan_c100542982550000001823084811241306_s1_p0.metadata.xml
+├── reference/
+│   ├── sequence/
+│   └── reference.info.xml
 ├── results/
 │   ├── accuracyHistogram.png*
 │   ├── accuracyHistogram_thmb.png*
@@ -251,6 +204,8 @@ A bit too much detail here:
 │   ├── variantsPlot_1b214c13119cdafaf674d1bf15f75048_thmb.png*
 │   └── variants.xml*
 ├── workflow/
+│   ├── P_AssembleUnitig/
+│   ├── P_AssemblyPolishing/
 │   ├── P_ConsensusReports/
 │   │   ├── topVariants.sh*
 │   │   └── variantsRpt.sh*
@@ -300,6 +255,8 @@ A bit too much detail here:
 │   │   ├── findMotifs.sh*
 │   │   ├── makeMotifGff.sh*
 │   │   └── makeMotifPlot.sh*
+│   ├── P_PreAssemblerDagcon/
+│   ├── P_ReferenceUploader/
 │   ├── PostWorkflow.details.dot*
 │   ├── PostWorkflow.details.html*
 │   ├── PostWorkflow.details.svg*
@@ -316,15 +273,15 @@ A bit too much detail here:
 │   ├── Workflow.summary.dot*
 │   ├── Workflow.summary.html*
 │   └── Workflow.summary.svg*
-├── index.html*
-├── input.fofn*
-├── input.xml*
-├── job.sh*
-├── metadata.rdf*
-├── settings.xml*
-├── toc.xml*
-└── vis.jnlp*
-
+├── input.fofn
+├── input.xml
+├── job.sh
+├── metadata.rdf
+├── settings.xml
+├── smrtpipe.stderr
+├── smrtpipe.stdout
+├── toc.xml
+└── vis.jnlp
 ```
 
 For more information on File Format Specifications,  visit [PacBio DevNet] (http://www.pacbiodevnet.com).
