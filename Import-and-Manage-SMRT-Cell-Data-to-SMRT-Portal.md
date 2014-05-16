@@ -41,6 +41,7 @@ To import SMRT Cells into SMRT Portal, the above directory structure must be pre
 
 ###SMRT Pipe Job Directory Hierarchy###
 
+This is the basic top-level view:
 ```
 $SMRT_ROOT/current/common/jobs/<JOB_PREFIX>/<JOB_ID>/
 ├── data/
@@ -58,6 +59,7 @@ $SMRT_ROOT/current/common/jobs/<JOB_PREFIX>/<JOB_ID>/
 └── vis.jnlp
 ```
 
+Digging a little deeper:
 ```
 $SMRT_ROOT/current/common/jobs/<JOB_PREFIX>/<JOB_ID>/
 ├── data/
@@ -111,7 +113,7 @@ $SMRT_ROOT/current/common/jobs/<JOB_PREFIX>/<JOB_ID>/
 ```
 
 
-
+A bit too much detail here:
 ```
 ./<JOB_ID>
 ├── data/
