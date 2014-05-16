@@ -61,7 +61,7 @@ This is data produced by secondary analysis, which is performed on the primary a
 
 Within the ``data`` directory are several types of output files, depending on the secondary analysis protocol used. You can use these data files as input for further downstream processing, pass on to collaborators, or upload to public genome sites. 
 
-* **cmp.h5:**  The primary sequence alignment file for SMRT sequencing data. (Click [here] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/1.4/doc/cmp.h5+Reference+Guide.pdf) for further details. **(PDF)**)  
+* **cmp.h5:**  The primary sequence alignment file for SMRT sequencing data. (Click [here] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/1.4/doc/cmp.h5+Reference+Guide.pdf) **(PDF)** for further details.)  
 * **H5:** ``Hierarchical Data Format``; a file-system-like data format. (Click [here] (http://www.hdfgroup.org/HDF5/doc/H5.intro.html) for further details.)
 * **SAM:** ``Sequence Alignment Map`` is a generic nucleotide alignment format that describes the alignment of query sequences or sequencing reads to a reference sequence or assembly. (Click [here] (http://samtools.sourceforge.net/) for further details.)
 * **BAM:** Binary version of the ``Sequence Alignment Map (SAM)`` format. (Click [here] (http://genome.ucsc.edu/goldenPath/help/bam.html) for further details.)
