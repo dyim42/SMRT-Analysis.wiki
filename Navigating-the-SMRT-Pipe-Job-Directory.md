@@ -1,7 +1,6 @@
 Below are examples of SMRT Pipe job output directories for analysis protocols in SMRT Analysis v2.2.0
 
 [RS_BridgeMapper.1](#rs_bridgemapper1)
-
 [RS_HGAP_Assembly.2](#rs_hgap_assembly2)
 
 [RS_HGAP_Assembly.3](#rs_hgap_assembly3)
