@@ -69,7 +69,7 @@ This is data produced by secondary analysis, which is performed on the primary a
     * **input.xml** is a .xml file containing a list of input `bax.h5` files used to run the analysis job
     * **settings.xml** is a .xml file containing the parameters needed to perform the analysis job
 
-  * For a more complete listing of secondary analysis files, click [here] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Import-and-Manage-SMRT-Cell-Data-to-SMRT-Portal#smrt-pipe-job-directory-hierarchy).
+  * For more detail on specific protocol outputs, see [[Navigating the SMRT Pipe Job Directory]].
 
 Within the ``data`` directory are several types of output files. You can use these data files as input for further downstream processing, pass on to collaborators, or upload to public genome sites. Depending on the protocol being performed, the ``data`` directory contain files in the following formats:
 
