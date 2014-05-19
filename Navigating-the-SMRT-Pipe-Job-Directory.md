@@ -1,29 +1,18 @@
 Below are examples of SMRT Pipe job output directories for analysis protocols in SMRT Analysis v2.2.0
 
-[RS_BridgeMapper.1](#rs_bridgemapper1)
+* [RS_BridgeMapper.1](#rs_bridgemapper1)
+* [RS_HGAP_Assembly.2](#rs_hgap_assembly2)
+* [RS_HGAP_Assembly.3](#rs_hgap_assembly3)
+* [RS_IsoSeq.1](#rs_isoseq1)
+* [RS_Long_Amplicon_Analysis.1](#rs_long_amplicon_analysis1)
+* [RS_Minor_Variant.1](#rs_minor_variant1)
+* [RS_Modification_and_Motif_Analysis.1](#rs_modification_and_motif_analysis1)
+* [RS_Modification_Detection.1](#rs_modification_detection1)
+* [RS_ReadsOfInsert.1](#rs_readsofinsert1)
+* [RS_Resequencing.1](#rs_resequencing1)
+* [RS_Subreads.1](#rs_subreads1)
 
-[RS_HGAP_Assembly.2](#rs_hgap_assembly2)
-
-[RS_HGAP_Assembly.3](#rs_hgap_assembly3)
-
-[RS_IsoSeq.1](#rs_isoseq1)
-
-[RS_Long_Amplicon_Analysis.1](#rs_long_amplicon_analysis1)
-
-[RS_Minor_Variant.1](#rs_minor_variant1)
-
-[RS_Modification_and_Motif_Analysis.1](#rs_modification_and_motif_analysis1)
-
-[RS_Modification_Detection.1](#rs_modification_detection1)
-
-[RS_ReadsOfInsert.1](#rs_readsofinsert1)
-
-[RS_Resequencing.1](#rs_resequencing1)
-
-[RS_Subreads.1](#rs_subreads1)
-
-
-
+***
 ###RS_BridgeMapper.1###
 ```
 ├── data
@@ -233,7 +222,7 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── toc.xml
 └── vis.jnlp
 ```
-
+***
 ###RS_HGAP_Assembly.2###
 ```
 ├── data
@@ -1051,7 +1040,7 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── toc.xml
 └── vis.jnlp
 ```
-
+***
 ###RS_HGAP_Assembly.3###
 ```
 ├── data
@@ -1484,7 +1473,7 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── toc.xml
 └── vis.jnlp
 ```
-
+***
 ###RS_IsoSeq.1###
 ```
 ├── data
@@ -1583,7 +1572,7 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── smrtpipe.stdout
 └── toc.xml
 ```
-
+***
 ###RS_Long_Amplicon_Analysis.1###
 ```
 ├── data
@@ -1647,7 +1636,7 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── smrtpipe.stdout
 └── toc.xml
 ```
-
+***
 ###RS_Minor_Variant.1###
 ```
 ├── data
@@ -1797,7 +1786,7 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── toc.xml
 └── vis.jnlp
 ```
-
+***
 ###RS_Modification_and_Motif_Analysis.1###
 ```
 ├── data
@@ -2037,7 +2026,7 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── toc.xml
 └── vis.jnlp
 ```
-
+***
 ###RS_Modification_Detection.1###
 ```
 ├── data
@@ -2264,7 +2253,7 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── toc.xml
 └── vis.jnlp
 ```
-
+***
 ###RS_ReadsOfInsert.1###
 ```
 ├── data
@@ -2364,7 +2353,7 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── smrtpipe.stdout
 └── toc.xml
 ```
-
+***
 ###RS_Resequencing.1###
 ```
 ├── data
@@ -2561,7 +2550,7 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── toc.xml
 └── vis.jnlp
 ```
-
+***
 ###RS_Subreads.1###
 ```
 ├── data
@@ -2661,3 +2650,4 @@ Below are examples of SMRT Pipe job output directories for analysis protocols in
 ├── smrtpipe.stdout
 └── toc.xml
 ```
+***
