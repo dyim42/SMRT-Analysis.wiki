@@ -123,7 +123,7 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
   ```
  SMRT_ROOT=/opt/smrtanalysis
  $SMRT_ROOT/admin/bin/smrtportald-initd stop 
- $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-2.2.0.133377-patch-1.run smrtanalysis-2.2.0.133377.run
+ $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-2.2.0.133377-patch-1.run smrtanalysis-2.2.0.133377.run
  $SMRT_ROOT/admin/bin/smrtportald-initd start
   ```
 
@@ -461,10 +461,10 @@ The script performs the following:
 
 ####Applying Patches During Upgrade####
 
-If you are upgrading **after** a patch has been released for the software, you can upgrade **both** the software and the patch in one command using the ``-p`` option:
+If you are upgrading **after** a patch has been released for the software, you can upgrade **both** the software and the patch in one command using the ``-- -p`` option.  This uses the "-p" option in smrtanalysis-2.2.0.133377.run by passing it via the "--" option in smrtupdater.
 
  ```
- $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-2.2.0.133377-patch-1.run smrtanalysis-2.2.0.133377.run
+ $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-2.2.0.133377-patch-1.run smrtanalysis-2.2.0.133377.run
  ```
 
 ###Start the SMRT Analysis Services###
