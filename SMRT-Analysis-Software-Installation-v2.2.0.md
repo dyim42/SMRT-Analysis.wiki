@@ -112,6 +112,7 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
   sudo mkdir $SMRT_ROOT
   sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
 
+  su smrtanalysis
   smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-1.run --rootdir $SMRT_ROOT
 
   $SMRT_ROOT/admin/bin/smrtportald-initd start
@@ -121,6 +122,7 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
 ##Upgrade Summary##
 
   ```
+ su smrtanalysis
  SMRT_ROOT=/opt/smrtanalysis
  $SMRT_ROOT/admin/bin/smrtportald-initd stop 
  $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-2.2.0.133377-patch-1.run smrtanalysis-2.2.0.133377.run
