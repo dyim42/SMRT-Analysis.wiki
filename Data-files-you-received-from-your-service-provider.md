@@ -59,13 +59,13 @@ This is data produced by secondary analysis, which is performed on the primary a
     ├── input.xml 
     └── settings.xml
     ```
-    * **data** is a _directory_ that contains intermediate and final data files for the analysis job
-    * **results** is a _directory_ that contains summary statistics and plots for the analysis job
-    * **log** is a _directory_ that contains all log files for the analysis job
-    * **workflow** is a _directory_ that contains all the executables for the analysis job
-    * **job.sh** is an executable file used by SMRT Portal to run the `smrtpipe.py` analysis job
-    * **input.xml** is a .xml file containing a list of input `bax.h5` files used to run the analysis job
-    * **settings.xml** is a .xml file containing the parameters needed to perform the analysis job
+    * ``data`` is a **directory** that contains intermediate and final data files for the analysis job
+    * ``results`` is a **directory** that contains summary statistics and plots for the analysis job
+    * ``log`` is a **directory** that contains all log files for the analysis job
+    * ``workflow`` is a **directory** that contains all the executables for the analysis job
+    * ``job.sh`` is an executable file used by SMRT Portal to run the `smrtpipe.py` analysis job
+    * ``input.xml`` is a .xml file containing a list of input `bax.h5` files used to run the analysis job
+    * ``settings.xml`` is a .xml file containing the parameters needed to perform the analysis job
 
   * For more detail on specific protocol outputs, see [[Navigating the SMRT Pipe Job Directory]].
 
