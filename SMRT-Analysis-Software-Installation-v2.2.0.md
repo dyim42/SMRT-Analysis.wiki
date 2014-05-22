@@ -103,7 +103,7 @@ See [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0) and
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
 ```
 wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377.run
-wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377-patch-1.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377-patch-2.run
 ```
  
 ##Installation Summary##
@@ -113,7 +113,7 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
   sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
 
   su smrtanalysis
-  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-1.run --rootdir $SMRT_ROOT
+  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-2.run --rootdir $SMRT_ROOT
 
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
@@ -125,7 +125,7 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
  su smrtanalysis
  SMRT_ROOT=/opt/smrtanalysis
  $SMRT_ROOT/admin/bin/smrtportald-initd stop 
- $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-2.2.0.133377-patch-1.run smrtanalysis-2.2.0.133377.run
+ $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-2.2.0.133377-patch-2.run smrtanalysis-2.2.0.133377.run
  $SMRT_ROOT/admin/bin/smrtportald-initd start
   ```
 
@@ -151,7 +151,7 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
 
 **These two commands must be run as `smrtanalysis` user.**
   ```
-  $SMRT_ROOT/admin/bin/smrtupdater smrtanalysis-2.2.0.133377-patch-1.run
+  $SMRT_ROOT/admin/bin/smrtupdater smrtanalysis-2.2.0.133377-patch-2.run
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   ```
 
@@ -249,7 +249,7 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
 ```
 Download the latest patch available for your version:
 ```
-wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377-patch-1.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377-patch-2.run
 ```
 
 ###Create the SMRT Analysis User###
@@ -295,13 +295,13 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
   chown smrtanalysis:smrtanalysis $SMRT_ROOT
   ```
   ```
-  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-1.run --rootdir $SMRT_ROOT
+  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-2.run --rootdir $SMRT_ROOT
   ```
   
   If you cancelled out of the install prompt and want to rerun the script without extracting again, you can rerun using the `--no-extract` option:
 
   ```
-  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-1.run --rootdir $SMRT_ROOT --no-extract
+  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-2.run --rootdir $SMRT_ROOT --no-extract
   ```
 
 
@@ -309,7 +309,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 If installing **after** a patch has been released for the software, you can install **both** the software and the patch in one command using the ``-p`` option:
 
   ```
-  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-1.run --rootdir $SMRT_ROOT
+  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-2.run --rootdir $SMRT_ROOT
   ```
 
 
@@ -466,7 +466,7 @@ The script performs the following:
 If you are upgrading **after** a patch has been released for the software, you can upgrade **both** the software and the patch in one command using the ``-- -p`` option.  This uses the "-p" option in smrtanalysis-2.2.0.133377.run by passing it via the "--" option in smrtupdater.
 
  ```
- $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-2.2.0.133377-patch-1.run smrtanalysis-2.2.0.133377.run
+ $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-2.2.0.133377-patch-2.run smrtanalysis-2.2.0.133377.run
  ```
 
 ###Start the SMRT Analysis Services###
