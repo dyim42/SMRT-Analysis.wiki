@@ -134,11 +134,6 @@ params=params.xml
 * Specifies that if the number of cells in the job is less than ``totalCells``, the job is **not** marked complete when it finishes. Data from additional cells will be appended to the outputs, until the number of cells reaches ``totalCells``. 
 
 ```
---recover
-```
-* Attempts to rerun a SMRT Pipe analysis starting from the last successful stage. The same initial arguments should be specified in this case.
-
-```
 --version
 ```
 * Displays the version number of SMRT Pipe and then exits.
