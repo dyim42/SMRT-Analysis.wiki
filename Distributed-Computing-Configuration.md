@@ -75,7 +75,7 @@ if '-PBS' in args:
 ```
 
 
-##Configuring Job Distribution in SMRT Portal##
+##Controlling Job Distribution in SMRT Portal##
 
 Job distribution is enabled/disabled with the `jobsAreDistributed` parameter in ``$SMRT_ROOT/current/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml``
 
