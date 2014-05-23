@@ -1,3 +1,5 @@
+##Background##
+
 SMRT Analysis provides support for grid computing and is compatible with several common batch-queuing systems, or job management schedulers. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS.
 
 This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
@@ -12,30 +14,35 @@ assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 
 ##Cluster JMS Configuration##
 
-###Global JMS settings###
+###Global JMS Settings###
 
 Job submission parameters are specified globally in ``$SMRT_ROOT/current/analysis/etc/smrtpipe.rc``
 
-Additional parameter specific to the JMS are configured in the template files for the JMS
+Additional parameters specific to the JMS are configured in the template files for the JMS
 
-###Configuring Templates 
+###Configuring Templates###
 
-The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates** (JMTs). JMTs provide a flexible format for specifying how SMRT Analysis communicates with the resident JMS. There are **two** templates which must be modified for your system:
+The central components for configuring job submission in SMRT Analysis are the **Job Management Templates**.  These files provide a flexible format for specifying how SMRT Analysis communicates with the resident job scheduler.
 
-* ``start.tmpl`` is the legacy template used for assembly algorithms.
-* ``interactive.tmpl`` is the new template used for resequencing algorithms. The difference between the two is the additional requirement of a sync option in ``interactive.tmpl``. (``kill.tmpl`` is not used.)
+In most case, the template files will be 
+There are **two** templates which must be modified for your system:
+
+* ``$SMRT_ROOT/current/analysis/etc/cluster/<JMS>/start.tmpl`` is the legacy template used for assembly algorithms.
+* ``$SMRT_ROOT/current/analysis/etc/cluster/<JMS>/interactive.tmpl`` is the new template used for resequencing algorithms. The difference between the two is the additional requirement of a sync option in ``interactive.tmpl``. (``kill.tmpl`` is not used.)
 
 **Note**: We are in the process of converting **all** protocols to use only interactive.tmpl.
 
-To customize a JMS for a particular environment, edit or create ``start.tmpl`` and ``interactive.tmpl``. For example, the installation includes the following sample start.tmpl and interactive.tmpl (respectively) for SGE:
+To customize a JMS for a particular environment, edit or create ``$SMRT_ROOT/current/analysis/etc/cluster/<JMS>/start.tmpl`` and ``$SMRT_ROOT/current/analysis/etc/cluster/<JMS>/interactive.tmpl``.  For example, the installation includes the following sample ``start.tmpl`` and ``interactive.tmpl`` (respectively) for SGE:
+
 ```
 qsub -pe smp ${NPROC} -S /bin/bash -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
 qsub -S /bin/bash -sync y -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} -pe smp ${NPROC} ${CMD}
 ```
+
 ### To support a new JMS:
 
-1. Create a new directory in ``etc/cluster/`` under ``NEW_NAME``.
-2. In ``smrtpipe.rc``, change the ``CLUSTER_MANAGER`` variable to ``NEW_NAME``, as described in “Smrtpipe.rc Configuration”.
+1. Create a new directory in ``$SMRT_ROOT/current/analysis/etc/cluster/`` under ``NEW_NAME``.
+2. In ``$SMRT_ROOT/current/analysis/etc/smrtpipe.rc``, change the ``CLUSTER_MANAGER`` variable to ``NEW_NAME``, as described in “[Global JMS Settings](#global-jms-settings)”.
 3. Once you have a new JMS directory specified, edit the ``interactive.tmpl`` and ``start.tmpl`` files for your particular setup.
 
 Sample SGE, LSF and PBS templates are included with the installation in ``$SEYMOUR_HOME/analysis/etc/cluste``r.
