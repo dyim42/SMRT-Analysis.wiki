@@ -73,14 +73,38 @@ if '-PBS' in args:
             self.successCode    = SGE_SUCCESS_CODE
             self.qstatCmd       = "qstat -j"
 ```
-## Configuring SMRT Portal
 
-Running jobs in distributed mode is 88disabled by default88 in SMRT Portal.
-To enable distributed processing, set the ``jobsAreDistributed`` value in ``$SEYMOUR_HOME/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml`` to true: 
+
+##Configuring Job Distribution in SMRT Portal##
+
+Job distribution is enabled/disabled with the `jobsAreDistributed` parameter in ``$SMRT_ROOT/current/redist/tomcat/webapps/smrtportal/WEB-INF/web.xml``
+
+###Enabling Distributed Processing in SMRT Portal###
+
+To **enable** distributed processing, set `jobsAreDistributed` to `true`:
 ```
 <context-param>
-<param-name>jobsAreDistributed</param-name>
-<param-value>true</param-value>
+     <param-name>jobsAreDistributed</param-name>
+     <param-value>true</param-value>
 </context-param>
 ```
-You will need to restart Tomcat.
+
+Restart the smrtportald-initd daemon:
+```
+$SMRT_ROOT/admin/bin/smrtportald-initd restart
+```
+
+###Disabling Distributed Processing in SMRT Portal###
+
+To **disable** distributed processing set `jobsAreDistributed` to `false`:
+```
+<context-param>
+     <param-name>jobsAreDistributed</param-name>
+     <param-value>false</param-value>
+</context-param>
+```
+
+Restart the smrtportald-initd daemon:
+```
+$SMRT_ROOT/admin/bin/smrtportald-initd restart
+```
