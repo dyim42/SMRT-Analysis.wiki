@@ -1,4 +1,6 @@
-SMRT Analysis provides support for distributed computation using an existing job management system. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS.
+SMRT Analysis provides support for grid computing and is compatible with several common batch-queuing systems, or job management schedulers. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS.
+
+This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
 
 **Note**: Celera Assembler 7.0 will **only** work correctly with the SGE job management system. If you are **not** using SGE, you will need to **deactivate** the Celera Assembler protocols so that they do **not** display in SMRT Portal. To do so, rename the following files, located in ``common/protocols``:
 ```
@@ -7,14 +9,16 @@ filtering/CeleraAssemblerSFilter.1.xml to CeleraAssemblerSFilter.1.bak
 assembly/CeleraAssembler.1.xml to CeleraAssembler.1.bak
 ```
 
-This section describes setup for SGE and gives guidance for extensions to other Job Management Systems.
 
-## Smrtpipe.rc Configuration
-Following are the options in the ``$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`` file that you can set to execute distributed SMRT Pipe runs.
+##Cluster JMS Configuration##
 
-**IMAGE of Table here, or a link to the SMRT Pipe section when ready**
+###Global JMS settings###
 
-## Configuring Templates 
+Job submission parameters are specified globally in ``$SMRT_ROOT/current/analysis/etc/smrtpipe.rc``
+
+Additional parameter specific to the JMS are configured in the template files for the JMS
+
+###Configuring Templates 
 
 The central component for setting up distributed computing in SMRT Analysis are the **Job Management Templates** (JMTs). JMTs provide a flexible format for specifying how SMRT Analysis communicates with the resident JMS. There are **two** templates which must be modified for your system:
 
