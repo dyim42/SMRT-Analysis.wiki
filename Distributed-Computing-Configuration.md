@@ -1,4 +1,4 @@
-##Background##
+##Introduction##
 
 SMRT Analysis provides support for grid computing and is compatible with several common batch-queuing systems, or job management schedulers. Pacific Biosciences has explicitly validated Sun Grid Engine (SGE), LSF and PBS.
 
