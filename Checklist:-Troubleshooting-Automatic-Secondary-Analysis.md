@@ -4,6 +4,34 @@ When selecting a secondary analysis protocol in RS Remote, that protocol is auto
 
 This document describes a series of troubleshooting steps to ensure that automatic secondary analysis processing takes place.
 
+
+###Check the Kodos Daemon###
+1. SSH into the SMRT Analysis server.
+2. Check that the Kodos autoDaemon process is running:
+```
+ps –ef | grep kodos
+```
+should return output showing two `kodosd` services, similar to:
+```
+smrtanalysis@hostname:~$ ps -ef | grep kodos
+71197    11141 11134  0 10:10 pts/7    00:00:00 grep kodos
+71057    25491     1  0 Jun03 ?        00:00:00 jsvc.exec -Xms256m -Xmx256m -user smrtanalysis -pidfile /tmp/kodosd.pid -home /opt/smrtanalysis/current/redist/java
+...
+71057    25493 25491  0 Jun03 ?        00:00:40 jsvc.exec -Xms256m -Xmx256m -user smrtanalysis -pidfile /tmp/kodosd.pid -home /opt/smrtanalysis/current/redist/java
+...
+```
+If there are more than two `kodosd` services running, all processes should be terminated by executing
+```
+kill <PID>
+```
+If Kodos is not running, start the service with
+
+```
+$SMRT_ROOT/admin/bin/kodosd start
+```
+
+Confirm the `kodosd` processes are running by returning to Step 2.
+
 ###Testing the URI Paths###
 1. In RS Remote, choose View > Settings > Data Sources.
 2. Check the In-Instrument, Windows and Unix Path URIs (Uniform Resource Identifiers) by clicking the respective Test buttons. All path URIs must pass the test. (For information on specifying the path URIs, see the document Installing and Setting Up RS Remote.)
@@ -24,42 +52,6 @@ This document describes a series of troubleshooting steps to ensure that automat
 4. Click Test.
 
 
-###Checking the Kodos Daemon###
-1. SSH into the SMRT Analysis server.
-2. Check that the Kodos autoDaemon process is running:
-```
-ps –ef | grep kodos
-```
-should return output similar to:
-```
-smrtanalysis@hostname:~$ ps -ef | grep kodos
-71197    11141 11134  0 10:10 pts/7    00:00:00 grep kodos
-71057    25491     1  0 Jun03 ?        00:00:00 jsvc.exec -Xms256m -Xmx256m -user smrtanalysis -pidfile /tmp/kodosd.pid -home /opt/smrtanalysis/current/redist/java -cp /opt/smrtanalysis/current/analysis/lib/java/daemon-2.3.0-SNAPSHOT.jar::/opt/smrtanalysis/current/common/lib/java/jersey-core-1.3.jar:/opt/smrtanalysis/current/common/lib/java/quartz-1.8.4.jar:/opt/smrtanalysis/current/common/lib/java/commons-lang-2.6.jar:/opt/smrtanalysis/current/common/lib/java/aws-java-sdk-1.1.7.1.jar:/opt/smrtanalysis/current/common/lib/java/jersey-multipart-1.3.jar:/opt/smrtanalysis/current/common/lib/java/secondary-common-aws-2.3.0-SNAPSHOT.jar:/opt/smrtanalysis/current/common/lib/java/secondary-common-util-2.3.0-SNAPSHOT.jar:/opt/smrtanalysis/current/common/lib/java/commons-cli-1.2.jar:/opt/smrtanalysis/current/common/lib/java/jersey-client-1.3.jar:/opt/smrtanalysis/current/common/lib/java/jaxb-impl-2.1.12.jar:/opt/smrtanalysis/current/common/lib/java/jackson-xc-1.5.4.jar:/opt/smrtanalysis/current/common/lib/java/jackson-mapper-asl-1.5.4.jar:/opt/smrtanalysis/current/common/lib/java/jsr311-api-
-
-...
-1.1.jar:/opt/smrtanalysis/current/common/lib/java/secondary-common-rest-2.3.0-SNAPSHOT.jar com.pacbio.secondary.analysis.daemon.AutoDaemon
-71057    25493 25491  0 Jun03 ?        00:00:40 jsvc.exec -Xms256m -Xmx256m -user smrtanalysis -pidfile /tmp/kodosd.pid -home /opt/smrtanalysis/current/redist/java -cp /opt/smrtanalysis/current/analysis/lib/java/daemon-2.3.0-SNAPSHOT.jar::/opt/smrtanalysis/current/common/lib/java/jersey-core-1.3.jar:/opt/smrtanalysis/current/common/lib/java/quartz-1.8.4.jar:/opt/smrtanalysis/current/common/lib/java/commons-lang-2.6.jar:/opt/smrtanalysis/current/common/lib/java/aws-java-sdk-
-
-...
-
-1.1.jar:/opt/smrtanalysis/current/common/lib/java/secondary-common-rest-2.3.0-SNAPSHOT.jar com.pacbio.secondary.analysis.daemon.AutoDaemon
-```
-
-If the above output is not returned, The autoDaemon is not running. Proceed to Step 3.
-
-If there are more than two Kodos services running, all processes should be terminated by executing
-```
-kill <PID>
-```
-Then proceed to Step 3.
-
-3. Start Kodos with
-
-```
-$SMRT_ROOT/admin/bin/kodosd start
-```
-
-Confirm the service is running by returning to Step 2.
 
 ###Checking the Instrument URI and PrimaryTimestamp###
 
