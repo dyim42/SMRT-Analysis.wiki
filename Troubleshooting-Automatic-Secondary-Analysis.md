@@ -52,7 +52,7 @@ If `kodosd` was **not** already running, the message returned:
 ```
 
 
-###Check for Running Kodos autoDaemons###
+###Check for Running `kodosd` autoDaemon Processes###
 After starting the Kodos autoDaemon,  check that `kodosd` continues to run on the server:
 
 1. SSH into the SMRT Analysis server.
