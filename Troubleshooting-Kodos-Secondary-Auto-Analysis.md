@@ -84,7 +84,7 @@ Confirm the `kodosd` processes are running by repeating Step 2.
 An additional confirmation can be to check for the lock file and timestamps for the autoDaemon logs.  :
 
 ```
-ls -l $SMRT_ROOT/current/common/log/autoDaemon
+$ ls -l $SMRT_ROOT/current/common/log/autoDaemon
 total 434
 -rw-r--r-- 1 smrtanalysis smrtanalysis 139475 2014-06-04 12:47 autoDaemon.0.log
 -rw-r--r-- 1 smrtanalysis smrtanalysis      0 2014-06-04 12:06 autoDaemon.0.log.lck
