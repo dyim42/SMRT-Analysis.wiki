@@ -70,11 +70,11 @@ smrtanalysis      23682 23681  0 12:52 ?        00:00:07 jsvc.exec -Xms256m -Xmx
 root     29597 15158  0 13:37 pts/23   00:00:00 grep kodosd
 ```
 
-If there are more than two `kodosd` services running, or services running under different users, all processes should be terminated by executing
+If there are more than two `kodosd` services running, or services running under different or multiple users, all processes should be terminated by executing
 ```
 kill <PID>
 ```
-then start the service with
+for each process, then start `kodosd` with
 ```
 $SMRT_ROOT/admin/bin/kodosd start
 ```
