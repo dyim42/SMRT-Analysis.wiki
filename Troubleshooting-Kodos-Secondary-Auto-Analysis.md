@@ -112,7 +112,7 @@ total 434
 
 
 
-###Checking the Instrument URI and PrimaryTimestamp###
+###Checking _Instrument URI_ and _PrimaryTimestamp_###
 
 Check that the _instrumentURI_ and _primaryTimestamp_ values in the `smrtportal` database are not set to `NULL`:
 
@@ -120,16 +120,19 @@ Check that the _instrumentURI_ and _primaryTimestamp_ values in the `smrtportal`
 ```
 $SMRT_ROOT/admin/bin/kodosd stop
 ```
+
 2. Log into MySQL and check the `Input` table in the smrtportal database.
 ```
 mysql -D smrtportal -u smrtportal –psmrtportal
 mysql> SELECT instrumentUri, primaryTimestamp from smrtportal.Input;
 ```
+
 3. If there are `NULL` entries, reset the _instrumentUri_ and _primaryTimestamp_ values:
 ```
 mysql> UPDATE smrtportal.Input SET instrumentUri = ‘http://[IP_ADDRESS_OF_RS_INSTRUMENT]:[INSTRUMENT_WEB_SERVICES_PORT]’;
 mysql> UPDATE smrtportal.Input SET primaryTimestamp = NOW();
 ```
+
 4. Start Kodos.
 ```
 $SMRT_ROOT/admin/bin/kodosd start
