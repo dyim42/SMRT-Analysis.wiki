@@ -115,7 +115,8 @@ total 434
 
 ###Checking the Instrument URI and PrimaryTimestamp###
 
-Check that the instrumentURI and primaryTimestamp values in the smrtportal database are not set to NULL:
+Check that the _instrumentURI_ and _primaryTimestamp_ values in the `smrtportal` database are not set to `NULL`:
+
 1. Stop Kodos.
 ```
 $SMRT_ROOT/admin/bin/kodosd stop
@@ -137,7 +138,7 @@ $SMRT_ROOT/admin/bin/kodosd start
 
 ###Check the autoDaemon Log###
 
-Check the timestamps on the autoDaemon log files:
+####Check the timestamps on the autoDaemon log files####
 ```
 ls -l $SMRT_ROOT/current/common/log/autoDaemon
 total 434
@@ -147,9 +148,9 @@ total 434
 * The timestamp for `autoDaemon.0.log.lck` should coincide with when `kodosd` was started.
 * The timestamp for `autoDaemon.0.log` should coincide with the end of the last work loop completed, and should be within the last 5 minutes for a running `kodosd`.
 
-Look for error messages in the log:
+####Look for error messages in the log####
 
-Many errors in `autoDaemon.0.log` can be found in and around lines starting with SEVERE.
+Many errors in `autoDaemon.0.log` can be found in and around lines starting with `SEVERE`.
 
 An example:
 
@@ -196,6 +197,3 @@ If this error is encountered, review the sections:
 [Specifying the Instrument IP Address](#specifying-the-instrument-ip-address)
 
 [Checking the Instrument URI and PrimaryTimestamp](#checking-the-instrument-uri-and-primarytimestamp)
-
-
-[Checklist: Troubleshooting Automatic Secondary Analysis] (https://na5.salesforce.com/sfc/p/#70000000IVif/a/70000000PfS1/_cPugXdSLcJTj1DiTLb39QFfRJrRFcfX8XXDr2fXW_8=)
