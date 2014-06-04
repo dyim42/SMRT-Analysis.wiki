@@ -92,7 +92,7 @@ total 434
 
 
 ###Testing the URI Paths###
-1. In RS Remote, choose View > Settings > Data Sources.
+1. In RS Remote, choose View -> Settings -> Data Sources.
 2. Check the In-Instrument, Windows and Unix Path URIs (Uniform Resource Identifiers) by clicking the respective Test buttons. All path URIs must pass the test. (For information on specifying the path URIs, see the document Installing and Setting Up RS Remote.)
 3. Click Apply.
 4. Exit and then restart RS Remote.
@@ -120,12 +120,12 @@ Check that the _instrumentURI_ and _primaryTimestamp_ values in the `smrtportal`
 ```
 $SMRT_ROOT/admin/bin/kodosd stop
 ```
-2. Log into MySQL and check the Input table in the smrtportal database.
+2. Log into MySQL and check the `Input` table in the smrtportal database.
 ```
 mysql -D smrtportal -u smrtportal –psmrtportal
 mysql> SELECT instrumentUri, primaryTimestamp from smrtportal.Input;
 ```
-3. If there are NULL entries, reset the `instrumentUri` and `primaryTimestamp` values:
+3. If there are `NULL` entries, reset the _instrumentUri_ and _primaryTimestamp_ values:
 ```
 mysql> UPDATE smrtportal.Input SET instrumentUri = ‘http://[IP_ADDRESS_OF_RS_INSTRUMENT]:[INSTRUMENT_WEB_SERVICES_PORT]’;
 mysql> UPDATE smrtportal.Input SET primaryTimestamp = NOW();
@@ -135,7 +135,7 @@ mysql> UPDATE smrtportal.Input SET primaryTimestamp = NOW();
 $SMRT_ROOT/admin/bin/kodosd start
 ```
 
-###Check the autoDaemon Log###
+###Check the autoDaemon Logs###
 
 ####Check the timestamps on the autoDaemon log files####
 ```
