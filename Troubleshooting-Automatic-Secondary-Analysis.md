@@ -17,7 +17,6 @@ If `kodosd` was already running, the message returned:
 ```
  * Kodos Secondary Auto-Analysis Daemon is already running
 ```
-is returned.
 
 
 ###Stop the Kodos Service###
