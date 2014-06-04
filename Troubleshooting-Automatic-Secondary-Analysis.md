@@ -1,11 +1,60 @@
 ##Introduction##
 
-When selecting a secondary analysis protocol in RS Remote, that protocol is automatically initiated upon completion of primary analysis.  After secondary analysis is finished, results can be viewed in SMRT® Portal.  Auto-secondary analysis is controlled by the Kodos service.
-
 This document describes a series of troubleshooting steps to ensure that automatic secondary analysis processing takes place.
 
+When selecting a secondary analysis protocol in RS Remote, that protocol is automatically initiated upon completion of primary analysis.  After secondary analysis is finished, results can be viewed in SMRT® Portal.  Auto-secondary analysis is controlled by the Kodos service.
 
-###Check the Kodos Daemon###
+###Start the Kodos Service###
+Often, the first thing to do is simply start the `kodosd` service:
+```
+$SMRT_ROOT/admin/bin/kodosd start
+```
+If `kodosd` was **not** already running, the message returned:
+```
+ * starting Kodos Secondary Auto-Analysis Daemon
+```
+If `kodosd` was already running, the message returned:
+```
+ * Kodos Secondary Auto-Analysis Daemon is already running
+```
+is returned.
+
+
+###Stop the Kodos Service###
+
+To stop the `kodosd` service,
+```
+$SMRT_ROOT/admin/bin/kodosd stop
+```
+If `kodosd` was already running, the message returned:
+```
+ * stopped Kodos Secondary Auto-Analysis Daemon
+```
+If `kodosd` was **not** already running, the message returned:
+```
+ * Kodos Secondary Auto-Analysis Daemon is not running
+```
+
+###Restart the Kodos Service###
+```
+$SMRT_ROOT/admin/bin/kodosd restart
+```
+If `kodosd` was already running, the message returned:
+```
+ * Restarting Kodos Secondary Auto-Analysis Daemon kodosd
+ * stopped Kodos Secondary Auto-Analysis Daemon
+ * starting Kodos Secondary Auto-Analysis Daemon
+```
+If `kodosd` was **not** already running, the message returned:
+```
+ * Restarting Kodos Secondary Auto-Analysis Daemon kodosd
+ * Kodos Secondary Auto-Analysis Daemon is not running
+ * starting Kodos Secondary Auto-Analysis Daemon
+```
+
+
+###Check for a Running Kodos autoDaemon###
+After starting the Kodos autoDaemon,  check that `kodosd` continues to run on the server:
 1. SSH into the SMRT Analysis server.
 2. Check that the Kodos autoDaemon process is running:
 ```
