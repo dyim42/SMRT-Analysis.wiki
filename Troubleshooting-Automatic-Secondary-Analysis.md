@@ -149,7 +149,7 @@ total 434
 
 ####Look for error messages in the log####
 
-Many errors in `autoDaemon.0.log` can be found in and around lines starting with `SEVERE`.
+Many errors in `autoDaemon.0.log` can be found in and immediately following lines starting with `SEVERE`.
 
 An example:
 
@@ -191,4 +191,3 @@ Jun 04, 2014 12:05:55 PM com.pacbio.secondary.analysis.daemon.AutoJob execute
 INFO: No instrument outputs to submit...
 ```
 
-If this error is encountered, review the sections [Specifying the Instrument IP Address](#specifying-the-instrument-ip-address) and [Checking the Instrument URI and PrimaryTimestamp](#checking-the-instrument-uri-and-primarytimestamp).
