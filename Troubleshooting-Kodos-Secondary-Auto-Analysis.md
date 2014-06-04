@@ -1,8 +1,8 @@
 ##Introduction##
 
-This document describes a series of troubleshooting steps to ensure that automatic secondary analysis processing takes place.
+This document describes a series of troubleshooting steps to ensure that secondary auto-analysis processing takes place.
 
-When selecting a secondary analysis protocol in RS Remote, that protocol is automatically initiated upon completion of primary analysis.  After secondary analysis is finished, results can be viewed in SMRT® Portal.  Auto-secondary analysis is controlled by the Kodos service.
+When selecting a secondary analysis protocol in RS Remote, that protocol is automatically initiated upon completion of primary analysis.  After secondary analysis is finished, results can be viewed in SMRT® Portal.  Kodos Secondary Auto-Analysis Daemon is controlled by `kodosd` service.
 
 ###Start the Kodos Service###
 Often, the first thing to do is simply start the `kodosd` service:
