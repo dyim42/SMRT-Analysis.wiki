@@ -52,34 +52,34 @@ If `kodosd` was **not** already running, the message returned:
 ```
 
 
-###Check for a Running Kodos autoDaemon###
+###Check for Running Kodos autoDaemons###
 After starting the Kodos autoDaemon,  check that `kodosd` continues to run on the server:
 
 1. SSH into the SMRT Analysis server.
 2. Check that the Kodos autoDaemon process is running:
 
 ```
-ps –ef | grep kodos
+sudo ps –ef | grep kodos
 ```
 should return output showing two `kodosd` services, similar to:
 ```
-71197    11141 11134  0 10:10 pts/7    00:00:00 grep kodos
-71057    25491     1  0 Jun03 ?        00:00:00 jsvc.exec -Xms256m -Xmx256m -user smrtanalysis -pidfile /tmp/kodosd.pid -home /opt/smrtanalysis/current/redist/java
+smrtanalysis      23681     1  0 12:52 ?        00:00:00 jsvc.exec -Xms256m -Xmx256m -user fas -pidfile /tmp/kodosd.pid -home /net/usmp-data3-10g/ifs/data/vol53/fas/secondary/opt/smrtanalysis/current/redist/java
 ...
-71057    25493 25491  0 Jun03 ?        00:00:40 jsvc.exec -Xms256m -Xmx256m -user smrtanalysis -pidfile /tmp/kodosd.pid -home /opt/smrtanalysis/current/redist/java
+smrtanalysis      23682 23681  0 12:52 ?        00:00:07 jsvc.exec -Xms256m -Xmx256m -user fas -pidfile /tmp/kodosd.pid -home /net/usmp-data3-10g/ifs/data/vol53/fas/secondary/opt/smrtanalysis/current/redist/java
 ...
+root     29597 15158  0 13:37 pts/23   00:00:00 grep kodosd
 ```
-If there are more than two `kodosd` services running, all processes should be terminated by executing
+
+If there are more than two `kodosd` services running, or services running under different users, all processes should be terminated by executing
 ```
 kill <PID>
 ```
-If Kodos is not running, start the service with
-
+then start the service with
 ```
 $SMRT_ROOT/admin/bin/kodosd start
 ```
 
-Confirm the `kodosd` processes are running by returning to Step 2.
+Confirm the `kodosd` processes are running by repeating Step 2.
 
 An additional confirmation can be to check for the lock file and timestamps for the autoDaemon logs.  :
 
