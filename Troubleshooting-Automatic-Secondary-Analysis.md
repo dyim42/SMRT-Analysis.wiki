@@ -191,8 +191,4 @@ Jun 04, 2014 12:05:55 PM com.pacbio.secondary.analysis.daemon.AutoJob execute
 INFO: No instrument outputs to submit...
 ```
 
-If this error is encountered, review the sections:
-
-[Specifying the Instrument IP Address](#specifying-the-instrument-ip-address)
-
-[Checking the Instrument URI and PrimaryTimestamp](#checking-the-instrument-uri-and-primarytimestamp)
+If this error is encountered, review the sections [Specifying the Instrument IP Address](#specifying-the-instrument-ip-address) and [Checking the Instrument URI and PrimaryTimestamp](#checking-the-instrument-uri-and-primarytimestamp).
