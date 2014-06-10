@@ -90,6 +90,6 @@ Your service provider included secondary analysis reports generated using SMRT P
 
 ##Downloading SMRT Analysis Software##
 
-The latest version of the SMRT Analysis software is available [here] (http://www.pacb.com/devnet/). 
+* The latest version of the SMRT Analysis software is available [here] (http://www.pacb.com/devnet/). 
 
-Pacific Biosciences provides a free Amazon Machine Image that you can use to run SMRT Portal in the cloud. See [here] (https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/%22Installing%22-SMRT-Portal-the-easy-way---Launching-A-SMRT-Portal-AMI) for details.
+* Pacific Biosciences provides a free Amazon Machine Image that you can use to run SMRT Portal in the cloud. See [here] (https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/%22Installing%22-SMRT-Portal-the-easy-way---Launching-A-SMRT-Portal-AMI) for details.
