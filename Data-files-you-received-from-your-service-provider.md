@@ -87,3 +87,10 @@ Within the ``data`` directory are several types of output files. You can use the
 
 Your service provider included secondary analysis reports generated using SMRT Portal. 
 * For an explanation of the report fields, click [here] (https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/Reports+-+Terminology.pdf) **(PDF)**. 
+
+##Downloading SMRT Analysis Software##
+
+The latest version of the SMRT Analysis software is available [here]. (http://www.pacb.com/devnet/)
+
+Pacific Biosciences provides a free Amazon Machine Image that you can use to run SMRT Portal in the cloud. See [here] (https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/%22Installing%22-SMRT-Portal-the-easy-way---Launching-A-SMRT-Portal-AMI) for details.
+http://www.pacb.com/devnet/ for details
