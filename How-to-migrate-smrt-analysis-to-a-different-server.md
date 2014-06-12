@@ -1,35 +1,43 @@
-Migrating SMRT Analysis to a different server while preserving SMRT Cell, Job, and user information is a manual process. Do not attempt it if you are not comfortable with any of the following steps.
+Migrating SMRT Portal to another server is a manual process.  You must migrate the mysql database that stores all the SMRT cell, job and user metadata, you must update the hostname, and update the paths to the run directory if these have changed.  There are two ways to migrate SMRT Portal to a different server.  
 
-### Step 1. Migrate the mysql database
-Perform a mysqldump on the "smrtportal" database. Move or copy the `.sql` file to the new host, and restore.
+## Option 1:  Do a fresh install on the new server and import the data using the GUI.  
+Choose this option if you are less comfortable with troubleshooting on the command-line. You can also do this if you tried option 2 but it did not work or you encountered unexpected errors that you could not recover from.  The only downside to this option is that you have to import the old SMRT Portal jobs one at a time.
 
-Backup: ` mysqldump -u root -p[root_password] smrtportal > dumpfilename.sql `
-
-Restore: ` mysql -u root -p[root_password] smrtportal < dumpfilename.sql `
-
-
-### Step 2. Move or copy `$SEYMOUR_HOME`
-Perform a file system move or copy of the `$SEYMOUR_HOME` directory and all of its subdirectories from the old host to the new host. Manually check that the following softlinks are valid in the new location:
-
-1. `$SEYMOUR_HOME/common/userdata` and subdirectories should contain data from original host
-
-2. `$TMP` folder specified in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`
-
-3. `$SHARED_DIR` folder specified in `$SEYMOUR_HOME/analysis/etc/smrtpipe.rc`
-
-4. `/etc/init.d/tomcatd` should point to `$SEYMOUR_HOME/etc/scripts/tomcatd` if you have sudo
-
-5. `/etc/init.d/kodosd` should point to `$SEYMOUR_HOME/etc/scripts/kodosd` if you have sudo
+### Step 1: Make a list of all the old job IDs that you wish to keep
+### Step 2: Install the latest SMRT Analysis on the new server
+### Step 3: Import SMRT Cells 
+Go to SMRT Portal --> Design Job --> Import and Manage --> Import SMRT Cells 
+Enter the path to the directory that contains all the SMRT Cells
+click save --> select the new path --> click scan
+### Step 4: Import SMRT Portal Jobs
+Go to SMRT Portal --> Design Job --> Import and Manage --> Import Jobs
+Copy old jobs to the `/opt/smrtanalysis/userdata/jobs_dropbox` directory
+select the jobs --> click scan
 
 
-### Step 3. Move or copy the primary analysis data directory
 
-1. Perform file system move or copy of the primary analysis directory and all of its subdirectories from the old host to the new host.
- 
-2. If you **DO** have a PacBio RS, you must update the settings in RS Remote. The primary analysis data directory (contains data directly from the instrument) is specified in `RS Remote` --> `View` --> `Settings` --> `Output Sources`. The secondary analysis server is specified in `RS Remote` --> `View` --> `Settings` --> `Secondary`. You must update these settings in RS Remote. (If you **DO NOT** have a PacBio RS, this directory is likely `$SEYMOUR_HOME/common/userdata/inputs_dropbox`, and you do not need to do anything.)
+## Option 2:  Manually move the entire `$SMRT_ROOT` directory and reconfigure the hostname.
 
-3. SMRT Portal does **not** have the ability to automatically recognize the new primary analysis path. If the path to the primary analysis data directory has changed, you need to manually delete the SMRT Cells from the database using [these instructions](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/How-to-delete-smrt-cells), and then re-import all of them using the "import and manage" function in SMRT Portal. This allows the new paths on the new host to take effect.
+### Step 1. Turn off web services
+```
+$SMRT_ROOT=/opt/smrtanalysis
+$SMRT_ROOT/admin/bin/smrtportald-initd stop
+```
 
+### Step 2.  Move the $SMRT_ROOT directory to the new server
+Perform a file system move or copy of the `$SMRT_ROOT` directory and all of its subdirectories from the old host to the new host, and make sure the `smrtanalysis` user has read, write and execute permissions.
+```
+mv $SMRT_ROOT /path/on/new/server
+chmod -R 755 $SMRT_ROOT
+```
 
-###Step 4. Re-run `configure_smrtanalysis.sh`
-Re-run `$SEYMOUR_HOME/etc/postinstall/scripts/configure_smrtanalysis.sh` and enter the hostname of the new server to configure smrtanalysis on your new server. Skip the database and distributed computing configuration steps.
+Manually check that the following softlinks are valid in the new location:
+
+1. `$SMRT_ROOT/userdata` and subdirectories should contain data from original host
+
+2. `$SMRT_ROOT/tmpdir` should be a softlink pointing to a local directory that exists on the new host and all its child nodes.  
+
+3. `$SMRT_ROOT/shared_dir` should be a softlink pointing to a NFS-mounted directory that exists on the new host and all its child nodes
+
+### Step 3.  Reconfigure the hostname
+Run `$SMRT_ROOT/etc/postinstall/scripts/configure_smrtanalysis.sh` and enter the hostname of the new server to configure smrtanalysis on your new server. Skip the database and distributed computing configuration steps.
