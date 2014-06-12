@@ -1,6 +1,6 @@
 Migrating SMRT Portal to another server is a manual process.  You must migrate the mysql database that stores all the SMRT cell, job and user metadata. You must also update the hostname, and update the paths to the run directory if these have changed.  There are two ways to migrate SMRT Portal to a different server.  
 
-## Option 1:  Fresh install on new server  
+## Option 1:  Fresh install on a new server  
 Choose this option if you are less comfortable with troubleshooting on the command-line. You can also do this if you tried option 2 but it did not work or you encountered unexpected errors that you could not recover from.  The only downside to this option is that you have to import the old SMRT Portal jobs one at a time.
 
 ### Step 1: Make a list of all the old job IDs that you wish to keep
@@ -48,3 +48,9 @@ Run `$SMRT_ROOT/etc/postinstall/scripts/configure_smrtanalysis.sh` and enter the
 Go to SMRT Portal --> Design Job --> Import and Manage --> Import SMRT Cells 
 Enter the path to the directory that contains all the SMRT Cells
 click save --> select the new path --> click scan
+
+### Step 5. Turn on web services
+```
+$SMRT_ROOT=/opt/smrtanalysis
+$SMRT_ROOT/admin/bin/smrtportald-initd start
+```
