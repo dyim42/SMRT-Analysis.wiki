@@ -4,13 +4,13 @@ KeyError: "unable to open object (Symbol table: Can't open object)"
 ```
 
 can indicate:
-* a problem with specifying bas.h5/bax.h5 SMRT Pipe inputs
-* a potentially corrupted HDF5 file.
+* A problem with specifying bas.h5/bax.h5 SMRT Pipe inputs.
+* A potentially corrupted HDF5 file.
 
-Starting with SMRT Analysis 2.0, a new file format was introduced, bax.h5.  The details of this change are in the bas.h5 Reference Guide at http://files.pacb.com/software/instrument/2.0.0/bas.h5%20Reference%20Guide.pdf
+Starting with SMRT Analysis v2.0, a new file format was introduced: bax.h5. The details are in the bas.h5 Reference Guide at http://files.pacb.com/software/instrument/2.0.0/bas.h5%20Reference%20Guide.pdf.
 
 Users running custom scripts in conjunction with SMRT Pipe must take into account these changes.
-See Specifying SMRT Pipe Inputs at: https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Pipe-Reference-Guide-v2.0#wiki-PipeInputs
+See `Specifying SMRT Pipe Inputs` at: https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Pipe-Reference-Guide-v2.0#wiki-PipeInputs
 
 To diagnose a corrupted HDF5 file:
 ```

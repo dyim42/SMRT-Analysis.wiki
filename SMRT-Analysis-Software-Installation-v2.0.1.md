@@ -83,18 +83,8 @@ Following are the steps for installing and upgrading SMRT Analysis v2.0.1. For f
 
 1. Select an installation directory to assign to the ``$SEYMOUR_HOME`` environment variable. The default is ``/opt/smrtanalysis``. 
 
-2. Decide on a user who will perform the installation.  The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -lLd /opt/smrtanalysis``.  
-  * **Option 1:** If the `configure_smrtanalysis.sh` script is invoked as user `root`, it will prompt you to add tomcatd and kodosd services softlinks to `/etc/init.d/`.  This allows the daemon processes to automatically start up after a server reboot via the softlinks.  Tomcat is the web server that allows SMRT Portal to function, and kodos is the automatic secondary analysis daemon that continually pings the instrument for SMRT cells to import:
-  ```
-  /etc/init.d/tomcatd start
-  /etc/init.d/kodosd start
-  ```
-  * **Option 2:** If this user does not have sudo privileges, you must start the daemon processes in the original directories as the chosen smrtanalysis user.
-  ```
-  /opt/smrtanalysis/etc/scripts/tomcatd start
-  /opt/smrtanalysis/etc/scripts/kodosd start
-  ```
-
+2. Decide on a user who will perform the installation.  We recommend that a system administrator create a special user with sudo privileges.  The default is ``smrtanalysis``, who belongs to the ``smrtanalysis`` group.  If you are upgrading, the smrtanalysis user is the owner of the previous $SEYMOUR_HOME directory ex: ``ls -lLd /opt/smrtanalysis``.  Although not recommended, it is possible to install SMRT Analysis as a non-sudo user.
+ 
 3. Extract the tarball and softlink the directories:
   ```
   tar -C /opt -xvvzf <tarball_name>.tgz

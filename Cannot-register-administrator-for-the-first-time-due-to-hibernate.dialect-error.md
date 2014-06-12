@@ -1,4 +1,12 @@
-SMRT Portal has difficulty connecting to the smrtportal MySQL database after installation if you have a unique setting in your MySQL my.conf file. Following is the typical error when you try to create the first administrator user:
+## 1.  Check the mysql database daemon:
+SMRT Portal depends on a mysql database backend.  It must be turned on.
+```
+service mysql status
+service mysql start
+```
+
+## 2. Check the mysql bind address:
+SMRT Portal has difficulty connecting to the MySQL database namde `smrtportal` after installation if you have a unique setting in your MySQL my.conf file. The following is a typical error when you try to create the first administrator user:
 
 `Error listing Users. Case; 'hibernate.dialect' must be set when no Connection available.`
 

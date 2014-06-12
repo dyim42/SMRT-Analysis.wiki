@@ -5,7 +5,7 @@
 
 ***
 
-* Check that the database is configured correctly and persistence.xml points to the proper location. This is normally localhost; or the IP address if bind-address is not 127.0.0.1.
+* Check that the database is configured correctly and `persistence.xml` points to the proper location. This is normally localhost; or the IP address if bind-address is not 127.0.0.1.
 
 ***
 

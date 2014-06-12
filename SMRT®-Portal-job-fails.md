@@ -1,42 +1,59 @@
-When a SMRT Portal job fails, you can troubleshoot the errors by looking at the `$SEYMOUR_HOME/common/jobs/<job_id_prefix>/<job_id>/log/smrtpipe.log` file.  
+When a SMRT Portal job fails, please do the following before filing a case or issue.
+
+### Step 1: Run a Lambda test job 
+Before looking at the `master.log` file, run a Lambda test job to determine if the problem is with the **software** or with the **data**. Run a RS_Resequencing job using the pre-packaged SMRT Cell in `$SEYMOUR_HOME/common/test/primary/lambda` and the pre-packaged reference lambda sequence in `$SEYMOUR_HOME/common/userdata/reference/lambda`.  
+
+###Step 2a:  Investigate the data if the Lambda job succeeds
+If the Lambda job succeeds, then the **software is working fine** and you must investigate the data.  Not all SMRT Portal jobs will succeed.  The job will fail if your data is not appropriate for the analysis.
 
 
-### Step 1.  Examine the smrtportal log
-If the job fails immediately, no job directory is created, and the smrtpipe.log file is never created, look for errors written to  `$SEYMOUR_HOME/common/log/smrtportal/smrtportal.0.log`.  
+1.  Do I have a corrupted SMRT Cell?
+    https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Common-smrt%C2%AE-portal-errors
 
-### Step 2. Isolate software vs. data errors
-If a smrtpipe.log file was created but you do not understand the error, you can try to isolate the problem to the software rather than the data by running the same protocol in SMRT Portal using the pre-packaged SMRT Cell in `$SEYMOUR_HOME/common/test/primary/lambda`, and the pre-packaged reference lambda sequence in `$SEYMOUR_HOME/common/userdata/reference/lambda`.  If the lambda job also fails, then there is a problem with the software that must be investigated.  Look in the `smrtpipe.log` file and continue.
+2.  Do I have too little data to run this job? 
 
-### Step 2. Get more verbose output
-It is sometimes necessary to re-run the `$SEYMOUR_HOME/common/jobs/<id_prefix>/<id>/job.sh` script manually because the error messages in `smrtpipe.log` are not informative.  To do this, add the `--debug` flag to the `smrtpipe.py` call in `job.sh`:
+    e.x. RS_HGAP2/3 jobs will fail if you have less than 20X coverage for the genome size you selected
+ 
+    e.x. RS_Resequencing jobs will fail at the genomic consensus step if you have less than 1x coverage of your genome
 
-Create a minimal `job_debug.sh` for troubleshooting.  Recall, the original `job.sh` should look like this:
+3.  Do I have too much data to run this job?
+
+    e.x. RS_HGAP2/3 jobs may timeout if you have >200x coverage for the genome size you selected
+   
+    e.x. SMRT View will not display reads if have more than 1000x coverage 
+
+
+### Step 2b: Investigate distributed computing if the Lambda job fails
+Misconfigured distributed computing environments are common problems in SMRT Analysis.  Turn off distributed computing by editing `web.xml` and restarting smrtportal-initd, then run another Lambda test job.
+
 ```
-. /opt/smrtanalysis/etc/setup.sh && export MPLCONFIGDIR=/opt/smrtanalysis/common/jobs/.matpl
-otlib && ([[ ! -e $MPLCONFIGDIR ]] && mkdir $MPLCONFIGDIR ) || true && smrtpipe.py -D PROGRE
-SS_URL=http://badger.nanofluidics.com:8080/smrtportal/api --distribute  --params=/opt/smrtan
-alysis/common/jobs/016/016449/settings.xml --output=/opt/smrtanalysis/common/jobs/016/016449
- xml:/opt/smrtanalysis/common/jobs/016/016449/input.xml
+$SMRT_ROOT=/opt/smrtanalysis
+vi $SMRT_ROOT/redist/apache-tomcat-7.0.23/webapps/smrtportal/WEB-INF/web.xml
 ```
 
-The contents of `job_debug.sh` should look like this:
+Change the `jobsAreDistributed` parameter to `false` to turn off distributed computing in SMRT Portal:
 ```
-. /opt/smrtanalysis/etc/setup.sh smrtpipe.py --debug --params=settings.xml xml:input.xml
-```
-The main difference is that we get rid of extraneous arguments and full paths.  Specifically, we removed the `--distribute` flag to rule out any cluster issues, and we added the `--debug` flag to get more verbose output in the smrtpipe.log file.
-
-### Step 3. Execute job_debug.sh within in the job directory
-```
-cd $SEYMOUR_HOME/common/jobs/<job_id_prefix>/<job_id>/
-./job_debug.sh
+   <param-name>jobsAreDistributed</param-name>
+   <param-value>false</param-value>
 ```
 
-### Step 4. Report an issue 
+Restart SMRT Portal daemons:
+```
+$SMRT_ROOT/admin/bin/smrtportal-inid stop
+$SMRT_ROOT/admin/bin/smrtportal-inid start
+```
 
-Highlight the error in the smrtpipe.log file and report your results from running a lambda control run.
+### Step 3a: Investigate the distributed computing configuration if the single-node Lamba job suceeds
+Read the detailed section carefully and ask your cluster administrator to assit. https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0#set-up-distributed-computing
 
-Report an issue on github https://github.com/PacificBiosciences/SMRT-Analysis/issues
+### Step 3b: Investigate the master.log if the single-node lamba fails
+Look for lines that begin with `[ERROR]` in the file located at `$SEYMOUR_HOME/common/jobs/<job_id_prefix>/<job_id>/log/master.log`.  If this file does not exist, the job fails **immediately**, and no job directory is created, look for errors written to  `$SEYMOUR_HOME/common/log/smrtportal/smrtportal.0.log`.  
 
-OR
 
-Report an issue on the customer portal if you have a PacBio RS:  http://www.pacbioportal.com/
+### Step 5. Report an issue 
+Please file a case at [customer portal](http://www.pacbioportal.com) if you have an instrument for expedited response, or an issue at [github issues](https://github.com/PacificBiosciences/SMRT-Analysis/issues), and provide the following:
+
+1.  Did a distributed RS_Resequencing lambda job succeed?
+2.  Did a single-node RS_Resequencing lambda job succeed?
+3.  Paste the [ERROR] lines from the `master.log` file 
+
