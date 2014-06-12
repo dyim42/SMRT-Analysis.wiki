@@ -30,6 +30,7 @@
     * [Start the SMRT Analysis Services] (#start-the-smrt-analysis-services)
   * [Known Install Problems and Workarounds] (#known-install-problems-and-workarounds)
     * [Remote Storage Issues] (#remote-storage-issues)
+    * [ACL Problems] (#acl-problems)
   * [Advanced Deployment](#advanced-deployment)
     * [Using Amazon Web Services](#using-amazon-web-services)
 
@@ -553,6 +554,9 @@ ln -s $SMRT_ROOT/userdata/log $SMRT_ROOT/userdata/database/mysql/log
 ln -s $SMRT_ROOT/userdata/runtime $SMRT_ROOT/userdata/database/mysql/runtime
 
 ```
+
+###ACL Problems###
+If you use ACLs in the SMRT_ROOT or any of the linked storage, you may have obscure install or execution problems if the "smrtanalysis" user does not have full permissions.  For example, we have seen cases that failed in the middle of an install due to the inability to copy a file with "cp -a" in some of the install scripts.  If you suspect ACL related probelms, try disabling them and retrying.
 
 ##Advanced Deployment##
 
