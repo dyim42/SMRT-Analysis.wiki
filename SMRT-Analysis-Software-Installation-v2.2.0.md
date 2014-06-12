@@ -315,14 +315,35 @@ If installing **after** a patch has been released for the software, you can inst
 
 ###Set up Distributed Computing###
 ####Configuring Job Submission Templates####
-**Note:** **Skip this section** if you are using SGE.  Configuration files are automatically edited based on the inputs provided in the interactive installation scripts.  
-
-If you are using a **non-SGE job management system**, you **must** create or edit the **Job Management Template files**, which provide a flexible format for specifying how SMRT Analysis communicates with the resident Job Management System (JMS). You **must** create or edit the following files:
-
+Distributed computing is configured by editing three template files:
 ```
 $SMRT_ROOT/current/analysis/etc/cluster/<JMS>/start.tmpl
 $SMRT_ROOT/current/analysis/etc/cluster/<JMS>/interactive.tmpl
 $SMRT_ROOT/current/analysis/etc/cluster/<JMS>/kill.tmpl
+```
+
+#####Specifying the SGE Job Management System#####
+The install script will automatically discover the `queue name` and `parallel environment` name based on the SGE installed on your system.  If you want to configure or add options to the qsub command, you must edit the .tmp files manually.  For example, the default interactive.tmpl looks like the following:
+
+```
+qsub -pe smp ${NPROC} -S /bin/bash -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
+```
+
+If you are assembling large genomes (>100Mb) and wish to use the job distribution functionality within Celera Assembler, you must make sure the parallel environment is configured to use the `$pe_slots` allocation rule.  For example, the `smp` parallel environment is configured as follows:
+
+```
+$ qconf -sp smp
+pe_name            smp
+slots              99999
+user_lists         NONE
+xuser_lists        NONE
+start_proc_args    /bin/true
+stop_proc_args     /bin/true
+allocation_rule    $pe_slots
+control_slaves     FALSE
+job_is_first_task  TRUE
+urgency_slots      min
+accounting_summary FALSE
 ```
 
 #####Specifying the PBS Job Management System#####
