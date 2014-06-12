@@ -28,6 +28,8 @@
     * [Run the Upgrader] (#run-the-upgrader)
     * [Applying Patches During Upgrade] (#applying-patches-during-upgrade)
     * [Start the SMRT Analysis Services] (#start-the-smrt-analysis-services)
+  * [Known Install Problems and Workarounds] (#known-install-problems-and-workarounds)
+    * [Remote Storage Issues] (#remote-storage-issues)
   * [Advanced Deployment](#advanced-deployment)
     * [Using Amazon Web Services](#using-amazon-web-services)
 
@@ -499,6 +501,57 @@ $SMRT_ROOT/admin/bin/smrtportald-initd start
 ####Start the Kodos Daemon####
 ```
 $SMRT_ROOT/admin/bin/kodosd start
+```
+
+
+
+
+
+
+
+
+##Known Install Problems and Workarounds##
+
+
+
+
+###Remote Storage Issues###
+In several installations, problems have been encountered with the mysql portion of the install due to the inability of the mysql scripts to change ownership (and possibly to change perm
+issions) of files in $SMRT_ROOT/userdata/runtime/tmp.  In each case, userdata was linked to remote NFS storage where the problem could be demonstrated with simple tests like creating a
+temporary file and running chown on it.  The best method to resolve this problem is to fix the storage issue, but the following workaround can be used instead:
+
+```
+
+SMRT_ROOT=<customer_specific>
+# you can actually put these new directories anywhere on the head node
+# local filesystem but these are shown as an example
+SMRT_DB=$SMRT_ROOT/../smrtanalysis_db
+SMRT_RTTMP=$SMRT_ROOT/../smrtanalysis_runtime_tmp
+SAUSER=<smrtanalysis_user>
+SAGRP=<smrtanalysis_group>
+sudo mkdir $SMRT_DB; sudo chown $SAUSER:$SAGRP  $SMRT_DB
+sudo mkdir $SMRT_RTTMP; sudo chown $SAUSER:$SAGRP  $SMRT_RTTMP
+
+# replace old directories with links to these new ones
+# note that this is safe to do only because this database
+# directory is new with the 2.2 install and you have not
+# yet finished a 2.2. install or used 2.2 yet
+sudo rm -rf $SMRT_ROOT/userdata/database
+sudo rm -rf $SMRT_ROOT/userdata/runtime/tmp
+
+# then as the  <smrtanalysis_user>:
+ln -s $SMRT_DB $SMRT_ROOT/userdata/database
+ln -s $SMRT_RTTMP $SMRT_ROOT/userdata/runtime/tmp
+
+#From there, you should be able to execute the install or upgrade as shown above.
+
+# the following is probably not necessary due to the way that we resolve paths in our scripts,
+# but this will cleanup broken links created during the install
+rm $SMRT_ROOT/userdata/database/mysql/log
+rm $SMRT_ROOT/userdata/database/mysql/runtime
+ln -s $SMRT_ROOT/userdata/log $SMRT_ROOT/userdata/database/mysql/log
+ln -s $SMRT_ROOT/userdata/runtime $SMRT_ROOT/userdata/database/mysql/runtime
+
 ```
 
 ##Advanced Deployment##
