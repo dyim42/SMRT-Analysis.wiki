@@ -47,7 +47,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 * Import and Manage Data
    * [[ Cannot import new SMRT Cells ]]
    * [[ Reference upgrades fail]]
-   * [[ Automatic secondary analysis processing does not work]]
+   * [[ Troubleshooting Kodos Secondary Auto Analysis]]
    * [[ How to delete SMRT Cells]]
 
 
