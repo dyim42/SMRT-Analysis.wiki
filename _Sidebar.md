@@ -1,4 +1,1 @@
-* [Installation](/install/)
-* [Documentation](/doc/)
-* [Support](/support/)
-* [FAQ](/faq/)
+[Installation] (SMRT-Analysis-Software-Installation-v2.2.0)
