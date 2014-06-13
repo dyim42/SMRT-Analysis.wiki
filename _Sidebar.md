@@ -1,4 +1,4 @@
 [Installation](/install/)
-[Documentation(/doc/)
+[Documentation](/doc/)
 [Support](/support/)
 [FAQ](/faq/)
