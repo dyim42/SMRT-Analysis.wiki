@@ -105,10 +105,21 @@ total 434
 
 
 ###Specifying the Instrument IP Address###
-1. Start SMRT Portal and log on as an administrator.
-2. Choose Admin -> Change Settings.
-3. Click Add, then replace <PRIMARY_HOST> with the IP address of the instrument.
-4. Click Test.
+
+Kodos must be configured to communicate with the instrument blade server.  Failure to do so may result in messages in `$SMRT_ROOT/current/common/log/autoDaemon/autoDaemon.0.log`, similar to:
+```
+Jun 09, 2014 2:46:15 PM com.pacbio.secondary.analysis.daemon.rest.DataProviderImpl getThenRead
+INFO: GET-ing from uri > http://100.10.0.1:8080/smrtportal/api/settings/instrument-uris
+Jun 09, 2014 2:46:15 PM com.pacbio.secondary.analysis.daemon.rest.DataProviderImpl getThenRead
+INFO: Returned <  [ "http://PRIMARY_HOST:8081" ]
+```
+To specify the Instrument IP address:
+
+1. Log in to SMRT Portal as a user with the administrator role.
+2. Click *Admin* -> *Change Settings*.
+3. Under the section Instrument Web Service URIs, Click *Add*, then enter the IP address or host name of the instrument.  Host names will typically be in the form of `http://pap01-12345:8081`, where '`12345`' is the Instrument number of the RS/RSII.
+4. Click *Test* to confirm the communication is successful.
+5. If the entry to `http://PRIMARY_HOST:8081` exists, select the entry and click *Remove*.
 
 
 ###Check the autoDaemon Logs###
@@ -166,4 +177,3 @@ Caused by: java.net.UnknownHostException: null
 Jun 04, 2014 12:05:55 PM com.pacbio.secondary.analysis.daemon.AutoJob execute
 INFO: No instrument outputs to submit...
 ```
-
