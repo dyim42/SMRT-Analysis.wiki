@@ -119,7 +119,7 @@ To specify the Instrument Web Service URI:
 2. Click *Admin* -> *Change Settings*.
 3. Under the section Instrument Web Service URIs, Click *Add*, then enter the IP address or host name of the instrument, and port number, which is `8081`.  URIs will typically be in the form of `http://pap01-12345:8081`, where '`12345`' is the Instrument number of the RS/RSII.
 4. Click *Test* to confirm the communication is successful.
-5. If the entry to `http://PRIMARY_HOST:8081` exists, select the entry and click *Remove*.
+5. If the entry for `http://PRIMARY_HOST:8081` exists, select the entry and click *Remove*.
 
 
 ###Check the autoDaemon Logs###
