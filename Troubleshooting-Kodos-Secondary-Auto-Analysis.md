@@ -106,7 +106,7 @@ total 434
 
 ###Configuring Instrument Web Service URIs###
 
-Kodos must be configured to communicate with the instrument blade server.  Failure to do so may result in messages in `$SMRT_ROOT/current/common/log/autoDaemon/autoDaemon.0.log`, similar to:
+Kodos must be configured to communicate with the PacBio RS II Blade Center.  Failure to do so may result in messages in `$SMRT_ROOT/current/common/log/autoDaemon/autoDaemon.0.log`, similar to:
 ```
 Jun 09, 2014 2:46:15 PM com.pacbio.secondary.analysis.daemon.rest.DataProviderImpl getThenRead
 INFO: GET-ing from uri > http://100.10.0.1:8080/smrtportal/api/settings/instrument-uris
@@ -117,7 +117,7 @@ To specify the Instrument Web Service URI:
 
 1. Log in to SMRT Portal as a user with the administrator role.
 2. Click *Admin* -> *Change Settings*.
-3. Under the section Instrument Web Service URIs, Click *Add*, then enter the IP address or host name of the instrument, and port number, which is `8081`.  URIs will typically be in the form of `http://pap01-12345:8081`, where '`12345`' is the Instrument number of the RS/RSII.
+3. Under the section Instrument Web Service URIs, Click *Add*, then enter the IP address or host name of the instrument, and port number, which is `8081`.  URIs will typically be in the form of `http://pap01-12345:8081`, where '`12345`' is the Instrument number of the PacBio RS II.
 4. Click *Test* to confirm the communication is successful.
 5. If the entry for `http://PRIMARY_HOST:8081` exists, select the entry and click *Remove*.
 
