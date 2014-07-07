@@ -1,6 +1,6 @@
 * [Introduction] (#Intro)
 * [Installation] (#Install)
-* [Fixed Issues in v2.2.0.p2] (#Fixed)
+* [Fixed Issues in v2.2.0.p3] (#Fixed)
 
 ## <a name="Intro"></a> Introduction
 
@@ -10,7 +10,7 @@ The SMRT® Analysis software suite performs assembly and variant detection analy
 
 For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0).
 
-## <a name="Fixed"></a> Fixed Issues in v2.2.0.p2
+## <a name="Fixed"></a> Fixed Issues in v2.2.0.p3
 * Fixed an issue that caused Quiver jobs for large genomes to fail. (25124)
 * Fixed an issue that caused SMRT Pipe jobs to fail when trying to clean up temp files. (25074)
 * Fixed an issue where ``qstat`` could not be found in HGAP ``CeleraAssembler``. (25055)
@@ -26,4 +26,4 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 ***
 
-For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.  **P/N 100-349-500**
+For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.  **P/N xxx-xxx-xxx**
