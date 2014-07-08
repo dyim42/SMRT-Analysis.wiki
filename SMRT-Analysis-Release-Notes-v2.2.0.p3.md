@@ -11,6 +11,10 @@ The SMRT® Analysis software suite performs assembly and variant detection analy
 For installation instructions, see [SMRT® Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0).
 
 ## <a name="Fixed"></a> Fixed Issues in v2.2.0.p3
+
+* Fixed an issue that caused references containing lower case characters to fail. (25358)
+* Improved error-handling in cases where the installation cannot access a DNS server. (?) (25213)
+
 * Fixed an issue that caused Quiver jobs for large genomes to fail. (25124)
 * Fixed an issue that caused SMRT Pipe jobs to fail when trying to clean up temp files. (25074)
 * Fixed an issue where ``qstat`` could not be found in HGAP ``CeleraAssembler``. (25055)
