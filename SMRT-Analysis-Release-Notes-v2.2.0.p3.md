@@ -15,17 +15,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * Fixed an issue that caused references containing lower case characters to fail. (25358)
 * Improved error-handling in cases where the installation cannot access a DNS server. (?) (25213)
 * Updated example files located under ``assembly/seymour/dist/doc/examples``. (25162)
-
-
-
-
-* Fixed an issue that caused Quiver jobs for large genomes to fail. (25124)
-* Fixed an issue that caused SMRT Pipe jobs to fail when trying to clean up temp files. (25074)
-* Fixed an issue where ``qstat`` could not be found in HGAP ``CeleraAssembler``. (25055)
-* Fixed an issue that caused BLASR to fail if the SMRT Cell path included any white spaces. (25012)
-* Fixed an issue where Reads of Insert execution failed due to an operating system memory error. (25034)
-* Fixed an issue where ``SEYMOUR_HOME=/opt/smrtanalysis`` was still hard-coded for distributed jobs. (25076)
-* The deleted job service ``fail-orphans`` is now included in the installation. (25049)
+* Fixed an SGE resource issue that caused IsoSeq jobs to fail. (25301)
 
 ###SMRT® Portal###
 * Fixed an issue where SMRT Portal did not start correctly on server reboot. (25067)
