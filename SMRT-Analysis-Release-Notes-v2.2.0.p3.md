@@ -13,21 +13,20 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ## <a name="Fixed"></a> Fixed Issues in v2.2.0.p3
 
 * Fixed an issue that caused references containing lower case characters to fail. (25358)
-* Improved error-handling in cases where the installation cannot access a DNS server. (?) (25213)
-* Updated example files located under ``assembly/seymour/dist/doc/examples``. (25162)
+* Fixed an issue that incorrectly caused jobs to fail for lack of free space. (25326)
 * Fixed an SGE resource issue that caused IsoSeq jobs to fail. (25301)
 * Fixed an issue that caused Quiver to fail. (25239)
+* Updated example files located under ``assembly/seymour/dist/doc/examples``. (25162)
 * Fixed an issue that caused fraction methylated estimates to appear downwardly-biased. (25260)
-* Added a check when starting an upgrade or installation to verify that the system is a GNU/Linux OS running a Linux kernel, on a x86_64 machine architecture (64-bit), and is running ``libc-2.5`` or later. (25379)
-* Fixed an issue where job metrics displayed in SMRT Portal reports differed from the metrics downloaded in .csv format using the **View Data** page **Metrics** button. (25248)
 * The ``metrics2`` web service now returns all values as numeric types. (24951)
 * The ``metrics2`` web service now formats metrics as columns, and jobs as rows. (25032)
-* ( )
+
+###Installation###
+* Improved error-handling in cases where the installation cannot access a DNS server. (??) (25213)
+* Added a check when starting an upgrade or installation to verify that the system is a GNU/Linux OS running a Linux kernel, running on a x86_64 machine architecture (64-bit), and is running ``libc-2.5`` or later. (25379)
 
 ###SMRT® Portal###
-* Fixed an issue where SMRT Portal did not start correctly on server reboot. (25067)
-* The **About** box now includes patch information. (25129)
-* When exporting metrics, the .csv output file is now organized with metrics as columns and jobs as rows. (25030)
+* Fixed an issue where job metrics displayed in SMRT Portal reports differed from the metrics downloaded in .csv format using the **View Data** page **Metrics** button. (25248)
 
 ***
 
