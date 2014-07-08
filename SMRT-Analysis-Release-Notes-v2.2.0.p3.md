@@ -16,6 +16,8 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 * Improved error-handling in cases where the installation cannot access a DNS server. (?) (25213)
 * Updated example files located under ``assembly/seymour/dist/doc/examples``. (25162)
 * Fixed an SGE resource issue that caused IsoSeq jobs to fail. (25301)
+* Fixed an issue that caused Quiver to fail. (25239)
+* Fixed an issue that caused fraction methylated estimates to appear downwardly-biased. (25260)
 
 ###SMRT® Portal###
 * Fixed an issue where SMRT Portal did not start correctly on server reboot. (25067)
