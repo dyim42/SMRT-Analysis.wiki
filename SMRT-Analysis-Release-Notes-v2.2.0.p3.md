@@ -14,6 +14,10 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 
 * Fixed an issue that caused references containing lower case characters to fail. (25358)
 * Improved error-handling in cases where the installation cannot access a DNS server. (?) (25213)
+* Updated example files located under ``assembly/seymour/dist/doc/examples``. (25162)
+
+
+
 
 * Fixed an issue that caused Quiver jobs for large genomes to fail. (25124)
 * Fixed an issue that caused SMRT Pipe jobs to fail when trying to clean up temp files. (25074)
