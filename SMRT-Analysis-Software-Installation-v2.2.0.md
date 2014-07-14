@@ -52,7 +52,11 @@ Below is a typical directory hierarchy of ``$SMRT_ROOT`` ("`->`" = symbolic link
 │   ├── smrtanalysis-2.1.0.128013
 │   ├── smrtanalysis-2.1.1.128514
 │   ├── smrtanalysis-2.1.1.128514-patch-0.1
-│   └── smrtanalysis-2.2.0.133377
+│   ├── smrtanalysis-2.2.0.133377
+│   ├── smrtanalysis-2.2.0.133377-patch-1.134216
+│   └── smrtanalysis-2.2.0.133377-patch-2.134913
+├── README
+├── scripts
 ├── tmpdir -> /tmp
 └── userdata -> /path/to/NFS/mounted/offline_storage
     ├── database
