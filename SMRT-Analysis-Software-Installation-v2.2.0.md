@@ -100,6 +100,7 @@ SMRT Analysis includes the following third-party software packages bundled withi
 See: 
 
 * [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0)
+* [SMRT Analysis Release Notes v2.2.0.p1](SMRT-Analysis-Release-Notes-v2.2.0.p1)
 * [SMRT Analysis Release Notes v2.2.0.p2](SMRT-Analysis-Release-Notes-v2.2.0.p2), and 
 * [SMRT Analysis Release Notes v2.2.0.p3](SMRT-Analysis-Release-Notes-v2.2.0.p3) for changes and known issues. 
 
