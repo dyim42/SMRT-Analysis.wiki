@@ -24,6 +24,7 @@ For installation instructions, see [SMRT® Analysis Software Installation](https
 ###Installation###
 * Improved error-handling in cases where the installation cannot access a DNS server. (25213)
 * Added a check when starting an upgrade or installation to verify that the system uses a GNU/Linux OS running a Linux kernel, is running on a x86_64 (64-bit) machine architecture, and is running ``libc-2.5`` or later. (25379)
+* Fixed an issue where parameters in ``smrtpipe.rc`` were not being set correctly for **non-SGE** job management systems. (25261)
 
 ###SMRT® Portal###
 * Fixed an issue where job metrics displayed in SMRT Portal reports differed from the metrics downloaded in .csv format using the **View Data** page **Metrics** button. (25248)
