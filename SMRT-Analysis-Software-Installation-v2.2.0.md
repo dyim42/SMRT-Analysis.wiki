@@ -200,7 +200,7 @@ For more information, see [What computing infrastructure is compatible with SMRT
     * English-language **Ubuntu: versions 12.04, 10.04, 8.04** 
     * English-language **RedHat/CentOS: versions 6.3, 5.6, 5.3**
 
-* SMRT Analysis **cannot** be installed on Mac OS or Windows.
+* SMRT Analysis **cannot** be installed on Mac OS® or Windows® systems.
 
 
 
@@ -343,7 +343,7 @@ The install script will automatically discover the `queue name` and `parallel en
 qsub -pe smp ${NPROC} -S /bin/bash -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
 ```
 
-If you are assembling large genomes (>100Mb) and wish to use the job distribution functionality within Celera Assembler, you must make sure the parallel environment is configured to use the `$pe_slots` allocation rule.  For example, the `smp` parallel environment is configured as follows:
+If you are assembling large genomes (>100 Mb) and wish to use the job distribution functionality within Celera Assembler, you must make sure the parallel environment is configured to use the `$pe_slots` allocation rule.  For example, the `smp` parallel environment is configured as follows:
 
 ```
 $ qconf -sp smp
@@ -433,7 +433,7 @@ Open your web browser and clear the browser cache:
 
 * **Google Chrome**: Choose **Tools > Clear browsing data**. Choose **the beginning of time** from the droplist, then check **Empty the cache** and click **Clear browsing data**.
 * **Internet Explorer**: Choose **Tools > Internet Options > General**, then under Browsing history, click **Delete**. Check **Temporary Internet files**, then click **Delete**.
-* **Firefox**: Choose **Tools > Options > Advanced**, then click the **Network** tab. In the Cached Web Content section, click **Clear Now**.
+* **Firefox®**: Choose **Tools > Options > Advanced**, then click the **Network** tab. In the Cached Web Content section, click **Clear Now**.
 
 1. Refresh the current page by pressing **F5**.
 2. Navigate to SMRT Portal at ``http://HOST:PORT/smrtportal``, then log in.
