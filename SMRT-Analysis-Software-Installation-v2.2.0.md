@@ -385,24 +385,32 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 
 ####Start the MySQL and Tomcat Daemons####
 
+The following command will start both Tomcat and MySQL.  You should use this command to restart services.
 ```
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 ```
 
-MySQL and Tomcat can also be controlled individually:
+MySQL and Tomcat can also be controlled individually for troubleshooting purposes:
 ```
 $SMRT_ROOT/admin/bin/mysqld start
-```
-```
 $SMRT_ROOT/admin/bin/tomcatd start
 ```
 
+You can check that the services are on or off using the `ps` command:
+```
+ps -ef | grep tomcat
+ps -ef | grep mysql
+```
 
 ####Start the Kodos Daemon####
 ```
 $SMRT_ROOT/admin/bin/kodosd start
 ```
 
+You can check that the services are on or off using the `ps` command:
+```
+ps -ef | grep kodos
+```
 ###Set Up SMRT Portal###
 
 Register the administrative user and set up the SMRT Portal GUI:
