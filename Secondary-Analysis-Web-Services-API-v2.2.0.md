@@ -171,6 +171,23 @@ jobs/12345
 
 * By default, most web services return JSON. However, it’s possible in most cases to change the result format by adding an Accept header to the request. Most methods will support ``Accept: text/xml`` as well as ``application/json``, ``text/csv`` and ``text/tsv`` (tab-separated values).
 
+Some examples:
+```
+curl http://localhost:8080/smrtportal/api
+```
+```
+curl -H "Accept: text/xml" http:// localhost:8080/smrtportal/api
+```
+```
+curl -H "Accept: text/csv" http:// localhost:8080/smrtportal/api
+```
+```
+curl -H "Accept: text/tsv" http:// localhost:8080/smrtportal/api
+```
+```
+curl -H "Accept: application/json" http:// localhost:8080/smrtportal/api
+```
+
 ###Passing Arguments###
 
 * Arguments that are primitive types can be passed like the standard HTTP POST parameters: ``param1=value1&param2=value2``
