@@ -5,9 +5,11 @@ While SMRT Portal jobs can be deleted through the user interface, SMRT Cells can
     curl -d 'options={"columnNames":["inputId","sampleName"]}' http://localhost:8080/smrtportal/api/inputs/
 ```   
 
+
+
 2.  Execute the command to delete the cell.
 ```
     curl -u "<user>:<password>"  -X DELETE http://localhost:8080/smrtportal/api/inputs/<inputID>
 ```
 
-    Please Use smrtportal login credentials e.g. user = 'administrator'.
+Please Use smrtportal login credentials e.g. user = 'administrator'.
