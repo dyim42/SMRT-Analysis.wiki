@@ -172,21 +172,45 @@ jobs/12345
 * By default, most web services return JSON. However, it’s possible in most cases to change the result format by adding an Accept header to the request. Most methods will support ``Accept: text/xml`` as well as ``application/json``, ``text/csv`` and ``text/tsv`` (tab-separated values).
 
 Some examples:
+
+JSON (default):
 ```
-curl http://localhost:8080/smrtportal/api
+$ curl http://localhost:8080/smrtportal/api
+{
+  "success" : true,
+  "message" : "Web services are alive"
+}
 ```
+XML:
 ```
-curl -H "Accept: text/xml" http:// localhost:8080/smrtportal/api
+$ curl -H "Accept: text/xml" http://localhost:8080/smrtportal/api
+<?xml version="1.0" encoding="UTF-8"?>
+<notice>
+     <success>true</success>
+     <message>Web services are alive</message>
+</notice>
 ```
+Comma-separated values:
 ```
-curl -H "Accept: text/csv" http:// localhost:8080/smrtportal/api
+$ curl -H "Accept: text/csv" http://localhost:8080/smrtportal/api
+"message","success"
+"Web services are alive","true"
 ```
+Tab-separated values:
 ```
-curl -H "Accept: text/tsv" http:// localhost:8080/smrtportal/api
+$ curl -H "Accept: text/tsv" http://localhost:8080/smrtportal/api
+message success
+Web services are alive  true
 ```
+And back to JSON:
 ```
-curl -H "Accept: application/json" http:// localhost:8080/smrtportal/api
+$ curl -H "Accept: application/json" http://localhost:8080/smrtportal/api
+{
+  "success" : true,
+  "message" : "Web services are alive"
+}
 ```
+
 
 ###Passing Arguments###
 
