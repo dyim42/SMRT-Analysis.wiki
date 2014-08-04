@@ -1132,14 +1132,14 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/raw-reads?format=fasta
 
 * **URL:**  ``/jobs/{id}/techsupport/tgz``
 * **Method:** ``GET``
-* **Returns:** ``. tgz file.``
+* **Returns:** ``.tgz file.``
 
 ### <a name="JOB_Get_ZIP"></a> Get Job Tech Support ZIP File
  Use this function to download a job's Tech Support files in .zip format.
 
 * **URL:**  ``/jobs/{id}/techsupport/zip``
 * **Method:** ``GET``
-* **Returns:** ``. zip file.``
+* **Returns:** ``.zip file.``
 
 ## <a name="PRO_SVC"></a> Protocol Service
 The Protocol Service includes functions that you use to manage the protocols used by secondary analysis jobs.
