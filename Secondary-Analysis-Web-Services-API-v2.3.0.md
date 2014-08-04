@@ -99,6 +99,8 @@
   * [Set Enable Wizards] (#SET_EnableWizard)
   * [Get Job Directory Tech Support Glob Patterns Function] (#SET_GetJobGlob)
   * [Set Job Directory Tech Support Glob Patterns Function] (#SET_SetJobGlob)
+  * [Get Install Directory Tech Support Glob Patterns Function] (#SET_GetTopGlob)
+  * [Set Install Directory Tech Support Glob Patterns Function] (#SET_SetTopGlob)
 * [Groups Service] (#GR_SVC)
   * [Create Group Function] (#GR_CR)
   * [Save Group Function] (#GR_Save)
@@ -1395,6 +1397,20 @@ Use this function to obtain glob patterns specifying files in a specified job di
 Use this function to specify glob patterns for files in a specified job directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format.
 
 * **URL:**  ``/settings/techsupport-job-matchers``
+* **Method:** ``POST``
+* **Returns:** ``A notice message object.``
+
+### <a name="SET_GetTopGlob"></a> Get Install Directory Tech Support Glob Patterns
+Use this function to obtain glob patterns specifying files in the Install directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format.
+
+* **URL:**  ``/settings/techsupport-topdir-matchers``
+* **Method:** ``GET``
+* **Returns:** ``List<String>``
+
+### <a name="SET_SetTopGlob"></a> Set Install Directory Tech Support Glob Patterns
+Use this function to specify glob patterns for files in the Install directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format.
+
+* **URL:**  ``/settings/techsupport-topdir-matchers``
 * **Method:** ``POST``
 * **Returns:** ``A notice message object.``
 
