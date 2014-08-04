@@ -97,10 +97,8 @@
   * [Get Job Archive Directory Function] (#SET_GetArch)
   * [Set Job Archive Directory Path Function] (#SET_SetArch)
   * [Set Enable Wizards] (#SET_EnableWizard)
-  * [Get Job Directory Tech Support Glob Patterns] (#SET_GetJobGlob)
-  * [Set Job Directory Tech Support Glob Patterns] (#SET_SetJobGlob)
-
-
+  * [Get Job Directory Tech Support Glob Patterns Function] (#SET_GetJobGlob)
+  * [Set Job Directory Tech Support Glob Patterns Function] (#SET_SetJobGlob)
 * [Groups Service] (#GR_SVC)
   * [Create Group Function] (#GR_CR)
   * [Save Group Function] (#GR_Save)
@@ -1387,14 +1385,14 @@ Use this function to **enable** or **disable** the Protocol Selector wizard.
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_GetJobGlob"></a> Get Job Directory Tech Support Glob Patterns
-Use this function to obtain glob patterns specifying files in a specified job directory that can be sent PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format.
+Use this function to obtain glob patterns specifying files in a specified job directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format.
 
 * **URL:**  ``/settings/techsupport-job-matchers``
 * **Method:** ``GET``
 * **Returns:** ``A list of glob patterns.``
 
 ### <a name="SET_SetJobGlob"></a> Set Job Directory Tech Support Glob Patterns
-Use this function to specify glob patterns for files in a specified job directory that can be sent PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format.
+Use this function to specify glob patterns for files in a specified job directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format.
 
 * **URL:**  ``/settings/techsupport-job-matchers``
 * **Method:** ``POST``
