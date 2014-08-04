@@ -63,6 +63,8 @@
   * [Import Job Function] (#JOB_Import)
   * [Job Last Heartbeat Function] (#JOB_Heart)
   * [Job Raw-Read Function] (#JOB_RR)
+  * [Job Get Tech Support TGZ Files] (#JOB_Get_TGZ)
+  * [Job Get Tech Support ZIP Files] (#JOB_Get_ZIP)
 * [Protocol Service] (#PRO_SVC)
   * [List Protocols Function] (#PRO_List)
   * [Protocol Details Function] (#PRO_Det)
