@@ -1387,14 +1387,14 @@ Use this function to **enable** or **disable** the Protocol Selector wizard.
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_GetJobGlob"></a> Get Job Directory Tech Support Glob Patterns
-Use this function to obtain glob patterns specifying files in a specified job directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format.
+Use this function to obtain glob patterns specifying files in a specified job directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
 
 * **URL:**  ``/settings/techsupport-job-matchers``
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
 
 ### <a name="SET_SetJobGlob"></a> Set Job Directory Tech Support Glob Patterns
-Use this function to specify glob patterns for files in a specified job directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format.
+Use this function to specify glob patterns for files in a specified job directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
 
 * **URL:**  ``/settings/techsupport-job-matchers``
 * **Method:** ``POST``
