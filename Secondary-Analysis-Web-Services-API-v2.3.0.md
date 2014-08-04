@@ -1389,7 +1389,7 @@ Use this function to obtain glob patterns specifying files in a specified job di
 
 * **URL:**  ``/settings/techsupport-job-matchers``
 * **Method:** ``GET``
-* **Returns:** ``A list of glob patterns.``
+* **Returns:** ``List<String>``
 
 ### <a name="SET_SetJobGlob"></a> Set Job Directory Tech Support Glob Patterns
 Use this function to specify glob patterns for files in a specified job directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format.
