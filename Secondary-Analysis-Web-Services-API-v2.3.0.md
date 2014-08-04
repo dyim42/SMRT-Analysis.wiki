@@ -298,7 +298,7 @@ The set of search and filtering parameters available is extensive, flexible, and
 Arguments can be passed as JSON objects. For example: ``options={“sortOrder”:“asc”, “sortBy”:“name”, “page”:1}``
 
 ## <a name="EX"></a> Examples
-Commonly-used methods include sample curl commands and sample returned values. The examples include a user named ``administrator`` and a PacBio instrument located at ``http://pssc1:8080/``.
+Commonly-used methods include sample curl commands and sample returned values. The examples include a user named ``administrator`` and an instrument located at ``http://pssc1:8080/``.
 
 ## <a name="REF_SVC"></a> Reference Service
 The References Service includes functions that you use to manage the reference sequences used in secondary analysis. (Reference sequences are used to map reads against a reference genome for resequencing and for filtering reads.)
@@ -1296,14 +1296,14 @@ Use this function to validate the URI (Universal Resource Identifier) path that 
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_GetURI"></a> Get Instrument URIs Function
-Use this function to obtain the URI (Universal Resource Identifier) that specifies the location of the PacBio instrument(s) running the Instrument Control Web Services.
+Use this function to obtain the URI (Universal Resource Identifier) that specifies the location of the instrument(s) running the Instrument Control Web Services.
 
 * **URL:**  ``/settings/instrument-uris``
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
 
 ### <a name="SET_SetURI"></a> Add Instrument URIs Function
-Use this function to **specify** the URI (Universal Resource Identifier) that specifies the location of the PacBio instrument(s) running the Instrument Control Web Services.
+Use this function to **specify** the URI (Universal Resource Identifier) that specifies the location of the instrument(s) running the Instrument Control Web Services.
 
 * **URL:**  ``/settings/instrument-uris``
 * **Method:** ``POST``,  ``PUT``
@@ -1311,7 +1311,7 @@ Use this function to **specify** the URI (Universal Resource Identifier) that sp
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_DelURI"></a> Remove Instrument URIs Function
-Use this function to **remove** the URI (Universal Resource Identifier) that specifies the location of the PacBio instrument(s) running the Instrument Control Web Services.
+Use this function to **remove** the URI (Universal Resource Identifier) that specifies the location of the instrument(s) running the Instrument Control Web Services.
 
 * **URL:**  ``/settings/instrument-uris``
 * **Method:** ``DELETE``
@@ -1319,7 +1319,7 @@ Use this function to **remove** the URI (Universal Resource Identifier) that spe
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_TestURI"></a> Test Instrument URIs Function
-Use this function to **test** the URI (Universal Resource Identifier) that specifies the location of the PacBio instrument(s) running the Instrument Control Web Services.
+Use this function to **test** the URI (Universal Resource Identifier) that specifies the location of the instrument(s) running the Instrument Control Web Services.
 
 * **URL:**  ``settings/instrument-uris/test``
 * **Method:** ``POST``
@@ -1387,28 +1387,28 @@ Use this function to **enable** or **disable** the Protocol Selector wizard.
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_GetJobGlob"></a> Get Job Directory Tech Support Glob Patterns
-Use this function to obtain glob patterns specifying files in a specified job directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
+Use this function to obtain glob patterns specifying files in a specified job directory that can be sent to Pacific Biosciences Technical Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
 
 * **URL:**  ``/settings/techsupport-job-matchers``
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
 
 ### <a name="SET_SetJobGlob"></a> Set Job Directory Tech Support Glob Patterns
-Use this function to specify glob patterns for files in a specified job directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
+Use this function to specify glob patterns for files in a specified job directory that can be sent to Pacific Biosciences Technical Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
 
 * **URL:**  ``/settings/techsupport-job-matchers``
 * **Method:** ``POST``
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_GetTopGlob"></a> Get Install Directory Tech Support Glob Patterns
-Use this function to obtain glob patterns specifying files in the Install directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
+Use this function to obtain glob patterns specifying files in the Install directory that can be sent to Pacific Biosciences Technical Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
 
 * **URL:**  ``/settings/techsupport-topdir-matchers``
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
 
 ### <a name="SET_SetTopGlob"></a> Set Install Directory Tech Support Glob Patterns
-Use this function to specify glob patterns for files in the Install directory that can be sent to PacBio Tech Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
+Use this function to specify glob patterns for files in the Install directory that can be sent to Pacific Biosciences Technical Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
 
 * **URL:**  ``/settings/techsupport-topdir-matchers``
 * **Method:** ``POST``
