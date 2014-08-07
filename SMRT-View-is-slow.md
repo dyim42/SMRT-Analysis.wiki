@@ -13,3 +13,6 @@ export JAVA_OPTS="-d64 -server -Xmx8g
 
 ### 3.  Change to a faster file system (flash, or local).
 This may not be possible, but SMRT View will perform better if it can read the cmp.h5 files quicker.  This can be achieved by changing the installation directory to a faster file system, such as flash, or running jobs on a local file system.
+
+### 4.  Split your reference genome
+Split your reference into smaller pieces (e.x. one file per chromosome) and re-run in several jobs.  This would decrease the burden on SMRT View and improve performance.
