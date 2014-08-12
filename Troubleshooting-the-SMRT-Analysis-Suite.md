@@ -28,7 +28,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
   * [[ SMRT Portal Lost administrator password ]]
   * [[ SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder" ]]
 * Creating/Running Jobs
-   * [[ SMRT® Portal job fails ]]
+   * [[ SMRT Portal job fails ]]
    * [[ Common SMRT® Portal errors ]]
    * [[ RS HGAP Assembly protocol fails in SMRT Portal]]
    * [[ smrtpipe.log Error: java.lang.OutOfMemoryError: Java heap space]]
@@ -52,7 +52,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 
 
 ## SMRT View
-  * [[ SMRT® View does not launch ]]
+  * [[ SMRT View does not launch ]]
   * [[ SMRT View is slow ]]
   * [[ SMRT View is downloaded from the server every time you access it ]]
   * [[ SMRT View does not show reads in the details panel ]]
