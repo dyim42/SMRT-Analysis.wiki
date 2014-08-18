@@ -1,0 +1,3 @@
+SMRT View is designed to use system resources as efficiently as possible, but when using it to visualize large genomes, application and system resource limits can easily be crossed.  When running SMRT View from the same Tomcat instance as SMRT Portal, this will cause SMRT Portal to crash as well.  One way to address this is to increase the available heap as described below.  Another is to run SMRT View on another Tomcat instance (see the SMRT View Alternate Configurations/Running SMRT View in a different tomcat instance below).
+
+In order to increase the heap size for tomcat, edit the file $SMRT_ROOT/admin/bin/tomcatd-initd and in the line starting with "export JAVA_OPTS=" modify the -Xmx argument to a higher value (e.g change it from -Xmx8g to -Xmx16g).
