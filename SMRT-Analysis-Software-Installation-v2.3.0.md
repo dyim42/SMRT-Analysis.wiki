@@ -99,10 +99,8 @@ SMRT Analysis includes the following third-party software packages bundled withi
 ##Release Notes##
 See: 
 
-* [SMRT Analysis Release Notes v2.2.0](SMRT-Analysis-Release-Notes-v2.2.0)
-* [SMRT Analysis Release Notes v2.2.0.p1](SMRT-Analysis-Release-Notes-v2.2.0.p1)
-* [SMRT Analysis Release Notes v2.2.0.p2](SMRT-Analysis-Release-Notes-v2.2.0.p2), and 
-* [SMRT Analysis Release Notes v2.2.0.p3](SMRT-Analysis-Release-Notes-v2.2.0.p3) for changes and known issues. 
+* [SMRT Analysis Release Notes v2.2.3](SMRT-Analysis-Release-Notes-v2.2.3) for changes and known issues.
+
 
 You can find the latest version of this document on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
@@ -589,4 +587,4 @@ Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image 
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
-**P/N 100-321-100-03**
+**P/N 100-376-500-01**
