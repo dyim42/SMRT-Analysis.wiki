@@ -470,17 +470,18 @@ ln -s /path/to/NFS/mounted/offline_storage $SMRT_ROOT/userdata
 
 ###Supported Upgrade Path###
 
-* For SMRT Analysis v2.2.0, **only** upgrades directly from **v2.1.1** or **v2.1.0** are supported.
+* For SMRT Analysis v2.3.0, **only** upgrades directly from **v2.2.0** are supported.  **Correct?**
 
 * SMRT Analysis does **not** support upgrades from SMRT Analysis v2.0.1 or earlier. The recommended upgrade path is to incrementally upgrade to each version, that is:
 
-  ``1.4 -> 2.0.0 -> 2.0.1 -> 2.1.0 -> 2.2.0``
+  ``1.4 -> 2.0.0 -> 2.0.1 -> 2.1.0 -> 2.2.0 ->2.3.0``
 
-Alternately, you may opt for a [fresh installation] (#installation-details) of SMRT Analysis v2.2.0 and then manually import old SMRT Cells and jobs to preserve analysis history.
+Alternately, you may opt for a [fresh installation] (#installation-details) of SMRT Analysis v2.3.0 and then manually import old SMRT Cells and jobs to preserve analysis history.
 
 See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis:
 * [[SMRT Analysis Software Installation v2.0.1]]
 * [[SMRT Analysis Software Installation v2.1]]
+* [[SMRT Analysis Software Installation v2.2]]
 
 
 ###Run the Upgrader###
@@ -521,22 +522,10 @@ $SMRT_ROOT/admin/bin/smrtportald-initd start
 $SMRT_ROOT/admin/bin/kodosd start
 ```
 
-
-
-
-
-
-
-
 ##Known Install Problems and Workarounds##
 
-
-
-
 ###Remote Storage Issues###
-In several installations, problems have been encountered with the mysql portion of the install due to the inability of the mysql scripts to change ownership (and possibly to change perm
-issions) of files in $SMRT_ROOT/userdata/runtime/tmp.  In each case, userdata was linked to remote NFS storage where the problem could be demonstrated with simple tests like creating a
-temporary file and running chown on it.  The best method to resolve this problem is to fix the storage issue, but the following workaround can be used instead:
+In several installations, problems have been encountered with the mysql portion of the install due to the inability of the mysql scripts to change ownership (and possibly to change permissions) of files in $SMRT_ROOT/userdata/runtime/tmp.  In each case, userdata was linked to remote NFS storage where the problem could be demonstrated with simple tests like creating a temporary file and running ``chown`` on it. The best method to resolve this problem is to fix the storage issue, but the following workaround can be used instead:
 
 ```
 
