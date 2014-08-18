@@ -49,6 +49,8 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Reference upgrades fail]]
    * [[ Troubleshooting Kodos Secondary Auto Analysis]]
    * [[ Delete SMRT Cells from SMRT Portal]]
+* Known System Issues
+   * [[ SMRT View runs out of resources ]]
 
 
 ## SMRT View
@@ -58,6 +60,8 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
   * [[ SMRT View does not show reads in the details panel ]]
   * [[ SMRT View crashes while browsing ]]
   * [[ SMRT View security certificate warning message ]]
+* Alternate Configurations
+  * [[ Running SMRT View in a different tomcat instance ]]
  
 ## Celera® Assembler
   * [[ Stopping Celera Assembler jobs ]]
