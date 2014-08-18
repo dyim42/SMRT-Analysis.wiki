@@ -481,7 +481,7 @@ Alternately, you may opt for a [fresh installation] (#installation-details) of S
 See [[Official Documentation]] for upgrading from earlier versions of SMRT Analysis:
 * [[SMRT Analysis Software Installation v2.0.1]]
 * [[SMRT Analysis Software Installation v2.1]]
-* [[SMRT Analysis Software Installation v2.2]]
+* [[SMRT Analysis Software Installation v2.2.0]]
 
 
 ###Run the Upgrader###
