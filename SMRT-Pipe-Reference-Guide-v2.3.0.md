@@ -810,17 +810,17 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 ###Parameters:###
 
-* ``maxHits``: Default value = ``None``, Attempts to find sub-optimal alignments and report up to this many hits per read. **(Optional)**
+* ``maxHits``: Default value = ``10``, Attempts to find sub-optimal alignments and report up to this many hits per read. **(Optional)**
 
-* ``minAnchorSize``: Default value = ``None``, Ignores anchors **smaller** than this size when finding candidate hits for dynamic programming alignment. **(Optional)**
+* ``minAnchorSize``: Default value = ``12``, Ignores anchors **smaller** than this size when finding candidate hits for dynamic programming alignment. **(Optional)**
 
-* ``maxDivergence``: Default value = ``None``, Specifies maximum divergence between read and reference to allow a mapping. Divergence = (1 - accuracy).
+* ``maxDivergence``: Default value = ``30``, Specifies maximum divergence between read and reference to allow a mapping. Divergence = (1 - accuracy).
 
 * ``placeRepeatsRandomly``: Default value = ``True``, Specifies that if BLASR maps a read to more than one location with equal probability, then it **randomly** selects which location it chooses as the best location. If **not** set, defaults to the first on the list of matches.
 
 * ``pbalign_opts``: Default value = ``--seed=1 --minAccuracy=0.75 --minLength=50 --concordant --algorithmOptions="-useQuality"``, Specifies default options passed to the underlying ``pbalign`` script.
 
-* ``pbalign_advanced_opts``: Default value = ``Empty string``, Passes advanced options to the underlying ``pbalign.py`` script. **(Optional)**
+* ``pbalign_advanced_opts``: Default value = ``Empty string``, Passes advanced options to the underlying ``pbalign.py`` script. **(Optional)**  **Note:** This option is now exposed in SMRT Portal to give advanced users more freedom to pass non-standard parameters to the underlying ``pbalign`` script. However, this option must be used with care.
 
   * ``--useccs``: Default value = ``None``, A parameter sent to the underlying ``pbalign.py`` script via the ``pbalign_opts`` or ``pbalign_advanced_opts`` parameters Values are ``{useccsdenovo|useccs|useccsall}``. **(Optional)**
 
@@ -833,7 +833,6 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 * ``sambam``: Default value = ``False``, Specifies whether to output a BAM representation of the cmp.h5 file. **(Optional)**
 
 * ``gff2Bed``: Default value = ``False``, Specifies whether to output a BED representation of the depth of coverage summary. **(Optional)**
-
 
 ## <a name="P_ISO_CLASS"></a> P_IsoSeqClassify Module
 
@@ -862,15 +861,13 @@ This module is used for cDNA analysis, including cDNA reads quality control and 
 
 * ``classify_summary.txt``: A text file summarizing ``P_IsoSeqClassify`` results.
 
-* ``aligned_flnc_reads_of_insert.sam|bam|cmp.h5``: A SAM|BAM|cmp.h5 file containing alignments of full-length non-chimeric reads, and the reference sequence.
-
 * ``aligned_consensus_isoforms.sam|bam|cmp.h5``: A SAM|BAM|cmp.h5 file containing alignments of predicted consensus isoforms, and the reference sequence.
 
 ###Parameters:###
 
 * ``minSeqLen``: Default value = ``300``, Minimum length of reads of insert to pass filter.
 
-* ``customizedPrimerFa``: A FASTA file containing customized primers, which will be used to detect primers in reads of insert.
+* ``customizedPrimerFa``: Default value = ``Empty string``. A FASTA file containing customized primers, which will be used to detect primers in reads of insert. **(Optional)**
 
 * ``ignorePolyA``: Default value = ``False``, Specifies whether or not full-length reads of insert require polyA tails.
 
