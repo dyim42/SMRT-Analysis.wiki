@@ -817,15 +817,15 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 * ``pbalign_opts``: Default value = ``--seed=1 --minAccuracy=0.75 --minLength=50 --concordant --algorithmOptions="-useQuality"``, Specifies default options passed to the underlying ``pbalign`` script.
 
-* ``pbalign_advanced_opts``: Default value = ``Empty string``, Pass advanced options to the underlying ``pbalign.py`` script. (Optional)
+* ``pbalign_advanced_opts``: Default value = ``Empty string``, Pass advanced options to the underlying ``pbalign.py`` script. **(Optional)**
 
   * ``--useccs``: Default value = ``None``, A parameter sent to the underlying ``pbalign.py`` script via the ``pbalign_opts`` or ``pbalign_advanced_opts`` parameter value above. Values are ``{useccsdenovo|useccs|useccsall}``. **(Optional)**
 
-  * ``useccsdenovo``: Maps just the _de novo_ called sequence and report. (Does not include quality values.)
+     * ``useccsdenovo``: Maps just the _de novo_ called sequence and report. (Does not include quality values.)
 
-  * ``useccs``: Maps the _de novo_ called sequence, then aligns full passes to the sequence that the _de novo_ called sequence aligns to.
+     * ``useccs``: Maps the _de novo_ called sequence, then aligns full passes to the sequence that the _de novo_ called sequence aligns to.
 
-  * ``useccsall``: Maps the _de novo_ called sequence, then aligns all passes (even ones that do not span the length of the template) to the sequence the _de novo_ called sequence aligned to.
+     * ``useccsall``: Maps the _de novo_ called sequence, then aligns all passes (even ones that do not span the length of the template) to the sequence the _de novo_ called sequence aligned to.
 
 * ``sambam``: Default value = ``False``, Specifies whether to output a BAM representation of the cmp.h5 file. **(Optional)**
 
