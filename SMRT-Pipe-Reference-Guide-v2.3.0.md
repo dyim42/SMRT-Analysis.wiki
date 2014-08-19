@@ -810,8 +810,6 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 ###Parameters:###
 
-* ``load_pulses``: Default value = ``True``, Specifies whether to load pulse metric information into the cmp.h5 file. **(Optional)**
-
 * ``maxHits``: Default value = ``None``, Attempts to find sub-optimal alignments and report up to this many hits per read. **(Optional)**
 
 * ``minAnchorSize``: Default value = ``None``, Ignores anchors **smaller** than this size when finding candidate hits for dynamic programming alignment. **(Optional)**
@@ -824,9 +822,9 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 * ``pbalign_advanced_opts``: Default value = ``Empty string``, Passes advanced options to the underlying ``pbalign.py`` script. **(Optional)**
 
-  * ``--useccs``: Default value = ``None``, A parameter sent to the underlying ``pbalign.py`` script via the ``pbalign_opts`` or ``pbalign_advanced_opts`` parameter value above. Values are ``{useccsdenovo|useccs|useccsall}``. **(Optional)**
+  * ``--useccs``: Default value = ``None``, A parameter sent to the underlying ``pbalign.py`` script via the ``pbalign_opts`` or ``pbalign_advanced_opts`` parameters Values are ``{useccsdenovo|useccs|useccsall}``. **(Optional)**
 
-     * ``useccsdenovo``: Maps just the _de novo_ called sequence and report. (Does not include quality values.)
+     * ``useccsdenovo``: Maps just the _de novo_ called sequence and report. (Does **not** include quality values.)
 
      * ``useccs``: Maps the _de novo_ called sequence, then aligns full passes to the sequence that the _de novo_ called sequence aligns to.
 
