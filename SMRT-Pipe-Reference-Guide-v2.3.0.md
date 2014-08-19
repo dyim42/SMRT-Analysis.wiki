@@ -394,10 +394,14 @@ smrtpipe.py --examples
 
 ### <a name="PRO_ISO"></a> RS_IsoSeq (Beta):
 
-* Reads are filtered by length and quality and then mapped against the reference using GMAP to span introns.
+* Reads of insert from SMRT Cell cDNA modules are generated, filtered by length and quality, classified into full-length or non-full-length, chimeric or non-chimeric reads, and then mapped against the reference using GMAP to span introns.
+
+* de novo consensus isoforms are predicted from classified reads of insert optionally using the ICE (Iterative Clustering and Error Correction) algorithm, and optionally polished via Quiver and classified into High-QV and Low-QV isoforms. 
+
 ```
 * P_CCS
-* P_IsoSeq
+* P_IsoSeqClassify
+* P_IsoSeqCluster
 ```
 
 ### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (Beta):
