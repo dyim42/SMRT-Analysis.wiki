@@ -1218,7 +1218,10 @@ This module provides access to the ``pbbarcode`` command-line tools, which you u
 
 * ``/data/barcode.fofn``: Contains a list of files.
 
-* ``/data/aligned_reads.cmp.h5``
+* Other files are output based on the protocol used to call the ``P_Barcode`` module. Example:
+``/data/aligned_reads.cmp.h5``, returned by the RS_Resequencing_Barcode protocol.
+
+
 
 
 ## <a name="P_AMP"></a> P_LongAmpliconAnalysis Module
