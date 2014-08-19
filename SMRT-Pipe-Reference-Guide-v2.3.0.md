@@ -822,7 +822,7 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 * ``pbalign_opts``: Default value = ``--seed=1 --minAccuracy=0.75 --minLength=50 --concordant --algorithmOptions="-useQuality"``, Specifies default options passed to the underlying ``pbalign`` script.
 
-* ``pbalign_advanced_opts``: Default value = ``Empty string``, Pass advanced options to the underlying ``pbalign.py`` script. **(Optional)**
+* ``pbalign_advanced_opts``: Default value = ``Empty string``, Passes advanced options to the underlying ``pbalign.py`` script. **(Optional)**
 
   * ``--useccs``: Default value = ``None``, A parameter sent to the underlying ``pbalign.py`` script via the ``pbalign_opts`` or ``pbalign_advanced_opts`` parameter value above. Values are ``{useccsdenovo|useccs|useccsall}``. **(Optional)**
 
