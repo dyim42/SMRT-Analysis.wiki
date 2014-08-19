@@ -818,7 +818,7 @@ If the ``P_Filter`` module is run first, then **only** the reads which passed fi
 
 * ``maxDivergence``: Default value = ``None``, Specifies maximum divergence between read and reference to allow a mapping. Divergence = (1 - accuracy).
 
-* ``placeRepeatsRandomly``: Default value = ``True``, Specifies that if BLASR maps a read to more than one location with equal probability, then it randomly selects which location it chooses as the best location. If not set, defaults to the first on the list of matches.
+* ``placeRepeatsRandomly``: Default value = ``True``, Specifies that if BLASR maps a read to more than one location with equal probability, then it **randomly** selects which location it chooses as the best location. If **not** set, defaults to the first on the list of matches.
 
 * ``pbalign_opts``: Default value = ``--seed=1 --minAccuracy=0.75 --minLength=50 --concordant --algorithmOptions="-useQuality"``, Specifies default options passed to the underlying ``pbalign`` script.
 
