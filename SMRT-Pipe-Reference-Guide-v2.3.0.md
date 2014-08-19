@@ -880,7 +880,7 @@ This module is used for cDNA analysis, including cDNA reads quality control and 
 
 ## <a name="P_ISO_CLUS"></a> P_IsoSeqCluster Module
 
-This module is used for cDNA analysis, including de novo consensus isoforms prediction and polishing.
+This module is used for cDNA analysis, including _de novo_ consensus isoforms prediction and polishing.
 
 1. The module **optionally** predicts _de novo_ consensus isoforms from classified reads of insert using the ICE (Iterative Clustering and Error Correction) algorithm.
 
