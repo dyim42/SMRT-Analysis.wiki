@@ -914,7 +914,7 @@ This module is used for cDNA analysis, including _de novo_ consensus isoforms pr
 
 * ``cluster``: Default value = ``False``, Specifies whether or not to predict _de novo_ consensus isoforms using the ICE (Iterative Clustering and Error correction) algorithm.
 
-* ``cDNASize``: Default value = ``under1k``, Specifies the estimated cDNA size. Values are {“under1k”|”between1k2k”|”between2k3k”|”above3k”}
+* ``cDNASize``: Default value = ``under1k``, Specifies the estimated cDNA size. Values are ``{“under1k”|”between1k2k”|”between2k3k”|”above3k”}``
 
 * ``quiver``: Default value = ``False``, Specifies whether or not to call Quiver to polish consensus isoforms.
 
