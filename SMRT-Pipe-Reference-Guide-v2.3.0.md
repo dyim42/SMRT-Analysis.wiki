@@ -861,8 +861,6 @@ This module is used for cDNA analysis, including cDNA reads quality control and 
 
 * ``classify_summary.txt``: A text file summarizing ``P_IsoSeqClassify`` results.
 
-* ``aligned_consensus_isoforms.sam|bam|cmp.h5``: A SAM|BAM|cmp.h5 file containing alignments of predicted consensus isoforms, and the reference sequence.
-
 ###Parameters:###
 
 * ``minSeqLen``: Default value = ``300``, Minimum length of reads of insert to pass filter.
