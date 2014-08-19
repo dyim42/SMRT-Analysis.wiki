@@ -397,7 +397,7 @@ smrtpipe.py --examples
 
 * Reads of insert from SMRT Cell cDNA modules are generated, filtered by length and quality, classified into full-length or non-full-length, chimeric or non-chimeric reads, and then mapped against the reference using GMAP to span introns.
 
-* de novo consensus isoforms are predicted from classified reads of insert optionally using the ICE (Iterative Clustering and Error Correction) algorithm, and optionally polished via Quiver and classified into High-QV and Low-QV isoforms. 
+* _de novo_ consensus isoforms are predicted from classified reads of insert optionally using the ICE (Iterative Clustering and Error Correction) algorithm, and optionally polished via Quiver and classified into High-QV and Low-QV isoforms. 
 
 ```
 * P_CCS
@@ -882,7 +882,7 @@ This module is used for cDNA analysis, including cDNA reads quality control and 
 
 This module is used for cDNA analysis, including de novo consensus isoforms prediction and polishing.
 
-1. The module **optionally** predicts de novo consensus isoforms from classified reads of insert using the ICE (Iterative Clustering and Error Correction) algorithm.
+1. The module **optionally** predicts _de novo_ consensus isoforms from classified reads of insert using the ICE (Iterative Clustering and Error Correction) algorithm.
 
 2. The module **optionally** polishes predicted consensus isoforms using Quiver and classifies the polished isoforms into high-QV or low-QV isoforms based on user-specified criteria.
 
