@@ -863,7 +863,7 @@ This module is used for cDNA analysis, including cDNA reads quality control and 
 
 ###Parameters:###
 
-* ``minSeqLen``: Default value = ``300``, Minimum length of reads of insert to pass filter.
+* ``minSeqLen``: Default value = ``300``, Minimum length of reads of insert to analyze.
 
 * ``customizedPrimerFa``: Default value = ``Empty string``. A FASTA file containing customized primers, which will be used to detect primers in reads of insert. **(Optional)**
 
