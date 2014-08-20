@@ -5,14 +5,14 @@
 * [HTTP Response Codes] (#HCODE)
 * [Search Conventions] (#CONV)
 * [Examples] (#EX)
-* [Reference Service] (#REF_SVC)
- *  [List References Function] (#REF_List_Ref)
- *  [Reference Details Function] (#REF_Ref_Det)
- *  [List References by Type Function] (#REF_List_Ref_Type)
- *  [Create Reference Function] (#REF_Create_Ref)
- *  [Save Reference Function] (#REF_Save_Ref) 
- *  [Delete Reference Function] (#REF_Del_Ref)
- *  [List Reference Dropbox Files Function] (#REF_List_DB)
+* [Reference Sequence Service] (#REF_SVC)
+ *  [List Reference Sequences Function] (#REF_List_Ref)
+ *  [Reference Sequence Details Function] (#REF_Ref_Det)
+ *  [List Reference Sequences by Type Function] (#REF_List_Ref_Type)
+ *  [Create Reference Sequences Function] (#REF_Create_Ref)
+ *  [Save Reference Sequences Function] (#REF_Save_Ref) 
+ *  [Delete Reference Sequences Function] (#REF_Del_Ref)
+ *  [List Reference Sequence Dropbox Files Function] (#REF_List_DB)
  *  [RSS Feed Function] (#REF_RSS) 
 * [User Service] (#USER)
  *  [List Users Function] (#USR_List) 
@@ -300,10 +300,10 @@ Arguments can be passed as JSON objects. For example: ``options={“sortOrder”
 ## <a name="EX"></a> Examples
 Commonly-used methods include sample curl commands and sample returned values. The examples include a user named ``administrator`` and an instrument located at ``http://pssc1:8080/``.
 
-## <a name="REF_SVC"></a> Reference Service
-The References Service includes functions that you use to manage the reference sequences used in secondary analysis. (Reference sequences are used to map reads against a reference genome for resequencing and for filtering reads.)
+## <a name="REF_SVC"></a> Reference Sequence Service
+The Reference Sequence Service includes functions that you use to manage the reference sequences used in secondary analysis. (Reference sequences are used to map reads against a reference genome for resequencing and for filtering reads.)
 
-### <a name="REF_List_Ref"></a> List References Function
+### <a name="REF_List_Ref"></a> List Reference Sequences Function
 Use this function to list the reference sequences available on the system.
 
 * **URL:** ``/reference-sequences``  
@@ -311,7 +311,7 @@ Use this function to list the reference sequences available on the system.
 * **Parameters:**  ``options=SearchOptions`` (Only ``sortOrder`` and ``sortBy`` are supported.)
 * **Returns:** ``PagedList<ReferenceEntry>``
 
-### <a name="REF_Ref_Det"></a> Reference Details Function
+### <a name="REF_Ref_Det"></a> Reference Sequence Details Function
 Use this function to obtain details about a specific reference sequence.
 
 * **URL:** ``/reference-sequences/{id}``  
@@ -319,7 +319,7 @@ Use this function to obtain details about a specific reference sequence.
 * **Parameters:**  ``id=string``
 * **Returns:** ``ReferenceEntry``
 
-### <a name="REF_List_Ref_Type"></a> List References by Type Function
+### <a name="REF_List_Ref_Type"></a> List Reference Sequences by Type Function
 Use this function to list the reference sequences available on the system by their **type**.
 
 * **URL:** ``/reference-sequences/by-type/{name}``  
@@ -329,7 +329,7 @@ Use this function to list the reference sequences available on the system by the
   * ``options=SearchOptions`` (Only ``sortOrder``, ``sortBy`` and ``columnNames`` are supported.)
 * **Returns:** ``PagedList<ReferenceEntry>``
 
-### <a name="REF_Create_Ref"></a> Create Reference Function
+### <a name="REF_Create_Ref"></a> Create Reference Sequence Function
 Use this function to **create** a new reference sequence.
 
 * **URL:** ``/reference-sequences/create`` (Using POST), ``/reference-sequences`` (Using PUT)  
@@ -339,7 +339,7 @@ Use this function to **create** a new reference sequence.
   * ``ReferenceSequence`` (Using PUT)
 * **Returns:** ``PrimaryKey``
 
-### <a name="REF_Save_Ref"></a> Save Reference Function
+### <a name="REF_Save_Ref"></a> Save Reference Sequence Function
 Use this function to **save** a reference sequence.
 
 * **URL:**  ``/reference-sequences/{id}``
@@ -349,7 +349,7 @@ Use this function to **save** a reference sequence.
   * ``data=ReferenceSequence``
 * **Returns:** ``A notice message object``
 
-### <a name="REF_Del_Ref"></a> Delete Reference Function
+### <a name="REF_Del_Ref"></a> Delete Reference Sequence Function
 Use this function to **delete** a reference sequence.
 
 * **URL:**  ``/reference-sequences/{id}``
@@ -357,7 +357,7 @@ Use this function to **delete** a reference sequence.
 * **Parameters:** ``id=string``
 * **Returns:** ``A notice message object``
 
-### <a name="REF_List_DB"></a> List Reference Dropbox Files Function
+### <a name="REF_List_DB"></a> List Reference Sequence Dropbox Files Function
 Use this function to list the reference files located in the Reference Sequence Dropbox.
 
 * **URL:**  ``/reference-sequences/dropbox-files``
