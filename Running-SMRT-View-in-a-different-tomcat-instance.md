@@ -10,4 +10,9 @@ to this:
 where SMRT View is installed on the same machine as SMRT Portal with a tomcat running port 8084.
 ```
 
-The simplest way to install SMRT View is to just do a fresh install of SMRT Analysis choosing different ports for the services when prompted.  You can then launch SMRT View by using $SMRT_ROOT/admin/bin/tomcatd-initd start.
+SMRT View requires access to the same paths where SMRT Portal is installed (it uses data from the references and jobs folders using the same paths that SMRT Portal sees for these files).  This is something that needs to be kept in mind if installing SMRT View on a different machine than SMRT Portal.
+
+The recommended way to install SMRT View is to follow the instructions here https://github.com/PacificBiosciences/DevNet/wiki/SMRT-View
+Note that you will likely have to modify the redist/tomcat/conf/server.xml file to specify unique ports for the machine that you are running it on.
+
+Another simple way to install SMRT View is to just do a fresh install of SMRT Analysis choosing different ports for the services when prompted.  You can then launch SMRT View by using $SMRT_ROOT/admin/bin/tomcatd-initd start.
