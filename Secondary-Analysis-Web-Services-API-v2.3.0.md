@@ -26,14 +26,14 @@
  *  [List User-Defined Fields Function] (#USR_LUDF)
  *  [List User-Defined Field Names Function] (#USR_LUDFN)
 * [Secondary Analysis Input Service] (#SA_SVC)
-  * [List Secondary Inputs Function] (#SA_LInput)
-  * [Secondary Input Details Function] (#SA_InputDet)
-  * [Create Secondary Input Function] (#SA_CR)
-  * [Save Secondary Input Function] (#SA_SA)
-  * [Last Timestamp of Secondary Input Function] (#SA_LTime)
-  * [Import Secondary Input Metadata Function] (#SA_Imp)
+  * [List Secondary Analysis Inputs Function] (#SA_LInput)
+  * [Secondary Analysis Input Details Function] (#SA_InputDet)
+  * [Create Secondary Analysis Input Function] (#SA_CR)
+  * [Save Secondary Analysis Input Function] (#SA_SA)
+  * [Last Timestamp of Secondary Analysis Input Function] (#SA_LTime)
+  * [Import Secondary Analysis Input Metadata Function] (#SA_Imp)
   * [Scan for New Input Metadata Function] (#SA_Scan)
-  * [Delete Secondary Input Function] (#SA_Del)
+  * [Delete Secondary Analysis Input Function] (#SA_Del)
   * [Compatibility Function] (#SA_Comp)
   * [Groups Function] (#SA_Group)
   * [Cleanup Function] (#SA_Clean)
@@ -459,7 +459,7 @@ Use this function to obtain a list of the names of **user-defined fields**. Thes
 ## <a name="SA_SVC"></a> Secondary Analysis Input Service
 The Secondary Analysis Input Service includes functions used to manage the data associated with each SMRT Cell that is included in a secondary analysis job.
 
-### <a name="SA_LInput"></a> List Secondary Inputs Function
+### <a name="SA_LInput"></a> List Secondary Analysis Inputs Function
 Use this function to obtain a list of secondary analysis input.
 
 * **URL:**  ``/inputs``
@@ -467,7 +467,7 @@ Use this function to obtain a list of secondary analysis input.
 * **Parameters:** ``options=SearchOptions``
 * **Returns:** ``PagedList<Input>``
 
-### <a name="SA_InputDet"></a> Secondary Input Details Function
+### <a name="SA_InputDet"></a> Secondary Analysis Input Details Function
 Use this function to obtain details for a specfied secondary analysis input.
 
 * **URL:**  ``/inputs``
@@ -491,7 +491,7 @@ curl http://pssc1:8080/smrtportal/api/jobs/16437/inputs
 }
 ```
 
-### <a name="SA_CR"></a> Create Secondary Input Function
+### <a name="SA_CR"></a> Create Secondary Analysis Input Function
 Use this function to **create** secondary analysis input.
 
 * **URL:**  ``/inputs/create`` (Using POST), ``/inputs`` (Using PUT)
@@ -501,7 +501,7 @@ Use this function to **create** secondary analysis input.
   * ``Input`` (Using PUT)
 * **Returns:** ``PrimaryKey``
 
-### <a name="SA_SA"></a> Save Secondary Input Function
+### <a name="SA_SA"></a> Save Secondary Analysis Input Function
 Use this function to **save** secondary analysis input.
 
 * **URL:**  ``/inputs/{id}``
@@ -511,14 +511,14 @@ Use this function to **save** secondary analysis input.
   * ``id=int``
 * **Returns:** ``A notice message object.``
 
-### <a name="SA_LTime"></a> Last Timestamp of Secondary Input Function
+### <a name="SA_LTime"></a> Last Timestamp of Secondary Analysis Input Function
 Use this function to obtain the time of the last secondary analysis input saved to the database.
 
 * **URL:**  ``/inputs/last-timestamp``
 * **Method:** ``GET``
 * **Returns:** ``Date``
 
-### <a name="SA_Imp"></a> Import Secondary Input Metadata Function
+### <a name="SA_Imp"></a> Import Secondary Analysis Input Metadata Function
 Use this function to **import** secondary analysis input.
 
 * **URL:**  ``/inputs/import``
@@ -624,7 +624,7 @@ def test():
     print( 'jobId = %s' % jobId )     
     startJob(jobId)
 ```
-### <a name="SA_Del"></a> Delete Secondary Input Function
+### <a name="SA_Del"></a> Delete Secondary Analysis Input Function
 Use this function to **delete** specified secondary analysis input. **(Scientists and administrators only)**
 
 * **URL:**  ``/inputs/{id}``
