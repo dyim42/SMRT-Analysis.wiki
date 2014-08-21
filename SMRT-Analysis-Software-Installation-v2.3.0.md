@@ -496,7 +496,7 @@ ln -s /path/to/NFS/mounted/offline_storage $SMRT_ROOT/userdata
 
 ###Supported Upgrade Path###
 
-* For SMRT Analysis v2.3.0, **only** upgrades directly from **v2.2.0** are supported.  **Correct?**
+* For SMRT Analysis v2.3.0, **only** upgrades directly from **v2.2.0** are supported.
 
 * SMRT Analysis does **not** support upgrades from SMRT Analysis v2.0.1 or earlier. The recommended upgrade path is to incrementally upgrade to each version, that is:
 
