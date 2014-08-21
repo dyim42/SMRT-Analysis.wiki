@@ -124,7 +124,7 @@ When running on a cluster, **all** machines in the queue need to be able to see 
 * Post-installation assumptions:
   * No changes to SMRT_USER, SMRT_ROOT, the local hostname and/or IP that was used to install the system.
 
-##Installation Instruction Conventions#
+##Installation Instruction Conventions##
 In the instructions below, several environment variables environment variables are used and must be defined OR you must run the installation with these the proper values substituted for these variables.  The purpose of these variables is merely to clarify where you have options during the installation process; they are not required during or after the install.
 
 * SMRT_ROOT - the full path to the directory in which you are going to install (or have already installed SMRT Analysis)
