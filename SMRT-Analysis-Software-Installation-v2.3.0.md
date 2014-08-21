@@ -128,11 +128,11 @@ When running on a cluster, **all** machines in the queue need to be able to see 
 
 ##Installation Instruction Conventions##
 
-In the instructions below, several environment variables environment variables are used and must be defined OR you must run the installation with these the proper values substituted for these variables.  The purpose of these variables is merely to clarify where you have options during the installation process; they are not required during or after the install.
+In the instructions below, several environment variables are used and must be defined OR you must run the installation with the proper values substituted for these variables.  These variables merely clarify where you have options during the installation process; they are **not** required during or after the install.
 
-* SMRT_ROOT - the full path to the directory in which you are going to install (or have already installed SMRT Analysis)
-* SMRT_USER - the username of the user that will install and run the SMRT Analysis daemons and tools (or was used to do so in previous installs); should be the same value as $(id -nu)
-* SMRT_GROUP - default group name for SMRT_USER; should be the same value as $(id -ng)
+* ``SMRT_ROOT``: The full path to the directory in which you are going to install, or have already installed, SMRT Analysis.
+* ``SMRT_USER``: The username of the user who will install and run the SMRT Analysis daemons and tools; or was used to do so in previous installs. This should be the same value as ``$(id -nu)``.
+* ``SMRT_GROUP``: The default group name for ``SMRT_USER``. This hould be the same value as ``$(id -ng)``.
 
 #Getting Started#
 
