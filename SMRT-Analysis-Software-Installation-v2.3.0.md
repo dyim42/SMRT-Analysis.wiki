@@ -110,7 +110,9 @@ You can find the latest version of this document on the Pacific Biosciences DevN
 #Introduction#
 SMRT Analysis is designed to be installed on a wide variety of 64-bit Linux distributions **without** requiring root access. The installation is all within a single directory tree and includes embedded Apache Tomcat and MySQL servers as well as the whole set of analysis tools and the libraries to support them all.  
 
-The input and output data as well as the temporary data used by the system may be located on local storage or network storage and there are two directories or softlinks created in the root directory during the initial installation to point to this "userdata" and "tmpdir".  When running on a cluster, all machines in the queue need to be able to see the install directory and any remotely mounted directories used for the data at the same paths as those used on the server where the tools are installed.
+The input and output data as well as the temporary data used by the system may be located on local storage or network storage and there are two directories or softlinks created in the root directory during the initial installation to point to this ``userdata`` and ``tmpdir``.  
+
+When running on a cluster, **all** machines in the queue need to be able to see the install directory and any remotely mounted directories used for the data at the same paths as those used on the server where the tools are installed.
 
 ##SMRT Analysis Installation Environment Assumptions#
 * A 64-bit Linux machine with a ``libc`` version greater than 2.5.
