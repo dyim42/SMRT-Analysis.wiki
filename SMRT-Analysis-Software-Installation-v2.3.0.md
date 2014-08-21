@@ -4,7 +4,7 @@
   * [Bundled Software] (#bundled-software)
   * [Release Notes] (#release-notes)
 * [Introduction] (#introduction)
-  * [SMRT Analysis Install Environment Assumptions] (#smrtanalysis-install-env)
+  * [SMRT Analysis Installation Environment Assumptions] (#smrtanalysis-install-env)
   * [Installation Instruction Conventions] (#installation-conventions)
 * [Getting Started] (#getting-started)
   * [Download SMRT Analysis] (#download-smrt-analysis)
@@ -41,7 +41,7 @@
 #What's New?#
 
 ###Reorganized Directory Structure###
-Starting with SMRT Analysis v2.1.0, a new directory structure is being employed.  Instead of the environment variable ``$SEYMOUR_HOME``, ``$SMRT_ROOT`` is defined as the top-level directory of the SMRT Analysis installation.  Please ensure that these variables are not defined explicitly in any ``setup.sh`` files or elsewhere, such as in user ``.bash*`` files, ``/etc/profile``, or scripts in ``/etc/profile.d/``.  Although not a strict requirement, we recommend ``SMRT_ROOT=/opt/smrtanalysis/``.
+Starting with SMRT Analysis v2.1.0, the directory structure has changed.  Instead of the environment variable ``$SEYMOUR_HOME``, ``$SMRT_ROOT`` is defined as the top-level directory of the SMRT Analysis installation.  Please ensure that these variables are not defined explicitly in any ``setup.sh`` files or elsewhere, such as in user ``.bash*`` files, ``/etc/profile``, or scripts in ``/etc/profile.d/``.  Although not a strict requirement, we recommend ``SMRT_ROOT=/opt/smrtanalysis/``.
 
 Below is a typical directory hierarchy of ``$SMRT_ROOT`` ("`->`" = symbolic link):
 
@@ -108,17 +108,19 @@ See:
 You can find the latest version of this document on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
 #Introduction#
-SMRT Analysis is designed to be installed on a wide variety of 64-bit Linux distributions without requiring root access.  The installation is all within a single directory tree and includes embedded Apache Tomcat and MySQL servers as well as the whole set of analysis tools and the libraries to support them all.  The input and output data as well as the temporary data used by the system may be located on local storage or network storage and there are two directories or softlinks created in the root directory during the initial installation to point to this "userdata" and "tmpdir".  When running on a cluster, all machines in the queue need to be able to see the install directory and any remotely mounted directories used for the data at the same paths as those used on the server where the tools are installed.
+SMRT Analysis is designed to be installed on a wide variety of 64-bit Linux distributions **without** requiring root access. The installation is all within a single directory tree and includes embedded Apache Tomcat and MySQL servers as well as the whole set of analysis tools and the libraries to support them all.  
 
-##SMRT Analysis Install Environment Assumptions#
-* installing on a 64-bit Linux machine with a libc version greater than 2.5
-* installing as the same non-root user (SMRT_USER) that will be used to run the system
-* if upgrading, doing it as the same user with the same root directory (SMRT_ROOT) as used previously
-* the SMRT_USER has full permissions in the file system in the SMRT_ROOT directory and in all linked directories for tmpdir and userdata (common problems include NFS setup problems, ACLs, etc.)
-* when running distributed, all other nodes have the same path for SMRT_ROOT and for all linked directories
-* no other daemon's are running on the same ports chosen for the Tomcat and MySQL servers during the install
-* post install assumptions:
-  * SMRT_USER, SMRT_ROOT, the local hostname and/or IP that was used to install the system do not change
+The input and output data as well as the temporary data used by the system may be located on local storage or network storage and there are two directories or softlinks created in the root directory during the initial installation to point to this "userdata" and "tmpdir".  When running on a cluster, all machines in the queue need to be able to see the install directory and any remotely mounted directories used for the data at the same paths as those used on the server where the tools are installed.
+
+##SMRT Analysis Installation Environment Assumptions#
+* A 64-bit Linux machine with a ``libc`` version greater than 2.5.
+* Installing as the same non-root user (SMRT_USER) that will be used to run the system.
+* if upgrading, the same user with the same root directory (``SMRT_ROOT``) as used previously.
+* The SMRT_USER has full permissions in the file system in the ``SMRT_ROOT`` directory and in all linked directories for ``tmpdir`` and ``userdata``. (Common problems include NFS setup problems, ACLs, and so on.)
+* When running in distributed mode, all other nodes have the **same path** for ``SMRT_ROOT`` and for all linked directories.
+* During the installation, no other daemons are running on the same ports chosen for the Tomcat and MySQL servers.
+* Post-installation assumptions:
+  * No changes to SMRT_USER, SMRT_ROOT, the local hostname and/or IP that was used to install the system.
 
 ##Installation Instruction Conventions#
 In the instructions below, several environment variables environment variables are used and must be defined OR you must run the installation with these the proper values substituted for these variables.  The purpose of these variables is merely to clarify where you have options during the installation process; they are not required during or after the install.
