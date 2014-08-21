@@ -316,10 +316,11 @@ The installation script attempts to discover inputs when possible, and performs 
 2. Performs system hardware, OS, and software prerequisite check.
 3. Identifies valid host names and IP addresses recognized by DNS.
 4. Tomcat web server **main** port and **shutdown** port numbers.
-5. Creates and verifies symbolic links to TMP and USERDATA directories.
-6. MySQL server settings and initializes SMRT Portal database.
-7. Distributed/non-distributed SMRT Pipe jobs
+5. Creates and verifies symbolic links to ``TMP`` and ``USERDATA`` directories.
+6. MySQL server settings and initializes the SMRT Portal database.
+7. Distributed/non-distributed SMRT Pipe jobs.
 8. Job Management System and related parameters for queues and parallel environments.
+
 
   ```
   # see Installation Instruction Conventions for details about SMRT_* variables
@@ -352,7 +353,7 @@ If installing **after** a patch has been released for the software, you can inst
 
 ###Set up Distributed Computing###
 ####Configuring Job Submission Templates####
-Distributed computing is configured by editing three template files:
+You configure distributed computing by editing three template files:
 ```
 $SMRT_ROOT/current/analysis/etc/cluster/<JMS>/start.tmpl
 $SMRT_ROOT/current/analysis/etc/cluster/<JMS>/interactive.tmpl
