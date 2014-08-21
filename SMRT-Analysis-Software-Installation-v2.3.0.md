@@ -31,7 +31,7 @@
     * [Run the Upgrader] (#run-the-upgrader)
     * [Applying Patches During Upgrade] (#applying-patches-during-upgrade)
     * [Start the SMRT Analysis Services] (#start-the-smrt-analysis-services)
-  * [Known Install Problems and Workarounds] (#known-install-problems-and-workarounds)
+  * [Known Installation Problems and Workarounds] (#known-install-problems-and-workarounds)
     * [Remote Storage Issues] (#remote-storage-issues)
     * [ACL Problems] (#acl-problems)
   * [Advanced Deployment](#advanced-deployment)
