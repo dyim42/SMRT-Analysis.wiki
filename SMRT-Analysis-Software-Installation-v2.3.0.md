@@ -361,13 +361,13 @@ $SMRT_ROOT/current/analysis/etc/cluster/<JMS>/kill.tmpl
 ```
 
 #####Specifying the SGE Job Management System#####
-The install script will automatically discover the `queue name` and `parallel environment` name based on the SGE installed on your system.  If you want to configure or add options to the qsub command, you must edit the .tmp files manually.  For example, the default interactive.tmpl looks like the following:
+The install script will automatically discover the `queue name` and `parallel environment` name based on the SGE installed on your system.  If you want to configure or add options to the qsub command, you must edit the .tmp files manually.  For example, the default ``interactive.tmpl`` looks like the following:
 
 ```
 qsub -pe smp ${NPROC} -S /bin/bash -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
 ```
 
-If you are assembling large genomes (>100 Mb) and wish to use the job distribution functionality within Celera Assembler, you must make sure the parallel environment is configured to use the `$pe_slots` allocation rule.  For example, the `smp` parallel environment is configured as follows:
+If you are assembling large genomes (> 100 Mb) and wish to use the job distribution functionality within Celera Assembler, you **must** make sure the parallel environment is configured to use the `$pe_slots` allocation rule.  For example, the `smp` parallel environment is configured as follows:
 
 ```
 $ qconf -sp smp
