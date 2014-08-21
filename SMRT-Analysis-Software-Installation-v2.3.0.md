@@ -118,7 +118,7 @@ SMRT Analysis is designed to be installed on a wide variety of 64-bit Linux dist
 * when running distributed, all other nodes have the same path for SMRT_ROOT and for all linked directories
 * no other daemon's are running on the same ports chosen for the Tomcat and MySQL servers during the install
 * post install assumptions:
-** SMRT_USER, SMRT_ROOT, the local hostname and/or IP that was used to install the system do not change
+  * SMRT_USER, SMRT_ROOT, the local hostname and/or IP that was used to install the system do not change
 
 ##Installation Instruction Conventions#
 In the instructions below, several environment variables environment variables are used and must be defined OR you must run the installation with these the proper values substituted for these variables.  The purpose of these variables is merely to clarify where you have options during the installation process; they are not required during or after the install.
