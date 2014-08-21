@@ -75,6 +75,7 @@ Below is a typical directory hierarchy of ``$SMRT_ROOT`` ("`->`" = symbolic link
 ```
 
 ###Embedded SMRT Portal Application Database###
+
 Pre-built binaries for MySQL Server are now bundled with the SMRT Analysis suite, providing a standalone, isolated environment, free of external system dependencies for the SMRT Portal application database.  This new architecture allows a more seamless installation and upgrade process and provides an additional measure of data security with automated schema backups.
 
 Upon install/upgrade, the default behavior is to embed the database.  All data from the remote database will be migrated to the embedded server.
@@ -82,6 +83,7 @@ Upon install/upgrade, the default behavior is to embed the database.  All data f
 The default behavior can overridden by using the ``--no-bundled-db`` option during install/upgrade.  However, users opting to run an external MySQL instance may have limited support options, and are discouraged from doing so.
 
 ###Bundled Software###
+
 SMRT Analysis includes the following third-party software packages bundled within the application; the application should **not** depend on what is already deployed on the system.
 
 * Apache Tomcat™ 7.0.23
@@ -100,14 +102,13 @@ SMRT Analysis includes the following third-party software packages bundled withi
 **Note:** GATK and associated executables are **no longer** included.
 
 ##Release Notes##
-See: 
 
-* [SMRT Analysis Release Notes v2.3.0](SMRT-Analysis-Release-Notes-v2.3.0) for changes and known issues.
-
+See [SMRT Analysis Release Notes v2.3.0](SMRT-Analysis-Release-Notes-v2.3.0) for changes and known issues.
 
 You can find the latest version of this document on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
 #Introduction#
+
 SMRT Analysis is designed to be installed on a wide variety of 64-bit Linux distributions **without** requiring root access. The installation is all within a single directory tree and includes embedded Apache Tomcat and MySQL servers as well as the whole set of analysis tools and the libraries to support them all.  
 
 The input and output data as well as the temporary data used by the system may be located on local storage or network storage and there are two directories or softlinks created in the root directory during the initial installation to point to this ``userdata`` and ``tmpdir``.  
@@ -115,6 +116,7 @@ The input and output data as well as the temporary data used by the system may b
 When running on a cluster, **all** machines in the queue need to be able to see the install directory and any remotely mounted directories used for the data at the same paths as those used on the server where the tools are installed.
 
 ##SMRT Analysis Installation Environment Assumptions##
+
 * A 64-bit Linux machine with a ``libc`` version greater than 2.5.
 * Installing as the same non-root user (SMRT_USER) that will be used to run the system.
 * if upgrading, the same user with the same root directory (``SMRT_ROOT``) as used previously.
@@ -125,6 +127,7 @@ When running on a cluster, **all** machines in the queue need to be able to see 
   * No changes to SMRT_USER, SMRT_ROOT, the local hostname and/or IP that was used to install the system.
 
 ##Installation Instruction Conventions##
+
 In the instructions below, several environment variables environment variables are used and must be defined OR you must run the installation with these the proper values substituted for these variables.  The purpose of these variables is merely to clarify where you have options during the installation process; they are not required during or after the install.
 
 * SMRT_ROOT - the full path to the directory in which you are going to install (or have already installed SMRT Analysis)
