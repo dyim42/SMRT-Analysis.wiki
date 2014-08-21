@@ -300,7 +300,7 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
 ```
 
 ###Create the SMRT Analysis User###
-We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own **all** SMRT Analysis files, daemon processes, and smrtpipe jobs. Alternatively, the system may be installed and run by an individual user.  Whatever username is chosen, the instructions below assume that you are executing them as that user and refer to that user and it's default group as SMRT_USER and SMRT_GROUP.
+We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own **all** SMRT Analysis files, daemon processes, and smrtpipe jobs. Alternatively, the system may be installed and run by an individual user.  Whatever username is used, the instructions below assume that you are executing them as that user, and refer to that user and it's default group as ``SMRT_USER`` and ``SMRT_GROUP``.
 
 
 ###Create the Installation Path###
