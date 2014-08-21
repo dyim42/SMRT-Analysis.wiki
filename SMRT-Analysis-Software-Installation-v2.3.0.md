@@ -189,7 +189,7 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
   sudo rm $SMRT_ROOT/userdata/database/../../error.log 
   ```  
 
-**These two commands must be run as `smrtanalysis` user.**
+**These two commands must be run as the SMRT_USER. They perform the patch and restart the daemons.**
   ```
   $SMRT_ROOT/admin/bin/smrtupdater <patchfile>
   $SMRT_ROOT/admin/bin/smrtportald-initd start
