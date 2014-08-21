@@ -3,7 +3,7 @@
   * [Embedded SMRT Portal Application Database] (#embedded-smrt-portal-application-database)
   * [Bundled Software] (#bundled-software)
   * [Release Notes] (#release-notes)
-* [Introduction]
+* [Introduction] (#introduction)
   * [SMRT Analysis Install Environment Assumptions] (#smrtanalysis-install-env)
   * [Installation Instruction Conventions] (#installation-conventions)
 * [Getting Started] (#getting-started)
