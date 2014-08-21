@@ -3,6 +3,9 @@
   * [Embedded SMRT Portal Application Database] (#embedded-smrt-portal-application-database)
   * [Bundled Software] (#bundled-software)
   * [Release Notes] (#release-notes)
+* [Introduction]
+  * [SMRT Analysis Install Environment Assumptions] (#smrtanalysis-install-env)
+  * [Installation Instruction Conventions] (#installation-conventions)
 * [Getting Started] (#getting-started)
   * [Download SMRT Analysis] (#download-smrt-analysis)
   * [Installation Summary] (#installation-summary)
@@ -104,6 +107,26 @@ See:
 
 You can find the latest version of this document on the Pacific Biosciences DevNet site; you can also link to it from the main SMRT Analysis web page.
 
+#Introduction#
+SMRT Analysis is designed to be installed on a wide variety of 64-bit Linux distributions without requiring root access.  The installation is all within a single directory tree and includes embedded Apache Tomcat and MySQL servers as well as the whole set of analysis tools and the libraries to support them all.  The input and output data as well as the temporary data used by the system may be located on local storage or network storage and there are two directories or softlinks created in the root directory during the initial installation to point to this "userdata" and "tmpdir".  When running on a cluster, all machines in the queue need to be able to see the install directory and any remotely mounted directories used for the data at the same paths as those used on the server where the tools are installed.
+
+##SMRT Analysis Install Environment Assumptions#
+* installing on a 64-bit Linux machine with a libc version greater than 2.5
+* installing as the same non-root user (SMRT_USER) that will be used to run the system
+* if upgrading, doing it as the same user with the same root directory (SMRT_ROOT) as used previously
+* the SMRT_USER has full permissions in the file system in the SMRT_ROOT directory and in all linked directories for tmpdir and userdata (common problems include NFS setup problems, ACLs, etc.)
+* when running distributed, all other nodes have the same path for SMRT_ROOT and for all linked directories
+* no other daemon's are running on the same ports chosen for the Tomcat and MySQL servers during the install
+* post install assumptions:
+** SMRT_USER, SMRT_ROOT, the local hostname and/or IP that was used to install the system do not change
+
+##Installation Instruction Conventions#
+In the instructions below, several environment variables environment variables are used and must be defined OR you must run the installation with these the proper values substituted for these variables.  The purpose of these variables is merely to clarify where you have options during the installation process; they are not required during or after the install.
+
+* SMRT_ROOT - the full path to the directory in which you are going to install (or have already installed SMRT Analysis)
+* SMRT_USER - the username of the user that will install and run the SMRT Analysis daemons and tools (or was used to do so in previous installs); should be the same value as $(id -nu)
+* SMRT_GROUP - default group name for SMRT_USER; should be the same value as $(id -ng)
+
 #Getting Started#
 
 **Note:** This section contains a summary of the commands used for a **quick installation**.  
@@ -120,12 +143,14 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
  
 ##Installation Summary##
   ```
-  SMRT_ROOT=/opt/smrtanalysis
+  # see Installation Instruction Conventions for details about SMRT_* variables
+  # SMRT_ROOT is the directory where you want to install SMRT Analysis
   sudo mkdir $SMRT_ROOT
-  sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
+  # SMRT_USER and SMRT_GROUP are the user and group you are using to install SMRT Analysis
+  sudo chown $SMRT_USER:$SMRT_GROUP $SMRT_ROOT
 
-  su -l smrtanalysis
-  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-3.run --rootdir $SMRT_ROOT
+  su -l $SMRT_USER
+  bash smrtanalysis-2.3.0.xxxxx.run --rootdir $SMRT_ROOT
 
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
@@ -134,10 +159,12 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
 ##Upgrade Summary##
 
   ```
- su -l smrtanalysis
- SMRT_ROOT=/opt/smrtanalysis
+ # see Installation Instruction Conventions for details about SMRT_* variables
+ # SMRT_USER is the user and group you previously used to install SMRT Analysis
+ su -l $SMRT_USER
+ # SMRT_ROOT is the directory where you previously installed SMRT Analysis 
  $SMRT_ROOT/admin/bin/smrtportald-initd stop 
- $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-2.2.0.133377-patch-3.run smrtanalysis-2.2.0.133377.run
+ $SMRT_ROOT/admin/bin/smrtupdater smrtanalysis-2.3.0.xxxxx.run
  $SMRT_ROOT/admin/bin/smrtportald-initd start
   ```
 
@@ -151,7 +178,8 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
 
 **These two commands must be run as `smrtanalysis` user.**
   ```
-  SMRT_ROOT=/opt/smrtanalysis
+  # see Installation Instruction Conventions for details about SMRT_* variables
+  # SMRT_ROOT is the directory where you previously installed SMRT Analysis
   $SMRT_ROOT/admin/bin/smrtportald-initd stop
   ```
   
@@ -163,7 +191,7 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
 
 **These two commands must be run as `smrtanalysis` user.**
   ```
-  $SMRT_ROOT/admin/bin/smrtupdater smrtanalysis-2.2.0.133377-patch-3.run
+  $SMRT_ROOT/admin/bin/smrtupdater <patchfile>
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   ```
 
@@ -265,7 +293,7 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
 ```
 
 ###Create the SMRT Analysis User###
-We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own **all** SMRT Analysis files, daemon processes, and smrtpipe jobs.   
+We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own **all** SMRT Analysis files, daemon processes, and smrtpipe jobs. Alternatively, the system may be installed and run by an individual user.  Whatever username is chosen, the instructions below assume that you are executing them as that user and refer to that user and it's default group as SMRT_USER and SMRT_GROUP.
 
 
 ###Create the Installation Path###
@@ -278,42 +306,32 @@ If the parent directory `$SMRT_ROOT` is **not** writable by the SMRT Analysis us
 The installation script attempts to discover inputs when possible, and performs the following configurations: 
 
 1. Confirms valid non-root user that will own SMRT Pipe jobs and daemon processes.
-1. Performs system hardware, OS, and software prerequisite check.
-1. Identifies valid host names and IP addresses recognized by DNS.
-1. Tomcat web server **main** port and **shutdown** port numbers.
-1. Creates and verifies symbolic links to TMP and USERDATA directories.
-1. MySQL server settings and initializes SMRT Portal database.
-1. Distributed/non-distributed SMRT Pipe jobs
-1. Job Management System and related parameters for queues and parallel environments.
-
-
-**Option 1:** The SMRT Analysis user has sudo privileges.
-
-For example, if `$SMRT_ROOT` is `/opt/smrtanalysis`, `/opt` is only writable by root, and the SMRT Analysis user is `smrtanalysis` belonging to the group `smrtanalysis`.  
+2. Performs system hardware, OS, and software prerequisite check.
+3. Identifies valid host names and IP addresses recognized by DNS.
+4. Tomcat web server **main** port and **shutdown** port numbers.
+5. Creates and verifies symbolic links to TMP and USERDATA directories.
+6. MySQL server settings and initializes SMRT Portal database.
+7. Distributed/non-distributed SMRT Pipe jobs
+8. Job Management System and related parameters for queues and parallel environments.
 
   ```
-  SMRT_ROOT=/opt/smrtanalysis
+  # see Installation Instruction Conventions for details about SMRT_* variables
+  # SMRT_ROOT is the directory where you want to install SMRT Analysis
   sudo mkdir $SMRT_ROOT
-  sudo chown smrtanalysis:smrtanalysis $SMRT_ROOT
-  ```
+  # SMRT_USER and SMRT_GROUP are the user and group you are using to install SMRT Analysis
+  sudo chown $SMRT_USER:$SMRT_GROUP $SMRT_ROOT
 
-**Option 2:** The SMRT Analysis user does **not** have sudo privileges.
+  su -l $SMRT_USER
+  bash smrtanalysis-2.3.0.xxxxx.run --rootdir $SMRT_ROOT
 
-For example, if you do not have sudo privileges, you can install SMRT Analysis as yourself in your home directory.
-
-  ```
-  SMRT_ROOT=/home/<your_username>/smrtanalysis
-  mkdir $SMRT_ROOT
-  chown smrtanalysis:smrtanalysis $SMRT_ROOT
-  ```
-  ```
-  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-3.run --rootdir $SMRT_ROOT
+  $SMRT_ROOT/admin/bin/smrtportald-initd start
+  $SMRT_ROOT/admin/bin/kodosd start
   ```
   
   If you cancelled out of the install prompt and want to rerun the script without extracting again, you can rerun using the `--no-extract` option:
 
   ```
-  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-3.run --rootdir $SMRT_ROOT --no-extract
+  bash smrtanalysis-2.3.0.xxxxx.run --rootdir $SMRT_ROOT --no-extract
   ```
 
 
@@ -321,7 +339,7 @@ For example, if you do not have sudo privileges, you can install SMRT Analysis a
 If installing **after** a patch has been released for the software, you can install **both** the software and the patch in one command using the ``-p`` option:
 
   ```
-  smrtanalysis-2.2.0.133377.run -p smrtanalysis-2.2.0.133377-patch-3.run --rootdir $SMRT_ROOT
+  bash smrtanalysis-2.3.0.xxxxx.run -p smrtanalysis-2.3.0.xxxxx-patch-y.run --rootdir $SMRT_ROOT
   ```
 
 
