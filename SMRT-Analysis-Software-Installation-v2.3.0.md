@@ -551,10 +551,11 @@ $SMRT_ROOT/admin/bin/kodosd start
 ##Known Installation Problems and Workarounds##
 
 ###Remote Storage Issues###
-In several installations, there were problems with the mysql portion of the installation due to the inability of the mysql scripts to change ownership (and possibly to change permissions) of files in ``$SMRT_ROOT/userdata/runtime/tmp``. In each case, ``userdata`` was linked to remote NFS storage where the problem could be demonstrated with simple tests like creating a temporary file and running ``chown`` on it. The best method to resolve this problem is to fix the storage issue, but the following workaround can be used instead:
+In several installations, there were problems with the mysql portion of the installation due to the inability of the mysql scripts to change ownership (and possibly to change permissions) of files in ``$SMRT_ROOT/userdata/runtime/tmp``. In each case, ``userdata`` was linked to remote NFS storage where the problem could be demonstrated with simple tests like creating a temporary file and running ``chown`` on it. 
+
+The best method to resolve this problem is to fix the storage issue, but the following workaround can be used instead:
 
 ```
-
 SMRT_ROOT=<customer_specific>
 # you can actually put these new directories anywhere on the head node
 # local filesystem but these are shown as an example
@@ -588,7 +589,7 @@ ln -s $SMRT_ROOT/userdata/runtime $SMRT_ROOT/userdata/database/mysql/runtime
 ```
 
 ###ACL Problems###
-If you use ACLs in the ``SMRT_ROOT`` or any of the linked storage, you may have obscure install or execution problems if the "smrtanalysis" user does not have full permissions. For example, we have seen cases that failed in the middle of an install due to the inability to copy a file with "cp -a" in some of the install scripts.  If you suspect ACL related problems, try disabling them and retrying.
+If you use ACLs in the ``SMRT_ROOT`` or any of the linked storage, you may have obscure install or execution problems if the "smrtanalysis" user does **not** have full permissions. For example, we have seen cases that failed in the middle of an install due to the inability to copy a file with "cp -a" in some of the install scripts. If you suspect ACL related problems, try disabling them and retrying.
 
 ##Advanced Deployment##
 
