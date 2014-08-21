@@ -4,7 +4,7 @@
   * [Bundled Software] (#bundled-software)
   * [Release Notes] (#release-notes)
 * [Introduction] (#introduction)
-  * [SMRT Analysis Installation Environment Assumptions] (#smrtanalysis-installation-environment-assumptions)
+  * [SMRT Analysis Installation Environment Assumptions] (#smrt-analysis-installation-environment-assumptions)
   * [Installation Instruction Conventions] (#installation-conventions)
 * [Getting Started] (#getting-started)
   * [Download SMRT Analysis] (#download-smrt-analysis)
