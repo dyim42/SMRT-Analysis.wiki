@@ -114,7 +114,7 @@ The input and output data as well as the temporary data used by the system may b
 
 When running on a cluster, **all** machines in the queue need to be able to see the install directory and any remotely mounted directories used for the data at the same paths as those used on the server where the tools are installed.
 
-##SMRT Analysis Installation Environment Assumptions#
+##SMRT Analysis Installation Environment Assumptions##
 * A 64-bit Linux machine with a ``libc`` version greater than 2.5.
 * Installing as the same non-root user (SMRT_USER) that will be used to run the system.
 * if upgrading, the same user with the same root directory (``SMRT_ROOT``) as used previously.
@@ -138,7 +138,7 @@ In the instructions below, several environment variables environment variables a
 * Use these commands **only** if you are familiar with the installation/upgrade process.  
 * Proceed to the [Installation Guide] (#installation-guide) for the more detailed procedure.
 
-##Download SMRT Analysis#
+##Download SMRT Analysis##
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
 ```
 wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377.run
