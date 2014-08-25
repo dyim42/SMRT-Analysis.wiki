@@ -257,6 +257,13 @@ sudo yum install redhat-lsb
 sudo apt-get install build-essential lsb-release
 ```
 
+####Client OS####
+
+To run SMRT Portal and SMRT View, we recommend:
+
+* Microsoft Windows...
+* Mac OS X .....
+
 ####Client Web Browser####
 We recommend using the Google Chrome® 21 web browser to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
 
