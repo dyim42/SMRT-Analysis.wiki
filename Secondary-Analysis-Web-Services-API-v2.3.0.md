@@ -1402,14 +1402,14 @@ Use this function to **set** file-name patterns identifying files in a specified
 * **Returns:** ``A notice message object.``
 
 ### <a name="SET_GetTopGlob"></a> Get Install Directory Tech Support Glob Patterns
-Use this function to **obtain** file-name patterns identifying files in the Install directory that can be sent to Pacific Biosciences Technical Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
+Use this function to **obtain** file-name patterns identifying files in the Installation directory that can be sent to Pacific Biosciences Technical Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
 
 * **URL:**  ``/settings/techsupport-topdir-matchers``
 * **Method:** ``GET``
 * **Returns:** ``List<String>``
 
 ### <a name="SET_SetTopGlob"></a> Set Install Directory Tech Support Glob Patterns
-Use this function to **set** file-name patterns identifying files in the Install directory that can be sent to Pacific Biosciences Technical Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
+Use this function to **set** file-name patterns identifying files in the Installation directory that can be sent to Pacific Biosciences Technical Support for debugging. These files are downloaded as a compressed archive in zip or tgz format. **(Administrators only.)**
 
 * **URL:**  ``/settings/techsupport-topdir-matchers``
 * **Method:** ``POST``
