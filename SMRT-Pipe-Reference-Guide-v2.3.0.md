@@ -30,7 +30,6 @@
  * [P_Barcode Module]  (#P_BAR)
  * [P_BridgeMapper Module]  (#P_Bridge)
  * [P_CCS (Reads of Insert) Module]  (#P_CCS)
- * [P_CorrelatedVariants (Minor and Compound Variants) Module] (#P_Cor)
  * [P_Fetch Module] (#P_Fetch)
  * [P_Filter Module] (#P_Filter)
  * [P_GenomicConsensus (Quiver) Module] (#P_Quiver)
@@ -422,7 +421,6 @@ smrtpipe.py --examples
 ```
 * P_CCS
 * P_Mapping
-* P_CorrelatedVariants
 ```
 
 ### <a name="PRO_MOD"></a> RS_Modification_Detection:
