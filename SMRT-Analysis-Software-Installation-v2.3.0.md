@@ -134,7 +134,7 @@ In the instruction commands below, several environment variables are used and mu
 * ``SMRT_USER``: The username of the user running the installation and SMRT Analysis daemons and tools; or was used to do so in previous installs. This should be the same value as ``$(id -nu)``.
 * ``SMRT_GROUP``: The default group name for ``SMRT_USER``. This should be the same value as ``$(id -ng)``.
 
-Below are the historical conventions for ``SMRT_ROOT``, ``SMRT_USER``, and ``SMRT_GROUP``, and although different values can be used, we recommend adhering to the following:
+Below are typical values for ``SMRT_ROOT``, ``SMRT_USER``, and ``SMRT_GROUP``, and although different values can be used, we recommend defaulting to the following conventions for most installations:
 ```
 SMRT_ROOT=/opt/smrtanalysis/
 SMRT_USER=smrtanalysis
