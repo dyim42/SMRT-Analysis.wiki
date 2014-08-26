@@ -40,47 +40,36 @@
 
 #What's New?#
 
-###Reorganized Directory Structure###
-Starting with SMRT Analysis v2.1.0, the directory structure has changed.  Instead of the environment variable ``$SEYMOUR_HOME``, ``$SMRT_ROOT`` is defined as the top-level directory of the SMRT Analysis installation.  Please ensure that these variables are not defined explicitly in any ``setup.sh`` files or elsewhere, such as in user ``.bash*`` files, ``/etc/profile``, or scripts in ``/etc/profile.d/``.  Although not a strict requirement, we recommend ``SMRT_ROOT=/opt/smrtanalysis/``.
+###Bundled SMRT Portal Application Database###
 
-Below is a typical directory hierarchy of ``$SMRT_ROOT`` ("`->`" = symbolic link):
+Pre-built binaries for MySQL Server are bundled with the SMRT Analysis suite >= v2.2.0, providing a standalone, isolated environment, free of external system dependencies for the SMRT Portal application database.  This new architecture allows a more seamless installation and upgrade process and provides an additional measure of data security with automated schema backups.
 
+Upon install/upgrade, the default behavior is to embed the database.  All data from the external database will be migrated to the bundled server.
+
+###SMRT Analysis User Environment Changes###
+To better deploy SMRT Analysis in an increasingly complex variety of user environments, we've implemented a new approach to invoking an isolated and controlled SMRT Analysis environment in which to run SMRT Portal and SMRTpipe commands.  These changes aim to alleviate some of the headaches associated with resolving library version dependencies and permissions restrictions for non-privileged users. 
+
+####"setup.sh"-related Changes####
+```$SMRT_ROOT/current/etc/setup.sh``` sets up environment for access to SMRT Analysis internals.
+* Issuing ```source $SMRT_ROOT/current/etc/setup.sh``` directly by command-line users is no longer needed and this usage is currently deprecated.  Instead, ```$SMRT_ROOT/smrtcmds/bin/smrtshell``` invokes a new shell, similar to ```virtualenv```.
+
+Example usage:
 ```
-/opt/smrtanalysis
-├── admin -> current/admin
-│   ├── bin
-│   └── log
-├── current -> install/smrtanalysis-2.2.0.133377
-├── install
-│   ├── smrtanalysis-2.1.0.128013
-│   ├── smrtanalysis-2.1.1.128514
-│   ├── smrtanalysis-2.1.1.128514-patch-0.1
-│   ├── smrtanalysis-2.2.0.133377
-│   ├── smrtanalysis-2.2.0.133377-patch-1.134216
-│   └── smrtanalysis-2.2.0.133377-patch-2.134913
-├── README
-├── scripts
-├── tmpdir -> /tmp
-└── userdata -> /path/to/NFS/mounted/offline_storage
-    ├── database
-    ├── inputs_dropbox
-    ├── jobs
-    ├── jobs_archive
-    ├── jobs_dropbox
-    ├── log
-    ├── references
-    ├── references_dropbox
-    ├── runtime
-    └── shared_dir
+user@host:~$ $SMRT_ROOT/smrtcmds/bin/smrtshell
+(smrtshell-2.3.0) user@host:~$ smrtpipe.py --version
+smrtpipe.py v1.87.139427
+(smrtshell-2.3.0) user@host:~$
 ```
 
-###Embedded SMRT Portal Application Database###
+* setup.sh squashes almost all user environment variables. Exceptions:
+ - ```USER```, ```LOGNAME```, ```PWD```, ```TERM```, ```TERMCAP```, ```HOME```, ```WORKSPACE```, ```MPLCONFIGDIR```, and all ```SMRT_*``` variables.
+* New user-accessible directory contains SMRT Analysis wrapper programs.  ```$SMRT_ROOT/smrtcmds/bin```
 
-Pre-built binaries for MySQL Server are now bundled with the SMRT Analysis suite, providing a standalone, isolated environment, free of external system dependencies for the SMRT Portal application database.  This new architecture allows a more seamless installation and upgrade process and provides an additional measure of data security with automated schema backups.
 
-Upon install/upgrade, the default behavior is to embed the database.  All data from the remote database will be migrated to the embedded server.
+####System and User-Specific Locales Are Ignored####
+* Force to "C" (a.k.a. POSIX) default locale
+* This affects all code run under setup.sh, including SMRT Portal and all command-line usage.
 
-The default behavior can overridden by using the ``--no-bundled-db`` option during install/upgrade.  However, users opting to run an external MySQL instance may have limited support options, and are discouraged from doing so.
 
 ###Bundled Software###
 
