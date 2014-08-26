@@ -23,6 +23,20 @@ $SMRT_ROOT
 │   │   ├── analysis
 │   │   ├── bin
 │   │   ├── common
+│   │   │   ├── etc
+│   │   │   ├── inputs_dropbox -> userdata/inputs_dropbox
+│   │   │   ├── jobs -> userdata/jobs
+│   │   │   ├── jobs_archive -> userdata/jobs_archive
+│   │   │   ├── jobs_dropbox -> userdata/jobs_dropbox
+│   │   │   ├── lib
+│   │   │   ├── log
+│   │   │   ├── protocols
+│   │   │   ├── references -> userdata/references
+│   │   │   ├── references_dropbox -> userdata/references_dropbox
+│   │   │   ├── test
+│   │   │   ├── userdata -> ../../../userdata
+│   │   │   ├── userdata.d
+│   │   │   └── www
 │   │   ├── doc
 │   │   ├── etc
 │   │   ├── installerdeps
