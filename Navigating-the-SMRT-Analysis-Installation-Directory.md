@@ -61,13 +61,19 @@ $SMRT_ROOT
     ├── inputs_dropbox
     ├── jobs
     │   └── 016
+    │       └── 016437
+    │           ├── data
+    │           ├── log
+    │           ├── movie_metadata
+    │           ├── results
+    │           └── workflow
     ├── jobs_archive
     ├── jobs_dropbox
     ├── log
     │   ├── log
     │   └── mysql
     ├── references
-    │   ├── 2kb_control
+    │   ├── 2kb_Control
     │   ├── 4kb_Control
     │   ├── 600bp_Control
     │   ├── ecoli
