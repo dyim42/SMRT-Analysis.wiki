@@ -1,7 +1,7 @@
 ###Reorganized Directory Structure###
 Starting with SMRT Analysis v2.1.0, the directory structure has changed.  Instead of the environment variable ```SEYMOUR_HOME```, ```SMRT_ROOT``` is defined as the top-level directory of the SMRT Analysis installation.  Please ensure that these variables are not defined explicitly in any ``setup.sh`` files or elsewhere, such as in user ``.bash*`` files, ``/etc/profile``, or scripts in ``/etc/profile.d/``.  Although not a strict requirement, we recommend ``SMRT_ROOT=/opt/smrtanalysis/``.
 
-Below is what a ``$SMRT_ROOT`` directory hierarchy might look like following a series of upgrades/patches ("`->`" = symbolic link):
+Below is what a ``SMRT_ROOT`` directory hierarchy might look like for v2.3.0 following a series of upgrades/patches ("`->`" = symbolic link):
 
 ```
 $SMRT_ROOT
