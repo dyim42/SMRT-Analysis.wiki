@@ -42,13 +42,31 @@ $SMRT_ROOT
 ├── tmpdir -> /tmp
 └── userdata -> /path/to/NFS/mounted/offline_storage
     ├── database
+    │   ├── current -> mysql
+    │   └── mysql
     ├── inputs_dropbox
     ├── jobs
+    │   └── 016
     ├── jobs_archive
     ├── jobs_dropbox
     ├── log
+    │   ├── log
+    │   └── mysql
     ├── references
+    │   ├── 2kb_control
+    │   ├── 4kb_Control
+    │   ├── 600bp_Control
+    │   ├── ecoli
+    │   ├── lambda
+    │   ├── pacbio_barcodes_384
+    │   ├── pacbio_barcodes_paired
+    │   ├── s_cerevisiae
+    │   ├── Standard_v1
+    │   └── Strobe_v1
     ├── references_dropbox
     ├── runtime
+    │   ├── run
+    │   └── tmp
     └── shared_dir
+        └── tmpWY2aRJ
 ```
