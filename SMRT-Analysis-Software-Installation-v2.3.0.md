@@ -156,31 +156,52 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
 ```
  
 ##Installation Summary##
-  ```
-  # see Installation Instruction Conventions for details about SMRT_* variables
-  # SMRT_ROOT is the directory where you want to install SMRT Analysis
-  sudo mkdir $SMRT_ROOT
-  # SMRT_USER and SMRT_GROUP are the user and group you are using to install SMRT Analysis
-  sudo chown $SMRT_USER:$SMRT_GROUP $SMRT_ROOT
 
-  su -l $SMRT_USER
-  bash smrtanalysis-2.3.0.xxxxx.run --rootdir $SMRT_ROOT
+Set installation environment variables.  See [Installation Instruction Conventions] (#installation-instruction-conventions) for details on ```SMRT_*``` variables:
+```
+SMRT_ROOT=/opt/smrtanalysis/
+SMRT_USER=smrtanalysis
+SMRT_GROUP=smrtanalysis
+```
 
-  $SMRT_ROOT/admin/bin/smrtportald-initd start
-  $SMRT_ROOT/admin/bin/kodosd start
-  ```
+Create SMRT Analysis installation directory:
+```
+sudo mkdir $SMRT_ROOT
+sudo chown $SMRT_USER:$SMRT_GROUP $SMRT_ROOT
+```
+
+Run installation:
+```
+su -l $SMRT_USER
+bash smrtanalysis-2.3.0.xxxxx.run --rootdir $SMRT_ROOT
+```
+
+Start SMRT Analysis daemons:
+```
+$SMRT_ROOT/admin/bin/smrtportald-initd start
+$SMRT_ROOT/admin/bin/kodosd start
+```
 
 ##Upgrade Summary##
 
-  ```
- # see Installation Instruction Conventions for details about SMRT_* variables
- # SMRT_USER is the user and group you previously used to install SMRT Analysis
- su -l $SMRT_USER
- # SMRT_ROOT is the directory where you previously installed SMRT Analysis 
- $SMRT_ROOT/admin/bin/smrtportald-initd stop 
- $SMRT_ROOT/admin/bin/smrtupdater smrtanalysis-2.3.0.xxxxx.run
- $SMRT_ROOT/admin/bin/smrtportald-initd start
-  ```
+Set installation environment variables.  See [Installation Instruction Conventions] (#installation-instruction-conventions) for details on ```SMRT_*``` variables:
+```
+SMRT_ROOT=/opt/smrtanalysis/
+SMRT_USER=smrtanalysis
+```
+
+Stop SMRT Analysis daemons and run upgrader:
+```
+su -l $SMRT_USER
+$SMRT_ROOT/admin/bin/smrtportald-initd stop 
+$SMRT_ROOT/admin/bin/smrtupdater smrtanalysis-2.3.0.xxxxx.run
+```
+
+Start SMRT Analysis daemons:
+```
+$SMRT_ROOT/admin/bin/smrtportald-initd start
+$SMRT_ROOT/admin/bin/kodosd start
+```
 
 Once SMRT Portal is installed, proceed to the following sections to complete setup:
 
@@ -190,24 +211,23 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
 
 ##Patch Summary##
 
-**These two commands must be run as `smrtanalysis` user.**
-  ```
-  # see Installation Instruction Conventions for details about SMRT_* variables
-  # SMRT_ROOT is the directory where you previously installed SMRT Analysis
-  $SMRT_ROOT/admin/bin/smrtportald-initd stop
-  ```
-  
-**These two commands must be run as `root` (e.x. using `sudo`).  Skip these commands if the files do not exist.**
-  ```
-  sudo rm /tmp/mysql_XXXXX.sock 
-  sudo rm $SMRT_ROOT/userdata/database/../../error.log 
-  ```  
+Set installation environment variables.  See [Installation Instruction Conventions] (#installation-instruction-conventions) for details on ```SMRT_*``` variables:
+```
+SMRT_ROOT=/opt/smrtanalysis/
+SMRT_USER=smrtanalysis
+```
 
+Stop SMRT Analysis daemons:
+```
+su -l $SMRT_USER
+$SMRT_ROOT/admin/bin/smrtportald-initd stop
+```
+ 
 **These two commands must be run as the SMRT_USER. They perform the patch and restart the daemons.**
-  ```
-  $SMRT_ROOT/admin/bin/smrtupdater <patchfile>
-  $SMRT_ROOT/admin/bin/smrtportald-initd start
-  ```
+```
+$SMRT_ROOT/admin/bin/smrtupdater <patchfile>
+$SMRT_ROOT/admin/bin/smrtportald-initd start
+```
 
 #Installation Guide#
 ##System Requirements##
