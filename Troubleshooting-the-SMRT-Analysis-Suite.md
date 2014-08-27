@@ -28,7 +28,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
   * [[ SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder" ]]
 * Creating/Running Jobs
    * [[ SMRT Portal job fails ]]
-   * [[ Common SMRT® Portal errors ]]
+   * [[ Common SMRT Portal Errors ]]
    * [[ RS HGAP Assembly protocol fails in SMRT Portal]]
    * [[ smrtpipe.log Error: java.lang.OutOfMemoryError: Java heap space]]
    * [[ SMRT Portal has dificulty connecting to the smrtportal mysql database ]]
