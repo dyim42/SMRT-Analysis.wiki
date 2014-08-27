@@ -1,4 +1,4 @@
-The technical support tools are packaged as an add-on to SMRT Analysis and must be initially installed manually for version 2.1.1 and 2.2.  They will be included as part of the 2.3 and later versions.
+The technical support tools are packaged as an add-on to SMRT Analysis and must be initially installed manually for version 2.1.1 and 2.2.  They will be included as part of the 2.3 and later versions.  Note that these installs and upgrades can be performed at any time (they are independent of and therefore will not affect the SMRT Analysis install).
 
 To install the tools for 2.1.1 or 2.2, perform the following commands as the SMRT_USER (the user used to install and run SMRT Analysis) on your SMRT Analysis node:
 
