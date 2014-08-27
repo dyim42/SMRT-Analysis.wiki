@@ -1,7 +1,6 @@
-This page provides general strategies for troubleshooting common SMRT<sup>&reg;</sup> Analysis issues and offers solutions to common problems.
+This troubleshooting guide provides general strategies for troubleshooting SMRT Analysis issues and offers solutions to common problems.
 
-
-## SMRT Analysis Installation, Upgrade, and Patching ##
+##SMRT Analysis Installation##
 
 * Installation
    * [[ The configure_smrtanalysis.sh script fails]]
