@@ -9,7 +9,6 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ Installation assumes local MySQL instance ]]
    * [[ Environment variables are not set correctly ]]
    * [[ Cannot create softlinks to services ]]
-   * [[ qsub: command not found ]]
 * Upgrade
    * [[ User does not have the correct permissions to upgrade ]]
    * [[ Finding $SEYMOUR_HOME on an existing SMRT Analysis Installation ]]
@@ -44,6 +43,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
    * [[ When using the sync option in SGE, you may see errors]]
    * [[ The head node is very slow when more than 20 jobs are running ]]
    * [[ Head node may run out of resources ]]
+   * [[ qsub: command not found ]]
 * Import and Manage Data
    * [[ Cannot import new SMRT Cells ]]
    * [[ Reference upgrades fail]]
