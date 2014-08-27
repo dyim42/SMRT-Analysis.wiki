@@ -17,8 +17,7 @@ $SMRT_ROOT
 │   ├── smrtanalysis-2.2.0.133377-patch-1.134216
 │   ├── smrtanalysis-2.2.0.133377-patch-2.134913
 │   ├── smrtanalysis-2.2.0.133377-patch-3.137015
-│   ├── smrtanalysis-2.3.0.139491
-│   ├── smrtanalysis_2.3.0.139491
+│   ├── smrtanalysis_2.3.0.139660
 │   │   ├── admin
 │   │   ├── analysis
 │   │   ├── bin
@@ -47,8 +46,8 @@ $SMRT_ROOT
 │   │   ├── redist
 │   │   ├── smrtcmds
 │   │   └── support
-│   ├── smrtanalysis-2.3.0.139491-patch-0.1.123456
-│   └── smrtanalysis-addon-internal_2.3.0.139491
+│   ├── smrtanalysis-2.3.0.139660-patch-0.1.123456
+│   └── smrtanalysis-addon-internal_2.3.0.139660
 │       ├── admin
 │       ├── etc
 │       └── prerun_files
