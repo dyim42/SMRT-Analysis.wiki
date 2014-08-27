@@ -1,5 +1,10 @@
 This troubleshooting guide provides general strategies for troubleshooting SMRT Analysis issues and offers solutions to common problems.
 
+##Technical Support Tools##
+When getting support from Pacific Biosciences, you may be asked to install and run some technical support tools.  See the links below for instructions.
+* [[ Installing the techsupport tools ]]
+* [[ Using the techsupport tools ]]
+
 ##SMRT Analysis Installation##
 
 * Installation
