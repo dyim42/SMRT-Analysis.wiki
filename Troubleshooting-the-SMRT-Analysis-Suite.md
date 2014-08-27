@@ -1,25 +1,25 @@
 This page provides general strategies for troubleshooting common SMRT<sup>&reg;</sup> Analysis issues and offers solutions to common problems.
 
 
-## SMRT Analysis Installations and Upgrades
+## SMRT Analysis Installation, Upgrade, and Patching ##
 
-* SMRT Analysis Installations
+* Installation
    * [[ The configure_smrtanalysis.sh script fails]]
    * [[ Cannot create a mysql database ]]
    * [[ Installation assumes local MySQL instance ]]
    * [[ Environment variables are not set correctly ]]
    * [[ Cannot create softlinks to services ]]
    * [[ qsub: command not found ]]
-* SMRT Analysis Upgrade
+* Upgrade
    * [[ User does not have the correct permissions to upgrade ]]
    * [[ Finding $SEYMOUR_HOME on an existing SMRT Analysis Installation ]]
-* SMRT Analysis [Log Files](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Log-File-Locations)
 * SMRT Analysis Migration
    * [[How to migrate SMRT Analysis to a different server]]
 * SMRT Analysis Uninstalls
    * [[How to uninstall SMRT Analysis]]
+* Locating [SMRT Analysis Log Files](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Log-File-Locations)
 
-## SMRT Portal
+##SMRT Portal##
 
 * Administration
   * [[ Cannot See The SMRT Portal Page ]]
