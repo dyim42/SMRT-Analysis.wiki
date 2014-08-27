@@ -1,6 +1,6 @@
 * [What's New?] (#whats-new)
-  * [Reorganized Directory Structure] (#reorganized-directory-structure)
-  * [Embedded SMRT Portal Application Database] (#embedded-smrt-portal-application-database)
+  * [Bundled SMRT Portal Application Database] (#bundled-smrt-portal-application-database)
+  * [SMRT Analysis User Environment Changes] (#smrt-analysis-user-environment-changes)
   * [Bundled Software] (#bundled-software)
   * [Release Notes] (#release-notes)
 * [Introduction] (#introduction)
