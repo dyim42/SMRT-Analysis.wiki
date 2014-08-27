@@ -22,7 +22,7 @@ This page provides general strategies for troubleshooting common SMRT<sup>&reg;<
 ## SMRT Portal
 
 * Administration
-  * [[ Cannot see the SMRT® Portal page ]]
+  * [[ Cannot See The SMRT Portal Page ]]
   * [[ You can start SMRT Portal, but cannot log in ]]
   * [[ Cannot register administrator for the first time due to hibernate.dialect error ]]
   * [[ SMRT Portal Lost administrator password ]]
