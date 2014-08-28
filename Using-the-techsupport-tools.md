@@ -11,6 +11,7 @@ admin/bin/techsupport --help
 
 The common commands are described below.  Unless otherwise noted, these can be run at any time as they are just collecting data and will not interfere with the running SMRT Analysis installation.
 
+###Show Tech Support###
 The most common command that you will be asked to run gathers configuration and log data as well as cluster environment data (if you are using one):
 
 ```
