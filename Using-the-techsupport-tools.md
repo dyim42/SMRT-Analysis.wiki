@@ -4,7 +4,7 @@ To see what options are available, run:
 
 ```
 SMRT_ROOT=<your smrtanalysis installation root dir>
-admin/bin/techsupport --help
+$SMRT_ROOT/admin/bin/techsupport --help
 ```
 
 ##Specific Commands##
@@ -16,5 +16,5 @@ The most common command that you will be asked to run gathers configuration and 
 
 ```
 SMRT_ROOT=<your smrtanalysis installation root dir>
-admin/bin/techsupport --action show_tech_support
+$SMRT_ROOT/admin/bin/techsupport --action show_tech_support
 ```
