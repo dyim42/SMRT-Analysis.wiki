@@ -22,6 +22,12 @@ Use the SMRT Analysis install procedure for the version you are installing.
 Go to SMRT Portal --> Design Job --> Import and Manage --> Import SMRT Cells
 Enter the path to the directory that contains all the SMRT Cells
 click save --> select the new path --> click scan
+
+Note that if you are moving the SMRT Cells to a new location, you should
+do that before the import, but if you need to move them after this step,
+just reimport them again from the new location (this will update the paths to
+the cells).
+
 ### Step 4: Import SMRT Portal Jobs
 Go to SMRT Portal --> Design Job --> Import and Manage --> Import SMRT Pipe Jobs
 Copy or link the old job directories to the `$SMRT_ROOT/userdata/jobs_dropbox` directory
