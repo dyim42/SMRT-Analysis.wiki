@@ -1,7 +1,7 @@
 * [Introduction] (#Intro)
 * [Installation] (#Install)
 * [New Features in v2.3.0] (#New)
-* [Enhanced Protocols in v2.2.0] (#ENH_Protocols)
+* [Enhanced Protocols in v2.3.0] (#ENH_Protocols)
 * [Fixed Issues in v2.3.0] (#Fixed)
 * [Known Issues in v2.3.0] (#Known)
 
@@ -13,7 +13,7 @@ The SMRT Analysis software suite performs assembly and variant detection analysi
 
 For installation instructions, see [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.3.0).
 
-## <a name="New"></a> New Features in v2.2.0
+## <a name="New"></a> New Features in v2.3.0
 
 ###SMRT Analysis###
 
@@ -25,22 +25,14 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **HGAP 3** (PacBio genome assembly tool) now incorporates a potential **10-fold** speed improvement (wall-clock time) for microbial assembly. The increased speed can dramatically reduce the time required to completely assemble a full microbial genome.  
   * HGAP 2 is now our **production** assembly version and HGAP 3 is the beta version.  
-  * HGAP 1 is **no longer supported**. We encourage you to migrate to SMRT Analysis v2.2.0.
-
-* Improved SMRT Pipe module interface documentation and examples.
+  * HGAP 1 is **no longer supported**. We encourage you to migrate to SMRT Analysis v2.3.0.
 
 ###SMRT Portal###
-
-* **Protocol Selector** groups protocols by application and simplifies navigation for new users. (The feature can be turned off by users after the first use.)
-* **N50 statistics** are now included in many of the generated reports; resequencing reports now display "Concordance" instead of "Accuracy".
-* **Tooltip descriptions** display when editing protocol parameters. 
 * Can now create output FASTA/FASTQ files **without** control reads.
 
 ###Installation/Upgrade###
 * One tarball supplied for **all** supported operating systems.
 * Now includes the ``mySQL`` Server bundled with the tarball - no external MySQL® server needed.
-* Now includes Celera® Assembler 8.1 bundled with the tarball.
-* Now includes the ``phmmer`` prebuilt binary bundled with the tarball.
 
 ## <a name="ENH_Protocols"></a> Enhanced Protocols in v2.3.0
 
@@ -72,25 +64,22 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ## <a name="Fixed"></a> Fixed Issues in v2.3.0
 
 ###SMRT Portal##
-* Users logged in as **scientist** can now **archive and restore** their own jobs. (24442) 
-
+* ............... 
 
 ###SMRT Pipe###
-* Various improvements to reduce memory usage in the resequencing pipeline. (24455)
+* ...............
 
 ###SMRT Pipe - Assembly##
 * Greater efficiency in the use of cluster resources. (24540) 
 
 ###SMRT Pipe - Barcoding##
-* Fixed two issues in ``pbbarcode`` scoring that caused mislabeling in paired mode. (24426)
+* ............
 
 ###SMRT Pipe - Consensus###
 * Improved handling of experiments containing different chemistries, and improved robustness and speed for the P5-C3 chemistry. (23819)
-* Quiver now gives high confidence to variants in extremely low coverage regions. (24541) 
-* The ``RS_Resequencing_ReadsOfInsert`` protocol does **not** include variant calling. (24374)
 
 ###SMRT Pipe - Base Modifications###
-* Made many general scaling improvements; now works with medium-scale genomes, such as Arabadopsis. (24059)
+* ....................
 
 ###SMRT Pipe - Long-Amplicon Analysis###
 * Improved chimera detection. (24565)
@@ -98,7 +87,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Pipe - Mapping###
 * Replaced ``compareSequences.py`` with ``pbalign.py``. (24093)
 
-## <a name="Known"></a> Known Issues in v2.2.0
+## <a name="Known"></a> Known Issues in v2.3.0
 
 ###SMRT Analysis###
 
