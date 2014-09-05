@@ -6,6 +6,7 @@
  * [Specifying SMRT Pipe Inputs] (#PipeInputs)
  * [Specifying SMRT Pipe Parameters] (#PipeParams)
 * [SMRT Portal Protocols] (#PortalProtocols)
+ * [BAM_Resequencing_Beta] (#PRO_BAM)
  * [RS_AHA_Scaffolding] (#PRO_AHA)
  * [RS_BridgeMapper] (#PRO_BM)
  * [RS_HGAP_Assembly.2] (#PRO_HGAP2)
@@ -331,8 +332,19 @@ Following is a complete example of a settings file for running filtering, mappin
 
 ## <a name="PortalProtocols"></a> SMRT Portal Protocols
 
-Following are the secondary analysis protocols included in SMRT Analysis v2.2.0, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
+Following are the secondary analysis protocols included in SMRT Analysis v2.3.0, with the SMRT Pipe module(s) called by each protocol. Many of these modules are described later in this document.
 
+### <a name="PRO_BAM"></a> BAM_Resequencing_Beta:
+
+* This is an experimental version of the RS_Resequencing protocol which uses BAM rather than cmp.h5 as the alignment file format. This protocol is **faster** than RS_Resequencing for large jobs.
+* Used for whole-genome or targeted resequencing.
+* Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
+* Haploid variants and small indels, but **not** diploid variants, are called during consensus.
+```
+* P_Filter
+* P_Mapping
+* P_GenomicConsensus
+```
 ### <a name="PRO_AHA"></a> RS_AHA_Scaffolding:
 
 * Used for hybrid assembly of genomes up to 200 Mb in size with PacBio reads.
