@@ -44,14 +44,14 @@
 
 Pre-built binaries for MySQL Server are bundled with the SMRT Analysis suite v2.2.0 and later providing a standalone, isolated environment, free of external system dependencies for the SMRT Portal application database.  
 
-This new architecture allows:
-* A more seamless installation and upgrade process
+This new architecture:
+* Allows a more seamless installation and upgrade process
 * Provides an additional measure of data security with automated schema backups.
 
-Upon install/upgrade, the default behavior is to embed the database.  All data from the external database will be migrated to the bundled server.
+Upon install/upgrade, the default behavior is to embed the database.  **All** data from the external database will be migrated to the bundled server.
 
 ###SMRT Analysis User Environment Changes###
-To better deploy SMRT Analysis in an increasingly complex variety of user environments, we've implemented a new approach to invoking an isolated and controlled SMRT Analysis environment in which to run SMRT Portal and SMRTpipe commands.  These changes aim to alleviate some of the headaches associated with resolving library version dependencies and permissions restrictions for non-privileged users. 
+To better deploy SMRT Analysis in an increasingly complex variety of user environments, we implemented a new approach to invoking an isolated and controlled SMRT Analysis environment  for running SMRT Portal and SMRT Pipe commands. These changes alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. 
 
 ####Deprecated use of `$SMRT_ROOT/current/etc/setup.sh`####
 
@@ -76,7 +76,6 @@ smrtpipe.py v1.87.139427
 ####System and User-Specific Locales Are Ignored####
 * Force to "C" (a.k.a. POSIX) default locale
 * This affects all code run under setup.sh, including SMRT Portal and all command-line usage.
-
 
 ###Bundled Software###
 
@@ -105,9 +104,9 @@ You can find the latest version of this document on the Pacific Biosciences DevN
 
 #Introduction#
 
-SMRT Analysis is designed to be installed on a wide variety of 64-bit Linux distributions **without** requiring root access. The installation is all within a single directory tree and includes embedded Apache Tomcat and MySQL servers as well as the whole set of analysis tools and the libraries to support them all.  
+SMRT Analysis is designed to be installed on a wide variety of 64-bit Linux distributions **without** requiring root access. The installation is all within a **single directory tree** and includes embedded Apache Tomcat and MySQL servers as well as the whole set of analysis tools and the libraries to support them all.  
 
-The input and output data as well as the temporary data used by the system may be located on local storage or network storage and there are two directories or softlinks created in the root directory during the initial installation to point to this ``userdata`` and ``tmpdir``.  
+The input and output data, as well as the temporary data used by the system, may be located on local storage or network storage. There are two directories (or softlinks) created in the root directory during the initial installation to point to this ``userdata`` and ``tmpdir``.  
 
 When running on a cluster, **all** machines in the queue need to be able to see the install directory and any remotely mounted directories used for the data at the same paths as those used on the server where the tools are installed.
 
