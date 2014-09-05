@@ -23,7 +23,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **Minor-Variant Analysis** module now .... 
 
-* **HGAP 3** (PacBio genome assembly tool) now incorporates a potential **10-fold** speed improvement (wall-clock time) for microbial assembly. The increased speed can dramatically reduce the time required to completely assemble a full microbial genome.  
+* **HGAP 3** (PacBio genome assembly tool) now ....  
   * HGAP 2 is now our **production** assembly version and HGAP 3 is the beta version.  
   * HGAP 1 is **no longer supported**. We encourage you to migrate to SMRT Analysis v2.3.0.
 
@@ -36,17 +36,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ## <a name="ENH_Protocols"></a> Changes to Protocols in v2.3.0
 
-* New ``BAM_Resequencing_Beta`` protocol This is an experimental version of the RS_Resequencing protocol which uses ``BAM`` rather than ``cmp.h5`` as the alignment file format. This protocol is **faster** than RS_Resequencing for large jobs.
-
-* ``RS_IsoSeq`` **(BETA)**: Includes...
-
-* ``RS_HGAP_Assembly.3`` **(BETA)**: Includes...
-
-* ``RS_Minor_Variant`` **(BETA)**: Includes.....
-
-* ``RS_Long_Amplicon_Analysis``: Includes enhanced chimera filtering. 
-
-*  ``RS_HGAP_Assembly.2, RS_HGAP_Assembly.3``: Includes...
+* New ``BAM_Resequencing_Beta`` protocol: This is an **experimental** version of the ``RS_Resequencing`` protocol which uses ``BAM`` rather than ``cmp.h5`` as the alignment file format. This protocol is **faster** than the ``RS_Resequencing`` protocol for large jobs.
 
 ###Obsolete Protocols:###
 * ``RS_HGAP_Assembly.1``:  Use ``RS_HGAP_Assembly.2``, which  is now our production assembly software.
@@ -58,30 +48,25 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 **Note:** GATK and associated executables are **no longer** included.
 
-###Protocols Whose Names Changed:   <NEEDED?>###
-* ``RS_Filter_Only``:  Use ``RS_Subreads`` instead.
-* ``RS_Resequencing_ReadsOfInsert``:  Use ``RS_ReadsOfInsert_Mapping`` instead.
-* ``BridgeMapper_Beta``:  Use ``RS_BridgeMapper`` instead.
-
 ## <a name="Fixed"></a> Fixed Issues in v2.3.0
 
 ###SMRT Portal##
 * ............... 
 
 ###SMRT Pipe###
-* ...............
+* ............... 
 
 ###SMRT Pipe - Assembly##
-* Greater efficiency in the use of cluster resources. (24540) 
+* ............... 
 
 ###SMRT Pipe - Barcoding##
-* ............
+* ............... 
 
 ###SMRT Pipe - Consensus###
-* .....
+* ............... 
 
 ###SMRT Pipe - Base Modifications###
-* ....................
+* ............... 
 
 ###SMRT Pipe - Long-Amplicon Analysis###
 * .......
@@ -93,7 +78,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* SMRT Analysis has **not** been tested with all Job Management systems, and may not work correctly with glusterFS. (22571, 23220)
+* ............... 
 
 ***
 
