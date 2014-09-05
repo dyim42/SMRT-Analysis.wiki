@@ -42,7 +42,11 @@
 
 ###Bundled SMRT Portal Application Database###
 
-Pre-built binaries for MySQL Server are bundled with the SMRT Analysis suite >= v2.2.0, providing a standalone, isolated environment, free of external system dependencies for the SMRT Portal application database.  This new architecture allows a more seamless installation and upgrade process and provides an additional measure of data security with automated schema backups.
+Pre-built binaries for MySQL Server are bundled with the SMRT Analysis suite v2.2.0 and later providing a standalone, isolated environment, free of external system dependencies for the SMRT Portal application database.  
+
+This new architecture allows:
+* A more seamless installation and upgrade process
+* Provides an additional measure of data security with automated schema backups.
 
 Upon install/upgrade, the default behavior is to embed the database.  All data from the external database will be migrated to the bundled server.
 
