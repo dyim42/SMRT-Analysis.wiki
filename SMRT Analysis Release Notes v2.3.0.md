@@ -17,22 +17,22 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* **Iso-Seq™** module adds full-length transcript Q/C and clustering steps, in addition to mapping to a reference genome using the GMAP tool.
+* **Iso-Seq™** module adds ......
 
-* **Long-Amplicon Analysis** module now includes enhanced chimera filtering, providing greater confidence in genotyping results.
+* **Long-Amplicon Analysis** module now includes ......
 
-* **Minor-Variant Analysis** module now uses a more sophisticated model tuned to PacBio reads; the same as used with Quiver. 
+* **Minor-Variant Analysis** module now .... 
 
 * **HGAP 3** (PacBio genome assembly tool) now incorporates a potential **10-fold** speed improvement (wall-clock time) for microbial assembly. The increased speed can dramatically reduce the time required to completely assemble a full microbial genome.  
   * HGAP 2 is now our **production** assembly version and HGAP 3 is the beta version.  
   * HGAP 1 is **no longer supported**. We encourage you to migrate to SMRT Analysis v2.3.0.
 
 ###SMRT Portal###
-* Can now create output FASTA/FASTQ files **without** control reads.
+* Can now .....
 
 ###Installation/Upgrade###
-* One tarball supplied for **all** supported operating systems.
-* Now includes the ``mySQL`` Server bundled with the tarball - no external MySQL® server needed.
+* ...
+* Now includes ....
 
 ## <a name="ENH_Protocols"></a> Changes to Protocols in v2.3.0
 
