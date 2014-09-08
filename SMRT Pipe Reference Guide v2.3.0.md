@@ -29,6 +29,7 @@
  * [P_AnalysisHook Module] (#P_Hook)
  * [P_AssemblyPolishing Module] (#P_Polish)
  * [P_AssembleUnitig Module] (#P_Unitig)
+ * [P_BAMMapping Module] (#P_BAM)
  * [P_Barcode Module]  (#P_BAR)
  * [P_BridgeMapper Module]  (#P_Bridge)
  * [P_CCS (Reads of Insert) Module]  (#P_CCS)
