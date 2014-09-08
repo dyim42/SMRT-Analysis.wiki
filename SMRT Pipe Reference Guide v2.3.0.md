@@ -39,6 +39,7 @@
  * [P_IsoSeqClassify Module] (#P_ISO_CLASS)
  * [P_IsoSeqCluster Module] (#P_ISO_CLUS)
  * [P_LongAmpliconAnalysis Module]  (#P_AMP)
+ * [P_MappedConsensus Modue] (#P_MAPCON)
  * [P_Mapping (BLASR) Module] (#P_Map)
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
  * [P_ModificationDetection Module]  (#P_MOD)
@@ -1281,6 +1282,14 @@ This module finds _de novo_ phased consensus sequences from a pooled set of (pos
 
 * ``maxReads`` Default value = ``2000``  Use at most this number of reads to find results. Values greater than 10000 may cause long run times.
 
+
+## <a name="P_MAPCON"></a> P_MappedConsensus Module
+
+This experimental module calls a consensus sequence using alignments. It can use either BAM or cmp.h5 alignment file formats.
+
+###Output:###
+
+* ``consensus.fasta``: The consensus sequence.
 
 
 ## <a name="P_CCS"></a> P_CCS (Reads of Insert) Module
