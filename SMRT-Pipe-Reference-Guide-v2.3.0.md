@@ -1117,6 +1117,28 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 <minRepeatIdentity>1000</minRepeatIdentity>
 ```
 
+## <a name="P_BAM"></a> P_BAMMapping Module
+
+This experimental module aligns reads against a reference sequence, possibly a multi-contig reference. If the ``P_Filter`` module is run first, then **only** the reads which passed filtering are aligned.
+
+###Output:###
+
+* ``data/aligned_reads_by_contig.chunk*.bam``: One or more BAM files that contain alignments of the input reads. Each file contain alignments to a subset of contigs of the reference.
+* ``data/aligned_reads_by_contig.chunk*.bam.bti``: Bamtools BTI index files for each alignment BAM.
+* ``data/alignment_summary.gff``: Summary information.
+
+###Parameters:###
+
+* ``maxHits``: Default value = ``10``, Attempts to find sub-optimal alignments and report up to this many hits per read. **(Optional)**
+
+* ``minAnchorSize``: Default value = ``12``, Ignores anchors **smaller** than this size when finding candidate hits for dynamic programming alignment. **(Optional)**
+
+* ``maxDivergence``: Default value = ``30``, Specifies maximum divergence between read and reference to allow a mapping. Divergence = (1 - accuracy).
+
+* ``blasr_opts``: Specifies options passed to BLASR.
+
+* ``concordant``: Default = ``False``, Map all subreads from one ZMW to the same genomic location.
+
 ## <a name="P_MOD"></a> P_ModificationDetection Module
 
 This module uses the cmp.h5 output by the ``P_Mapping`` module to:
