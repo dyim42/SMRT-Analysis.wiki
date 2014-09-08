@@ -336,14 +336,14 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 ### <a name="PRO_BAM"></a> BAM_Resequencing_Beta:
 
-* This is an experimental version of the RS_Resequencing protocol which uses BAM rather than cmp.h5 as the alignment file format. This protocol is **faster** than RS_Resequencing for large jobs.
+* This is an experimental version of the RS_Resequencing protocol which uses BAM rather than cmp.h5 as the alignment file format. This protocol is **faster** than RS_Resequencing for large jobs, but is **not** guaranteed to produce identical results.
 * Used for whole-genome or targeted resequencing.
-* Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
-* Haploid variants and small indels, but **not** diploid variants, are called during consensus.
+* Filters reads, maps them to a provided reference sequence, and then calls a consensus sequence.
 ```
 * P_Filter
 * P_Mapping
-* P_GenomicConsensus
+* P_BAMMapping 
+* P_MappedConsensus
 ```
 ### <a name="PRO_AHA"></a> RS_AHA_Scaffolding:
 
@@ -495,8 +495,8 @@ smrtpipe.py --examples
 ### <a name="PRO_RESEQ"></a> RS_Resequencing:
 
 * Used for whole-genome or targeted resequencing.
-* Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
-* Haploid variants and small indels, but **not** diploid variants, are called during consensus.
+* Filters reads, maps them to a provided reference sequence, and then calls a consensus sequence.
+
 ```
 * P_Filter
 * P_Mapping
@@ -506,8 +506,7 @@ smrtpipe.py --examples
 ### <a name="PRO_RESEQ_BAR"></a> RS_Resequencing_Barcode:
 
 * Used for whole-genome or targeted resequencing when samples are **barcoded**.
-* Reads are filtered, mapped to a provided reference sequence, and consensus and variants are identified against this reference.
-* Haploid variants and small indels, but **not** diploid variants, are called during consensus.
+* Filters reads, maps them to a provided reference sequence, and then calls a consensus sequence.
 
 ```
 * P_Filter
