@@ -6,7 +6,7 @@
 * [[SMRT Analysis Software Installation v2.2.0]]
 * [[Secondary Analysis Web Services API v2.2.0]]
 * [[SMRT Pipe Reference Guide v2.2.0]] 
-* [SMRT Portal online help] (http://files.pacb.com/software/smrtanalysis/2.2.0/doc/smrtportal/help/!SSL!/Webhelp/SMRT_Portal.htm)
+* [SMRT Portal Help v2.2.0] (http://files.pacb.com/software/smrtanalysis/2.2.0/doc/smrtportal/help/!SSL!/Webhelp/SMRT_Portal.htm)
 
 ## Release Documentation - Release v2.1
 * [[SMRT Analysis Release Notes v2.1]]
