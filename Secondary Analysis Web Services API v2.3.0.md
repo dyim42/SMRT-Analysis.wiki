@@ -901,11 +901,11 @@ Use this function to return a list of jobs associated with the supplied input an
 * **Examples:**
 ```
 //Gets jobs by collection path and status:
-curl -s http://smrtportal-internal:2010/smrtportal/api/jobs/by-inputs -d 'collectionPth=/mnt/data3/vol65/2770577/0004&status=["Failed"]'
-curl -s http://smrtportal-internal:2010/smrtportal/api/jobs/by-inputs -d 'collectionPth=/mnt/data3/vol65/2770577/0004&status=["Completed"]'
+curl -s http://smrtportal-internal:2010/smrtportal/api/jobs/by-inputs -d 'collectionPath=/mnt/data3/vol65/2770577/0004&status=["Failed"]'
+curl -s http://smrtportal-internal:2010/smrtportal/api/jobs/by-inputs -d 'collectionPath=/mnt/data3/vol65/2770577/0004&status=["Completed"]'
 
 //Gets all jobs by collection path:
-curl -s http://smrtportal-internal:2010/smrtportal/api/jobs/by-inputs -d 'collectionPth=/mnt/data3/vol65/2770577/0004'
+curl -s http://smrtportal-internal:2010/smrtportal/api/jobs/by-inputs -d 'collectionPath=/mnt/data3/vol65/2770577/0004'
 ```
 
 ### <a name="JOB_Start"></a> Start Job Function
