@@ -895,6 +895,9 @@ Use this function to return a list of jobs associated with the supplied input an
 
 * **URL:**  ``/jobs/by-inputs``
 * **Method:** ``POST``
+* **Parameters:**  
+   * ``collectionPath=String``: The path to the directory containing the cell.
+   * ``status=JSON list of strings``: An optional list of status codes. If not specified, returns jobs of any status.
 
 ### <a name="JOB_Start"></a> Start Job Function
 Use this function to **start** a secondary analysis job.
