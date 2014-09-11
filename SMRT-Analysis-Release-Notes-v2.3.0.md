@@ -17,22 +17,25 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* **Iso-Seq™** module adds ......
+* **Long-Amplicon Analysis** module now includes support for:
+     * HLA Class II amplicons
+     * Mixtures of different amplicon sizes
 
-* **Long-Amplicon Analysis** module now includes ......
+* Quiver speed improvements
 
-* **Minor-Variant Analysis** module now .... 
+* Improved Iso-Seq
 
 * **HGAP 3** (PacBio genome assembly tool) now ....  
   * HGAP 2 is now our **production** assembly version and HGAP 3 is the beta version.  
   * HGAP 1 is **no longer supported**. We encourage you to migrate to SMRT Analysis v2.3.0.
+
 
 ###SMRT Portal###
 * ...
 * ...
 
 ###Installation/Upgrade###
-* ...
+* Streamlined installation
 * ...
 
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
