@@ -8,7 +8,7 @@ If the Lambda job succeeds, then the **software is working fine** and you must i
 
 
 1.  Do I have a corrupted SMRT Cell?
-    https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Common-smrt%C2%AE-portal-errors
+    https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Common-SMRT-Portal-Errors
 
 2.  Do I have too little data to run this job? 
 
