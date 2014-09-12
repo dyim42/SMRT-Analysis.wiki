@@ -152,26 +152,26 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
  
 ##Installation Summary##
 
-Set installation environment variables.  See [Installation Instruction Conventions] (#installation-instruction-conventions) for details on ```SMRT_*``` variables:
+Set the installation environment variables.  See [Installation Instruction Conventions] (#installation-instruction-conventions) for details on ```SMRT_*``` variables:
 ```
 SMRT_ROOT=/opt/smrtanalysis/
 SMRT_USER=smrtanalysis
 SMRT_GROUP=smrtanalysis
 ```
 
-Create SMRT Analysis installation directory:
+Create the SMRT Analysis installation directory:
 ```
 sudo mkdir $SMRT_ROOT
 sudo chown $SMRT_USER:$SMRT_GROUP $SMRT_ROOT
 ```
 
-Run installation:
+Run the installation:
 ```
 su -l $SMRT_USER
 bash smrtanalysis-2.3.0.xxxxx.run --rootdir $SMRT_ROOT
 ```
 
-Start SMRT Analysis daemons:
+Start the SMRT Analysis daemons:
 ```
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 $SMRT_ROOT/admin/bin/kodosd start
@@ -179,20 +179,20 @@ $SMRT_ROOT/admin/bin/kodosd start
 
 ##Upgrade Summary##
 
-Set installation environment variables.  See [Installation Instruction Conventions] (#installation-instruction-conventions) for details on ```SMRT_*``` variables:
+Set the installation environment variables.  See [Installation Instruction Conventions] (#installation-instruction-conventions) for details on ```SMRT_*``` variables:
 ```
 SMRT_ROOT=/opt/smrtanalysis/
 SMRT_USER=smrtanalysis
 ```
 
-Stop SMRT Analysis daemons and run upgrader:
+Stop the SMRT Analysis daemons and run the upgrader:
 ```
 su -l $SMRT_USER
 $SMRT_ROOT/admin/bin/smrtportald-initd stop 
 $SMRT_ROOT/admin/bin/smrtupdater smrtanalysis-2.3.0.xxxxx.run
 ```
 
-Start SMRT Analysis daemons:
+Start the SMRT Analysis daemons:
 ```
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 $SMRT_ROOT/admin/bin/kodosd start
@@ -206,13 +206,13 @@ Once SMRT Portal is installed, proceed to the following sections to complete set
 
 ##Patch Summary##
 
-Set installation environment variables.  See [Installation Instruction Conventions] (#installation-instruction-conventions) for details on ```SMRT_*``` variables:
+Set the installation environment variables.  See [Installation Instruction Conventions] (#installation-instruction-conventions) for details on ```SMRT_*``` variables:
 ```
 SMRT_ROOT=/opt/smrtanalysis/
 SMRT_USER=smrtanalysis
 ```
 
-Stop SMRT Analysis daemons:
+Stop the SMRT Analysis daemons:
 ```
 su -l $SMRT_USER
 $SMRT_ROOT/admin/bin/smrtportald-initd stop
@@ -242,7 +242,7 @@ $SMRT_ROOT/admin/bin/smrtportald-initd start
 For more information, see [What computing infrastructure is compatible with SMRT Analysis?](What-computing-infrastructure-is-compatible-with-SMRT-Analysis%3F)
 
 **Notes:** 
-* It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs one SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
+* It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs **one** SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
 * The ``RS_ReadsOfInsert`` protocol can be **compute-intensive**. If you plan to run it on every SMRT Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
 
@@ -256,7 +256,6 @@ For more information, see [What computing infrastructure is compatible with SMRT
     * English-language **RedHat/CentOS: versions 6.3, 5.6, 5.3**
 
 * SMRT Analysis **cannot** be installed on Mac OS® or Windows® systems.
-
 
 
 ####Software Dependencies####
@@ -283,8 +282,8 @@ sudo apt-get install build-essential lsb-release
 
 To run SMRT Portal and SMRT View, we recommend:
 
-* Microsoft Windows...
-* Mac OS X .....
+* Microsoft Windows XP or later.
+* Mac OS X 10.6 or later.
 
 ####Client Web Browser####
 We recommend using the Google Chrome® 21 web browser to run SMRT Portal for consistent functionality. We also support Apple’s Safari® and Internet Explorer® web browsers; however some features may not be optimized on these browsers.
