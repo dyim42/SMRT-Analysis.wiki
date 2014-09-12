@@ -23,16 +23,10 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **Quiver** includes many speed improvements
 
-* Improved Iso-Seq
-
-* **HGAP 3** (PacBio genome assembly tool) now ....  
-  * HGAP 2 is now our **production** assembly version and HGAP 3 is the beta version.  
-  * HGAP 1 is **no longer supported**. We encourage you to migrate to SMRT Analysis v2.3.0.
-
+* Improved Iso-Seq {?}
 
 ###SMRT Portal###
 * You can now easily download SMRT Analysis and job-specific support files for use by Pacific Biosciences Technical support.
-
 
 ###Installation/Upgrade###
 * Streamlined installation
@@ -41,9 +35,6 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
 
 * New ``BAM_Resequencing_Beta`` protocol: This is an **experimental** version of the ``RS_Resequencing`` protocol which uses ``BAM`` rather than ``cmp.h5`` as the alignment file format. This protocol is **faster** than the ``RS_Resequencing`` protocol for large jobs, but is **not** guaranteed to produce identical results.
-
-###Obsolete Protocols:###
-* ``RS_HGAP_Assembly.1``:  Use ``RS_HGAP_Assembly.2``, which  is now our production assembly software.
 
 ## <a name="Fixed"></a> Fixed Issues in v2.3.0
 
