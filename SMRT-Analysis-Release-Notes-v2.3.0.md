@@ -21,7 +21,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
      * HLA Class II amplicons
      * Mixtures of different amplicon sizes
 
-* Quiver speed improvements
+* **Quiver** includes many speed improvements
 
 * Improved Iso-Seq
 
@@ -31,8 +31,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 
 ###SMRT Portal###
-* ...
-* ...
+* You can now easily download SMRT Analysis and job-specific support files for use by Pacific Biosciences Technical support.
+
 
 ###Installation/Upgrade###
 * Streamlined installation
@@ -44,13 +44,6 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###Obsolete Protocols:###
 * ``RS_HGAP_Assembly.1``:  Use ``RS_HGAP_Assembly.2``, which  is now our production assembly software.
-* ``RS_cDNA_Mapping``:  Use ``RS_IsoSeq`` instead.
-* ``RS_Minor_and_Compound_Variants``:  Use ``RS_Minor_Variant`` instead.
-* ``RS_Resequencing_GATK_Barcode``:  
-   * Use ``RS_Subreads`` if your desired output is ``FASTQ`` files containing reads split up by barcodes.
-   * Use ``RS_Resequencing_Barcode`` if your desired output is ``cmp.h5`` files containing reads split up by barcodes. 
-
-**Note:** GATK and associated executables are **no longer** included.
 
 ## <a name="Fixed"></a> Fixed Issues in v2.3.0
 
