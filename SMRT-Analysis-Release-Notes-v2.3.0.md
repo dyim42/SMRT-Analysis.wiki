@@ -29,7 +29,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * You can now easily download SMRT Analysis and job-specific support files for use by Pacific Biosciences Technical support.
 
 ###Installation/Upgrade###
-* Streamlined installation
+* New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users.
+
 * ...
 
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
