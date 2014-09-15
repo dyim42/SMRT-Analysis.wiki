@@ -30,7 +30,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Now displays the version patch number in the About box.
 
 ###Installation/Upgrade###
-* New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users.
+* New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. We no longer pass through most environment variables from the user environment.
+
 
 * ...
 
@@ -58,6 +59,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * SMRT Pipe now creates ``TMP`` directories on cluster nodes as needed.  (24881)
 * Fixed an issue where SMRT Cell paths containing white space were reported as not found by ``pbalign.py``. (25075)
 * Tasks core dumps are now written to the task log directory. (24947)
+* Removed the ``--recover`` from ``smrtpipe.py``. (25234)
+* SMRT Pipe now splits by contig at the merge step rather than waiting for the Quiver step. (25356)
 
 ###SMRT Pipe - Assembly##
 * ... 
