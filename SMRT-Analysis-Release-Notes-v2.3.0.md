@@ -55,9 +55,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * You cannot save a job if a job directory with the same name already exists. (25212)
 
 ###SMRT Pipe###
-* ...
-* ...
-* ...
+* SMRT Pipe now creates ``TMP`` directories on cluster nodes as needed.  (24881)
+* Fixed an issue where SMRT Cell paths containing white space were reported as not found by ``pbalign.py``. (25075)
+* Tasks core dumps are now written to the task log directory. (24947)
 
 ###SMRT Pipe - Assembly##
 * ... 
@@ -75,7 +75,6 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * ...
 
 ###SMRT Pipe - Mapping###
-* ...
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
