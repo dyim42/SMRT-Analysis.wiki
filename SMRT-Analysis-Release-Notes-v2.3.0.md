@@ -27,7 +27,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Portal###
 * You can now easily download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
-* Now displays the version patch number in the About box. (25352)
+* Now displays the version patch number in the About box.
 
 ###Installation/Upgrade###
 * New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users.
@@ -43,7 +43,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Portal##
 * Users logged in as Technicians can now delete their own jobs. (25670)
 * Fixed an issue where queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
-* ... 
+* The Log button now displays the ``master.log`` file, which is more useful for troubleshooting. (25419) 
+* Clicking the **H5** button in the **Data Panel** of the **View Data** page now downloads a gzipped directory containing the ``metadata.xml``, ``bax.h5`` and ``bax.h5`` files. (25417)
 
 ###SMRT Pipe###
 * ...
