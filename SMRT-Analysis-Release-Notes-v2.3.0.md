@@ -26,7 +26,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Improved Iso-Seq {?}
 
 ###SMRT Portal###
-* You can now easily download SMRT Analysis and job-specific support files for use by Pacific Biosciences Technical support.
+* You can now easily download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
+* Now displays the version patch number in the About box. (25352)
 
 ###Installation/Upgrade###
 * New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users.
@@ -40,8 +41,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ## <a name="Fixed"></a> Fixed Issues in v2.3.0
 
 ###SMRT Portal##
-* Now displays the version patch number in the Avout box. (25352)
-* ...
+* Users logged in as Technicians can now delete their own jobs. (25670)
+* Fixed an issue where queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
 * ... 
 
 ###SMRT Pipe###
