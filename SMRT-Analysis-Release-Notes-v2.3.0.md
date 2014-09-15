@@ -38,6 +38,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
 
 * New ``BAM_Resequencing_Beta`` protocol: This is an **experimental** version of the ``RS_Resequencing`` protocol which uses ``BAM`` rather than ``cmp.h5`` as the alignment file format. This protocol is **faster** than the ``RS_Resequencing`` protocol for large jobs, but is **not** guaranteed to produce identical results.
+* The ``RS_CeleraAssembler`` protocol is no longer included.
 
 ## <a name="Fixed"></a> Fixed Issues in v2.3.0
 
