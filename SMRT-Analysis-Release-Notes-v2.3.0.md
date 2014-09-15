@@ -23,6 +23,11 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **Quiver** includes many speed improvements
 
+* **BLASR** now includes:
+    * A new clipping mode, ``subread`` for SAM output, which soft-clips sequences within coordinates of subreads instead of unrolled reads.
+    * A new option, ``-printSAMQV``, prints additional quality values including InsertionQV, DeletionQV,
+    SubstitutionQV, MergeQV, DeletionTag, and MergeTag, to SAM output.
+
 * Improved Iso-Seq {?}
 
 ###SMRT Portal###
