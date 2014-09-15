@@ -43,8 +43,10 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Portal##
 * Users logged in as Technicians can now delete their own jobs. (25670)
 * Fixed an issue where queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
-* The Log button now displays the ``master.log`` file, which is more useful for troubleshooting. (25419) 
+* Clicking the **Log** button now displays the ``master.log`` file, which is more useful for troubleshooting. (25419) 
 * Clicking the **H5** button in the **Data Panel** of the **View Data** page now downloads a gzipped directory containing the ``metadata.xml``, ``bax.h5`` and ``bax.h5`` files. (25417)
+* Fixed an issue where Group names were not being correctly exported when clicking **Export Table Data**. (22567)
+* When copying an existing job, the **Copy** button is active **only** if the selected job was created by the running version of SMRT Portal. (22876)
 
 ###SMRT Pipe###
 * ...
