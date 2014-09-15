@@ -47,9 +47,12 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Clicking the **H5** button in the **Data Panel** of the **View Data** page now downloads a gzipped directory containing the ``metadata.xml``, ``bax.h5`` and ``bax.h5`` files. (25417)
 * Fixed an issue where Group names were not being correctly exported when clicking **Export Table Data**. (22567)
 * When copying an existing job, the **Copy** button is active **only** if the selected job was created by the running version of SMRT Portal. (22876)
-* The ``Save User`` API function now correctly evaluates passwords. (23465)
 * The **Download** and **Download All** links were removed from the Reports page. (23740)
-* All web services calls now require authentication for reading or downloading data. (25497)
+* All web services API calls now require authentication for reading or downloading data. (25497)
+* The ``Save User`` API function now correctly evaluates passwords. (23465)
+* Clarified the error message text displayed if you create a new job using an invalid group name.  (24980)
+* The group **all** is now selected by default for new Administrative users. (25144)
+* You cannot save a job if a job directory with the same name already exists. (25212)
 
 ###SMRT Pipe###
 * ...
