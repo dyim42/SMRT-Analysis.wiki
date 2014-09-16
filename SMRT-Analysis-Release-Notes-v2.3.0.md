@@ -105,6 +105,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * Fixed an issue where iterative clustering was using too much memory (~120 GB) in multiprocessing mode. (25580)
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
+* Added human-readable annotations to unpolished and polished isoform ids. (25513)
+* Added an ``--detect_chimera_nfl`` option to detect chimeric reads among non-full-length reads in ``pbtranscript classify``. (25210)
 
 ###SMRT Pipe - Assembly##
 * ... 
