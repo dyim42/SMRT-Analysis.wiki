@@ -42,8 +42,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
   * Turn on/off clustering
   * Turn on/off phasing,
   * Trim bases off the ends of consensus sequences.
-* Added new control to the ``RS_IsoSeq`` protocol Settings dialog to specify whether or not full-length reads require polyA tails.
-* Added a control to specify advanced pbalign options when using resequencing protocols, including ``RS_Resequencing``, ``RS_Modification_Detection`` and ``RS_Modification_and_Motif_Analysis``. 
+* Added a new control to the ``RS_IsoSeq`` protocol Settings dialog to specify whether or not full-length reads require polyA tails.
+* Added a new control to specify advanced ``pbalign`` options when using resequencing protocols, including ``RS_Resequencing``, ``RS_Modification_Detection`` and ``RS_Modification_and_Motif_Analysis``. 
 
 
 
