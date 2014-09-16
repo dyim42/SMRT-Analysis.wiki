@@ -33,7 +33,11 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Portal###
 * You can now easily download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
 * Now displays the version patch number in the About box.
-* Added controls to the RS_Long_Amplicon_Analysis protocol Settings dialog to turn off clustering and turn off phasing.
+* Added controls to the RS_Long_Amplicon_Analysis protocol Settings dialog to:
+  * Turn on/off clustering
+  * Turn on/off phasing,
+  * Trim bases off the ends of consensus sequences.
+
 
 ###Installation/Upgrade###
 * New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. We no longer pass through most environment variables from the user environment.
