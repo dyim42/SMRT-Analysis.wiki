@@ -101,6 +101,10 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
    * The ``NM`` tag now represents the edit distance. (23264)
    * Added ``YS``, ``YE``, and ``ZM`` tags to SAM output; changed the SAM header; used specification QV names and tags. (25447)
 
+###SMRT Pipe - cDNA Analysis###
+
+* Fixed an issue where iterative clustering was using too much memory (~120 GB) in multiprocessing mode. (25580)
+* Fixed an issue where   (25577)
 
 ###SMRT Pipe - Assembly##
 * ... 
