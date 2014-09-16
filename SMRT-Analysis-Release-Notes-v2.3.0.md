@@ -108,6 +108,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Added human-readable annotations to unpolished and polished isoform ids. (25513)
 * Added a command-line-only ``--detect_chimera_nfl`` option to detect chimeric reads among non-full-length reads in ``pbtranscript classify``. (25210)
 * Added  ``ice_fa2fq.py``, available from the command-line, to convert an ice FASTA file containing CCS reads to FASTQ file. This allows you to use input/output FASTQ format with ``pbtranscript.py classify``. (25125)
+* Fixed an issue where the polishing step failed, but all jobs actually finished.  (25077)
 
 ###SMRT Pipe - Assembly##
 * ... 
