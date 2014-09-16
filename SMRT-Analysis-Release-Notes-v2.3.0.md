@@ -17,10 +17,10 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* **Long-Amplicon Analysis** module now includes support for:
-     * HLA Class II amplicons
+* **Long-Amplicon Analysis** now includes support for:
+     * HLA Class II amplicons.
      * Generating allelic sequences containing mixtures of different amplicon sizes.
-     * Generating high quality sequences from a range of 3-5kb, or 4-9kb in a single run
+     * Generating high quality sequences from a range of 3-5kb, or 4-9kb in a single run.
      * Generating separate FASTA/FASTQ files per barcode.
 
 * **Quiver** includes many speed improvements
@@ -30,12 +30,12 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
     * A new option, ``-printSAMQV``, prints additional quality values including InsertionQV, DeletionQV,
     SubstitutionQV, MergeQV, DeletionTag, and MergeTag, to SAM output.
 
-* Improved Iso-Seq {?}
+* Iso-Seq
 
 ###SMRT Portal###
-* You can now easily download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
-* Now displays the version patch number in the About box.
-* Added controls to the RS_Long_Amplicon_Analysis protocol Settings dialog to:
+* You can now download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
+* Now displays the version patch number in the **About** box.
+* Added new controls to the ``RS_Long_Amplicon_Analysis`` protocol Settings dialog to:
   * Turn on/off clustering
   * Turn on/off phasing,
   * Trim bases off the ends of consensus sequences.
@@ -56,14 +56,12 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Portal##
 * Users logged in as Technicians can now delete their own jobs. (25670)
-* Fixed an issue where queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
 * Clicking the **Log** button now displays the ``master.log`` file, which is more useful for troubleshooting. (25419) 
 * Clicking the **H5** button in the **Data Panel** of the **View Data** page now downloads a gzipped directory containing the ``metadata.xml``, ``bax.h5`` and ``bax.h5`` files. (25417)
+* Fixed an issue where queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
 * Fixed an issue where Group names were not being correctly exported when clicking **Export Table Data**. (22567)
 * When copying an existing job, the **Copy** button is active **only** if the selected job was created by the running version of SMRT Portal. (22876)
 * The **Download** and **Download All** links were removed from the Reports page. (23740)
-* All web services API calls now require authentication for reading or downloading data. (25497)
-* The ``Save User`` API function now correctly evaluates passwords. (23465)
 * Clarified the error message text displayed if you create a new job using an invalid group name.  (24980)
 * The group **all** is now selected by default for new Administrative users. (25144)
 * You cannot save a job if a job directory with the same name already exists. (25212)
@@ -73,6 +71,10 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Removed several references to Set from the Site Acceptance Test report. (25541)
 * Fixed an issue where incorrect amplicon lengths were being displayed. (24893)
 * Generate 2 separate Long Amplicon Analysis reports: Input Metrics and Consensus Summary. Reports do not display  noise and Chimeric reads. (25525,25614)
+
+###Web Services API###
+* All web services API calls now require authentication for reading or downloading data. (25497)
+* The ``Save User`` API function now correctly evaluates passwords. (23465)
 
 ###SMRT Pipe###
 * SMRT Pipe now creates ``TMP`` directories on cluster nodes as needed.  (24881)
