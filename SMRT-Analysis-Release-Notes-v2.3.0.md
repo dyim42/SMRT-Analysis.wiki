@@ -84,11 +84,13 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * ... 
 
 ###SMRT Pipe - Long-Amplicon Analysis###
-* ...
+* Fixed an issue where rare alleles were not being consistently detected. (24412)
+* Added a maximum subread length filter to help with filtering out concatmer sequences. (24698)
 
 ###SMRT Pipe - Mapping (BLASR)###
 * Fixed an issue where setting the ``-concordant`` option caused a memory leak. (25618)
-* Fixed an issue where incorrect MapQVs were returned when ``bestn`` is greater than 1. (24363)
+* Fixed an issue where BLASR reported incorrect MapQVs. (24363, 25290)
+*  ?? (24737)
 *  BLASR's SAM output now conforms to the SAM specification:  
    * The ``NM`` tag now represents the edit distance. (23264)
    * Added ``YS``, ``YE``, and ``ZM`` tags to SAM output; changed the SAM header; used specification QV names and tags. (25447)
