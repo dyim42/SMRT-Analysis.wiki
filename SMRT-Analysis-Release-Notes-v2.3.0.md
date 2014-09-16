@@ -30,7 +30,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
     * A new option, ``-printSAMQV``, prints additional quality values including InsertionQV, DeletionQV,
     SubstitutionQV, MergeQV, DeletionTag, and MergeTag, to SAM output.
 
-* Iso-Seq
+* **Iso-Seq**
+   * The ``P_IsoSeq`` module was divided into ``P_IsoSeqClassify`` and ``P_IsoSeqCluster`` modules, and subtasks are handled separately.
+  * Iso-Seq parameters now display in Classify and Cluster windows in SMRT Portal.
 
 ###SMRT Portal###
 * You can now download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
@@ -39,6 +41,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
   * Turn on/off clustering
   * Turn on/off phasing,
   * Trim bases off the ends of consensus sequences.
+* Added new control to the ``RS_IsoSeq`` protocol Settings dialog to specify whether or not full-length reads require polyA tails.
 
 
 ###Installation/Upgrade###
