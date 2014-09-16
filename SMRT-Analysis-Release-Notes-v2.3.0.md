@@ -33,6 +33,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Portal###
 * You can now easily download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
 * Now displays the version patch number in the About box.
+* Added controls to the RS_Long_Amplicon_Analysis protocol Settings dialog to turn off clustering and turn off phasing.
 
 ###Installation/Upgrade###
 * New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. We no longer pass through most environment variables from the user environment.
@@ -62,6 +63,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * You cannot save a job if a job directory with the same name already exists. (25212)
 * Fixed several issues in the Modifications - Motifs report. (25530)
 * Removed several references to Set from the Site Acceptance Test report. (25541)
+* Fixed an issue where incorrect amplicon lengths were being displayed. (24893)
+* 
 
 ###SMRT Pipe###
 * SMRT Pipe now creates ``TMP`` directories on cluster nodes as needed.  (24881)
@@ -86,6 +89,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Pipe - Long-Amplicon Analysis###
 * Fixed an issue where rare alleles were not being consistently detected. (24412)
 * Added a maximum subread length filter to help with filtering out concatmer sequences. (24698)
+* Added barcode score filtering. (25345)
+
 
 ###SMRT Pipe - Mapping (BLASR)###
 * Fixed an issue where setting the ``-concordant`` option caused a memory leak. (25618)
