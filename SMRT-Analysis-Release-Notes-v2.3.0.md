@@ -44,7 +44,6 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###Installation/Upgrade###
 * New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. We no longer pass through most environment variables from the user environment.
 
-
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
 
 * New ``BAM_Resequencing_Beta`` protocol: This is an **experimental** version of the ``RS_Resequencing`` protocol which uses ``BAM`` rather than ``cmp.h5`` as the alignment file format. This protocol is **faster** than the ``RS_Resequencing`` protocol for large jobs, but is **not** guaranteed to produce identical results.
@@ -89,6 +88,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Fixed an issue where rare alleles were not being consistently detected. (24412)
 * Added a maximum subread length filter to help with filtering out concatmer sequences. (24698)
 * Added barcode score filtering. (25345)
+* Fixed an issue where the whitelist option accepted whitelists **only** in the form of Subread Ids, but not as ZMWs. (25678)
 
 ###SMRT Pipe - Mapping (BLASR)###
 * Fixed an issue where setting the ``-concordant`` option caused a memory leak. (25618)
