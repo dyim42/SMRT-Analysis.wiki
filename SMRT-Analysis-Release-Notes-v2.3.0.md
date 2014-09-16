@@ -104,7 +104,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Pipe - cDNA Analysis###
 
 * Fixed an issue where iterative clustering was using too much memory (~120 GB) in multiprocessing mode. (25580)
-* Fixed an issue where   (25577)
+* Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 
 ###SMRT Pipe - Assembly##
 * ... 
