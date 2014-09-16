@@ -33,6 +33,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * **Iso-Seq**
    * The ``P_IsoSeq`` module was divided into ``P_IsoSeqClassify`` and ``P_IsoSeqCluster`` modules, and subtasks are handled separately.
   * Iso-Seq parameters now display in Classify and Cluster windows in SMRT Portal.
+  * Upgraded GMAP to 2014-08-04.
 
 ###SMRT Portal###
 * You can now download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
@@ -42,6 +43,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
   * Turn on/off phasing,
   * Trim bases off the ends of consensus sequences.
 * Added new control to the ``RS_IsoSeq`` protocol Settings dialog to specify whether or not full-length reads require polyA tails.
+* Added a control to specify advanced pbalign options when using resequencing protocols, including ``RS_Resequencing``, ``RS_Modification_Detection`` and ``RS_Modification_and_Motif_Analysis``. 
+
 
 
 ###Installation/Upgrade###
@@ -108,7 +111,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Added human-readable annotations to unpolished and polished isoform ids. (25513)
 * Added a command-line-only ``--detect_chimera_nfl`` option to detect chimeric reads among non-full-length reads in ``pbtranscript classify``. (25210)
 * Added  ``ice_fa2fq.py``, available from the command-line, to convert an ice FASTA file containing CCS reads to FASTQ file. This allows you to use input/output FASTQ format with ``pbtranscript.py classify``. (25125)
-* Fixed an issue where the polishing step failed, but all jobs actually finished.  (25077)
+* Fixed an issue where the polishing step failed, but all jobs actually finished. (25077)
+
 
 ###SMRT Pipe - Assembly##
 * ... 
