@@ -72,7 +72,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Fixed several issues in the Modifications - Motifs report. (25530)
 * Removed several references to Set from the Site Acceptance Test report. (25541)
 * Fixed an issue where incorrect amplicon lengths were being displayed. (24893)
-* 
+* Generate 2 separate Long Amplicon Analysis reports: Input Metrics and Consensus Summary. (25525)
 
 ###SMRT Pipe###
 * SMRT Pipe now creates ``TMP`` directories on cluster nodes as needed.  (24881)
