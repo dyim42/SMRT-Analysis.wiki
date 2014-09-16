@@ -45,8 +45,6 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. We no longer pass through most environment variables from the user environment.
 
 
-* ...
-
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
 
 * New ``BAM_Resequencing_Beta`` protocol: This is an **experimental** version of the ``RS_Resequencing`` protocol which uses ``BAM`` rather than ``cmp.h5`` as the alignment file format. This protocol is **faster** than the ``RS_Resequencing`` protocol for large jobs, but is **not** guaranteed to produce identical results.
@@ -67,10 +65,10 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * You cannot save a job if a job directory with the same name already exists. (25212)
 
 ###SMRT Portal Reports##
-* Fixed several issues in the Modifications - Motifs report. (25530)
-* Removed several references to Set from the Site Acceptance Test report. (25541)
+* Fixed several issues in the **Modifications-Motifs** report. (25530)
+* Removed several set-related fields from the **Site Acceptance Test** report. (25541)
 * Fixed an issue where incorrect amplicon lengths were being displayed. (24893)
-* Generate 2 separate Long Amplicon Analysis reports: Input Metrics and Consensus Summary. Reports do not display  noise and Chimeric reads. (25525,25614)
+* Added a new **Amplicon-Input Metrics** report. Amplicon reports now do not display noise and Chimeric reads. (25525, 25614)
 
 ###Web Services API###
 * All web services API calls now require authentication for reading or downloading data. (25497)
@@ -84,23 +82,13 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * SMRT Pipe now splits by contig at the merge step rather than waiting for the Quiver step. (25356)
 *  (25583)
 
-###SMRT Pipe - Assembly##
-* ... 
-
 ###SMRT Pipe - Barcoding##
 *  The default barcoding mode in now ``symmetric``. (25309)
-
-###SMRT Pipe - Consensus###
-* ... 
-
-###SMRT Pipe - Base Modifications###
-* ... 
 
 ###SMRT Pipe - Long-Amplicon Analysis###
 * Fixed an issue where rare alleles were not being consistently detected. (24412)
 * Added a maximum subread length filter to help with filtering out concatmer sequences. (24698)
 * Added barcode score filtering. (25345)
-
 
 ###SMRT Pipe - Mapping (BLASR)###
 * Fixed an issue where setting the ``-concordant`` option caused a memory leak. (25618)
@@ -109,6 +97,14 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 *  BLASR's SAM output now conforms to the SAM specification:  
    * The ``NM`` tag now represents the edit distance. (23264)
    * Added ``YS``, ``YE``, and ``ZM`` tags to SAM output; changed the SAM header; used specification QV names and tags. (25447)
+
+
+###SMRT Pipe - Assembly##
+* ... 
+###SMRT Pipe - Consensus###
+* ... 
+###SMRT Pipe - Base Modifications###
+* ... 
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
