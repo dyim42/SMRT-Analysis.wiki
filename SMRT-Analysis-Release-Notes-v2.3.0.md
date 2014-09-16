@@ -20,6 +20,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * **Long-Amplicon Analysis** module now includes support for:
      * HLA Class II amplicons
      * Generating allelic sequences containing mixtures of different amplicon sizes.
+     * Generating high quality sequences from a range of 3-5kb, or 4-9kb in a single run
 
 * **Quiver** includes many speed improvements
 
