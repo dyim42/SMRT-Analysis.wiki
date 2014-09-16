@@ -65,6 +65,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Clarified the error message text displayed if you create a new job using an invalid group name.  (24980)
 * The group **all** is now selected by default for new Administrative users. (25144)
 * You cannot save a job if a job directory with the same name already exists. (25212)
+
+###SMRT Portal Reports##
 * Fixed several issues in the Modifications - Motifs report. (25530)
 * Removed several references to Set from the Site Acceptance Test report. (25541)
 * Fixed an issue where incorrect amplicon lengths were being displayed. (24893)
