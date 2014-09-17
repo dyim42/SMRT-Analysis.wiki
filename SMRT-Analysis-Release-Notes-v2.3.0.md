@@ -105,7 +105,6 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
    * Added ``YS``, ``YE``, and ``ZM`` tags to SAM output; changed the SAM header; used specification QV names and tags. (25447)
 
 ###SMRT Pipe - cDNA Analysis###
-
 * Fixed an issue where iterative clustering was using too much memory (~120 GB) in multiprocessing mode. (25580)
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Added human-readable annotations to unpolished and polished isoform ids. (25513)
@@ -113,6 +112,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Added  ``ice_fa2fq.py``, available from the command-line, to convert an ice FASTA file containing CCS reads to FASTQ file. This allows you to use input/output FASTQ format with ``pbtranscript.py classify``. (25125)
 * Fixed an issue where the polishing step failed, but all jobs actually finished. (25077)
 
+###SMRT Analysis##
+* Fixed an issue where the environmental variable ``MPLCONFIGDIR`` pointed to ``~/.matplotlib``. (16052)
+* Fixed an issue where copying the HGAP protocols from an older job added an extra character to the protocol name. (25024)
 
 ###SMRT Pipe - Assembly##
 * ... 
