@@ -139,6 +139,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Fixed an issue where the SMRT Portal ``TMP`` directory might be missing after head node reboot. (25597)
 * Fixed an issue where log files from patch activity were not generated in ``common/log/install``. (25221)
 * Improved how ``SEYMOUR_HOME`` is set and how setup.sh ir sourced. (22610)
+* The "Upgrade and configure" script now checks to see  if the execution nodes are the submit nodes. (21962) 
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
