@@ -82,23 +82,22 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * You now **cannot** save a job if a job directory with the same name already exists. (25212)
 
 ###SMRT Portal Reports##
-* Fixed several issues in the **Modifications-Motifs** report. (25530)
+* Fixed several issues in the **Modifications - Motifs** report. (25530)
 * Removed several set-related fields from the **Site Acceptance Test** report. (25541)
+* Added a new **Amplicon - Input Metrics** report. Amplicon reports now do **not** display noise and chimeric reads. (25525, 25614)
 * Fixed an issue where incorrect amplicon lengths were displayed. (24893)
-* Added a new **Amplicon-Input Metrics** report. Amplicon reports now do **not** display noise and chimeric reads. (25525, 25614)
-* Fixed an issue where "Polished Contigs" were not displaying on the Report Overview page for ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` protocols. (23675)
+* Fixed an issue where "Polished Contigs" were not displaying on the **Report Overview** page for ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` jobs. (23675)
 
 ###Web Services API###
-* All web services API calls now require authentication for reading or downloading data. (25497)
+* **All** web services API calls now require authentication for reading or downloading data. (25497)
 * The ``Save User`` API function now correctly evaluates passwords. (23465)
 
 ###SMRT Pipe###
-* SMRT Pipe now creates ``TMP`` directories on cluster nodes as needed.  (24881)
-* Fixed an issue where SMRT Cell paths containing white space were reported as not found by ``pbalign.py``. (25075)
+* SMRT Pipe now creates ``TMP`` directories on cluster nodes as needed. (24881)
 * Tasks core dumps are now written to the task log directory. (24947)
-* Removed the ``--recover`` from ``smrtpipe.py``. (25234)
+* Fixed an issue where SMRT Cell paths containing white space were reported as not found by ``pbalign.py``. (25075)
+* Removed the ``--recover`` option from ``smrtpipe.py``. (25234)
 * SMRT Pipe now splits by contig at the merge step rather than waiting for the Quiver step. (25356)
-*  (25583)
 
 ###SMRT Pipe - Barcoding##
 *  The default barcoding mode in now ``symmetric``. (25309)
