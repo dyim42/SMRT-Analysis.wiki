@@ -100,6 +100,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Fixed an issue where SMRT Cell paths containing white space were reported as not found by ``pbalign.py``. (25075)
 * Removed the ``--recover`` option from ``smrtpipe.py``. (25234)
 * SMRT Pipe now splits by contig at the merge step rather than waiting for the Quiver step. (25356)
+* Changed the default ``EXIT_ON_FAILURE`` value to True so SMRT Pipe exits more quickly after a task failure. (25344)
 
 ###SMRT Pipe - Barcoding##
 *  The default barcoding mode in now ``symmetric``. (25309)
@@ -142,6 +143,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * The "Upgrade and configure" script now checks to see  if the execution nodes are the submit nodes. (21962) 
 * Ensure that any user setting of ``JAVA_HOME`` is overridden so that the correct version of Java is used. (24657)
 * Fixed an issue where the smrtupdater's ``--skip-userquery`` option was ignored during upgrades. (24751)
+* Fixed the handling of multi-line and comma separated qconf list for SGE settings. (24818) 
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
