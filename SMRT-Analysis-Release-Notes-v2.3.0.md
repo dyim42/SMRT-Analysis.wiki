@@ -35,6 +35,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
   * Iso-Seq parameters now display in Classify and Cluster windows in SMRT Portal.
   * Upgraded GMAP to 2014-08-04.
 
+* **Assembly**
+  * Improved overlap detection in Preassembly.
+
 ###SMRT Portal###
 * You can now download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
 * Now displays the version patch number in the **About** box.
@@ -49,6 +52,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###Installation/Upgrade###
 * New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. We no longer pass through most environment variables from the user environment.
+* Added a ``/smrtcmds/bin/smrtwrap`` script as the main entry point for using SMRT Analysis scripts.
+* Added a ``smrtshell`` script that mimics ``setup.sh`` but creates a subshell. 
 
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
 
@@ -74,6 +79,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Removed several set-related fields from the **Site Acceptance Test** report. (25541)
 * Fixed an issue where incorrect amplicon lengths were being displayed. (24893)
 * Added a new **Amplicon-Input Metrics** report. Amplicon reports now do not display noise and Chimeric reads. (25525, 25614)
+* Fixed an issue where "Polished Contigs" were not displaying on the Report Overview page for RS_HGAP_Assembly.2 and .3 protocols. (23675)
 
 ###Web Services API###
 * All web services API calls now require authentication for reading or downloading data. (25497)
@@ -115,6 +121,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Analysis##
 * Fixed an issue where the environmental variable ``MPLCONFIGDIR`` pointed to ``~/.matplotlib``. (16052)
 * Fixed an issue where the bundled mysql did not override the user-level configuration file `` ~/.my.cnf``. (25104)
+* Fixed an issue where the build version number in ``config.xml``, ``patchnum.txt``, ``patchhistory.txt`` and
+``prerun.patchnum.txt`` was incorrect. (25350)
+* Fixed an issue with SMRT Pipe's error detection. (24536)
 
 
 ###SMRT Pipe - Assembly##
