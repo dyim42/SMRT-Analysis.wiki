@@ -114,10 +114,12 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis##
 * Fixed an issue where the environmental variable ``MPLCONFIGDIR`` pointed to ``~/.matplotlib``. (16052)
-* Fixed an issue where copying the HGAP protocols from an older job added an extra character to the protocol name. (25024)
+* Fixed an issue where the bundled mysql did not override the user-level configuration file `` ~/.my.cnf``. (25104)
+
 
 ###SMRT Pipe - Assembly##
 * Fixed an issue where HGAP3 and HGAP2 jobs failed when the "Use only unambiguously mapped reads" was unchecked.    (25070) 
+* Fixed an issue where copying the HGAP protocols from an older job added an extra character to the protocol name. (25024)
 
 
 ###SMRT Pipe - Consensus###
