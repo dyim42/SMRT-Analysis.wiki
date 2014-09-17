@@ -70,7 +70,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Fixed an issue with SMRT Pipe's error detection. (24536)
 
 ###SMRT Portal##
-* Users logged in as Technicians can now delete their own jobs. (25670)
+* Users logged in as **Technicians** can now delete their own jobs. (25670)
 * Clicking the **Log** button now displays the ``master.log`` file, which is more useful for troubleshooting. (25419) 
 * Clicking the **H5** button in the **Data Panel** of the **View Data** page now downloads a gzipped directory containing the ``metadata.xml``, ``bax.h5`` and ``bax.h5`` files. (25417)
 * Fixed an issue where queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
@@ -79,14 +79,14 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * The **Download** and **Download All** links were removed from the Reports page. (23740)
 * Clarified the error message text displayed if you create a new job using an invalid group name.  (24980)
 * The group **all** is now selected by default for new Administrative users. (25144)
-* You cannot save a job if a job directory with the same name already exists. (25212)
+* You now cannot save a job if a job directory with the same name already exists. (25212)
 
 ###SMRT Portal Reports##
 * Fixed several issues in the **Modifications-Motifs** report. (25530)
 * Removed several set-related fields from the **Site Acceptance Test** report. (25541)
-* Fixed an issue where incorrect amplicon lengths were being displayed. (24893)
-* Added a new **Amplicon-Input Metrics** report. Amplicon reports now do not display noise and Chimeric reads. (25525, 25614)
-* Fixed an issue where "Polished Contigs" were not displaying on the Report Overview page for RS_HGAP_Assembly.2 and .3 protocols. (23675)
+* Fixed an issue where incorrect amplicon lengths were displayed. (24893)
+* Added a new **Amplicon-Input Metrics** report. Amplicon reports now do **not** display noise and chimeric reads. (25525, 25614)
+* Fixed an issue where "Polished Contigs" were not displaying on the Report Overview page for ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` protocols. (23675)
 
 ###Web Services API###
 * All web services API calls now require authentication for reading or downloading data. (25497)
@@ -107,39 +107,31 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Fixed an issue where rare alleles were not being consistently detected. (24412)
 * Added a maximum subread length filter to help with filtering out concatmer sequences. (24698)
 * Added barcode score filtering. (25345)
-* Fixed an issue where the whitelist option accepted whitelists **only** in the form of Subread Ids, but not as ZMWs. (25678)
+* Fixed an issue where the white list option accepted white lists **only** in the form of Subread Ids, but not as ZMWs. (25678)
 
 ###SMRT Pipe - Mapping (BLASR)###
 * Fixed an issue where setting the ``-concordant`` option caused a memory leak. (25618)
 * Fixed an issue where BLASR reported incorrect MapQVs. (24363, 25290)
-*  ?? (24737)
 *  BLASR's SAM output now conforms to the SAM specification:  
    * The ``NM`` tag now represents the edit distance. (23264)
    * Added ``YS``, ``YE``, and ``ZM`` tags to SAM output; changed the SAM header; used specification QV names and tags. (25447)
 
 ###SMRT Pipe - Reads of Insert###
-* Fixed an issue where Quality scores were not reversed in the CCS SAM output file. (24006)
-* Fixed an issue where Quality Values for CCS Reads were too high. (25113)
+* Fixed an issue where quality scores were not reversed in the CCS SAM output file. (24006)
+* Fixed an issue where quality values for CCS Reads were too high. (25113)
 
-###SMRT Pipe - cDNA Analysis###
-* Fixed an issue where iterative clustering was using too much memory (~120 GB) in multiprocessing mode. (25580)
+###SMRT Pipe - cDNA Analysis (Iso-Seq)###
+* Fixed an issue where iterative clustering was using too much memory in multiprocessing mode. (25580)
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Added human-readable annotations to unpolished and polished isoform ids. (25513)
 * Added a command-line-only ``--detect_chimera_nfl`` option to detect chimeric reads among non-full-length reads in ``pbtranscript classify``. (25210)
-* Added  ``ice_fa2fq.py``, available from the command-line, to convert an ice FASTA file containing CCS reads to FASTQ file. This allows you to use input/output FASTQ format with ``pbtranscript.py classify``. (25125)
+* Added  ``ice_fa2fq.py`` (available from the command-line) to convert an ICE FASTA file containing CCS reads to FASTQ file. This allows use of input/output FASTQ format with ``pbtranscript.py classify``. (25125)
 * Fixed an issue where the polishing step failed, but all jobs actually finished. (25077)
 * Fixed an issue where ``pls2fasta`` failed with input file paths containing white space. (25204)
 
-
 ###SMRT Pipe - Assembly##
-* Fixed an issue where HGAP3 and HGAP2 jobs failed when the "Use only unambiguously mapped reads" was unchecked.    (25070) 
+* Fixed an issue where ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` jobs failed when the "Use only unambiguously mapped reads" was unchecked.    (25070) 
 * Fixed an issue where copying the HGAP protocols from an older job added an extra character to the protocol name. (25024)
-
-
-###SMRT Pipe - Consensus###
-* ... 
-###SMRT Pipe - Base Modifications###
-* ... 
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
