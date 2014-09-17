@@ -117,7 +117,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Fixed an issue where copying the HGAP protocols from an older job added an extra character to the protocol name. (25024)
 
 ###SMRT Pipe - Assembly##
-* ... 
+* Fixed an issue where HGAP3 and HGAP2 jobs failed when the "Use only unambiguously mapped reads" was unchecked.    (25070) 
+
+
 ###SMRT Pipe - Consensus###
 * ... 
 ###SMRT Pipe - Base Modifications###
