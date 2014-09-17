@@ -23,7 +23,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
      * Generating high quality sequences from a range of 3-5kb, or 4-9kb in a single run.
      * Generating separate FASTA/FASTQ files per barcode.
 
-* **Quiver** includes many speed improvements
+* **Quiver** was trained using the new P6-C4 chemistry.
+
+* **SMRT Pipe** was refactored from pbpy into to a separate python package, ``pbsmrtpipe``. <BENEFIT?>
 
 * **BLASR** now includes:
     * A new clipping mode, ``subread`` for SAM output, which soft-clips sequences within coordinates of subreads instead of unrolled reads.
@@ -47,8 +49,6 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
   * Trim bases off the ends of consensus sequences.
 * Added a new control to the ``RS_IsoSeq`` protocol Settings dialog to specify whether or not full-length reads require polyA tails.
 * Added a new control to specify advanced ``pbalign`` options when using resequencing protocols, including ``RS_Resequencing``, ``RS_Modification_Detection`` and ``RS_Modification_and_Motif_Analysis``. 
-
-
 
 ###Installation/Upgrade###
 * New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. We no longer pass through most environment variables from the user environment.
@@ -109,6 +109,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 *  BLASR's SAM output now conforms to the SAM specification:  
    * The ``NM`` tag now represents the edit distance. (23264)
    * Added ``YS``, ``YE``, and ``ZM`` tags to SAM output; changed the SAM header; used specification QV names and tags. (25447)
+
+###SMRT Pipe - Reads of Insert###
+* Fixed an issue where Quality scores were not reversed in the CCS SAM output file. (24006)
 
 ###SMRT Pipe - cDNA Analysis###
 * Fixed an issue where iterative clustering was using too much memory (~120 GB) in multiprocessing mode. (25580)
