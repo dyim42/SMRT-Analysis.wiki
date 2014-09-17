@@ -137,6 +137,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###Installation/Upgrade###
 * Improved the help information for ``smrtupdater`` and its subprograms. (24794)
 * Fixed an issue where the SMRT Portal ``TMP`` directory might be missing after head node reboot. (25597)
+* Fixed an issue where log files from patch activity were not generated in ``common/log/install``. (25221)
+* Improved how ``SEYMOUR_HOME`` is set and how setup.sh ir sourced. (22610)
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
