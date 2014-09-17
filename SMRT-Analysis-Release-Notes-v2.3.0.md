@@ -68,6 +68,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Fixed an issue where the build version number in ``config.xml``, ``patchnum.txt``, ``patchhistory.txt`` and
 ``prerun.patchnum.txt`` was incorrect. (25350)
 * Fixed an issue with SMRT Pipe's error detection. (24536)
+* Added the new 2kb_Control reference to the repository. (25361)
+* Fixed an issue where ``pbtranscript`` cluster spawns too many threads at the same time. (24969)
 
 ###SMRT Portal##
 * Users logged in as **Technicians** can now delete their own jobs. (25670)
@@ -131,6 +133,10 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Pipe - Assembly##
 * Fixed an issue where ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` jobs failed when the "Use only unambiguously mapped reads" was unchecked. (25070) 
 * Fixed an issue where copying HGAP protocols from an older job added an extra character to the protocol name. (25024)
+
+###Installation/Upgrade###
+* Improved the help information for ``smrtupdater`` and its subprograms. (24794)
+* Fixed an issue where the SMRT Portal ``TMP`` directory might be missing after head node reboot. (25597)
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
