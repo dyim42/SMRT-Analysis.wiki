@@ -112,6 +112,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Pipe - Reads of Insert###
 * Fixed an issue where Quality scores were not reversed in the CCS SAM output file. (24006)
+* Fixed an issue where Quality Values for CCS Reads were too high. (25113)
 
 ###SMRT Pipe - cDNA Analysis###
 * Fixed an issue where iterative clustering was using too much memory (~120 GB) in multiprocessing mode. (25580)
@@ -120,7 +121,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Added a command-line-only ``--detect_chimera_nfl`` option to detect chimeric reads among non-full-length reads in ``pbtranscript classify``. (25210)
 * Added  ``ice_fa2fq.py``, available from the command-line, to convert an ice FASTA file containing CCS reads to FASTQ file. This allows you to use input/output FASTQ format with ``pbtranscript.py classify``. (25125)
 * Fixed an issue where the polishing step failed, but all jobs actually finished. (25077)
-* Fixed an issue where ``pls2fasta`` failed with input file paths cintaining white space. (25204)
+* Fixed an issue where ``pls2fasta`` failed with input file paths containing white space. (25204)
 
 ###SMRT Analysis##
 * Fixed an issue where the environmental variable ``MPLCONFIGDIR`` pointed to ``~/.matplotlib``. (16052)
