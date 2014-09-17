@@ -23,18 +23,18 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
      * Generating high quality sequences from a range of 3-5kb, or 4-9kb in a single run.
      * Generating separate FASTA/FASTQ files per barcode.
 
-* **Quiver** was trained using the new P6-C4 chemistry.
+* **Quiver** was trained using the new P6 polymerase with C4 sequencing chemistry.
 
-* **SMRT Pipe** was refactored from pbpy to a separate python package, ``pbsmrtpipe``. (BENEFIT?)
+* **SMRT Pipe** was refactored from pbpy to a separate python package, ``pbsmrtpipe``. **(User benefit?)**
 
 * **BLASR** now includes:
-    * A new clipping mode (``subread``) for SAM output, which soft-clips sequences within coordinates of subreads instead of unrolled reads.
-    * A new option, ``-printSAMQV``, prints additional quality values including InsertionQV, DeletionQV,
+    * A new clipping mode (``subread``) for SAM output. This soft-clips sequences within coordinates of subreads instead of unrolled reads.
+    * A new option: ``-printSAMQV``. This prints additional quality values including InsertionQV, DeletionQV,
     SubstitutionQV, MergeQV, DeletionTag, and MergeTag, to SAM output.
 
 * **Iso-Seq**
    * The ``P_IsoSeq`` module was divided into ``P_IsoSeqClassify`` and ``P_IsoSeqCluster`` modules, and subtasks are handled separately.
-  * Iso-Seq protocol parameters now display in Classify and Cluster windows in SMRT Portal.
+  * Iso-Seq protocol parameters now display in separate Classify and Cluster panels in SMRT Portal.
   * Upgraded GMAP to 2014-08-04.
 
 * **Assembly**
@@ -45,14 +45,14 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Now displays the version patch number in the **About** box.
 * Added new controls to the ``RS_Long_Amplicon_Analysis`` protocol Settings dialog to:
   * Turn on/off clustering
-  * Turn on/off phasing,
+  * Turn on/off phasing
   * Trim bases off the ends of consensus sequences.
-* Added a new control to the ``RS_IsoSeq`` protocol Settings dialog to specify whether or not full-length reads require polyA tails.
+* Added a new control to the ``RS_IsoSeq`` protocol Parameters dialog to specify whether or not full-length reads require polyA tails.
 * Added a new control to specify advanced ``pbalign`` options when using resequencing protocols, including ``RS_Resequencing``, ``RS_Modification_Detection`` and ``RS_Modification_and_Motif_Analysis``. 
 
 ###Installation/Upgrade###
-* New way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. We no longer pass through most environment variables from the user environment.
-* Added a ``/smrtcmds/bin/smrtwrap`` script as the main entry point for using SMRT Analysis scripts.
+* Implemented a new way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. We **no longer** pass through most environment variables from the user environment.
+* Added a ``smrtwrap`` script as the main entry point for using SMRT Analysis scripts.
 * Added a ``smrtshell`` script that mimics ``setup.sh`` but creates a subshell. 
 
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
@@ -64,7 +64,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis##
 * Fixed an issue where the environmental variable ``MPLCONFIGDIR`` pointed to ``~/.matplotlib``. (16052)
-* Fixed an issue where the bundled mysql did not override the user-level configuration file `` ~/.my.cnf``. (25104)
+* Fixed an issue where the bundled version of ``mysql`` did **not** override the user-level configuration file `` ~/.my.cnf``. (25104)
 * Fixed an issue where the build version number in ``config.xml``, ``patchnum.txt``, ``patchhistory.txt`` and
 ``prerun.patchnum.txt`` was incorrect. (25350)
 * Fixed an issue with SMRT Pipe's error detection. (24536)
@@ -75,11 +75,11 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Clicking the **H5** button in the **Data Panel** of the **View Data** page now downloads a gzipped directory containing the ``metadata.xml``, ``bax.h5`` and ``bax.h5`` files. (25417)
 * Fixed an issue where queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
 * Fixed an issue where Group names were not being correctly exported when clicking **Export Table Data**. (22567)
-* When copying an existing job, the **Copy** button is active **only** if the selected job was created by the running version of SMRT Portal. (22876)
+* When copying an existing job, the **Copy** button is now active **only** if the selected job was created by the running version of SMRT Portal. (22876)
 * The **Download** and **Download All** links were removed from the Reports page. (23740)
 * Clarified the error message text displayed if you create a new job using an invalid group name.  (24980)
 * The group **all** is now selected by default for new Administrative users. (25144)
-* You now cannot save a job if a job directory with the same name already exists. (25212)
+* You now **cannot** save a job if a job directory with the same name already exists. (25212)
 
 ###SMRT Portal Reports##
 * Fixed several issues in the **Modifications-Motifs** report. (25530)
