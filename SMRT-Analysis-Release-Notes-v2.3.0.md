@@ -77,7 +77,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Fixed an issue where Group names were not being correctly exported when clicking **Export Table Data**. (22567)
 * When copying an existing job, the **Copy** button is now active **only** if the selected job was created by the running version of SMRT Portal. (22876)
 * The **Download** and **Download All** links were removed from the Reports page. (23740)
-* Clarified the error message text displayed if you create a new job using an invalid group name.  (24980)
+* Clarified the error message text displayed if you create a new job using an invalid group name. (24980)
 * The group **all** is now selected by default for new Administrative users. (25144)
 * You now **cannot** save a job if a job directory with the same name already exists. (25212)
 
@@ -122,15 +122,15 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Pipe - cDNA Analysis (Iso-Seq)###
 * Fixed an issue where iterative clustering was using too much memory in multiprocessing mode. (25580)
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
-* Added human-readable annotations to unpolished and polished isoform ids. (25513)
+* Added human-readable annotations to unpolished and polished isoform IDs. (25513)
 * Added a command-line-only ``--detect_chimera_nfl`` option to detect chimeric reads among non-full-length reads in ``pbtranscript classify``. (25210)
-* Added  ``ice_fa2fq.py`` (available from the command-line) to convert an ICE FASTA file containing CCS reads to FASTQ file. This allows use of input/output FASTQ format with ``pbtranscript.py classify``. (25125)
+* Added  ``ice_fa2fq.py`` (available from the command-line) to convert an ICE FASTA file containing CCS reads to a FASTQ file. This allows use of input/output FASTQ format with ``pbtranscript.py classify``. (25125)
 * Fixed an issue where the polishing step failed, but all jobs actually finished. (25077)
 * Fixed an issue where ``pls2fasta`` failed with input file paths containing white space. (25204)
 
 ###SMRT Pipe - Assembly##
-* Fixed an issue where ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` jobs failed when the "Use only unambiguously mapped reads" was unchecked.    (25070) 
-* Fixed an issue where copying the HGAP protocols from an older job added an extra character to the protocol name. (25024)
+* Fixed an issue where ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` jobs failed when the "Use only unambiguously mapped reads" was unchecked. (25070) 
+* Fixed an issue where copying HGAP protocols from an older job added an extra character to the protocol name. (25024)
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
