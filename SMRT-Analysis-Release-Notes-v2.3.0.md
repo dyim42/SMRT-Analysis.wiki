@@ -54,6 +54,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Implemented a new way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. We **no longer** pass through most environment variables from the user environment.
 * Added a ``smrtwrap`` script as the main entry point for using SMRT Analysis scripts.
 * Added a ``smrtshell`` script that mimics ``setup.sh`` but creates a subshell. 
+* Unset (almost) all user environment variables in ``setup.sh``.
+* Force the "C" (aka "POSIX") locale for all smrtnalysis tools in ``setup.sh``.
 
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
 
