@@ -25,23 +25,23 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **Quiver** was trained using the new P6-C4 chemistry.
 
-* **SMRT Pipe** was refactored from pbpy into to a separate python package, ``pbsmrtpipe``. <BENEFIT?>
+* **SMRT Pipe** was refactored from pbpy to a separate python package, ``pbsmrtpipe``. (BENEFIT?)
 
 * **BLASR** now includes:
-    * A new clipping mode, ``subread`` for SAM output, which soft-clips sequences within coordinates of subreads instead of unrolled reads.
+    * A new clipping mode (``subread``) for SAM output, which soft-clips sequences within coordinates of subreads instead of unrolled reads.
     * A new option, ``-printSAMQV``, prints additional quality values including InsertionQV, DeletionQV,
     SubstitutionQV, MergeQV, DeletionTag, and MergeTag, to SAM output.
 
 * **Iso-Seq**
    * The ``P_IsoSeq`` module was divided into ``P_IsoSeqClassify`` and ``P_IsoSeqCluster`` modules, and subtasks are handled separately.
-  * Iso-Seq parameters now display in Classify and Cluster windows in SMRT Portal.
+  * Iso-Seq protocol parameters now display in Classify and Cluster windows in SMRT Portal.
   * Upgraded GMAP to 2014-08-04.
 
 * **Assembly**
-  * Improved overlap detection in Preassembly.
+  * Improved the overlap detection in the preassembly process.
 
 ###SMRT Portal###
-* You can now download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
+* Now includes links to download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
 * Now displays the version patch number in the **About** box.
 * Added new controls to the ``RS_Long_Amplicon_Analysis`` protocol Settings dialog to:
   * Turn on/off clustering
@@ -61,6 +61,13 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * The ``RS_CeleraAssembler`` protocol is no longer included.
 
 ## <a name="Fixed"></a> Fixed Issues in v2.3.0
+
+###SMRT Analysis##
+* Fixed an issue where the environmental variable ``MPLCONFIGDIR`` pointed to ``~/.matplotlib``. (16052)
+* Fixed an issue where the bundled mysql did not override the user-level configuration file `` ~/.my.cnf``. (25104)
+* Fixed an issue where the build version number in ``config.xml``, ``patchnum.txt``, ``patchhistory.txt`` and
+``prerun.patchnum.txt`` was incorrect. (25350)
+* Fixed an issue with SMRT Pipe's error detection. (24536)
 
 ###SMRT Portal##
 * Users logged in as Technicians can now delete their own jobs. (25670)
@@ -122,13 +129,6 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Added  ``ice_fa2fq.py``, available from the command-line, to convert an ice FASTA file containing CCS reads to FASTQ file. This allows you to use input/output FASTQ format with ``pbtranscript.py classify``. (25125)
 * Fixed an issue where the polishing step failed, but all jobs actually finished. (25077)
 * Fixed an issue where ``pls2fasta`` failed with input file paths containing white space. (25204)
-
-###SMRT Analysis##
-* Fixed an issue where the environmental variable ``MPLCONFIGDIR`` pointed to ``~/.matplotlib``. (16052)
-* Fixed an issue where the bundled mysql did not override the user-level configuration file `` ~/.my.cnf``. (25104)
-* Fixed an issue where the build version number in ``config.xml``, ``patchnum.txt``, ``patchhistory.txt`` and
-``prerun.patchnum.txt`` was incorrect. (25350)
-* Fixed an issue with SMRT Pipe's error detection. (24536)
 
 
 ###SMRT Pipe - Assembly##
