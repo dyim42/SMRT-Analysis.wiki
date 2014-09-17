@@ -141,7 +141,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Improved the help information for ``smrtupdater`` and its subprograms. (24794)
 * Fixed an issue where the SMRT Portal ``TMP`` directory might be missing after head node reboot. (25597)
 * Fixed an issue where log files from patch activity were not generated in ``common/log/install``. (25221)
-* Improved how ``SEYMOUR_HOME`` is set and how setup.sh ir sourced. (22610)
+* Improved how ``SEYMOUR_HOME`` is set and how ``setup.sh`` is sourced. (22610)
 * The "Upgrade and configure" script now checks to see  if the execution nodes are the submit nodes. (21962) 
 * Ensure that any user setting of ``JAVA_HOME`` is overridden so that the correct version of Java is used. (24657)
 * Fixed an issue where the smrtupdater's ``--skip-userquery`` option was ignored during upgrades. (24751)
