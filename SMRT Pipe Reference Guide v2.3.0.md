@@ -679,9 +679,9 @@ This module allows you to call executable code as part of a SMRT Pipe analysis. 
 
 ###Parameters:###
 
-* ``scriptDir``: Default value = ``None``, All executables in this directory are called serially with the command line ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
+* ``scriptDir``: Default value = ``None``, All executables in this directory are called serially with the command ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
 
-* ``script``: Default value = ``None``, Path to an executable called with the command line ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
+* ``script``: Default value = ``None``, Path to an executable called with the command ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
 
 ## <a name="P_Polish"></a> P_AssemblyPolishing
 
