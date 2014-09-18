@@ -764,7 +764,7 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 
 ###Sample input. xml,bas.h5-only input mode###
 
-* **Note:** bas.h5 input files must have the suffix bas.h5.
+* **Note:** bas.h5 input files **must** have the suffix bas.h5.
 
 ```
 <pacbioAnalysisInputs>
@@ -919,7 +919,7 @@ in most cases.
 
 ###Sample input.xml, bas.h5-only input mode###
 
-* **Note:** bas.h5 input files must have the suffix bas.h5.
+* **Note:** bas.h5 input files **must** have the suffix bas.h5.
 
 ```
 <pacbioAnalysisInputs>
