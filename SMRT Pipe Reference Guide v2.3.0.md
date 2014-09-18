@@ -683,6 +683,29 @@ This module allows you to call executable code as part of a SMRT Pipe analysis. 
 
 * ``script``: Default value = ``None``, Path to an executable called with the command line ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
 
+## <a name="P_Polish"></a> P_AssemblyPolishing
+
+This module is used in HGAP to polish draft assemblies using Quiver. 
+
+###Input:###
+
+* ``data/aligned_reads.cmp.h5``: The pairwise alignments for each read against the draft assembly.
+
+* ``data/alignment_summary.gff``: Summary information.
+
+###Output:###
+
+* ``data/polished_assembly.fasta.gz``: The consensus sequence in FASTA format.
+
+* ``data/polished_assembly.fastq.gz``: The consensus sequence in FASTQ format.
+
+* ``results/polished_report.html``: HTML-formatted report for the polished assembly.
+
+* ``results/polished_report.xml``: XML-formatted report for the polished assembly.
+
+###Parameters:###
+
+* ``enableMapQVFilter`` Default value = ``True``
 
 ## <a name="P_Fetch"></a> P_Fetch Module
 
