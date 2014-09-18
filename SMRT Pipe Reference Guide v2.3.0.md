@@ -1420,6 +1420,8 @@ toc.xml
 ```
 * **Deprecated** - The master index information for the job outputs is now included in the ``metadata.rdf`` file.
 
+See [here](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Navigating-the-SMRT-Pipe-Job-Directory) for examples of SMRT Pipe job output directories for analysis protocols in SMRT Analysis v2.3.0.
+
 ### Results/Reports Files ###
 
 Modules with **Reports** in their name produce HTML reports with static PNG images using XML+XSLT. These reports are located in the ``results`` subdirectory. The underlying XML document for each report is also preserved there; these can be useful files for data-mining the outputs of SMRT Pipe.
