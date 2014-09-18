@@ -891,7 +891,7 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 
 This module provides the primary difference in ``RS_HGAP_Assembly.3``. ``P_PreAssemblerDagcon`` was designed as a drop-in replacement for the correction step in ``RS_HGAP_Assembly.2``, providing the same functionality much faster and more efficiently than the ``P_PreAssembler`` module.  It includes a simple, alignment-based chimera filter that reduces effects caused by missing SMRTbell™ adapters, such as spurious contigs in assemblies.
 
-Note that the quality values in the FASTQ file for the corrected reads are a uniformly set to ``QV24``. This is determined by mapping corrected reads to a known reference and appears to work well on a broad set of data.  We are considering deriving QV values directly from the data for a future release.
+Note that the quality values in the FASTQ file for the corrected reads are uniformly set to ``QV24``. This is determined by mapping corrected reads to a known reference and appears to work well on a broad set of data.  We are considering deriving QV values directly from the data for a future release.
 
 As the ``RS_HGAP_Assembly.3`` implementation was completely redesigned and includes much new code, it is labeled as "Beta" for this release.  
 
@@ -901,20 +901,18 @@ As the ``RS_HGAP_Assembly.3`` implementation was completely redesigned and inclu
 * ``params.xml``
 * ``input.xml``
 
-The module is a much simpler design and can **only** be run using smrtpipe in combination with the
-filtered subreads module. Auto-seed cutoff still targets 30x seed reads.
+The module is a much simpler design and can **only** be run using SMRT Pipe in combination with the
+filtered subreads module. Auto-seed cutoff still targets 30X seed reads.
 
 ###Parameters:###
 
-* ``targetChunks``: How many chunks to split the seed reads (target) into. In the example below
-the value is set to ``6``, which generates approximately 5x (30x/6) worth of sequence per split file,
- or chunk. If set to ``1``, then set ``splitBestn`` to the same value as ``totalBestn``.
+* ``targetChunks``: How many chunks to split the seed reads (target) into. In the example below,
+the value is set to ``6``, which generates approximately 5X (30X/6) worth of sequence per split file, or chunk. If set to ``1``, then set ``splitBestn`` to the same value as ``totalBestn``.
 
-* ``splitBestn``: Must be adjusted based on ``targetChunk``.  Roughly 1.5 - 2 the coverage found in a 
-given split file, though may produce false positives in some cases, affecting correction so be 
+* ``splitBestn``: Must be adjusted based on ``targetChunk``.  This is roughly 1.5 to 2 times the coverage found in a  given split file, though this may produce false positives in some cases. This could affect correction, so be 
 careful. 
 
-* ``totalBestn``: Default value = ``24``.  Based on the total coverage of 30x.  Default is sensible 
+* ``totalBestn``: Default value = ``24``.  Based on the total coverage of 30X.  This default is sensible 
 in most cases.
 
 ###Sample input.xml, bas.h5-only input mode###
