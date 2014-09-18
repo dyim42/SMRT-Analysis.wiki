@@ -389,9 +389,9 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
 * HGAP consists of pre-assembly, _de novo_ assembly with PacBio's ``AssembleUnitig``, and assembly polishing with Quiver.
-* The protocol is optimized for **speed.**  It introduces a new unitig consensus caller that is substantially faster than the one included with ``P_CeleraAssembler``.  This protocol is designed with larger genomes in mind, but can also be used as a replacement for ``RS_HGAP_Assembly.2``, which will eventually be deprecated.
+* The protocol is optimized for **speed.**  It introduces a new unitig consensus caller that is substantially faster than the one included with ``P_CeleraAssembler``.  This protocol is designed with larger genomes in mind, but can also be used as a replacement for ``RS_HGAP_Assembly.2``.
 
-To see an example on how to setup and run ``RS_HGAP_Assembly.3`` using ``smrtpipe.py``, take a look at the ``smrtpipe_assembly_hgap3`` example included with ``smrtpipe.py``.
+To see an example on how to setup and run ``RS_HGAP_Assembly.3`` using ``smrtpipe.py``, see the ``smrtpipe_assembly_hgap3`` example included with ``smrtpipe.py``.
 
 ```
 smrtpipe.py --examples
@@ -401,7 +401,6 @@ smrtpipe.py --examples
 3   smrtpipe_resequencing_barcode      /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
 4   smrtpipe_resequencing              /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
 ```
-
 
 ```
 * P_PreAssemblerDagcon
