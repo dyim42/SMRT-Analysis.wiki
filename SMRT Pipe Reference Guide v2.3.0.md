@@ -1097,30 +1097,6 @@ This module is new to HGAP.3. It calls ``P_CeleraAssembler configure`` to assemb
 * ``Genome Size``: Approximate size of the sample genome
 * ``Target Coverage``: How much coverage to allow into the assembly
 
-## <a name="P_Polish"></a> P_AssemblyPolishing
-
-This module is used in HGAP to polish draft assemblies using Quiver. 
-
-###Input:###
-
-* ``data/aligned_reads.cmp.h5``: The pairwise alignments for each read against the draft assembly.
-
-* ``data/alignment_summary.gff``: Summary information.
-
-###Output:###
-
-* ``data/polished_assembly.fasta.gz``: The consensus sequence in FASTA format.
-
-* ``data/polished_assembly.fastq.gz``: The consensus sequence in FASTQ format.
-
-* ``results/polished_report.html``: HTML-formatted report for the polished assembly.
-
-* ``results/polished_report.xml``: XML-formatted report for the polished assembly.
-
-###Parameters:###
-
-* ``enableMapQVFilter`` Default value = ``True``
-
 
 ## <a name="P_BAM"></a> P_BAMMapping Module
 
