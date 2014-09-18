@@ -87,7 +87,7 @@ Logging messages are printed to stderr as well as a log file (``log/smrtpipe.log
 
 ### <a name="CommandLineOptions"></a> Command-Line Options
 
-Following are some of the available options for invoking ``smrtpipe.py``:
+Following are some of the options available for invoking ``smrtpipe.py``:
 
 ```
 -D key=value
@@ -103,7 +103,7 @@ Following are some of the available options for invoking ``smrtpipe.py``:
 ```
 --distribute
 ```
-* Distributes the computation across a compute cluster. For information on configuring SMRT Pipe for a distributed computation environment, see [SMRT Analysis Software Installation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.2.0).
+* Distributes the computation across a compute cluster. For information on configuring SMRT Pipe for a distributed computation environment, see [SMRT Analysis Software Installation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.3.0).
 
 ```
 --help
@@ -124,7 +124,7 @@ Following are some of the available options for invoking ``smrtpipe.py``:
 --output=outputDir
 ```
 
-* Specifies a root directory to use for all SMRT Pipe outputs for this analysis.  SMRT Pipe places outputs in this directory, as well as in data, results, and log subdirectories.
+* Specifies a root directory to use for all SMRT Pipe outputs for this analysis. SMRT Pipe places outputs in this directory, as well as in data, results, and log subdirectories.
 
 ```
 params=params.xml
@@ -147,6 +147,10 @@ params=params.xml
 * Kills a SMRT Pipe job running in the current directory. This works with ``output``.
 
 ```
+--examples
+```
+* Display the SMRT Pipe example jobs.  These are a useful reference for how different workflows are configured and run through SMRT Pipe.
+```
 smrtpipe.py --examples
     Name                               Directory
 1   smrtpipe_basemods                  /srv/depot/jdrake/build/doc/examples/smrtpipe_basemods
@@ -156,7 +160,6 @@ smrtpipe.py --examples
 5   smrtpipe_resequencing              /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
 6   smrtpipe_hybrid_aha                /srv/depot/jdrake/build/doc/examples/smrtpipe_hybrid_aha
 ```
-* Display the SMRT Pipe example jobs.  A useful reference for how different workflows are configured and run through SMRT Pipe.
 
 ### <a name="UtilityScripts"></a> Utility Scripts
 
