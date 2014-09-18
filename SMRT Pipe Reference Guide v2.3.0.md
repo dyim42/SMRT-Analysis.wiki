@@ -762,7 +762,7 @@ This module takes as input long reads and short reads in standard formats, align
 
 The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Following are sample XML inputs for both modes.
 
-###Sample input.xml,bas.h5-only input mode###
+###Sample input. xml,bas.h5-only input mode###
 
 * **Note:** bas.h5 input files must have the suffix bas.h5.
 
@@ -917,7 +917,7 @@ careful.
 * ``totalBestn``: Default value = ``24``.  Based on the total coverage of 30x.  Default is sensible 
 in most cases.
 
-###Sample input.xml,bas.h5-only input mode###
+###Sample input.xml, bas.h5-only input mode###
 
 * **Note:** bas.h5 input files must have the suffix bas.h5.
 
