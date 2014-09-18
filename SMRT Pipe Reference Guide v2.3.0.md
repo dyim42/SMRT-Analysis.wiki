@@ -571,7 +571,7 @@ num_stats_regions
 
 ## <a name="P_Fetch"></a> P_Fetch Module
 
-This module fetches the input data and generates a file of the file names of the input .pls files for downstream analysis. This module has **no** exposed parameters.
+This module fetches the input data and generates a file of the file names of the ``input.pls`` files for downstream analysis. This module has **no** exposed parameters.
 
 ###Output:###
 
