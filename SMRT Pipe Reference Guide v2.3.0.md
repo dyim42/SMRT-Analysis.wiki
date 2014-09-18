@@ -673,6 +673,17 @@ smrtpipe.py --params=settings.xml xml:input.xml >& smrtpipe.err
 <minRepeatIdentity>1000</minRepeatIdentity>
 ```
 
+## <a name="P_Hook"></a> P_AnalysisHook Module
+
+This module allows you to call executable code as part of a SMRT Pipe analysis. ``P_AnalysisHook`` can be called multiple times in a settings XML file, allowing for an arbitrary number of calls to external (non-SMRT Pipe) code.
+
+###Parameters:###
+
+* ``scriptDir``: Default value = ``None``, All executables in this directory are called serially with the command line ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
+
+* ``script``: Default value = ``None``, Path to an executable called with the command line ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
+
+
 ## <a name="P_Fetch"></a> P_Fetch Module
 
 This module fetches the input data and generates a file of the file names of the ``input.pls`` files for downstream analysis. This module has **no** exposed parameters.
@@ -1109,18 +1120,6 @@ This module is used in HGAP to polish draft assemblies using Quiver.
 ###Parameters:###
 
 * ``enableMapQVFilter`` Default value = ``True``
-
-
-## <a name="P_Hook"></a> P_AnalysisHook Module
-
-This module allows you to call executable code as part of a SMRT Pipe analysis. ``P_AnalysisHook`` can be called multiple times in a settings XML file, allowing for an arbitrary number of calls to external (non-SMRT Pipe) code.
-
-###Parameters:###
-
-* ``scriptDir``: Default value = ``None``, All executables in this directory are called serially with the command line ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
-
-* ``script``: Default value = ``None``, Path to an executable called with the command line ``exeCmd jobDir``, where ``jobDir`` is the root of the SMRT Pipe output for this analysis. **(Optional)**
-
 
 
 ## <a name="P_BAM"></a> P_BAMMapping Module
