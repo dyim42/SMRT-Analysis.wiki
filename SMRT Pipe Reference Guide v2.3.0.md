@@ -651,7 +651,7 @@ This module scaffolds high-confidence contigs, such as those from Illumina® dat
   * If ``paramSchedule`` is **larger** than ``maxIterations``, it will be truncated at ``maxIterations``. 
   * If ``paramSchedule`` is **smaller** than ``maxIterations``, the last iteration of ``paramSchedule`` is repeated.
 
-* ``cleanup``: Default value = ``True``  Specifies whether to clean up intermediate files. This can be useful for debugging purposes.
+* ``cleanup``: Default value = ``True``  Specifies whether to clean up intermediate files. These files can be useful for debugging purposes.
 
 * ``runNucmer``: Default value = ``True``  Specifies whether to use ``Nucmer`` to detect repeat locations. This can improve assemblies, but can be very slow on large highly repetitive genomes.
 
