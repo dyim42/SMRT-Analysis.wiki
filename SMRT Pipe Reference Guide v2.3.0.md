@@ -200,7 +200,7 @@ The script ``fofnToSmrtpipeInput.py`` is provided to convert a FOFN (a "file of 
 /mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.3.bax.h5
 /mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.1.bax.h5
 ```
-or, for SMRT Pipe versions **before** v2.1:
+or, for SMRT Pipe versions **before** v2.1.0:
 ```
 /share/data/run_1/m100923_005722_00122_c15301919401091173_s0_p0.bas.h5
 /share/data/run_2/m100820_063008_00118_c04442556811011070_s0_p0.bas.h5
@@ -211,7 +211,7 @@ then it can be converted to a SMRT Pipe input XML file by entering:
 ```
 fofnToSmrtpipeInput.py my_inputs.fofn > my_inputs.xml
 ```
-Following is the resulting XML file for SMRT Pipe v2.1:
+Following is the resulting XML file for SMRT Pipe v2.1.0:
 ```
 <?xml version="1.0"?>
 <pacbioAnalysisInputs>
@@ -226,7 +226,7 @@ Following is the resulting XML file for SMRT Pipe v2.1:
 </pacbioAnalysisInputs>
 ```
 
-For SMRT Pipe versions **before** v2.1:
+For SMRT Pipe versions **before** v2.1.0:
 ```
 <?xml version="1.0"?>
 <pacbioAnalysisInputs>
@@ -579,7 +579,7 @@ This module scaffolds high-confidence contigs, such as those from Illumina® dat
 
 * A FASTA file of high-confidence sequences to be scaffolded. These are typically contigs assembled from Illumina® short-read sequence data. They are passed to AHA as a reference sequence in the ``settings.xml`` input file.
 
-* Pacific Biosciences’ long reads, in HDF5 format. These are used to join the high-confidence contigs into a scaffold. Note that versions of the AHA Scaffolding algorithm prior to v2.1 accepted reads in FASTA format. After v2.1, users with FASTA formatted reads should use the underlying executable ``pbaha.py``.
+* Pacific Biosciences’ long reads, in HDF5 format. These are used to join the high-confidence contigs into a scaffold. Note that versions of the AHA Scaffolding algorithm prior to v2.1.0 accepted reads in FASTA format. After v2.1.0, users with FASTA formatted reads should use the underlying executable ``pbaha.py``.
 
 ###Sample settings.xml file for long reads, with only customer-facing parameters:###
 
@@ -721,7 +721,7 @@ This module filters and trims the raw reads produced by Pacific Biosciences’ p
 
 ###Input:###
 
-* ``bas.h5`` files (pre v2.1) or ``bax.h5`` files (post v2.1)
+* ``bas.h5`` files (pre v2.1.0) or ``bax.h5`` files (post v2.1.0)
 
 ###Output:###
 
@@ -1084,7 +1084,7 @@ This experimental module calls a consensus sequence using alignments. It can use
 
 ## <a name="P_CCS"></a> P_CCS (Reads of Insert) Module
 
-This module computes Read of Insert/CCS sequences from single-molecule reads. It is used to estimate the length of the insert sequence loaded onto a SMRT Cell. Reads of Insert **replaces** the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument. 
+This module computes Read of Insert/CCS sequences from single-molecule reads. It is used to estimate the length of the insert sequence loaded onto a SMRT Cell. Reads of Insert **replaces** the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument as of v2.1.0. 
 
 ###Input:###
 
