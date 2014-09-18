@@ -341,7 +341,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 ### <a name="PRO_BAM"></a> BAM_Resequencing_Beta:
 
-* This is an experimental version of the RS_Resequencing protocol which uses BAM rather than cmp.h5 as the alignment file format. This protocol is **faster** than RS_Resequencing for large jobs, but is **not** guaranteed to produce identical results.
+* This is an experimental version of the ``RS_Resequencing`` protocol which uses BAM rather than cmp.h5 as the alignment file format. This protocol is **faster** than ``RS_Resequencing`` for large jobs, but is **not** guaranteed to produce identical results.
 * Used for whole-genome or targeted resequencing.
 * Filters reads, maps them to a provided reference sequence, and then calls a consensus sequence.
 ```
@@ -364,7 +364,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 * Used for troubleshooting _de novo_ assemblies, variants, indels, and so on.
 * Returns split alignments of PacBio reads using BLASR. 
-* Reads are filtered by length and quality, mapped to a provided reference sequence, and consensus and variants are identified versus this reference using the Quiver algorithm.
+* Filters reads by length and quality, maps them to a provided reference sequence, and identifies consensus and variants against this reference using the Quiver algorithm.
 ```
 * P_Filter
 * P_Mapping
@@ -389,7 +389,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 * HGAP (Hierarchical Genome Assembly Process) performs high quality _de novo_ assembly using a single PacBio library preparation. 
 * HGAP consists of pre-assembly, _de novo_ assembly with PacBio's ``AssembleUnitig``, and assembly polishing with Quiver.
-* The protocol is optimized for **speed.**  It introduces a new unitig consensus caller that is substantially faster than the one included with ``P_CeleraAssembler``.  This protocol is designed with larger genomes in mind, but can also be used as a replacement for ``RS_HGAP_Assembly.2``.
+* The protocol is optimized for **speed.**  It introduces a new unitig consensus caller that is substantially faster than the one included with ``P_CeleraAssembler``. This protocol is designed with larger genomes in mind, but can also be used as a replacement for ``RS_HGAP_Assembly.2``.
 
 To see an example on how to setup and run ``RS_HGAP_Assembly.3`` using ``smrtpipe.py``, see the ``smrtpipe_assembly_hgap3`` example included with ``smrtpipe.py``.
 
@@ -424,7 +424,7 @@ smrtpipe.py --examples
 ### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (Beta):
 
 * Used to determine phased consensus sequences for pooled amplicon data. 
-* Can pool up to 20 distinct amplicons. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
+* Can pool up to 5 distinct amplicons. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
 * Filters chimeric sequences.
 * Optionally splits reads by barcode if the sample is barcoded.
 ```
@@ -443,7 +443,7 @@ smrtpipe.py --examples
 ### <a name="PRO_MOD"></a> RS_Modification_Detection:
 
 * A resequencing analysis that identifies common bacterial base modifications (6-mA, 4-mC, and optionally TET-converted 5-mC). 
-* Reads are filtered by length and quality, mapped against a specified reference sequence, and then variants are called.
+* Filters reads by length and quality, maps them against a provided reference sequence, and then calls variants.
 ```
 * P_Filter
 * P_Mapping
@@ -454,7 +454,8 @@ smrtpipe.py --examples
 ### <a name="PRO_MODM"></a> RS_Modification_and_Motif_Analysis:
 
 * A resequencing analysis that identifies common bacterial base modifications (6-mA, 4-mC, and optionally TET-converted 5-mC), and then analyzes the methyltransferase recognition motifs. 
-* Reads are filtered by length and quality, mapped against a specified reference sequence, and then variants are called.
+* Filters reads by length and quality, maps them against a provided reference sequence, and then calls variants.
+
 ```
 * P_Filter
 * P_Mapping
@@ -474,9 +475,9 @@ smrtpipe.py --examples
 
 ### <a name="PRO_ROI"></a> RS_ReadsOfInsert:
 
-* Used to estimate the length of the insert sequence loaded onto a SMRT Cell. 
+* Used to process reads from the insert sequence of single molecules and estimate the length of the insert sequence loaded onto a SMRT Cell. 
 * Generates reads from the insert sequence of single molecules, optionally splitting by barcode.
-* Replaces the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument. 
+* Replaces the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument as of v2.1.0.
 * To obtain the closest approximation of CCS as it existed on-instrument, specify ``MinCompletePasses = 2`` and ``MinPredictedAccuracy = 0.9`` in the SMRT Portal Reads of Insert protocol dialog box.
 
 ```
@@ -487,7 +488,7 @@ smrtpipe.py --examples
 ### <a name="PRO_ROI_MAP"></a> RS_ReadsOfInsert_Mapping:
 
 * Used for whole-genome or targeted resequencing.
-* Reads are filtered, then mapped to a provided reference sequence.
+* Filters reads, maps them to a provided reference sequence, and then identifies consensus and variants against this reference.
 * Haploid variants and small indels, but **not** diploid variants, are called during consensus.
 * Uses Reads of Insert (formerly known as CCS) data during mapping.
 ```
