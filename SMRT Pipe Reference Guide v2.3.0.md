@@ -1382,7 +1382,7 @@ It is currently **not** possible to build the SMRT Pipe tools without SMRT Porta
 * Contains all important metadata associated with the job. This includes metadata propagated from primary results, links to all reports and data files exposed to users, and high-level summary metrics computed during the job. The file is an entry point to the job by tools such as SMRT Portal and SMRT View. ``metadata.rdf`` is formatted as an RDF-XML file using OWL ontologies. See http://www.w3.org/standards/semanticweb/ for an introduction to Semantic Web technologies.
 
 ```
-<jobID>/input.fofn:  File containing the file names of the raw input files used for the analysis.
+<jobID>/input.fofn
 ```
 * This file (“file of file names”) is generated early during a job and contains the file names of the raw input files used for the analysis.
 
