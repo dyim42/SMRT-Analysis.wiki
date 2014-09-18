@@ -636,28 +636,28 @@ This module scaffolds high-confidence contigs, such as those from Illumina® dat
 
 ###Parameters:###
 
-* ``paramSchedule``: Default value = ``None``  Specifies parameter schedules used for iterative hybrid assembly. Schedules are in comma-delimited tuples, separated by semicolons. **Example:** ``6,3,75;6,3,75;6,2,75;6,2,75``. The fields, in order, are:
+* ``paramSchedule``: Default value = ``None``, Specifies parameter schedules used for iterative hybrid assembly. Schedules are in comma-delimited tuples, separated by semicolons. **Example:** ``6,3,75;6,3,75;6,2,75;6,2,75``. The fields, in order, are:
 
   * Minimum alignment score. Higher is more stringent.
   * Minimum number of reads needed to link two contigs. (Redundancy)
   * Minimum subread length to participate in alignment.
   * Minimum contig length to participate in alignment.
 
-* ``fillin``: Default value = ``False``  Specifies whether to use long reads.
+* ``fillin``: Default value = ``False`,`  Specifies whether to use long reads.
 
-* ``blasrOpts``: Default value = ``-minMatch 10 -minPctIdentity 60 -bestn 10 -noSplitSubreads``  Options passed directly to BLASR for aligning reads to contigs.
+* ``blasrOpts``: Default value = ``-minMatch 10 -minPctIdentity 60 -bestn 10 -noSplitSubreads``, Options passed directly to BLASR for aligning reads to contigs.
 
-* ``maxIterations``: Default value = ``6``  Specifies the maximum number of iterations to use from ``paramSchedule``. 
+* ``maxIterations``: Default value = ``6``, Specifies the maximum number of iterations to use from ``paramSchedule``. 
   * If ``paramSchedule`` is **larger** than ``maxIterations``, it will be truncated at ``maxIterations``. 
   * If ``paramSchedule`` is **smaller** than ``maxIterations``, the last iteration of ``paramSchedule`` is repeated.
 
-* ``cleanup``: Default value = ``True``  Specifies whether to clean up intermediate files. These files can be useful for debugging purposes.
+* ``cleanup``: Default value = ``True``, Specifies whether to clean up intermediate files. These files can be useful for debugging purposes.
 
-* ``runNucmer``: Default value = ``True``  Specifies whether to use ``Nucmer`` to detect repeat locations. This can improve assemblies, but can be very slow on large highly repetitive genomes.
+* ``runNucmer``: Default value = ``True``, Specifies whether to use ``Nucmer`` to detect repeat locations. This can improve assemblies, but can be very slow on large highly repetitive genomes.
 
-* ``gapFillOpts``: Default value = ``“”``  Options to be passed directly to ``gapFiller.py``.
+* ``gapFillOpts``: Default value = ``“”``, Options to be passed directly to ``gapFiller.py``.
 
-* ``noScaffoldImages``: Default value = ``True``  Specifies **not** producing SVG files of the scaffolds. Creating these files can be expensive for large assemblies, but is recommended for small assemblies.
+* ``noScaffoldImages``: Default value = ``True``, Specifies **not** producing SVG files of the scaffolds. Creating these files can be expensive for large assemblies, but is recommended for small assemblies.
 
 
 To run ``P_AHA.py``, enter the following:
@@ -814,11 +814,11 @@ This module is used for cDNA analysis, including cDNA reads quality control and 
 
 * ``minSeqLen``: Default value = ``300``, Minimum length of reads of insert to analyze.
 
-* ``customizedPrimerFa``: Default value = ``Empty string``. A FASTA file containing customized primers, which will be used to detect primers in reads of insert. **(Optional)**
+* ``customizedPrimerFa``: Default value = ``Empty string``, A FASTA file containing customized primers, which will be used to detect primers in reads of insert. **(Optional)**
 
 * ``ignorePolyA``: Default value = ``False``, Specifies whether or not full-length reads of insert require polyA tails.
 
-* ``gmap_n``: Default value = ``0``,  The maximum number of paths to show per isoform (that is, the GMAP ``--npaths`` option). If set to ``0``, GMAP will output **two** paths if chimeras are detected; **one** path if chimeras are not detected. 
+* ``gmap_n``: Default value = ``0``, The maximum number of paths to show per isoform (that is, the GMAP ``--npaths`` option). If set to ``0``, GMAP will output **two** paths if chimeras are detected; **one** path if chimeras are not detected. 
 
 ## <a name="P_ISO_CLUS"></a> P_IsoSeqCluster Module
 
@@ -926,7 +926,7 @@ This experimental module aligns reads against a reference sequence, possibly a m
 
 * ``blasr_opts``: Specifies options passed to BLASR.
 
-* ``concordant``: Default = ``False``, Map all subreads from one ZMW to the same genomic location.
+* ``concordant``: Default value = ``False``, Map all subreads from one ZMW to the same genomic location.
 
 ## <a name="P_MOD"></a> P_ModificationDetection Module
 
@@ -992,7 +992,7 @@ This module finds sequence motifs containing base modifications. The primary app
 
 ###Parameters:###
 
-* ``minScore`` Default value = ``35`` Only consider detected modifications with a Modification QV **above** this threshold.
+* ``minScore`` Default value = ``35``, Only consider detected modifications with a Modification QV **above** this threshold.
 
 ## <a name="P_BAR"></a> P_Barcode Module
 
@@ -1064,11 +1064,11 @@ This module finds _de novo_ phased consensus sequences from a pooled set of (pos
 
 ###Parameters:###
 
-* ``minLength`` Default value = ``1000``  Only use subreads longer than this threshold. Should be set to ~75% of the shortest amplicon length.
+* ``minLength`` Default value = ``1000``,  Only use subreads longer than this threshold. Should be set to ~75% of the shortest amplicon length.
 
-* ``minReadScore`` Default value = ``0.78``  Only use reads with a ReadScore higher than this value.
+* ``minReadScore`` Default value = ``0.78``,  Only use reads with a ReadScore higher than this value.
 
-* ``maxReads`` Default value = ``2000``  Use at most this number of reads to find results. Values greater than 10000 may cause long run times.
+* ``maxReads`` Default value = ``2000``,  Use at most this number of reads to find results. Values greater than 10000 may cause long run times.
 
 
 ## <a name="P_MAPCON"></a> P_MappedConsensus Module
@@ -1101,13 +1101,13 @@ This module computes Read of Insert/CCS sequences from single-molecule reads. It
 
 **Note**: Use the default values to obtain the closest approximation of CCS as it existed on-instrument.
 
-* ``minFullPasses`` Default value = ``2``  The raw sequence must make at least this number of passes over the insert sequence to emit a CCS read for this ZMW.
+* ``minFullPasses`` Default value = ``2``, The raw sequence must make at least this number of passes over the insert sequence to emit a CCS read for this ZMW.
 
-* ``minPredictedAccuracy`` Default value = ``0.9``  The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
+* ``minPredictedAccuracy`` Default value = ``0.9``, The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
 
-* ``minLength`` Default value = ``None``  The minimum length of CCS reads in bases.  **(Optional)**
+* ``minLength`` Default value = ``None``, The minimum length of CCS reads in bases.  **(Optional)**
 
-* ``maxLength`` Default value = ``None``  The maximum length of CCS reads in bases.  **(Optional)**
+* ``maxLength`` Default value = ``None``, The maximum length of CCS reads in bases.  **(Optional)**
 
 ## <a name="P_Bridge"></a> P_BridgeMapper Module
 
@@ -1128,9 +1128,9 @@ This module creates split alignments of Pacific Biosciences' reads for viewing w
 
 ###Parameters:###
 
-* ``minRootLength`` Default value = ``250``  Only consider subreads with primary alignments longer than this threshold.
+* ``minRootLength`` Default value = ``250``, Only consider subreads with primary alignments longer than this threshold.
 
-* ``minAffixLength`` Default value = ``50``  Only report split alignments with secondary alignments longer than this threshold.
+* ``minAffixLength`` Default value = ``50``, Only report split alignments with secondary alignments longer than this threshold.
 
 ## <a name="P_Pre"></a> P_PreAssembler Module
 
