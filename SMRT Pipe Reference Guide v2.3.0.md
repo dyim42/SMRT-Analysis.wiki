@@ -990,6 +990,42 @@ This module is used for cDNA analysis, including _de novo_ consensus isoforms pr
 * ``quiver``: Default value = ``False``, Specifies whether or not to call Quiver to polish consensus isoforms.
 
 * ``hq_quiver_min_accuracy``: Default value = ``0.99``, Specifies the minimum Quiver accuracy needed to classify an polished isoform as high-QV.
+
+## <a name="P_AMP"></a> P_LongAmpliconAnalysis Module
+
+This module finds _de novo_ phased consensus sequences from a pooled set of (possibly diploid) amplicons.
+
+###Input:###
+
+* bas.h5 files
+
+###Output:###
+
+* ``data/amplicon_analysis.fasta/q``:  A FASTA/FASTQ file containing the high-quality, non-chimeric sequences found.
+
+* ``data/amplicon_analysis_chimeras_noise.fasta/q``:  A FASTA/FASTQ file containing the low-quality, chimeric sequences found.
+
+* ``data/amplicon_analysis_summary.csv``:  A .csv file containing summary information about each read.
+
+* ``data/amplicon_analysis.csv``:  A .csv file containing coverage and QV information at the per-base level.
+
+###Parameters:###
+
+* ``minLength`` Default value = ``1000``,  Only use subreads longer than this threshold. Should be set to ~75% of the shortest amplicon length.
+
+* ``minReadScore`` Default value = ``0.78``,  Only use reads with a Read Score higher than this value.
+
+* ``maxReads`` Default value = ``2000``,  Use at most this number of reads to find results. Values greater than 10000 may cause long run times.
+
+
+## <a name="P_MAPCON"></a> P_MappedConsensus Module
+
+This experimental module calls a consensus sequence using alignments. It can use either BAM or cmp.h5 alignment file formats.
+
+###Output:###
+
+* ``consensus.fasta``: The consensus sequence.
+
 ## <a name="P_Map"></a> P_Mapping (BLASR) Module
 
 This module aligns reads against a reference sequence, possibly a multi-contig reference.
@@ -1092,42 +1128,6 @@ This module finds sequence motifs containing base modifications. The primary app
 ###Parameters:###
 
 * ``minScore`` Default value = ``35``, Only consider detected modifications with a Modification QV **above** this threshold.
-
-## <a name="P_AMP"></a> P_LongAmpliconAnalysis Module
-
-This module finds _de novo_ phased consensus sequences from a pooled set of (possibly diploid) amplicons.
-
-###Input:###
-
-* bas.h5 files
-
-
-###Output:###
-
-* ``data/amplicon_analysis.fasta/q``:  A FASTA/FASTQ file containing the high-quality, non-chimeric sequences found.
-
-* ``data/amplicon_analysis_chimeras_noise.fasta/q``:  A FASTA/FASTQ file containing the low-quality, chimeric sequences found.
-
-* ``data/amplicon_analysis_summary.csv``:  A .csv file containing summary information about each read.
-
-* ``data/amplicon_analysis.csv``:  A .csv file containing coverage and QV information at the per-base level.
-
-###Parameters:###
-
-* ``minLength`` Default value = ``1000``,  Only use subreads longer than this threshold. Should be set to ~75% of the shortest amplicon length.
-
-* ``minReadScore`` Default value = ``0.78``,  Only use reads with a ReadScore higher than this value.
-
-* ``maxReads`` Default value = ``2000``,  Use at most this number of reads to find results. Values greater than 10000 may cause long run times.
-
-
-## <a name="P_MAPCON"></a> P_MappedConsensus Module
-
-This experimental module calls a consensus sequence using alignments. It can use either BAM or cmp.h5 alignment file formats.
-
-###Output:###
-
-* ``consensus.fasta``: The consensus sequence.
 
 
 ## <a name="P_Pre"></a> P_PreAssembler Module
