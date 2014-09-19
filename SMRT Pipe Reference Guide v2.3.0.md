@@ -814,6 +814,35 @@ This module creates split alignments of Pacific Biosciences' reads for viewing w
 
 * ``minAffixLength`` Default value = ``50``, Only report split alignments with secondary alignments **longer** than this threshold.
 
+## <a name="P_CCS"></a> P_CCS (Reads of Insert) Module
+
+This module computes Read of Insert/CCS sequences from single-molecule reads. It is used to estimate the length of the insert sequence loaded onto a SMRT Cell. Reads of Insert **replaces** the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument as of v2.1.0. 
+
+###Input:###
+
+* bas.h5 files
+
+
+###Output:###
+
+* ``data/<movie_name>.fasta``:  A FASTA file containing the consensus sequences of each molecule passing quality filtering.
+
+* ``data/<movie_name>.fastq``:  A FASTQ file containing the consensus sequences and base quality of each molecule passing quality filtering.
+
+* ``data/<movie_name>.ccs.h5``:  A ccs.h5 (similar to a bas.h5) file containing a representation of the CCS sequences and quality values.
+
+###Parameters:###
+
+**Note**: Use the default values to obtain the closest approximation of CCS as it existed on-instrument.
+
+* ``minFullPasses`` Default value = ``2``, The raw sequence must make at least this number of passes over the insert sequence to emit a CCS read for this ZMW.
+
+* ``minPredictedAccuracy`` Default value = ``0.9``, The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
+
+* ``minLength`` Default value = ``None``, The minimum length of CCS reads in bases.  **(Optional)**
+
+* ``maxLength`` Default value = ``None``, The maximum length of CCS reads in bases.  **(Optional)**
+
 ## <a name="P_Fetch"></a> P_Fetch Module
 
 This module fetches the input data and generates a file of the file names of the ``input.pls`` files for downstream analysis. This module has **no** exposed parameters.
@@ -1105,35 +1134,6 @@ This experimental module calls a consensus sequence using alignments. It can use
 
 * ``consensus.fasta``: The consensus sequence.
 
-
-## <a name="P_CCS"></a> P_CCS (Reads of Insert) Module
-
-This module computes Read of Insert/CCS sequences from single-molecule reads. It is used to estimate the length of the insert sequence loaded onto a SMRT Cell. Reads of Insert **replaces** the Circular Consensus Sequencing (CCS) protocol, which has been moved off the primary analysis instrument as of v2.1.0. 
-
-###Input:###
-
-* bas.h5 files
-
-
-###Output:###
-
-* ``data/<movie_name>.fasta``:  A FASTA file containing the consensus sequences of each molecule passing quality filtering.
-
-* ``data/<movie_name>.fastq``:  A FASTQ file containing the consensus sequences and base quality of each molecule passing quality filtering.
-
-* ``data/<movie_name>.ccs.h5``:  A ccs.h5 (similar to a bas.h5) file containing a representation of the CCS sequences and quality values.
-
-###Parameters:###
-
-**Note**: Use the default values to obtain the closest approximation of CCS as it existed on-instrument.
-
-* ``minFullPasses`` Default value = ``2``, The raw sequence must make at least this number of passes over the insert sequence to emit a CCS read for this ZMW.
-
-* ``minPredictedAccuracy`` Default value = ``0.9``, The minimum allowed value of the predicted consensus accuracy to emit a CCS read for this ZMW.
-
-* ``minLength`` Default value = ``None``, The minimum length of CCS reads in bases.  **(Optional)**
-
-* ``maxLength`` Default value = ``None``, The maximum length of CCS reads in bases.  **(Optional)**
 
 ## <a name="P_Pre"></a> P_PreAssembler Module
 
