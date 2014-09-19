@@ -745,6 +745,52 @@ This experimental module aligns reads against a reference sequence, possibly a m
 
 * ``concordant``: Default value = ``False``, Map all subreads from one ZMW to the same genomic location.
 
+## <a name="P_BAR"></a> P_Barcode Module
+
+This module provides access to the ``pbbarcode`` command-line tools, used to identify barcodes in PacBio reads.
+
+###Input:###
+
+* Complete barcode FASTA file: A standard FASTA file with barcodes less than 48 bp in length. Based on the score mode you specify, the barcode file might need to contain an even number of barcodes. **Example:**
+
+  ```
+<param name="barcode.fasta">
+  <value>/mnt/secondary/Smrtpipe/martin/prod/data/workflows/barcode_complete.fasta</value>
+</param>
+  ```
+
+* Barcode scoring method: This directly relates to the sample preparation used to construct the molecules. Depending on the scoring mode, the barcodes are grouped together in different ways. Valid options are:
+
+  *  ``symmetric``: Supports barcode designs with two identical barcodes on both sides of a SMRTbell™ template. Example: For barcodes **(A, B)**, molecules are labeled as **A--A** or **B--B**.
+
+  * ``paired``: Supports barcode designs with two distinct barcodes on each side of the molecule, with neither barcode appearing without its mate. Minimum example: (ALeft, ARight, BLeft, BRight), where the following barcode sets are checked: ALeft--ARight, BLeft--BRight. **Example:** 
+
+  ```
+<param name="mode">
+  <value>symmetric</value>
+</param>
+  ```
+
+* Pad arguments: Defines how many bases to include from the adapter, and how many bases to include from the insert. Ideally, this is ``0`` and ``0``. This produces shorter alignments; however, if the adapter-calling algorithm slips a little you might lose a little sensitivity and/or specificity because of this. Do **not** specify pad arguments unless you have a compelling use case. **Examples:**
+
+    ```
+<param name="adapterSidePad">
+   <value>2</value>
+</param>
+<param name="insertSidePad">
+   <value>2</value>
+</param>
+    ```
+
+###Output:###
+
+* ``/data/*.bc.h5``: Barcode calls and their scores for each ZMW.
+
+* ``/data/barcode.fofn``: Contains a list of files.
+
+* Other files are output based on the protocol used to call the ``P_Barcode`` module. Example:
+``/data/aligned_reads.cmp.h5``, returned by the ``RS_Resequencing_Barcode`` protocol.
+
 ## <a name="P_Fetch"></a> P_Fetch Module
 
 This module fetches the input data and generates a file of the file names of the ``input.pls`` files for downstream analysis. This module has **no** exposed parameters.
@@ -998,51 +1044,6 @@ This module finds sequence motifs containing base modifications. The primary app
 
 * ``minScore`` Default value = ``35``, Only consider detected modifications with a Modification QV **above** this threshold.
 
-## <a name="P_BAR"></a> P_Barcode Module
-
-This module provides access to the ``pbbarcode`` command-line tools, which you use to identify barcodes in PacBio reads.
-
-###Input:###
-
-* Complete barcode FASTA file: A standard FASTA file with barcodes less than 48 bp in length. Based on the score mode you specify, the barcode file might need to contain an even number of barcodes. **Example:**
-
-  ```
-<param name="barcode.fasta">
-  <value>/mnt/secondary/Smrtpipe/martin/prod/data/workflows/barcode_complete.fasta</value>
-</param>
-  ```
-
-* Barcode scoring method: This directly relates to the particular sample preparation used to construct the molecules. Depending on the scoring mode, the barcodes are grouped together in different ways. Valid options are:
-
-  *  ``symmetric``: Supports barcode designs with two identical barcodes on both sides of a SMRTbell™ template. Example: For barcodes **(A, B)**, molecules are labeled as **A--A** or **B--B**.
-
-  * ``paired``: Supports barcode designs with two distinct barcodes on each side of the molecule, with neither barcode appearing without its mate. Minimum example: (ALeft, ARight, BLeft, BRight), where the following barcode sets are checked: ALeft--ARight, BLeft--BRight. **Example:** 
-
-  ```
-<param name="mode">
-  <value>symmetric</value>
-</param>
-  ```
-
-* Pad arguments: Defines how many bases to include from the adapter, and how many bases to include from the insert. Ideally, this is ``0`` and ``0``. This produces shorter alignments; however, if the adapter-calling algorithm slips a little you might lose a little sensitivity and/or specificity because of this. Do **not** set these unless you have a compelling use case. **Examples:**
-
-    ```
-<param name="adapterSidePad">
-   <value>2</value>
-</param>
-<param name="insertSidePad">
-   <value>2</value>
-</param>
-    ```
-
-###Output:###
-
-* ``/data/*.bc.h5``: Barcode calls and their scores for each ZMW.
-
-* ``/data/barcode.fofn``: Contains a list of files.
-
-* Other files are output based on the protocol used to call the ``P_Barcode`` module. Example:
-``/data/aligned_reads.cmp.h5``, returned by the RS_Resequencing_Barcode protocol.
 
 
 ## <a name="P_AMP"></a> P_LongAmpliconAnalysis Module
