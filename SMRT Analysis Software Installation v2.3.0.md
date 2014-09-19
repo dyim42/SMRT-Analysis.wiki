@@ -235,7 +235,7 @@ $SMRT_ROOT/admin/bin/smrtportald-initd start
 
 ####Execution Hosts####
 * Minimum of 3 nodes. We **recommend** 5 nodes for high utilization focused on _de novo_ assemblies.
-* Minimum of 8 cores per node, with 2 GB RAM per core. We **recommend** 16 cores per node with 4 GB RAM per core.
+* Minimum of 8 cores per node, with 2 GB RAM per core. We **recommend** 16 cores per node with 4 GB RAM per core for _de novo_ assembly and Long Amplicon Analysis.
 * Minimum of 250 GB of disk space per node.
 * To perform _de novo_ assembly of large genomes using Celera® Assembler, **one** of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
