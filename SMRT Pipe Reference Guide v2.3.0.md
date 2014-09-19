@@ -123,7 +123,7 @@ Following are some of the options available for invoking ``smrtpipe.py``:
 ```
 --output=outputDir
 ```
-* Specifies a root directory to use for all SMRT Pipe outputs for this analysis. SMRT Pipe places outputs in this directory, as well as in data, results, and log subdirectories.
+* Specifies a root directory to use for all SMRT Pipe outputs for this analysis. SMRT Pipe places outputs in this directory, as well as in ``data``, ``results``, and ``log``0 subdirectories.
 
 ```
 params=params.xml
@@ -162,7 +162,7 @@ smrtpipe.py --examples
 
 ### <a name="UtilityScripts"></a> Utility Scripts
 
-For convenience, you can create several utility scripts:
+You can create several utility scripts to run common workflows:
 
 **run_smrtpipe_singlenode.sh**
 
@@ -186,14 +186,13 @@ SMRT_ROOT=/path/to/smrtanalysis/
 ```
 
 
-
 ### <a name="PipeInputs"></a> Specifying SMRT Pipe Inputs
 
 The input file is an XML file specifying the sequencing data to process. Generally, you specify the inputs as URIs (Universal Resource Identifiers) which are resolved by code internal to SMRT Pipe. In practice, this is most useful to large enterprise users that have a data management scheme and are able to modify the SMRT Pipe code to include their own resolver.
 
 The simpler way to specify inputs is to **fully resolve** the path to each input file, which as of v2.0, is a ``bax.h5`` file. For more information, see [bas.h5 Reference Guide] (http://files.pacb.com/software/instrument/2.0.0/bas.h5%20Reference%20Guide.pdf).
 
-The script ``fofnToSmrtpipeInput.py`` is provided to convert a FOFN (a "file of file names" file) to the input format expected by SMRT Pipe. If ``my_inputs.fofn`` looks like
+Use the script ``fofnToSmrtpipeInput.py`` to convert a FOFN (a "file of file names" file) to the input format expected by SMRT Pipe. If ``my_inputs.fofn`` looks like
 ```
 /mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.2.bax.h5
 /mnt/data/2770276/0006/Analysis_Results/m130512_050747_42209_c100524962550000001823079609281357_s1_p0.3.bax.h5
@@ -252,9 +251,9 @@ fofnToSmrtpipeInput.py --help
 
 ### <a name="PipeParams"></a> Specifying SMRT Pipe Parameters
 
-The ``--params`` option is the most important SMRT Pipe option, and is required for any sophisticated use. The option specifies an XML file that controls:
+The ``--params`` option is the most important SMRT Pipe option, and is **required** for any sophisticated use. The option specifies an XML file that controls:
 
-* The analysis modules to run.
+* Which analysis modules to run.
 * The **order** of execution.
 * The **parameters** used by the modules.
 
@@ -278,7 +277,7 @@ The general structure of the settings XML file is as follows:
 </smrtpipeSettings>
 ```
 
-* The ``protocol`` element allows setting global parameters that could possibly be used by all modules.
+* The ``protocol`` element allows setting global parameters that could possibly be used by **all** modules.
 * Each ``module`` element defines an analysis module to run. 
 * The order of the ``module`` elements defines the order in which the modules execute.
 
@@ -340,9 +339,10 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 ### <a name="PRO_BAM"></a> BAM_Resequencing_Beta:
 
-* This is an experimental version of the ``RS_Resequencing`` protocol which uses BAM rather than cmp.h5 as the alignment file format. This protocol is **faster** than ``RS_Resequencing`` for large jobs, but is **not** guaranteed to produce identical results.
 * Used for whole-genome or targeted resequencing.
 * Filters reads, maps them to a provided reference sequence, and then calls a consensus sequence.
+* This is an **experimental** version of the ``RS_Resequencing`` protocol which uses BAM rather than cmp.h5 as the alignment file format. This protocol is **faster** than ``RS_Resequencing`` for large jobs, but is **not** guaranteed to produce identical results.
+
 ```
 * P_Filter
 * P_Mapping
@@ -353,7 +353,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 * Used for hybrid assembly of genomes up to 200 Mb in size with PacBio reads.
 * Improve existing assemblies up to 200 Mb in size by scaffolding with PacBio long reads to join contigs. 
-* Reads are filtered and assembled with high confidence contigs into scaffolds using a combination of algorithms developed by Pacific Biosciences and the AMOS open-source project.
+* Filters reads and assembles them with high confidence contigs into scaffolds using a combination of algorithms developed by Pacific Biosciences and the AMOS open-source project.
 ```
 * P_Filter
 * P_AHA
@@ -363,7 +363,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 * Used for troubleshooting _de novo_ assemblies, variants, indels, and so on.
 * Returns split alignments of PacBio reads using BLASR. 
-* Filters reads by length and quality, maps them to a provided reference sequence, and identifies consensus and variants against this reference using the Quiver algorithm.
+* Filters reads by length and quality, maps them to a provided reference sequence, and identifies consensus and variants against this reference using Quiver.
 ```
 * P_Filter
 * P_Mapping
