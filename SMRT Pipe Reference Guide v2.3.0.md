@@ -394,11 +394,11 @@ To see an example on how to setup and run ``RS_HGAP_Assembly.3`` using ``smrtpip
 
 ```
 smrtpipe.py --examples
-    Name                               Directory
-1   smrtpipe_basemods                  /srv/depot/jdrake/build/doc/examples/smrtpipe_basemods
-2   smrtpipe_assembly_hgap3            /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_hgap3
-3   smrtpipe_resequencing_barcode      /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
-4   smrtpipe_resequencing              /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
+    Name                             Directory
+1   smrtpipe_basemods                /srv/depot/jdrake/build/doc/examples/smrtpipe_basemods
+2   smrtpipe_assembly_hgap3          /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_hgap3
+3   smrtpipe_resequencing_barcode    /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
+4   smrtpipe_resequencing            /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
 ```
 
 ```
@@ -423,7 +423,7 @@ smrtpipe.py --examples
 ### <a name="PRO_LAMP"></a> RS_Long_Amplicon_Analysis (Beta):
 
 * Used to determine phased consensus sequences for pooled amplicon data. 
-* Can pool up to 5 distinct amplicons. Reads are clustered into high-level groups, then each group is phased and consensus is called using the Quiver algorithm.
+* Can pool up to 5 distinct amplicons. Reads are clustered into high-level groups, then each group is phased and consensus is called using Quiver.
 * Filters chimeric sequences.
 * Optionally splits reads by barcode if the sample is barcoded.
 ```
