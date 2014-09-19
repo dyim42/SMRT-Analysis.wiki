@@ -56,14 +56,14 @@ This document describes the underlying command-line interface to SMRT Pipe, and 
 
 **SMRT Pipe** is Pacific Biosciences’ underlying analysis framework for secondary analysis functions.  SMRT Pipe is a general-purpose workflow engine based on the Python® programming language. SMRT Pipe is easily extensible, and supports logging, distributed computation, error handling, analysis parameters, and temporary files.
 
-In a typical installation of the SMRT Analysis Software, the SMRT Portal web application calls SMRT Pipe when a job is started. SMRT Portal provides a convenient and user-friendly way to analyze Pacific Biosciences’ sequencing data through SMRT Pipe. Power users will find that there is more flexibility and customization available by instead running SMRT Pipe analyses from the command line.
+In a typical installation of SMRT Analysis, the SMRT Portal web application calls SMRT Pipe when a job is started. SMRT Portal provides a convenient and user-friendly way to analyze Pacific Biosciences’ sequencing data through SMRT Pipe. Power users will find that there is more flexibility and customization available by instead running SMRT Pipe analyses from the command line.
 
 * The latest version of SMRT Pipe is available [here] (http://www.pacb.com/devnet/).
 
 * SMRT Pipe can also be accessed using the Secondary Analysis Web Services API. For details, see [Secondary Analysis Web Services API](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Secondary-Analysis-Web-Services-API-v2.3.0).
 
 **Note:**
-Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer to the installation directory for SMRT Analysis (also known as ``$SEYMOUR_HOME``). Replace this path with the path appropriate to your installation when using this document.
+Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer to the installation directory for SMRT Analysis (also known as ``$SEYMOUR_HOME``.) Replace this path with the path appropriate to your installation when using this document.
 
 ## <a name="Install"></a> Installation
 
@@ -71,19 +71,20 @@ SMRT Pipe is installed as part of the SMRT Analysis software installation. For d
 
 ## <a name="CommandLine"></a> Using the Command Line
 
-In a typical SMRT Analysis installation, SMRT Pipe is in your path after sourcing the ``setup.sh`` file.  This file declares the ``$SEYMOUR_HOME`` environment variable and also sources two subsequent files, ``$SEYMOUR_HOME/analysis/etc/setup.sh`` and ``$SEYMOUR_HOME/common/etc/setup.sh``.  Do **not** declare `$SEYMOUR_HOME` in `~/.bashrc` or any other environment setting file because it will cause conflicts.
+In a typical SMRT Analysis installation, SMRT Pipe is in your path after sourcing the ``setup.sh`` file.  This file declares the ``$SEYMOUR_HOME`` environment variable and also sources two subsequent files, ``$SEYMOUR_HOME/analysis/etc/setup.sh`` and ``$SEYMOUR_HOME/common/etc/setup.sh``.
+
+* Do **not** declare `$SEYMOUR_HOME` in `~/.bashrc` or any other environment setting file as this will cause conflicts.
 
 
-Invoke the ``smrtpipe.py`` script in by executing:
+To invoke the ``smrtpipe.py`` script, enter:
 
 ```
 . /path/to/smrtanalysis/etc/setup.sh && smrtpipe.py [--help] [options] --params=settings.xml xml:input.xml
 ```
 
-Replace ``/path/to/smrtanalysis/`` with the path to your SMRT Analysis installation. The is the same way ``smrtpipe.py`` is invoked in SMRT Portal using the `job.sh` script.
+Replace ``/path/to/smrtanalysis/`` with the path to your SMRT Analysis installation. The is the same way ``smrtpipe.py`` is invoked in SMRT Portal using the ``job.sh`` script.
 
-Logging messages are printed to stderr as well as a log file (``log/smrtpipe.log``). It is standard practice to pipe the stderr messages to a file using redirection in your shell, for example appending 
-``&> smrtpipe.err`` to the command line if running under bash.
+Logging messages are printed to stderr and to a log file (``log/smrtpipe.log``.) It is standard practice to pipe the stderr messages to a file using redirection in your shell, for example appending ``&> smrtpipe.err`` to the command line if running under ``bash``.
 
 ### <a name="CommandLineOptions"></a> Command-Line Options
 
@@ -92,7 +93,6 @@ Following are some of the options available for invoking ``smrtpipe.py``:
 ```
 -D key=value
 ```
-
 * Overrides a configuration variable. Configuration variables are key-value pairs that are read from the global file ``smrtpipe.rc`` before starting an analysis. An example is the ``NPROC`` variable which controls the number of simultaneous processors to use during the analysis. To restrict SMRT Pipe to 4 processors, use ``-D NPROC=4``.
 
 ```
@@ -123,7 +123,6 @@ Following are some of the options available for invoking ``smrtpipe.py``:
 ```
 --output=outputDir
 ```
-
 * Specifies a root directory to use for all SMRT Pipe outputs for this analysis. SMRT Pipe places outputs in this directory, as well as in data, results, and log subdirectories.
 
 ```
@@ -152,13 +151,13 @@ params=params.xml
 * Display the SMRT Pipe example jobs.  These are a useful reference for how different workflows are configured and run through SMRT Pipe.
 ```
 smrtpipe.py --examples
-    Name                               Directory
-1   smrtpipe_basemods                  /srv/depot/jdrake/build/doc/examples/smrtpipe_basemods
-2   smrtpipe_assembly_allora           /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_allora
-3   smrtpipe_assembly_hgap3            /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_hgap3
-4   smrtpipe_resequencing_barcode      /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
-5   smrtpipe_resequencing              /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
-6   smrtpipe_hybrid_aha                /srv/depot/jdrake/build/doc/examples/smrtpipe_hybrid_aha
+     Name                             Directory
+ 1   smrtpipe_basemods                /srv/depot/jdrake/build/doc/examples/smrtpipe_basemods
+ 2   smrtpipe_assembly_allora         /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_allora
+ 3   smrtpipe_assembly_hgap3          /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_hgap3
+ 4   smrtpipe_resequencing_barcode    /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
+ 5   smrtpipe_resequencing            /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
+ 6   smrtpipe_hybrid_aha              /srv/depot/jdrake/build/doc/examples/smrtpipe_hybrid_aha
 ```
 
 ### <a name="UtilityScripts"></a> Utility Scripts
