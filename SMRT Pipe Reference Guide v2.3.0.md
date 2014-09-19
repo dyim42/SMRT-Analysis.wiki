@@ -791,6 +791,29 @@ This module provides access to the ``pbbarcode`` command-line tools, used to ide
 * Other files are output based on the protocol used to call the ``P_Barcode`` module. Example:
 ``/data/aligned_reads.cmp.h5``, returned by the ``RS_Resequencing_Barcode`` protocol.
 
+## <a name="P_Bridge"></a> P_BridgeMapper Module
+
+This module creates split alignments of Pacific Biosciences' reads for viewing with SMRT View. The split alignments can be used to infer the presence of assembly errors or structural variation. ``P_BridgeMapper`` works by first using BLASR to get primary alignments for filtered subreads. Then, ``P_BridgeMapper`` calls BLASR again, mapping any portions of those subreads not contained in the primary alignments.
+
+###Input:###
+
+* ``input.fofn``: A file containing the file names of the raw input files used for the analysis.
+* ``data/aligned_reads.cmp.h5``: The initial alignments for each subread.
+
+###Output:###
+
+* ``data/split_reads.bridgemapper.gz``: A gzipped, tab-separated file of split alignments. This file is consumed by SMRT View. 
+
+  **Note:** The meanings of some of the columns in this file have changed:
+  * The columns for BLASR scores now contain placeholder values. 
+  * The columns for the starts and ends of alignments now follow the convention used in cmp.h5 files: Start is **always** less than end, regardless of the orientation of the alignment.
+
+###Parameters:###
+
+* ``minRootLength`` Default value = ``250``, Only consider subreads with primary alignments **longer** than this threshold.
+
+* ``minAffixLength`` Default value = ``50``, Only report split alignments with secondary alignments **longer** than this threshold.
+
 ## <a name="P_Fetch"></a> P_Fetch Module
 
 This module fetches the input data and generates a file of the file names of the ``input.pls`` files for downstream analysis. This module has **no** exposed parameters.
@@ -1111,29 +1134,6 @@ This module computes Read of Insert/CCS sequences from single-molecule reads. It
 * ``minLength`` Default value = ``None``, The minimum length of CCS reads in bases.  **(Optional)**
 
 * ``maxLength`` Default value = ``None``, The maximum length of CCS reads in bases.  **(Optional)**
-
-## <a name="P_Bridge"></a> P_BridgeMapper Module
-
-This module creates split alignments of Pacific Biosciences' reads for viewing with SMRT View. The split alignments can be used to infer the presence of assembly errors or structural variation. ``P_BridgeMapper`` works by first using BLASR to get primary alignments for filtered subreads. Then, ``P_BridgeMapper`` calls BLASR again, mapping any portions of those subreads not contained in the primary alignments.
-
-###Input:###
-
-* ``input.fofn``: A file containing the file names of the raw input files used for the analysis.
-* ``data/aligned_reads.cmp.h5``: The initial alignments for each subread.
-
-###Output:###
-
-* ``data/split_reads.bridgemapper.gz``: A gzipped, tab-separated file of split alignments. This file is consumed by SMRT View. 
-
-**Note:** The meanings of some of the columns in this file have changed:
-  * The columns for BLASR scores now contain placeholder values. 
-  * The columns for the starts and ends of alignments now follow the convention used in cmp.h5 files: Start is **always** less than end, regardless of the orientation of the alignment.
-
-###Parameters:###
-
-* ``minRootLength`` Default value = ``250``, Only consider subreads with primary alignments longer than this threshold.
-
-* ``minAffixLength`` Default value = ``50``, Only report split alignments with secondary alignments longer than this threshold.
 
 ## <a name="P_Pre"></a> P_PreAssembler Module
 
