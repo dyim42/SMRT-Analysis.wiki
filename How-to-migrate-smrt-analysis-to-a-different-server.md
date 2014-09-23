@@ -1,7 +1,8 @@
 Migrating SMRT Portal to another server is a manual process and there is no automated way to do this.  You need to perform a fresh install and import all the old SMRT cells, jobs, and references.  Users will need to be re-created.
 
 
-### Step 1: Make a list of all the old job IDs, references, and users that you wish to keep
+### Step 1: Note old job IDs
+Make a list of all the old job IDs, references, and users that you wish to keep
 ### Step 2: Install the latest SMRT Analysis on the new server
 Use the SMRT Analysis install procedure for the version you are installing.
 ### Step 3: Import SMRT Cells
