@@ -29,11 +29,11 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * **SMRT Pipe** is refactored from ``pbpy`` to a separate python package, ``pbsmrtpipe``, which enhances the robustness of SMRT Analysis.
 
 * **BLASR**:
-    * A new clipping mode (``subread``) for SAM output. Sequences are soft-clipped within coordinates of subreads instead of unrolled reads.
-    * A new option: ``-printSAMQV``to print additional quality values to SAM output files including InsertionQV, DeletionQV, SubstitutionQV, MergeQV, DeletionTag, and MergeTag.
+    * A new clipping mode (``subread``) for SAM output - sequences are soft-clipped within coordinates of subreads instead of unrolled reads.
+    * A new option (``-printSAMQV``) to print additional quality values to SAM output files, including ``InsertionQV``, ``DeletionQV``, ``SubstitutionQV``, ``MergeQV``, ``DeletionTag``, and ``MergeTag``.
 
 * **Iso-Seq™**:
-   * The ``P_IsoSeq`` module is divided into ``P_IsoSeqClassify`` and ``P_IsoSeqCluster`` modules; Classify and Cluster tasks are handled separately.
+   * The ``P_IsoSeq`` module is divided into ``P_IsoSeqClassify`` and ``P_IsoSeqCluster`` modules. Classify and Cluster tasks are handled separately.
   * Iso-Seq protocol parameters for Classify and Cluster algorithms are included in separate panels in SMRT Portal.
   * Upgraded GMAP to 2014-08-04.
 
@@ -41,11 +41,11 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
   * Improved the overlap detection in the preassembly process.
 
 ###SMRT Portal###
-* Added new controls to the ``RS_Long_Amplicon_Analysis`` protocol Settings dialog to:
+* Added new controls to the ``RS_Long_Amplicon_Analysis`` Protocol Settings dialog to:
   * Turn on/off clustering
   * Turn on/off phasing
   * Trim bases off the ends of consensus sequences.
-* Added a new control to the ``RS_IsoSeq`` protocol Parameters dialog to specify whether or not full-length reads require polyA tails.
+* Added a new control to the ``RS_IsoSeq`` Protocol Settings dialog to specify whether or not full-length reads require polyA tails.
 * Added a new control to specify advanced ``pbalign`` options when using resequencing protocols, including ``RS_Resequencing``, ``RS_Modification_Detection`` and ``RS_Modification_and_Motif_Analysis``. 
 * Troubleshooting tools: Links to download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
 * The About box displays the full installation version.
@@ -53,9 +53,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###Installation/Upgrade###
 * Implemented a new way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems related to version dependencies for various software packages and permission restrictions fort non-privileged users . We **no longer** pass through most environment variables from the user environment.
 * Added a ``smrtwrap`` script as the main entry point for using SMRT Analysis scripts.
-* Added a ``smrtshel``l script that mimics ``setup.sh`` but and creates a subshell for execution of the SMRT pipe analysis.
+* Added a ``smrtshell`` script that mimics ``setup.sh`` and creates a subshell for execution of the SMRT pipe analysis.
 * Unset (almost) all user environment variables in ``setup.sh``.
-* Force the "C" (aka "POSIX") locale for all smrtnalysis tools in ``setup.sh``.
+* Force the "C" (aka "POSIX") locale for all SMRT Analysis tools in ``setup.sh``.
 
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
 
