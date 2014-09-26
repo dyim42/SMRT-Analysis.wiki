@@ -65,64 +65,62 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ## <a name="Fixed"></a> Fixed Issues in v2.3.0
 
 ###SMRT Analysis##
-* Fixed an issue where the environmental variable ``MPLCONFIGDIR`` pointed to ``~/.matplotlib``. (16052)
-* Fixed an issue where the bundled version of ``mysql`` did **not** override the user-level configuration file `` ~/.my.cnf``. (25104)
-* Fixed an issue where the build version number in ``config.xml``, ``patchnum.txt``, ``patchhistory.txt`` and
-``prerun.patchnum.txt`` was incorrect. (25350)
-* Fixed an issue with SMRT Pipe's error detection. (24536)
-* Added the new 2kb_Control reference to the repository. (25361)
-* Fixed an issue where ``pbtranscript`` cluster spawns too many threads at the same time. (24969)
+* The environmental variable ``MPLCONFIGDIR`` pointed to ``~/.matplotlib``. (16052)
+* The bundled version of ``mysql`` did **not** override the user-level configuration file `` ~/.my.cnf``. (25104)
+* The build version number in ``config.xml``, ``patchnum.txt``, ``patchhistory.txt`` and``prerun.patchnum.txt`` was incorrect. (25350)
+* Fixed SMRT Pipe's error detection. (24536)
+* ``pbtranscript`` cluster spawns too many threads at the same time. (24969)
 
 ###SMRT Portal##
 * Users logged in as **Technicians** can now delete their own jobs. (25670)
-* Clicking the **Log** button now displays the ``master.log`` file, which is more useful for troubleshooting. (25419) 
+* Clicking the **Log** button now displays the ``master.log`` file, which is useful for troubleshooting. (25419) 
 * Clicking the **H5** button in the **Data Panel** of the **View Data** page now downloads a gzipped directory containing the ``metadata.xml``, ``bax.h5`` and ``bax.h5`` files. (25417)
-* Fixed an issue where queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
-* Fixed an issue where Group names were not being correctly exported when clicking **Export Table Data**. (22567)
+* Queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
+* Group names were not being correctly exported when clicking **Export Table Data**. (22567)
 * When copying an existing job, the **Copy** button is now active **only** if the selected job was created by the running version of SMRT Portal. (22876)
 * The **Download** and **Download All** links were removed from the Reports page. (23740)
-* Clarified the error message text displayed if you create a new job using an invalid group name. (24980)
+* Clarified the error message displayed when you create a new job using an invalid group name. (24980)
 * The group **all** is now selected by default for new Administrative users. (25144)
-* You now **cannot** save a job if a job directory with the same name already exists. (25212)
+* **Cannot** save a job if a job directory with the same name already exists. (25212)
 
 ###SMRT Portal Reports##
 * Fixed several issues in the **Modifications - Motifs** report. (25530)
 * Removed several set-related fields from the **Site Acceptance Test** report. (25541)
 * Added a new **Amplicon - Input Metrics** report. Amplicon reports now do **not** display noise and chimeric reads. (25525, 25614)
-* Fixed an issue where incorrect amplicon lengths were displayed. (24893)
-* Fixed an issue where "Polished Contigs" were not displaying on the **Report Overview** page for ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` jobs. (23675)
+* Incorrect amplicon lengths were displayed. (24893)
+* "Polished Contigs" were not displaying on the **Report Overview** page for ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` jobs. (23675)
 
 ###Web Services API###
-* **All** web services API calls now require authentication for reading or downloading data. (25497)
-* The ``Save User`` API function now correctly evaluates passwords. (23465)
+* **All** web services API calls require authentication for reading or downloading data. (25497)
+* The ``Save User`` API function correctly evaluates passwords. (23465)
 
 ###SMRT Pipe###
-* SMRT Pipe now creates ``TMP`` directories on cluster nodes as needed. (24881)
-* Tasks core dumps are now written to the task log directory. (24947)
+* SMRT Pipe creates ``TMP`` directories on cluster nodes as needed. (24881)
+* Tasks core dumps are written to the task log directory. (24947)
 * Fixed an issue where SMRT Cell paths containing white space were reported as not found by ``pbalign.py``. (25075)
 * Removed the ``--recover`` option from ``smrtpipe.py``. (25234)
-* SMRT Pipe now splits by contig at the merge step rather than waiting for the Quiver step. (25356)
+* SMRT Pipe splits by contig at the merge step rather than waiting for the Quiver step. (25356)
 * Changed the default ``EXIT_ON_FAILURE`` value to True so SMRT Pipe exits more quickly after a task failure. (25344)
 
 ###SMRT Pipe - Barcoding##
-*  The default barcoding mode in now ``symmetric``. (25309)
+*  The default barcoding mode in ``symmetric``. (25309)
 
 ###SMRT Pipe - Long-Amplicon Analysis###
-* Fixed an issue where rare alleles were not being consistently detected. (24412)
+* Rare alleles were not being consistently detected. (24412)
 * Added a maximum subread length filter to help with filtering out concatmer sequences. (24698)
 * Added barcode score filtering. (25345)
-* Fixed an issue where the white list option accepted white lists **only** in the form of Subread Ids, but not as ZMWs. (25678)
+* The white list option accepted white lists **only** in the form of Subread Ids, but not as ZMWs. (25678)
 
 ###SMRT Pipe - Mapping (BLASR)###
-* Fixed an issue where setting the ``-concordant`` option caused a memory leak. (25618)
-* Fixed an issue where BLASR reported incorrect MapQVs. (24363, 25290)
-*  BLASR's SAM output now conforms to the SAM specification:  
+* Setting the ``-concordant`` option caused a memory leak. (25618)
+* BLASR reported incorrect MapQVs. (24363, 25290)
+* BLASR's SAM output conforms to the SAM specification:  
    * The ``NM`` tag now represents the edit distance. (23264)
    * Added ``YS``, ``YE``, and ``ZM`` tags to SAM output; changed the SAM header; used specification QV names and tags. (25447)
 
 ###SMRT Pipe - Reads of Insert###
-* Fixed an issue where quality scores were not reversed in the CCS SAM output file. (24006)
-* Fixed an issue where quality values for CCS Reads were too high. (25113)
+* Quality scores were not reversed in the CCS SAM output file. (24006)
+* Quality values for CCS Reads were too high. (25113)
 
 ###SMRT Pipe - cDNA Analysis (Iso-Seq)###
 * Fixed an issue where iterative clustering was using too much memory in multiprocessing mode. (25580)
