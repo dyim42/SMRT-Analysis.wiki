@@ -17,11 +17,12 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* **Long-Amplicon Analysis** now includes support for:
-     * HLA Class II amplicons.
-     * Generating allelic sequences containing mixtures of different amplicon sizes.
-     * Generating high quality sequences from a range of 3-5kb, or 4-9kb in a single run.
-     * Generating separate FASTA/FASTQ files per barcode.
+* **Long-Amplicon Analysis**
+     * HLA Class II
+     * Amplicons with greater range of lengths (3-9kb) and mixed amplicon sizes
+     * Barcoding: 
+        * Generating separate FASTA/FASTQ files per barcode.
+        * Filtering reads based on minimal barcode score
 
 * **Quiver** was trained using the new P6 polymerase with C4 sequencing chemistry.
 
