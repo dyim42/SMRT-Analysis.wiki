@@ -17,25 +17,24 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* **Long-Amplicon Analysis**
+* **Long-Amplicon Analysis**:
      * HLA Class II
      * Amplicons with greater range of lengths (3-9kb) and mixed amplicon sizes
      * Barcoding: 
         * Generating separate FASTA/FASTQ files per barcode.
         * Filtering reads based on minimal barcode score
 
-* **Quiver** was trained using the new P6 polymerase with C4 sequencing chemistry.
+* **Quiver** is trained for the new P6 Polymerase with C4 Sequencing Chemistry.
 
-* **SMRT Pipe** was refactored from pbpy to a separate python package, ``pbsmrtpipe``. **(User benefit?)**
+* **SMRT Pipe** is refactored from ``pbpy`` to a separate python package, ``pbsmrtpipe``, which enhances the robustness of SMRT Analysis.
 
-* **BLASR** now includes:
-    * A new clipping mode (``subread``) for SAM output. This soft-clips sequences within coordinates of subreads instead of unrolled reads.
-    * A new option: ``-printSAMQV``. This prints additional quality values including InsertionQV, DeletionQV,
-    SubstitutionQV, MergeQV, DeletionTag, and MergeTag, to SAM output.
+* **BLASR**:
+    * A new clipping mode (``subread``) for SAM output. Sequences are soft-clipped within coordinates of subreads instead of unrolled reads.
+    * A new option: ``-printSAMQV``to print additional quality values to SAM output files including InsertionQV, DeletionQV, SubstitutionQV, MergeQV, DeletionTag, and MergeTag.
 
 * **Iso-Seq**
-   * The ``P_IsoSeq`` module was divided into ``P_IsoSeqClassify`` and ``P_IsoSeqCluster`` modules, and subtasks are handled separately.
-  * Iso-Seq protocol parameters now display in separate Classify and Cluster panels in SMRT Portal.
+   * The ``P_IsoSeq`` module is divided into ``P_IsoSeqClassify`` and ``P_IsoSeqCluster`` modules; Classify and Cluster tasks are handled separately.
+  * Iso-Seq protocol parameters for Classify and Cluster algorithms are included in separate panels in SMRT Portal.
   * Upgraded GMAP to 2014-08-04.
 
 * **Assembly**
