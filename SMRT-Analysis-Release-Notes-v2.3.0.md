@@ -51,7 +51,9 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * The About box displays the full installation version.
 
 ###Installation/Upgrade###
-* Implemented a new way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems related to version dependencies for various software packages and permission restrictions fort non-privileged users . We **no longer** pass through most environment variables from the user environment.
+* Implemented a new way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems related to version dependencies for various software packages and permission restrictions fort non-privileged users. We **no longer** pass through most environment variables from the user environment, except:
+  * ``USER``, ``LOGNAME``, ``PWD``, ``TERM``, ``TERMCAP``, ``HOME``, ``WORKSPACE``, ``MPLCONFIGDIR``, and all ``SMRT_*`` variables.
+
 * Added a ``smrtwrap`` script as the main entry point for using SMRT Analysis scripts.
 * Added a ``smrtshell`` script that mimics ``setup.sh`` and creates a subshell for execution of the SMRT pipe analysis.
 * Unset (almost) all user environment variables in ``setup.sh``.
@@ -84,7 +86,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * **Cannot** save a job if a job directory with the same name already exists. (25212)
 
 ###SMRT Portal Reports##
-* Fixed several issues in the **Modifications - Motifs** report. (25530)
+* The **Modifications - Motifs** report includes a meaningful title in the table, and a percentage in the "% Motifs Detected" field. (25530)
 * Removed several set-related fields from the **Site Acceptance Test** report. (25541)
 * Added a new **Amplicon - Input Metrics** report. Amplicon reports now do **not** display noise and chimeric reads. (25525, 25614)
 * Incorrect amplicon lengths were displayed. (24893)
@@ -97,7 +99,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 ###SMRT Pipe###
 * SMRT Pipe creates ``TMP`` directories on cluster nodes as needed. (24881)
 * Tasks core dumps are written to the task log directory. (24947)
-* Fixed an issue where SMRT Cell paths containing white space were reported as not found by ``pbalign.py``. (25075)
+* SMRT Cell paths containing white space were reported as not found by ``pbalign.py``. (25075)
 * Removed the ``--recover`` option from ``smrtpipe.py``. (25234)
 * SMRT Pipe splits by contig at the merge step rather than waiting for the Quiver step. (25356)
 * Changed the default ``EXIT_ON_FAILURE`` value to True so SMRT Pipe exits more quickly after a task failure. (25344)
@@ -143,7 +145,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * The "Upgrade and configure" script now checks to see  if the execution nodes are the submit nodes. (21962) 
 * Ensure that any user setting of ``JAVA_HOME`` is overridden so that the correct version of Java is used. (24657)
 * The smrtupdater's ``--skip-userquery`` option was ignored during upgrades. (24751)
-* Fixed the handling of multi-line and comma separated qconf list for SGE settings. (24818) 
+* Fixed the handling of multi-line and comma separated ``qconf`` lists for SGE settings. (24818) 
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
