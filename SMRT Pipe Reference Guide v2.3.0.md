@@ -339,7 +339,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 * Used for whole-genome or targeted resequencing.
 * Filters reads, maps them to a provided reference sequence, and then calls a consensus sequence.
-* This is an **experimental** version of the ``RS_Resequencing`` protocol which uses BAM rather than cmp.h5 as the alignment file format. This protocol is **faster** than ``RS_Resequencing`` for large jobs, but is **not** guaranteed to produce identical results.
+* This is an **experimental** version of the ``RS_Resequencing`` protocol which uses BAM rather than cmp.h5 as the output file format. This protocol is **faster** than ``RS_Resequencing`` for large jobs, but is **not yet** guaranteed to produce identical results.
 
 ```
 * P_Filter
