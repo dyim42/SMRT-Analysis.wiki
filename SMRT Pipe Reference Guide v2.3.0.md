@@ -1,6 +1,6 @@
 * [Introduction](#Intro)
 * [Installation] (#Install)
-* [Using the Command Line] (#CommandLine)
+* [Command-Line Usage] (#CommandLine)
  * [Command-Line Options] (#CommandLineOptions)
  * [Utility Scripts] (#UtilityScripts)
  * [Specifying SMRT Pipe Inputs] (#PipeInputs)
@@ -54,22 +54,53 @@
 
 This document describes the underlying command-line interface to SMRT Pipe, and is for use by bioinformaticians working with secondary analysis results.
 
-**SMRT Pipe** is Pacific Biosciences’ underlying analysis framework for secondary analysis functions.  SMRT Pipe is a general-purpose workflow engine based on the Python® programming language. SMRT Pipe is easily extensible, and supports logging, distributed computation, error handling, analysis parameters, and temporary files.
+**SMRT Pipe** is the secondary analysis workflow engine of Pacific Biosciences’ SMRT Analysis software suite.  The underlying framework  is written primarily in the Python® programming language.  SMRT Pipe is easily extensible, and supports logging, distributed computing, error handling, analysis parameters, and temporary files.
 
 In a typical installation of SMRT Analysis, the SMRT Portal web application calls SMRT Pipe when a job is started. SMRT Portal provides a convenient and user-friendly way to analyze Pacific Biosciences’ sequencing data through SMRT Pipe. Power users will find that there is more flexibility and customization available by instead running SMRT Pipe analyses from the command line.
 
-* The latest version of SMRT Pipe is available [here] (http://www.pacb.com/devnet/).
-
 * SMRT Pipe can also be accessed using the Secondary Analysis Web Services API. For details, see [Secondary Analysis Web Services API](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Secondary-Analysis-Web-Services-API-v2.3.0).
+
+## <a name="Install"></a> Installation
+
+SMRT Pipe is installed as an integral component of the SMRT Analysis software suite.  There is currently no supported path to install only SMRT Pipe components.  Administrators who intend to install SMRT Pipe Analysis are advised to refrain from starting the smrtportald-initd (Tomcat and MySQL servers)and kodosd (autosecondary analysis) daemons after completing the installation.
+
+For details, see [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.3.0).
+
+* The latest version of SMRT Pipe is available [here] (http://www.pacb.com/devnet/).
 
 **Note:**
 Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer to the installation directory for SMRT Analysis (also known as ``$SEYMOUR_HOME``.) Replace this path with the path appropriate to your installation when using this document.
 
-## <a name="Install"></a> Installation
 
-SMRT Pipe is installed as part of the SMRT Analysis software installation. For details, see [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.3.0).
+## <a name="CommandLine"></a> Command-line Usage
 
-## <a name="CommandLine"></a> Using the Command Line
+###SMRT Analysis User Environment Changes###
+To better deploy SMRT Analysis in an increasingly complex variety of user environments, we implemented a new approach to invoking an isolated and controlled SMRT Analysis environment  for running SMRT Portal and SMRT Pipe commands. These changes alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. 
+
+####Deprecated use of `$SMRT_ROOT/current/etc/setup.sh`####
+
+```$SMRT_ROOT/current/etc/setup.sh``` sets up environment for access to SMRT Analysis internals.
+
+* **DEPRECATED**: Issuing ```source $SMRT_ROOT/current/etc/setup.sh``` directly by command-line users is no longer needed.
+* **NEW**: `$SMRT_ROOT/smrtcmds/bin/smrtshell` invokes a new shell, similar to [`virtualenv`] (http://virtualenv.readthedocs.org/).
+
+Example usage:
+```
+user@host:~$ $SMRT_ROOT/smrtcmds/bin/smrtshell
+(smrtshell-2.3.0) user@host:~$ smrtpipe.py --version
+smrtpipe.py v1.87.139427
+(smrtshell-2.3.0) user@host:~$
+```
+
+* setup.sh squashes almost all user environment variables. Exceptions:
+ - ```USER```, ```LOGNAME```, ```PWD```, ```TERM```, ```TERMCAP```, ```HOME```, ```WORKSPACE```, ```MPLCONFIGDIR```, and all ```SMRT_*``` variables.
+* New user-accessible directory contains SMRT Analysis wrapper programs.  ```$SMRT_ROOT/smrtcmds/bin```
+
+
+####System and User-Specific Locales Are Ignored####
+* Force to "C" (a.k.a. POSIX) default locale
+* This affects all code run under setup.sh, including SMRT Portal and all command-line usage.
+
 
 * Do **not** declare `$SEYMOUR_HOME` in `~/.bashrc` or any other environment setting file as this will cause conflicts.
 
@@ -339,7 +370,7 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 * Used for whole-genome or targeted resequencing.
 * Filters reads, maps them to a provided reference sequence, and then calls a consensus sequence.
-* This is an **experimental** version of the ``RS_Resequencing`` protocol which uses BAM rather than cmp.h5 as the output file format. This protocol is **faster** than ``RS_Resequencing`` for large jobs, but is **not yet** guaranteed to produce identical results.
+* This is an **experimental** version of the ``RS_Resequencing`` protocol which uses BAM rather than cmp.h5 as the alignment file format. This protocol is **faster** than ``RS_Resequencing`` for large jobs, but is **not** guaranteed to produce identical results.
 
 ```
 * P_Filter
