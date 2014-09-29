@@ -151,11 +151,12 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* ...
+* The bundled MySQL server root account is unprotected. (25172)
 
 ###SMRT Portal###
 
 * Clicking the **Save** button more than once seems to change certain parameters. (25812)
+* Administrator users should able to select and delete multiple jobs on the **View Data** page. (24912)
 
 ###SMRT Portal Reports###
 
@@ -168,6 +169,10 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
 * In a mixed population of 3-5kb products, the software occasionaly truncates a few hundred bases from the 5kb products. (25688)
 * For some specific edge-case scenarios (large indel, misalignment, single base difference), missing alleles are observed. (25439, 25078, 25347)
+
+###SMRT Pipe - Base Modification###
+
+*The Motif Finder software does not work well with high-GC genome base modifications. (24315)
 
 ***
 
