@@ -56,8 +56,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * Added a ``smrtwrap`` script as the main entry point for using SMRT Analysis scripts.
 * Added a ``smrtshell`` script that mimics ``setup.sh`` and creates a subshell for execution of the SMRT pipe analysis.
-* Unset (almost) all user environment variables in ``setup.sh``.
 * Force the "C" (aka "POSIX") locale for all SMRT Analysis tools in ``setup.sh``.
+* Unset (almost) all user environment variables in ``setup.sh``.
 
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
 
