@@ -153,6 +153,18 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * ...
 
+###SMRT Portal###
+
+* Clicking the **Save** button more than once seems to change certain parameters. (25812)
+
+###SMRT Pipe - Long Amplicon Analysis###
+
+* Too many reads required to generate a reasonable consensus for more than 3 PCR products, particularly when some of the products are larger than others. (25717)
+
+* Similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
+
+* In a mixed population of 3-5kb products, the software occasionaly truncates a few hundred bases from the 5kb products. (25688)
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
