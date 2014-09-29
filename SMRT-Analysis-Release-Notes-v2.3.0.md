@@ -17,14 +17,14 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* **Long-Amplicon Analysis**:
-     * HLA class II
-     * Amplicons with greater range of lengths (3-9 kb) and mixed amplicon sizes
-     * Barcoding: 
-        * Generating separate FASTA/FASTQ files per barcode.
-        * Filtering reads based on minimal barcode score.
-
 * **Quiver** is trained for the new P6 Polymerase with C4 Sequencing Chemistry.
+
+* **Long-Amplicon Analysis**:
+     * HLA class II support
+     * Support for amplicons with greater range of lengths (3-9 kb) and mixed amplicon sizes
+     * Barcoding - new options: 
+        * Generate separate FASTA/FASTQ files per barcode.
+        * Filter reads based on minimal barcode score.
 
 * **SMRT Pipe** is refactored from ``pbpy`` to a separate python package, ``pbsmrtpipe``, which enhances the robustness of SMRT Analysis.
 
