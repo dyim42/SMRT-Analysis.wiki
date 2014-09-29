@@ -26,8 +26,6 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
         * Generate separate FASTA/FASTQ files per barcode.
         * Filter reads based on minimal barcode score.
 
-* **SMRT Pipe** is refactored from ``pbpy`` to a separate python package, ``pbsmrtpipe``, which enhances the robustness of SMRT Analysis.
-
 * **BLASR**:
     * A new clipping mode (``subread``) for SAM output - sequences are soft-clipped within coordinates of subreads instead of unrolled reads.
     * A new option (``-printSAMQV``) to print additional quality values to SAM output files, including ``InsertionQV``, ``DeletionQV``, ``SubstitutionQV``, ``MergeQV``, ``DeletionTag``, and ``MergeTag``.
@@ -38,20 +36,22 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
   * Upgraded GMAP to 2014-08-04.
 
 * **Assembly**
-  * Improved the overlap detection in the preassembly process.
+  * Improved overlap detection in the preassembly process.
+
+* **SMRT Pipe** is refactored from ``pbpy`` to a separate python package, ``pbsmrtpipe``, which enhances the robustness of SMRT Analysis.
 
 ###SMRT Portal###
 * Added new controls to the ``RS_Long_Amplicon_Analysis`` Protocol Settings dialog to:
   * Turn on/off clustering
   * Turn on/off phasing
   * Trim bases off the ends of consensus sequences.
-* Added a new control to the ``RS_IsoSeq`` Protocol Settings dialog to specify whether or not full-length reads require polyA tails.
-* Added a new control to specify advanced ``pbalign`` options when using resequencing protocols, including ``RS_Resequencing``, ``RS_Modification_Detection`` and ``RS_Modification_and_Motif_Analysis``. 
+* Added a control to the ``RS_IsoSeq`` Protocol Settings dialog to specify whether or not full-length reads require polyA tails.
+* Added a control to specify advanced ``pbalign`` options when using resequencing protocols, including ``RS_Resequencing``, ``RS_Modification_Detection`` and ``RS_Modification_and_Motif_Analysis``. 
 * Troubleshooting tools: Links to download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
 * The About box displays the full installation version.
 
 ###Installation/Upgrade###
-* Implemented a new way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviate some of the problems related to version dependencies for various software packages and permission restrictions fort non-privileged users. We **no longer** pass through most environment variables from the user environment, except:
+* Implemented a new way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviates some of the problems related to version dependencies for various software packages and permission restrictions fort non-privileged users. We **no longer** pass through most environment variables from the user environment, except:
   * ``USER``, ``LOGNAME``, ``PWD``, ``TERM``, ``TERMCAP``, ``HOME``, ``WORKSPACE``, ``MPLCONFIGDIR``, and all ``SMRT_*`` variables.
 
 * Added a ``smrtwrap`` script as the main entry point for using SMRT Analysis scripts.
@@ -61,7 +61,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
 
-* New ``BAM_Resequencing_Beta`` protocol: This is an **experimental** version of the ``RS_Resequencing`` protocol which uses ``BAM`` rather than ``cmp.h5`` as the output file format. The protocol is **faster** than the ``RS_Resequencing`` protocol for large jobs, but is **not yet** guaranteed to produce identical results.
+* New ``BAM_Resequencing_Beta`` protocol: This is an **experimental** version of the ``RS_Resequencing`` protocol which uses ``BAM`` rather than ``cmp.h5`` as the output file format. The protocol is **faster** than the ``RS_Resequencing`` protocol for large jobs, but is **not yet** guaranteed to produce identical results as the ``RS_Resequencing`` protocol.
 * The ``RS_CeleraAssembler`` protocol is no longer included.
 
 ## <a name="Fixed"></a> Fixed Issues in v2.3.0
