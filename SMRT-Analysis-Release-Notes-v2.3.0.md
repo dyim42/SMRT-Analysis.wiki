@@ -59,6 +59,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Force the "C" (aka "POSIX") locale for all SMRT Analysis tools in ``setup.sh``.
 * Unset (almost) all user environment variables in ``setup.sh``.
 
+For additional information, see [SMRT Pipe Reference Guide](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Pipe-Reference-Guide-v2.3.0).
+
 ## <a name="Changes_Protocols"></a> Changes to Protocols in v2.3.0
 
 * New ``BAM_Resequencing_Beta`` protocol: This is an **experimental** version of the ``RS_Resequencing`` protocol which uses ``BAM`` rather than ``cmp.h5`` as the output file format. The protocol is **faster** than the ``RS_Resequencing`` protocol for large jobs, but is **not yet** guaranteed to produce identical results as the ``RS_Resequencing`` protocol.
