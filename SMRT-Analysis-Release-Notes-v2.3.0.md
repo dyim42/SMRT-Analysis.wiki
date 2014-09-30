@@ -151,20 +151,20 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Analysis###
 
-* The bundled MySQL server root account is unprotected. (25172)
+* The bundled MySQL server's root account is unprotected. (25172)
 
 ###SMRT Portal###
 
-* Clicking the **Save** button more than once seems to change certain parameters. (25812)
+* Clicking the **Save** button more than once changes some job parameters. (25812)
 * Administrator users should able to select and delete multiple jobs on the **View Data** page. (24912)
 * The ``RS_Subreads`` protocol with barcoding does **not** filter barcoded FASTQ files by quality. (25179)
 * The ``RS_ReadsOfInsert`` protocol with barcoding should include an option to trim barcodes. (24510)
-* Every ``RS_`` protocol should include a spike-in control module. (24163)
 * The ``RS_ReadsOfInsert_Mapping`` protocol should include barcode support. (25699)
+* Every ``RS_`` protocol should include a spike-in control module. (24163)
 
 ###SMRT Portal Reports###
 
-* In the **Diagnostic - Loading Report**, overloaded cells should be flagged more clearly and robustly. (23856)
+* In the **Diagnostic - Loading Report**, overloaded cells should be flagged more clearly and accurately. (23856)
 * The **Diagnostic - Adapters Report** underestimates the Adapter Dimers by a large margin. (20357)
 
 ###SMRT Pipe###
@@ -173,14 +173,14 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Pipe - Long Amplicon Analysis###
 
-* Too many reads are required to generate a reasonable consensus for more than 3 PCR products, particularly when some of the products are larger than others. (25717)
+* Too many reads are required to generate a reasonable consensus for more than 3 PCR products. (25717)
 * Similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
-* In a mixed population of 3-5kb products, the software occasionaly truncates a few hundred bases from the 5kb products. (25688)
+* In a mixed population of 3 to 5 kb products, the software occasionally truncates a few hundred bases from the 5 kb products. (25688)
 * For some specific cases (a large indel, a single base difference, or misalignment), some alleles are missing. (25439, 25078, 25347)
 
 ###SMRT Pipe - Base Modification###
 
-* The Motif Finder software does not work well with high-GC genome base modifications. (24315)
+* The Motif Finder software does **not** work well with high-GC genome base modifications. (24315)
 
 ***
 
