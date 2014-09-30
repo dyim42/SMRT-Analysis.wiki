@@ -32,7 +32,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **Iso-Seq™**:
    * The ``P_IsoSeq`` module is divided into ``P_IsoSeqClassify`` and ``P_IsoSeqCluster`` modules. Classify and Cluster tasks are handled separately.
-  * Iso-Seq protocol parameters for Classify and Cluster algorithms are included in separate panels in SMRT Portal.
+  * Iso-Seq™ protocol parameters for Classify and Cluster algorithms are included in separate panels in SMRT Portal.
   * Upgraded GMAP to 2014-08-04.
 
 * **Assembly**
@@ -124,7 +124,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Quality scores were not reversed in the CCS SAM output file. (24006)
 * Quality values for CCS Reads were too high. (25113)
 
-###SMRT Pipe - cDNA Analysis (Iso-Seq)###
+###SMRT Pipe - cDNA Analysis (Iso-Seq™)###
 * Iterative clustering was using too much memory in multiprocessing mode. (25580)
 * The ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Added human-readable annotations to unpolished and polished isoform IDs. (25513)
