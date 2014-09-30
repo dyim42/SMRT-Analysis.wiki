@@ -159,6 +159,8 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Administrator users should able to select and delete multiple jobs on the **View Data** page. (24912)
 * The ``RS_Subreads`` protocol with barcoding does **not** filter barcoded FASTQ files by quality. (25179)
 * The ``RS_ReadsOfInsert`` protocol with barcoding should include an option to trim barcodes. (24510)
+* Every ``RS_`` protocol should include a spike-in control module. (24163)
+* The ``RS_ReadsOfInsert_Mapping`` protocol should include barcode support. (25699)
 
 ###SMRT Portal Reports###
 
@@ -178,7 +180,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 ###SMRT Pipe - Base Modification###
 
-*The Motif Finder software does not work well with high-GC genome base modifications. (24315)
+* The Motif Finder software does not work well with high-GC genome base modifications. (24315)
 
 ***
 
