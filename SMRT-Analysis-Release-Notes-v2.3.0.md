@@ -35,7 +35,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
   * Iso-Seq™ protocol parameters for Classify and Cluster algorithms are included in separate panels in SMRT Portal.
   * Upgraded GMAP to 2014-08-04.
 
-* **Assembly**
+* **Assembly**:
   * Improved overlap detection in the preassembly process.
 
 * **SMRT Pipe** is refactored from ``pbpy`` to a separate python package, ``pbsmrtpipe``, which enhances the robustness of SMRT Analysis.
