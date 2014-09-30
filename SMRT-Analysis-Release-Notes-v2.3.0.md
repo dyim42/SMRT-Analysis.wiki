@@ -176,7 +176,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Too many reads are required to generate a reasonable consensus for more than 3 PCR products, particularly when some of the products are larger than others. (25717)
 * Similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
 * In a mixed population of 3-5kb products, the software occasionaly truncates a few hundred bases from the 5kb products. (25688)
-* For some specific cases (a large indel, a single base difference, or misalignment), some alleles are missing.(25439, 25078, 25347)
+* For some specific cases (a large indel, a single base difference, or misalignment), some alleles are missing. (25439, 25078, 25347)
 
 ###SMRT Pipe - Base Modification###
 
