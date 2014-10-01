@@ -80,15 +80,14 @@ Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer t
 
 To better deploy SMRT Analysis in an increasingly complex variety of user environments, we are implementing new approaches to invoking an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. These changes alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. 
 
-Prior to SMRT Analysis v2.3.0, SMRT Pipe command-line users have become accustomed to issuing the command
+Prior to SMRT Analysis v2.3.0, SMRT Pipe command-line users have become accustomed to issuing the following command to source the environment for accessing SMRT Analysis commands and internals.
 ```
 source $SMRT_ROOT/current/etc/setup.sh
 ```
-to set up an environment for accessing SMRT Analysis commands and internals.  To avoid conflict with the system user environment, starting with v2.3.0, the above command will invoke new behavior, summarized below.
+To avoid conflict with the system user environment, starting with v2.3.0, the above command will invoke new behavior, summarized below.
 
 * System and User-Specific Locales Are Ignored
-  * Force to "C" (a.k.a. POSIX) default locale
-  * This affects all code run under setup.sh, including SMRT Portal and all command-line usage.
+  * Default locale set to "C" (POSIX).  This affects all code run under ```setup.sh```, including SMRT Portal and command-line usage.
 
 * Most user environment variables will be squashed.  Exceptions to this are either useful to have or needed explicitly by SMRT Analysis internals:
   ```
