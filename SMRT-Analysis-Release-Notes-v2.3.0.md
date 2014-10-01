@@ -80,7 +80,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Clicking the **Log** button now displays the ``master.log`` file, which is useful for troubleshooting. (25419) 
 * Clicking the **H5** button in the **Data Panel** of the **View Data** page now downloads a gzipped directory containing the ``metadata.xml``, ``bax.h5`` and ``bax.h5`` files. (25417)
 * Queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
-* Group names were not being correctly exported when clicking **Export Table Data**. (22567)
+* Group names are now correctly exported when clicking **Export Table Data**. (22567)
 * When copying an existing job, the **Copy** button is now active **only** if the selected job was created by the running version of SMRT Portal. (22876)
 * The **Download** and **Download All** links were removed from the Reports page. (23740)
 * Clarified the error message displayed when you create a new job using an invalid group name. (24980)
@@ -107,11 +107,11 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Changed the default ``EXIT_ON_FAILURE`` value to True so SMRT Pipe exits more quickly after a task failure. (25344)
 
 ###SMRT Pipe - Barcoding##
-*  The default barcoding mode in ``symmetric``. (25309)
+*  The default barcoding mode is ``symmetric``. (25309)
 
 ###SMRT Pipe - Long-Amplicon Analysis###
 * Rare alleles were not being consistently detected. (24412)
-* Added a maximum subread length filter to help with filtering out concatmer sequences. (24698)
+* Added a maximum subread length filter to help with filtering out concatemer sequences. (24698)
 * Added barcode score filtering. (25345)
 * The white list option accepted white lists **only** in the form of Subread Ids, but not as ZMWs. (25678)
 
@@ -123,7 +123,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
    * Added ``YS``, ``YE``, and ``ZM`` tags to SAM output; changed the SAM header; used specification QV names and tags. (25447)
 
 ###SMRT Pipe - Reads of Insert###
-* Quality scores were not reversed in the CCS SAM output file. (24006)
+* Quality scores were not being reversed in the CCS SAM output file. (24006)
 * Quality values for CCS Reads were too high. (25113)
 
 ###SMRT Pipe - Iso-Seq™ cDNA Analysis ###
