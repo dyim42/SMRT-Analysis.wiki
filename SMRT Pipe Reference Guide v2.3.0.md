@@ -120,7 +120,7 @@ to set up an environment for accessing SMRT Analysis commands and internals.  To
   $SMRT_PATH_PREPREPEND:$OUR_INTERNAL_PATHS:$SMRT_PATH_PREPEND:/usr/bin:/bin:$SMRT_PATH_APPEND
   ```
 
-  We recommend starting a new subshell/child shell when invoking the smrtpipe environment to avoid changing the parent shell.  To illustrate the behavior of ```setup.sh```, see the following example:
+  **We recommend starting a new subshell/child shell when invoking the smrtpipe environment to avoid changing the parent shell.**  To illustrate the behavior of ```setup.sh```, see the following example:
   ```
   [parent]$ echo $PATH
   /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
