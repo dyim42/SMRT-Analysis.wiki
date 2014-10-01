@@ -71,7 +71,7 @@ For details, see [SMRT Analysis Software Installation](https://github.com/Pacifi
 * The latest version of SMRT Pipe is available [here] (http://www.pacb.com/devnet/).
 
 **Note:**
-Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer to the installation directory for SMRT Analysis (also known as ``$SEYMOUR_HOME``.) Replace this path with the path appropriate to your installation when using this document.
+Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer to the installation directory for SMRT Analysis (also known as ``$SMRT_ROOT``.) Replace this path with the path appropriate to your installation when using this document.
 
 
 ## <a name="CommandLine"></a> Command-line Usage
@@ -358,7 +358,7 @@ The general structure of the settings XML file is as follows:
 * Each ``module`` element defines an analysis module to run. 
 * The order of the ``module`` elements defines the order in which the modules execute.
 
-SMRT Portal protocol templates are located in: ```$SEYMOUR_HOME/common/protocols/```.
+SMRT Portal protocol templates are located in: ```$SMRT_ROOT/current/common/protocols/```.
 
 SMRT Pipe modules are located in: 
 ``$SMRT_ROOT/current/analysis/lib/pythonx.x/pbpy-0.1-py2.7.egg/pbpy/smrtpipe/modules/``.
@@ -469,14 +469,17 @@ Following are the secondary analysis protocols included in SMRT Analysis v2.3.0,
 
 To see an example on how to setup and run ``RS_HGAP_Assembly.3`` using ``smrtpipe.py``, see the ``smrtpipe_assembly_hgap3`` example included with ``smrtpipe.py``.
 
-```
-smrtpipe.py --examples
-    Name                             Directory
-1   smrtpipe_basemods                /srv/depot/jdrake/build/doc/examples/smrtpipe_basemods
-2   smrtpipe_assembly_hgap3          /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_hgap3
-3   smrtpipe_resequencing_barcode    /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
-4   smrtpipe_resequencing            /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
-```
+  ```
+  $ $SMRT_ROOT/current/smrtcmds/bin/smrtshell
+  (smrtshell-2.3.0) $ smrtpipe.py --examples
+      Name                               Directory
+  1   smrtpipe_resequencing_barcode      /opt/smrtanalysis/current/doc/examples/smrtpipe_resequencing_barcode
+  2   smrtpipe_assembly_hgap3            /opt/smrtanalysis/current/doc/examples/smrtpipe_assembly_hgap3
+  3   smrtpipe_basemods                  /opt/smrtanalysis/current/doc/examples/smrtpipe_basemods
+  4   smrtpipe_resequencing              /opt/smrtanalysis/current/doc/examples/smrtpipe_resequencing
+  
+  Exiting smrtpipe.py.
+  ```
 
 ```
 * P_PreAssemblerDagcon
