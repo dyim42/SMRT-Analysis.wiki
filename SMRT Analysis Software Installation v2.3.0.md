@@ -413,12 +413,12 @@ The equivalent SGE `-sync` option in LSF is `-K` and this should be provided wit
 
 ####Start the MySQL and Tomcat Daemons####
 
-The following command will start both Tomcat and MySQL.  You should use this command to restart services.
+The following command starts both Tomcat and MySQL.  Use this command to restart services.
 ```
 $SMRT_ROOT/admin/bin/smrtportald-initd start
 ```
 
-MySQL and Tomcat can also be controlled individually for troubleshooting purposes:
+You can also individually control MySQL and Tomcat for troubleshooting purposes:
 ```
 $SMRT_ROOT/admin/bin/mysqld start
 $SMRT_ROOT/admin/bin/tomcatd start
