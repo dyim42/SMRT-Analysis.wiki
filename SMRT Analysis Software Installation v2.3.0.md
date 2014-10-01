@@ -192,7 +192,7 @@ su -l $SMRT_USER
 $SMRT_ROOT/admin/bin/smrtportald-initd stop
 ```
  
-**These two commands must be run as the SMRT_USER. They perform the patch and restart the daemons.**
+**These two commands must be run as the ``SMRT_USER``. They perform the patch and restart the daemons.**
 ```
 $SMRT_ROOT/admin/bin/smrtupdater <patchfile>
 $SMRT_ROOT/admin/bin/smrtportald-initd start
@@ -277,17 +277,17 @@ See also [What data storage is compatible with SMRT Analysis?](What-data-storage
 ####Data Storage####
 * 10 TB (Actual storage depends on usage.)
 
-* The **SMRT Analysis software directory** (we recommend `$SMRT_ROOT=/opt/smrtanalysis`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  
+* The **SMRT Analysis software directory** (we recommend ``$SMRT_ROOT=/opt/smrtanalysis```) **must** have the same path and be **readable** by the ``smrtanalysis`` user across **all** compute nodes via **NFS**.  
 
-* The **SMRT Cell input directory**  (we recommend `$SMRT_ROOT/pacbio_instrument_data/`) **must** have the same path and be **readable** by the smrtanalysis user across **all** compute nodes via **NFS**.  This directory contains data from the instrument and can either be a directory configured by RS Remote during instrument installation, or a directory you created when you received data from a core lab. 
+* The **SMRT Cell input directory** (we recommend ``$SMRT_ROOT/pacbio_instrument_data/``) **must** have the same path and be **readable** by the ``smrtanalysis`` user across **all** compute nodes via **NFS**. This directory contains data from the instrument, and can either be a directory configured by RS Remote during instrument installation, or a directory you created when you received data from a core lab. 
 
-* The **SMRT Analysis output directory** (we recommend `$SMRT_ROOT/userdata`) **must** have the same path and be **writable** by the smrtanalysis user across **all** compute nodes via **NFS**. This directory is usually softlinked to a large storage volume.
+* The **SMRT Analysis output directory** (we recommend ``$SMRT_ROOT/userdata``) **must** have the same path and be **writable** by the ``smrtanalysis`` user across **all** compute nodes via **NFS**. This directory is usually softlinked to a large storage volume.
 
-* The **SMRT Analysis temporary directory** is used for fast I/O operations during runtime.  The software accesses this directory from `$SMRT_ROOT/tmpdir` and you can softlink this directory manually or using the install script.  This directory should be a local directory (**not** NFS-mounted) and be writable by the `smrtanalysis` user and exist as independent directories on all compute nodes. 
+* The **SMRT Analysis temporary directory** is used for fast I/O operations during runtime. The software accesses this directory from ``$SMRT_ROOT/tmpdir`` and you can softlink this directory manually or using the install script. This directory should be a local directory (**not** NFS-mounted) and be writable by the ``smrtanalysis`` user and exist as independent directories on **all** compute nodes. 
 
 ###Cluster Configuration###
 
-Pacific Biosciences has explicitly validated Sun **Grid Engine (SGE)**, and provides job submission templates for **LSF** and **PBS**. You only need to configure the software **once** during initial install. 
+Pacific Biosciences has explicitly validated **Sun Grid Engine (SGE)**, and provides job submission templates for **LSF** and **PBS**. You only need to configure the software **once** during initial install. 
 
 ##Installation Details##
 
@@ -302,11 +302,11 @@ wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtana
 ```
 
 ###Create the SMRT Analysis User###
-We recommend that a system administrator create a special user called `smrtanalysis`, who belongs to the `smrtanalysis` group. This user will own **all** SMRT Analysis files, daemon processes, and smrtpipe jobs. Alternatively, the system may be installed and run by an individual user.  Whatever username is used, the instructions below assume that you are executing them as that user, and refer to that user and it's default group as ``SMRT_USER`` and ``SMRT_GROUP``.
+We recommend that a system administrator create a special user called ``smrtanalysis``, who belongs to the ``smrtanalysis`` group. This user will own **all** SMRT Analysis files, daemon processes, and smrtpipe jobs. Alternatively, the system may be installed and run by an individual user.  Whatever user name is used, the instructions below assume that you are executing them as that user, and refer to that user and it's default group as ``SMRT_USER`` and ``SMRT_GROUP``.
 
 
 ###Create the Installation Path###
-The SMRT Analysis top-level directory, `$SMRT_ROOT`, can be **any** directory as long as the `smrtanalysis` user has read, write, and execute permissions in that directory.  Historically, we referred to `$SMRT_ROOT` as `/opt/smrtanalysis`.  
+The SMRT Analysis top-level directory, `$SMRT_ROOT`, can be **any** directory as long as the `smrtanalysis` user has read, write, and execute permissions in that directory. Historically, we referred to `$SMRT_ROOT` as `/opt/smrtanalysis`.  
 
 If the parent directory `$SMRT_ROOT` is **not** writable by the SMRT Analysis user, the `$SMRT_ROOT` directory **must** be pre-created with read/write/execute permissions for the SMRT Analysis user.  
 
@@ -338,7 +338,7 @@ The installation script attempts to discover inputs when possible, and performs 
   $SMRT_ROOT/admin/bin/kodosd start
   ```
   
-  If you cancelled out of the install prompt and want to rerun the script without extracting again, you can rerun using the `--no-extract` option:
+  If you cancelled out of the install prompt and want to rerun the script **without** extracting again, you can rerun using the `--no-extract` option:
 
   ```
   bash smrtanalysis-2.3.0.xxxxx.run --rootdir $SMRT_ROOT --no-extract
@@ -346,7 +346,7 @@ The installation script attempts to discover inputs when possible, and performs 
 
 
 ###Apply Patches During Installation###
-If installing **after** a patch has been released for the software, you can install **both** the software and the patch in one command using the ``-p`` option:
+If installing **after** a patch was released for the software, you can install **both** the software and the patch in one command using the ``-p`` option:
 
   ```
   bash smrtanalysis-2.3.0.xxxxx.run -p smrtanalysis-2.3.0.xxxxx-patch-y.run --rootdir $SMRT_ROOT
