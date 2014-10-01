@@ -317,7 +317,7 @@ If the parent directory `$SMRT_ROOT` is **not** writable by the SMRT Analysis us
 The installation script attempts to discover inputs when possible, and performs the following configurations: 
 
 1. Confirms valid non-root user that will own SMRT Pipe jobs and daemon processes.
-2. Performs system hardware, OS, and software prerequisite check.
+2. Performs hardware, OS, and software prerequisite check.
 3. Identifies valid host names and IP addresses recognized by DNS.
 4. Tomcat web server **main** port and **shutdown** port numbers.
 5. Creates and verifies symbolic links to ``TMP`` and ``USERDATA`` directories.
