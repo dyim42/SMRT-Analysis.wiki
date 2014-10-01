@@ -1,6 +1,5 @@
 * [What's New?] (#whats-new)
   * [Bundled SMRT Portal Application Database] (#bundled-smrt-portal-application-database)
-  * [SMRT Analysis User Environment Changes] (#smrt-analysis-user-environment-changes)
   * [Bundled Software] (#bundled-software)
   * [Release Notes] (#release-notes)
 * [Introduction] (#introduction)
@@ -49,33 +48,6 @@ This new architecture:
 * Provides an additional measure of data security with automated schema backups.
 
 Upon install/upgrade, the default behavior is to embed the database.  **All** data from the external database will be migrated to the bundled server.
-
-###SMRT Analysis User Environment Changes###
-To better deploy SMRT Analysis in an increasingly complex variety of user environments, we implemented a new approach to invoking an isolated and controlled SMRT Analysis environment  for running SMRT Portal and SMRT Pipe commands. These changes alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. 
-
-####Deprecated use of `$SMRT_ROOT/current/etc/setup.sh`####
-
-```$SMRT_ROOT/current/etc/setup.sh``` sets up environment for access to SMRT Analysis internals.
-
-* **DEPRECATED**: Issuing ```source $SMRT_ROOT/current/etc/setup.sh``` directly by command-line users is no longer needed.
-* **NEW**: `$SMRT_ROOT/smrtcmds/bin/smrtshell` invokes a new shell, similar to [`virtualenv`] (http://virtualenv.readthedocs.org/).
-
-Example usage:
-```
-user@host:~$ $SMRT_ROOT/smrtcmds/bin/smrtshell
-(smrtshell-2.3.0) user@host:~$ smrtpipe.py --version
-smrtpipe.py v1.87.139427
-(smrtshell-2.3.0) user@host:~$
-```
-
-* setup.sh squashes almost all user environment variables. Exceptions:
- - ```USER```, ```LOGNAME```, ```PWD```, ```TERM```, ```TERMCAP```, ```HOME```, ```WORKSPACE```, ```MPLCONFIGDIR```, and all ```SMRT_*``` variables.
-* New user-accessible directory contains SMRT Analysis wrapper programs.  ```$SMRT_ROOT/smrtcmds/bin```
-
-
-####System and User-Specific Locales Are Ignored####
-* Force to "C" (a.k.a. POSIX) default locale
-* This affects all code run under setup.sh, including SMRT Portal and all command-line usage.
 
 ###Bundled Software###
 
