@@ -75,14 +75,71 @@ Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer t
 ## <a name="CommandLine"></a> Command-line Usage
 
 ###SMRT Analysis User Environment Changes###
-To better deploy SMRT Analysis in an increasingly complex variety of user environments, we implemented a new approach to invoking an isolated and controlled SMRT Analysis environment  for running SMRT Portal and SMRT Pipe commands. These changes alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. 
+To better deploy SMRT Analysis in an increasingly complex variety of user environments, we are implementing new approaches to invoking an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. These changes alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. 
 
-####Deprecated use of `$SMRT_ROOT/current/etc/setup.sh`####
+####Setting up the SMRT Analysis Environment####
 
-```$SMRT_ROOT/current/etc/setup.sh``` sets up environment for access to SMRT Analysis internals.
+Prior to SMRT Analysis v2.3.0, SMRT Pipe command-line users have become accustomed to issuing the command
+```
+source $SMRT_ROOT/current/etc/setup.sh
+```
+to set up an environment for accessing SMRT Analysis commands and internals.  To avoid conflict with the system user environment, starting with v2.3.0, the above command will invoke new behavior, summarized below.
 
-* **DEPRECATED**: Issuing ```source $SMRT_ROOT/current/etc/setup.sh``` directly by command-line users is no longer needed.
-* **NEW**: `$SMRT_ROOT/smrtcmds/bin/smrtshell` invokes a new shell, similar to [`virtualenv`] (http://virtualenv.readthedocs.org/).
+* System and User-Specific Locales Are Ignored
+  * Force to "C" (a.k.a. POSIX) default locale
+  * This affects all code run under setup.sh, including SMRT Portal and all command-line usage.
+
+* Most user environment variables will be squashed.  Exceptions to this are either useful to have or needed explicitly by SMRT Analysis internals:
+  ```
+  HOME
+  LOGNAME
+  MPLCONFIGDIR
+  PWD
+  TERM
+  TERMCAP
+  USER
+  WORKSPACE
+  all SMRT_*
+  ```
+  To pass additional variables through to the SMRT Analysis environment, the following variables should be defined in ```setup.sh```:
+
+  ```
+  SMRT_ENV_PASSTHROUGH_VARS="space separated list of vars to pass"
+  SMRT_ENV_PASSTHROUGH_ALL="true"   # Pass all env vars
+  ```
+
+* ```PATH``` is unset/set to ```/usr/bin:/bin```.  In addition, the following variables can be used to prepend or append to ```PATH```:
+
+  ```
+  SMRT_PATH_PREPEND
+  SMRT_PATH_APPEND
+  ```
+  So our ```PATH``` will basically be constructed as:
+  ```
+  $SMRT_PATH_PREPREPEND:$OUR_INTERNAL_PATHS:$SMRT_PATH_PREPEND:/usr/bin:/bin:$SMRT_PATH_APPEND
+  ```
+
+  We recommend starting a new subshell/child shell when invoking the smrtpipe environment to avoid changing the parent shell.  To illustrate the behavior of ```setup.sh```, see the following example:
+  ```
+  [parent]$ echo $PATH
+  /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+  [parent]$ bash
+  [child]$ echo $PATH
+  /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+  [child]$ source $SMRT_ROOT/current/etc/setup.sh
+  [child]$ echo $PATH
+  /opt/smrtanalysis/current/miscdeps/basesys/usr/bin:/opt/smrtanalysis/current/redist/mysql/bin:/opt/smrtanalysis/current/redist/mono/bin:/opt/smrtanalysis/current/analysis/bin:/opt/smrtanalysis/current/redist/scala/bin:/opt/smrtanalysis/current/redist/java/bin:/opt/smrtanalysis/current/redist/python2.7/bin:/usr/bin:/bin
+  [child]$ exit
+  exit
+  [parent]$ echo $PATH
+  /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+```
+
+To simplify accessing the SMRT Analysis environment, users can spawn a child shell, and set up a new isolated environment with a single command, ```smrtshell```.  This essentially mimics the commands:
+```
+  [parent]$ bash
+  [child]$ source $SMRT_ROOT/current/etc/setup.sh
+```
 
 Example usage:
 ```
@@ -92,28 +149,18 @@ smrtpipe.py v1.87.139427
 (smrtshell-2.3.0) user@host:~$
 ```
 
-* setup.sh squashes almost all user environment variables. Exceptions:
- - ```USER```, ```LOGNAME```, ```PWD```, ```TERM```, ```TERMCAP```, ```HOME```, ```WORKSPACE```, ```MPLCONFIGDIR```, and all ```SMRT_*``` variables.
-* New user-accessible directory contains SMRT Analysis wrapper programs.  ```$SMRT_ROOT/smrtcmds/bin```
 
-
-####System and User-Specific Locales Are Ignored####
-* Force to "C" (a.k.a. POSIX) default locale
-* This affects all code run under setup.sh, including SMRT Portal and all command-line usage.
-
-
-* Do **not** declare `$SEYMOUR_HOME` in `~/.bashrc` or any other environment setting file as this will cause conflicts.
-
+####SMRT Pipe Command####
 
 To invoke the ``smrtpipe.py`` script, enter:
 
 ```
-. /path/to/smrtanalysis/etc/setup.sh && smrtpipe.py [--help] [options] --params=settings.xml xml:input.xml
+. $SMRT_ROOT/current/etc/setup.sh && smrtpipe.py [--help] [options] --params=settings.xml xml:input.xml
 ```
 
 Replace ``/path/to/smrtanalysis/`` with the path to your SMRT Analysis installation. The is the same way ``smrtpipe.py`` is invoked in SMRT Portal using the ``job.sh`` script.
 
-Logging messages are printed to stderr and to a log file (``log/smrtpipe.log``.) It is standard practice to pipe the stderr messages to a file using redirection in your shell, for example appending ``&> smrtpipe.err`` to the command line if running under ``bash``.
+Logging messages are printed to STDERR and to a log file (``log/smrtpipe.log``.) It is standard practice to pipe the STDERR messages to a file using redirection in your shell, for example appending ``&> smrtpipe.err`` to the command line if running under ``bash``.
 
 ### <a name="CommandLineOptions"></a> Command-Line Options
 
