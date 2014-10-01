@@ -68,10 +68,10 @@ SMRT Pipe is installed as an integral component of the SMRT Analysis software su
 
 For details, see [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.3.0).
 
-* The latest version of SMRT Pipe is available [here] (http://www.pacb.com/devnet/).
+* The latest version of SMRT Pipe is available at [PacBio DevNet] (http://www.pacb.com/devnet/).
 
 **Note:**
-Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer to the installation directory for SMRT Analysis (also known as ``$SMRT_ROOT``.) Replace this path with the path appropriate to your installation when using this document.
+Throughout this documentation, the environment variable ``SMRT_ROOT`` is used to refer to the installation directory for SMRT Analysis.  Replace this path with the path appropriate to your installation when using the commands in this document.
 
 
 ## <a name="CommandLine"></a> Command-line Usage
