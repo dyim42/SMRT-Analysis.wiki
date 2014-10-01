@@ -2,6 +2,7 @@
 * [Installation] (#Install)
 * [Command-Line Usage] (#CommandLine)
  * [SMRT Analysis User Environment Changes] (#smrt-analysis-user-environment-changes)
+  * [Setting Up the SMRT Analysis Environment] (#setting-up-the-smrt-analysis-environment)
  * [Command-Line Options] (#CommandLineOptions)
  * [Utility Scripts] (#UtilityScripts)
  * [Specifying SMRT Pipe Inputs] (#PipeInputs)
