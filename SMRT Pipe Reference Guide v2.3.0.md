@@ -3,6 +3,7 @@
 * [Command-Line Usage] (#CommandLine)
  * [SMRT Analysis User Environment Changes] (#smrt-analysis-user-environment-changes)
    * [Setting Up the SMRT Analysis Environment] (#setting-up-the-smrt-analysis-environment)
+ * [SMRT Pipe Command] (#smrt-pipe-command)
  * [Command-Line Options] (#CommandLineOptions)
  * [Utility Scripts] (#UtilityScripts)
  * [Specifying SMRT Pipe Inputs] (#PipeInputs)
