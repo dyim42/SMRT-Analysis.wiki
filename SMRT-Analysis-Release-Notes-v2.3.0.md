@@ -79,7 +79,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Users logged in as **Technicians** can now delete their own jobs. (25670)
 * Clicking the **Log** button now displays the ``master.log`` file, which is useful for troubleshooting. (25419) 
 * Clicking the **H5** button in the **Data Panel** of the **View Data** page now downloads a gzipped directory containing the ``metadata.xml``, ``bax.h5`` and ``bax.h5`` files. (25417)
-* Queued jobs were marked as "FAILED" on clusters with high usage loads. (25465)
+* Queued jobs are no longer marked as "FAILED" on clusters with high usage loads. (25465)
 * Group names are now correctly exported when clicking **Export Table Data**. (22567)
 * When copying an existing job, the **Copy** button is now active **only** if the selected job was created by the running version of SMRT Portal. (22876)
 * The **Download** and **Download All** links were removed from the Reports page. (23740)
