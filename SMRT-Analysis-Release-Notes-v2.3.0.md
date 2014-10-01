@@ -30,7 +30,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
     * A new clipping mode (``subread``) for SAM output - sequences are soft-clipped within coordinates of subreads instead of unrolled reads.
     * A new option (``-printSAMQV``) to print additional quality values to SAM output files, including ``InsertionQV``, ``DeletionQV``, ``SubstitutionQV``, ``MergeQV``, ``DeletionTag``, and ``MergeTag``.
 
-* **Iso-Seq™**:
+* **Iso-Seq™** Software:
    * The ``P_IsoSeq`` module is divided into ``P_IsoSeqClassify`` and ``P_IsoSeqCluster`` modules. Classify and Cluster tasks are handled separately.
   * Iso-Seq™ protocol parameters for Classify and Cluster algorithms are included in separate panels in SMRT Portal.
   * Upgraded GMAP to 2014-08-04.
@@ -51,7 +51,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * The About box displays the full installation version.
 
 ###Installation/Upgrade###
-* Implemented a new way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviates some of the problems related to version dependencies for various software packages and permission restrictions fort non-privileged users. We **no longer** pass through most environment variables from the user environment, except:
+* Implemented a new way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviates some of the problems related to version dependencies for various software packages and permission restrictions for non-privileged users. We **no longer** pass through most environment variables from the user environment, except:
   * ``USER``, ``LOGNAME``, ``PWD``, ``TERM``, ``TERMCAP``, ``HOME``, ``WORKSPACE``, ``MPLCONFIGDIR``, and all ``SMRT_*`` variables.
 
 * Added a ``smrtwrap`` script as the main entry point for using SMRT Analysis scripts.
