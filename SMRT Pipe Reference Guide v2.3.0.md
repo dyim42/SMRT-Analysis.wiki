@@ -152,7 +152,7 @@ smrtpipe.py v1.87.139427
 ```
 
 
-####SMRT Pipe Command####
+###SMRT Pipe Command###
 
 To invoke the ``smrtpipe.py`` script, enter:
 
