@@ -41,13 +41,13 @@
 
 ###Bundled SMRT Portal Application Database###
 
-Pre-built binaries for MySQL Server are bundled with the SMRT Analysis suite v2.2.0 and later providing a standalone, isolated environment, free of external system dependencies for the SMRT Portal application database.  
+Pre-built binaries for MySQL Server are bundled with SMRT Analysis v2.2.0 and later. This provides a standalone, isolated environment for the SMRT Portal application database, free of external system dependencies.  
 
-This new architecture:
+This architecture:
 * Allows a more seamless installation and upgrade process
 * Provides an additional measure of data security with automated schema backups.
 
-Upon install/upgrade, the default behavior is to embed the database.  **All** data from the external database will be migrated to the bundled server.
+After installation or upgrade, the default behavior is to embed the database.  **All** data from the external database is migrated to the bundled server.
 
 ###Bundled Software###
 
@@ -76,17 +76,19 @@ You can find the latest version of this document on the Pacific Biosciences DevN
 
 #Introduction#
 
-SMRT Analysis is designed to be installed on a wide variety of 64-bit Linux distributions **without** requiring root access. The installation is all within a **single directory tree** and includes embedded Apache Tomcat and MySQL servers as well as the whole set of analysis tools and the libraries to support them all.  
+SMRT Analysis is designed to be installed on a wide variety of 64-bit Linux distributions **without** requiring root access. The installation is all within a **single directory tree**, and includes embedded Apache Tomcat and MySQL servers, as well as the whole set of analysis tools and the libraries to support them all.  
 
-The input and output data, as well as the temporary data used by the system, may be located on local storage or network storage. There are two directories (or softlinks) created in the root directory during the initial installation to point to this ``userdata`` and ``tmpdir``.  
+The input and output data, as well as the temporary data used by the system, may be located on local or network storage. There are two directories (or softlinks) created in the root directory during the initial installation to point to this: ``userdata`` and ``tmpdir``.  
 
-When running on a cluster, **all** machines in the queue need to be able to see the install directory and any remotely mounted directories used for the data at the same paths as those used on the server where the tools are installed.
+When running on a cluster, **all** machines in the queue need to be able to see:
+* The install directory
+* Any remotely-mounted directories used for the data at the same paths as those used on the server where the tools are installed.
 
 ##SMRT Analysis Installation Environment Assumptions##
 
 * A 64-bit Linux machine with a ``libc`` version greater than 2.5.
-* Installing as the same non-root user (SMRT_USER) that will be used to run the system.
-* if upgrading, the same user with the same root directory (``SMRT_ROOT``) as used previously.
+* Installing as the **same** non-root user (``SMRT_USER``) that will be used to run the system.
+* If upgrading, the **same** user with the same root directory (``SMRT_ROOT``) as used previously.
 * The ``SMRT_USER`` has full permissions in the file system in the ``SMRT_ROOT`` directory and in all linked directories for ``tmpdir`` and ``userdata``. (Common problems include NFS setup problems, ACLs, and so on.)
 * When running in distributed mode, all other nodes have the **same path** for ``SMRT_ROOT`` and for all linked directories.
 * During the installation, no other daemons are running on the same ports chosen for the Tomcat and MySQL servers.
@@ -95,13 +97,13 @@ When running on a cluster, **all** machines in the queue need to be able to see 
 
 ##Installation Instruction Conventions##
 
-In the instruction commands below, several environment variables are used and must be defined OR you must run the installation with the proper values substituted for these variables.  These variables merely clarify where you have options during the installation process; they are **not** required during or after the install.
+In the instruction commands below, several environment variables are used and must be defined OR you must run the installation with the proper values substituted for these variables. These variables merely clarify where you have options during the installation process; they are **not** required during or after the install.
 
 * ``SMRT_ROOT``: Full path to the directory in which SMRT Analysis is or will be installed.
-* ``SMRT_USER``: The username of the user running the installation and SMRT Analysis daemons and tools; or was used to do so in previous installs. This should be the same value as ``$(id -nu)``.
+* ``SMRT_USER``: The user name of the user running the installation and SMRT Analysis daemons and tools; or the user name of the user in previous installs. This should be the same value as ``$(id -nu)``.
 * ``SMRT_GROUP``: The default group name for ``SMRT_USER``. This should be the same value as ``$(id -ng)``.
 
-Below are typical values for ``SMRT_ROOT``, ``SMRT_USER``, and ``SMRT_GROUP``, and although different values can be used, we recommend defaulting to the following conventions for most installations:
+Below are typical values for ``SMRT_ROOT``, ``SMRT_USER``, and ``SMRT_GROUP``. Although you can use different values, we recommend defaulting to the following conventions for most installations:
 ```
 SMRT_ROOT=/opt/smrtanalysis/
 SMRT_USER=smrtanalysis
