@@ -319,11 +319,11 @@ The installation script attempts to discover inputs when possible, and performs 
 1. Confirms valid non-root user that will own SMRT Pipe jobs and daemon processes.
 2. Performs hardware, OS, and software prerequisite check.
 3. Identifies valid host names and IP addresses recognized by DNS.
-4. Tomcat web server **main** port and **shutdown** port numbers.
+4. Specifies Tomcat web server **main** port and **shutdown** port numbers.
 5. Creates and verifies symbolic links to ``TMP`` and ``USERDATA`` directories.
-6. MySQL server settings and initializes the SMRT Portal database.
+6. Specifies MySQL server settings and initializes the SMRT Portal database.
 7. Distributed/non-distributed SMRT Pipe jobs.
-8. Job Management System and related parameters for queues and parallel environments.
+8. Specifies Job Management System and related parameters for queues and parallel environments.
 
 
   ```
