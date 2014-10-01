@@ -279,7 +279,9 @@ See also [What data storage is compatible with SMRT Analysis?](What-data-storage
 
 * The **SMRT Analysis software directory** (we recommend ``$SMRT_ROOT=/opt/smrtanalysis``) **must** have the same path and be **readable** by the ``smrtanalysis`` user across **all** compute nodes via **NFS**.  
 
-* The **SMRT Cell input directory** (we recommend ``$SMRT_ROOT/pacbio_instrument_data/``) **must** have the same path and be **readable** by the ``smrtanalysis`` user across **all** compute nodes via **NFS**. This directory contains data from the instrument, and can either be a directory configured by RS Remote during instrument installation, or a directory you created when you received data from a core lab. 
+* The **SMRT Cell input directory** (we recommend ``$SMRT_ROOT/pacbio_instrument_data/``) **must** have the same path and be **readable** by the ``smrtanalysis`` user across **all** compute nodes via **NFS**. This directory contains data from the instrument, and can either be:
+  * A directory configured by RS Remote during instrument installation, or 
+  * A directory you created when you received data from a core lab. 
 
 * The **SMRT Analysis output directory** (we recommend ``$SMRT_ROOT/userdata``) **must** have the same path and be **writable** by the ``smrtanalysis`` user across **all** compute nodes via **NFS**. This directory is usually softlinked to a large storage volume.
 
