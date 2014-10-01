@@ -593,7 +593,7 @@ ln -s $SMRT_ROOT/userdata/runtime $SMRT_ROOT/userdata/database/mysql/runtime
 ```
 
 ###ACL Problems###
-If you use ACLs in the ``SMRT_ROOT`` or any of the linked storage, you may have obscure install or execution problems if the ``smrtanalysis`` user does **not** have full permissions. For example, we have seen cases that failed in the middle of an install due to the inability to copy a file with ``cp -a`` in some of the install scripts. If you suspect ACL related problems, try disabling them and retrying.
+If you use ACLs in the ``SMRT_ROOT`` or any of the linked storage, you may have obscure install or execution problems if the ``smrtanalysis`` user does **not** have full permissions. Cases have failed in the middle of an installation due to the inability to copy a file with ``cp -a`` in some of the install scripts. If you suspect ACL related problems, try disabling them and retrying.
 
 ##Advanced Deployment##
 
