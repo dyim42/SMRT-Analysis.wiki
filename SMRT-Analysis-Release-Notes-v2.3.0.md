@@ -48,7 +48,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 * Added a control to the ``RS_IsoSeq`` Protocol Settings dialog to specify whether or not full-length reads require polyA tails.
 * Added a control to specify advanced ``pbalign`` options when using resequencing protocols, including ``RS_Resequencing``, ``RS_Modification_Detection`` and ``RS_Modification_and_Motif_Analysis``. 
 * Troubleshooting tools: Links to download SMRT Analysis and job-specific support files, in zipped format, for use by Pacific Biosciences Technical support.
-* The About box displays the full installation version.
+* The **About** box displays the full installation version.
 
 ###Installation/Upgrade###
 * Implemented a new way to invoke an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. This alleviates some of the problems related to version dependencies for various software packages and permission restrictions for non-privileged users. We **no longer** pass through most environment variables from the user environment, except:
