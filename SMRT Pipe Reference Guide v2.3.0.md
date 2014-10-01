@@ -1,8 +1,7 @@
 * [Introduction](#Intro)
 * [Installation] (#Install)
 * [Command-Line Usage] (#CommandLine)
- * [SMRT Analysis User Environment Changes] (#smrt-analysis-user-environment-changes)
-   * [Setting Up the SMRT Analysis Environment] (#setting-up-the-smrt-analysis-environment)
+ * [Setting Up the SMRT Analysis Environment] (#setting-up-the-smrt-analysis-environment)
  * [SMRT Pipe Command] (#smrt-pipe-command)
  * [Command-Line Options] (#CommandLineOptions)
  * [Utility Scripts] (#UtilityScripts)
@@ -77,10 +76,9 @@ Throughout this documentation, the path ``/opt/smrtanalysis`` is used to refer t
 
 ## <a name="CommandLine"></a> Command-line Usage
 
-###SMRT Analysis User Environment Changes###
-To better deploy SMRT Analysis in an increasingly complex variety of user environments, we are implementing new approaches to invoking an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. These changes alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. 
+###Setting up the SMRT Analysis Environment###
 
-####Setting up the SMRT Analysis Environment####
+To better deploy SMRT Analysis in an increasingly complex variety of user environments, we are implementing new approaches to invoking an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. These changes alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. 
 
 Prior to SMRT Analysis v2.3.0, SMRT Pipe command-line users have become accustomed to issuing the command
 ```
