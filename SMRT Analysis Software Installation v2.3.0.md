@@ -317,7 +317,7 @@ If the parent directory `$SMRT_ROOT` is **not** writable by the SMRT Analysis us
 The installation script attempts to discover inputs when possible, and performs the following configurations: 
 
 1. Confirms valid non-root user that will own SMRT Pipe jobs and daemon processes.
-2. Performs hardware, OS, and software prerequisite check.
+2. Performs hardware, OS, and software prerequisite checks.
 3. Identifies valid host names and IP addresses recognized by DNS.
 4. Specifies Tomcat web server **main** port and **shutdown** port numbers.
 5. Creates and verifies symbolic links to ``TMP`` and ``USERDATA`` directories.
@@ -520,12 +520,12 @@ Upgrades are handled by the script ``smrtupdater`` located in ``$SMRT_ROOT/admin
 The script performs the following:
 
 1. Confirms valid non-root user that will own SMRT Pipe jobs and daemon processes.
-1. Check for running services, and stops them if needed.
-1. Performs system hardware, OS, and software prerequisite check.
-1. Transfers computing configurations from the previous installation.
+1. Check for running services, and stops them if necessary.
+1. Performs hardware, OS, and software prerequisite checks.
+1. Transfers the computing configurations from the previous installation.
 1. Reference Repository Upgrade Check.
 1. Confirms and validates symbolic links to TMP and USERDATA directories.
-1. MySQL Database Upgrade.
+1. Upgrades the MySQL Database.
  
 * The upgrade script does **not** port over protocols that were defined in previous versions of SMRT Analysis. This is because protocol files can vary a great deal between versions due to rapid code development and change. Please **recreate** any custom protocols you may have.
 
