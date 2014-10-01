@@ -56,7 +56,7 @@ SMRT Analysis includes the following third-party software packages bundled withi
 * Apache Tomcat™ 7.0.23
 * Celera® Assembler 8.1
 * Docutils 0.8.1
-* GMAP (2014-01-21)
+* GMAP (2014-08-04)
 * HMMER 3.1b1 (May 2013)
 * Java™ SE Runtime Environment (build 1.7.0_02-b13)
 * Mono 3.0.7
