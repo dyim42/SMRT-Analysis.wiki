@@ -126,7 +126,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Quality scores were not reversed in the CCS SAM output file. (24006)
 * Quality values for CCS Reads were too high. (25113)
 
-###SMRT Pipe - cDNA Analysis (Iso-Seq™)###
+###SMRT Pipe - Iso-Seq™ cDNA Analysis ###
 * Iterative clustering was using too much memory in multiprocessing mode. (25580)
 * The ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Added human-readable annotations to unpolished and polished isoform IDs. (25513)
@@ -173,7 +173,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 * The pre-filter reads should be High Quality only. (22980)
 
-###SMRT Pipe - Long Amplicon Analysis###
+###SMRT Pipe - Long-Amplicon Analysis###
 
 * Too many reads are required to generate a reasonable consensus for more than 3 PCR products. (25717)
 * Similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
