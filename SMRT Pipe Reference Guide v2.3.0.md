@@ -89,7 +89,7 @@ To avoid conflict with the system user environment, starting with v2.3.0, the ab
 * System and User-Specific Locales Are Ignored
   * Default locale set to "C" (POSIX).  This affects all code run under ```setup.sh```, including SMRT Portal and command-line usage.
 
-* Most user environment variables will be squashed.  Exceptions to this are either useful to have or needed explicitly by SMRT Analysis internals:
+* Most user environment variables will be squashed.  Exceptions to this are either useful to have or needed explicitly by SMRT Analysis internals. They are:
   ```
   HOME
   LOGNAME
