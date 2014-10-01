@@ -87,7 +87,7 @@ source $SMRT_ROOT/current/etc/setup.sh
 To avoid conflict with the system user environment, starting with v2.3.0, the above command will invoke new behavior, summarized below.
 
 * System and User-Specific Locales Are Ignored
-  * Default locale set to "C" (POSIX).  This affects all code run under ```setup.sh```, including SMRT Portal and command-line usage.
+  * Default locale set to "C" (POSIX).  This affects all code run under ```$SMRT_ROOT/current/etc/setup.sh```, including SMRT Portal and command-line usage.
 
 * Most user environment variables will be squashed.  Exceptions to this are either useful to have or needed explicitly by SMRT Analysis internals. They are:
   ```
@@ -101,7 +101,7 @@ To avoid conflict with the system user environment, starting with v2.3.0, the ab
   WORKSPACE
   all SMRT_*
   ```
-  To pass additional variables through to the SMRT Analysis environment, the following variables should be defined in ```setup.sh```:
+  To pass additional variables through to the SMRT Analysis environment, the following variables should be defined in ```$SMRT_ROOT/current/etc/setup.sh```:
 
   ```
   SMRT_ENV_PASSTHROUGH_VARS="space separated list of vars to pass"
@@ -119,17 +119,19 @@ To avoid conflict with the system user environment, starting with v2.3.0, the ab
   $SMRT_PATH_PREPREPEND:$OUR_INTERNAL_PATHS:$SMRT_PATH_PREPEND:/usr/bin:/bin:$SMRT_PATH_APPEND
   ```
 
-  **We recommend starting a new subshell/child shell when invoking the smrtpipe environment to avoid changing the parent shell.**  To illustrate the behavior of ```setup.sh```, see the following example:
+**We recommend starting a new subshell/child shell when invoking the smrtpipe environment to avoid changing the parent shell.**
+
+To illustrate the behavior of ```source $SMRT_ROOT/current/etc/setup.sh``` within the ```[parent]```/```[child]``` shell context, see the following example:
   ```
   [parent]$ echo $PATH
   /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
   [parent]$ bash
-  [child]$ echo $PATH
+  [child] $ echo $PATH
   /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
-  [child]$ source $SMRT_ROOT/current/etc/setup.sh
-  [child]$ echo $PATH
+  [child] $ source $SMRT_ROOT/current/etc/setup.sh
+  [child] $ echo $PATH
   /opt/smrtanalysis/current/miscdeps/basesys/usr/bin:/opt/smrtanalysis/current/redist/mysql/bin:/opt/smrtanalysis/current/redist/mono/bin:/opt/smrtanalysis/current/analysis/bin:/opt/smrtanalysis/current/redist/scala/bin:/opt/smrtanalysis/current/redist/java/bin:/opt/smrtanalysis/current/redist/python2.7/bin:/usr/bin:/bin
-  [child]$ exit
+  [child] $ exit
   exit
   [parent]$ echo $PATH
   /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
@@ -138,15 +140,15 @@ To avoid conflict with the system user environment, starting with v2.3.0, the ab
 To simplify accessing the SMRT Analysis environment, users can spawn a child shell, and set up a new isolated environment with a single command, ```smrtshell```.  This essentially mimics the commands:
 ```
   [parent]$ bash
-  [child]$ source $SMRT_ROOT/current/etc/setup.sh
+  [child] $ source $SMRT_ROOT/current/etc/setup.sh
 ```
 
 Example usage:
 ```
-user@host:~$ $SMRT_ROOT/smrtcmds/bin/smrtshell
-(smrtshell-2.3.0) user@host:~$ smrtpipe.py --version
+$ $SMRT_ROOT/smrtcmds/bin/smrtshell
+(smrtshell-2.3.0) $ smrtpipe.py --version
 smrtpipe.py v1.87.139427
-(smrtshell-2.3.0) user@host:~$
+(smrtshell-2.3.0) $
 ```
 
 
@@ -158,9 +160,9 @@ To invoke the ``smrtpipe.py`` script, enter:
 . $SMRT_ROOT/current/etc/setup.sh && smrtpipe.py [--help] [options] --params=settings.xml xml:input.xml
 ```
 
-Replace ``/path/to/smrtanalysis/`` with the path to your SMRT Analysis installation. The is the same way ``smrtpipe.py`` is invoked in SMRT Portal using the ``job.sh`` script.
+This is the same way ``smrtpipe.py`` is invoked in SMRT Portal with the ``job.sh`` script.
 
-Logging messages are printed to STDERR and to a log file (``log/smrtpipe.log``.) It is standard practice to pipe the STDERR messages to a file using redirection in your shell, for example appending ``&> smrtpipe.err`` to the command line if running under ``bash``.
+Logging messages are printed to STDERR and to a log file (```log/smrtpipe.log```.) It is standard practice to pipe the STDERR messages to a file using redirection in your shell, for example appending ```&> smrtpipe.err``` to the command line when running under Bash.
 
 ### <a name="CommandLineOptions"></a> Command-Line Options
 
@@ -169,96 +171,95 @@ Following are some of the options available for invoking ``smrtpipe.py``:
 ```
 -D key=value
 ```
-* Overrides a configuration variable. Configuration variables are key-value pairs that are read from the global file ``smrtpipe.rc`` before starting an analysis. An example is the ``NPROC`` variable which controls the number of simultaneous processors to use during the analysis. To restrict SMRT Pipe to 4 processors, use ``-D NPROC=4``.
+  * Overrides a configuration variable. Configuration variables are key-value pairs that are read from the global file ``$SMRT_ROOT/current/common/analysis/etc/smrtpipe.rc`` before starting an analysis. An example is the ``NPROC`` variable which controls the number of simultaneous processors to use during the analysis. To restrict SMRT Pipe to 4 processors, use ``-D NPROC=4``.
 
 ```
 --debug
 ```
-* Activates debugging output in the stderr and log outputs. To set this flag as a default, specify ``DEBUG=True`` in the ``smrtpipe.rc`` file.
+  * Activates debugging output in the stderr and log outputs. To set this flag as a default, specify ``DEBUG=True`` in ``$SMRT_ROOT/current/common/analysis/etc/smrtpipe.rc`` file.
 
 ```
 --distribute
 ```
-* Distributes the computation across a compute cluster. For information on configuring SMRT Pipe for a distributed computation environment, see [SMRT Analysis Software Installation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.3.0).
+  * Distributes the computation across a compute cluster. For information on configuring SMRT Pipe for a distributed computation environment, see [SMRT Analysis Software Installation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.3.0).
 
 ```
 --help
 ```
-* Displays information about command-line usage and options, and then exits.
+  * Displays information about command-line usage and options, and then exits.
 
 ```
 --noreports
 ```
-* Turns off the production of XML/HTML/PNG reports.
+  * Turns off the production of XML/HTML/PNG reports.
 
 ```
 --nohtml
 ```
-* Turns off the conversion of XML reports into HTML. (This conversion **requires** that Java be installed.)
+  * Turns off the conversion of XML reports into HTML. (This conversion **requires** that Java be installed.)
 
 ```
 --output=outputDir
 ```
-* Specifies a root directory to use for all SMRT Pipe outputs for this analysis. SMRT Pipe places outputs in this directory, as well as in ``data``, ``results``, and ``log``0 subdirectories.
+  * Specifies a root directory to use for all SMRT Pipe outputs for this analysis. SMRT Pipe places outputs in this directory, as well as in ``data``, ``results``, and ``log``0 subdirectories.
 
 ```
 params=params.xml
 ```
-* Specifies a settings XML file for running the pipeline analysis. If this option is **not** specified, SMRT Pipe prints a message and then exits.
+  * Specifies a settings XML file for running the pipeline analysis. If this option is **not** specified, SMRT Pipe prints a message and then exits.
 
 ```
 --totalCells
 ```
-* Specifies that if the number of cells in the job is less than ``totalCells``, the job is **not** marked complete when it finishes. Data from additional cells will be appended to the outputs, until the number of cells reaches ``totalCells``. 
+  * Specifies that if the number of cells in the job is less than ``totalCells``, the job is **not** marked complete when it finishes. Data from additional cells will be appended to the outputs, until the number of cells reaches ``totalCells``. 
 
 ```
 --version
 ```
-* Displays the version number of SMRT Pipe and then exits.
+  * Displays the version number of SMRT Pipe and then exits.
 
 ```
 --kill
 ```
-* Kills a SMRT Pipe job running in the current directory. This works with ``output``.
+  * Kills a SMRT Pipe job running in the current directory. This works with ``output``.
 
 ```
 --examples
 ```
-* Display the SMRT Pipe example jobs.  These are a useful reference for how different workflows are configured and run through SMRT Pipe.
-```
-smrtpipe.py --examples
-     Name                             Directory
- 1   smrtpipe_basemods                /srv/depot/jdrake/build/doc/examples/smrtpipe_basemods
- 2   smrtpipe_assembly_allora         /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_allora
- 3   smrtpipe_assembly_hgap3          /srv/depot/jdrake/build/doc/examples/smrtpipe_assembly_hgap3
- 4   smrtpipe_resequencing_barcode    /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing_barcode
- 5   smrtpipe_resequencing            /srv/depot/jdrake/build/doc/examples/smrtpipe_resequencing
- 6   smrtpipe_hybrid_aha              /srv/depot/jdrake/build/doc/examples/smrtpipe_hybrid_aha
-```
+  * Display the SMRT Pipe example jobs.  These are a useful reference for how different workflows are configured and run through SMRT Pipe.
+  ```
+  $ $SMRT_ROOT/current/smrtcmds/bin/smrtshell
+  (smrtshell-2.3.0) $ smrtpipe.py --examples
+      Name                               Directory
+  1   smrtpipe_resequencing_barcode      /opt/smrtanalysis/current/doc/examples/smrtpipe_resequencing_barcode
+  2   smrtpipe_assembly_hgap3            /opt/smrtanalysis/current/doc/examples/smrtpipe_assembly_hgap3
+  3   smrtpipe_basemods                  /opt/smrtanalysis/current/doc/examples/smrtpipe_basemods
+  4   smrtpipe_resequencing              /opt/smrtanalysis/current/doc/examples/smrtpipe_resequencing
+  
+  Exiting smrtpipe.py.
+  ```
 
 ### <a name="UtilityScripts"></a> Utility Scripts
 
-You can create several utility scripts to run common workflows:
+Several utility scripts to run common workflows can be created:
 
 **run_smrtpipe_singlenode.sh**
 
 ```
 SMRT_ROOT=/path/to/smrtanalysis/
-.  $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --params=settings.xml   xml:input.xml
+. $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --params=settings.xml   xml:input.xml
 ```
-
 
 **run_smrtpipe_distribute.sh**
-
 ```
 SMRT_ROOT=/path/to/smrtanalysis/
-.   $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --distribute --params=settings.xml   xml:input.xml
+. $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --distribute --params=settings.xml   xml:input.xml
 ```
 
 **run_smrtpipe_debug.sh**
 ```
 SMRT_ROOT=/path/to/smrtanalysis/
-.   $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --debug --params=settings.xml   xml:input.xml
+. $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --debug --params=settings.xml   xml:input.xml
 ```
 
 
@@ -360,7 +361,7 @@ The general structure of the settings XML file is as follows:
 SMRT Portal protocol templates are located in: ```$SEYMOUR_HOME/common/protocols/```.
 
 SMRT Pipe modules are located in: 
-``$SEYMOUR_HOME/analysis/lib/pythonx.x/pbpy-0.1-py2.7.egg/pbpy/smrtpipe/modules/``.
+``$SMRT_ROOT/current/analysis/lib/pythonx.x/pbpy-0.1-py2.7.egg/pbpy/smrtpipe/modules/``.
 
 You specify parameters by entering a key-value pair in a ``param`` element. 
 * The name of the key is in the name attribute of the ``param`` element.
