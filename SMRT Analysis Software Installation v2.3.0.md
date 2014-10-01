@@ -535,7 +535,7 @@ The script performs the following:
 
 ####Applying Patches During Upgrade####
 
-If you are upgrading **after** a patch has been released for the software, you can upgrade **both** the software and the patch in one command using the ``-- -p`` option.  This uses the "-p" option in smrtanalysis-2.2.0.133377.run by passing it via the "--" option in smrtupdater.
+If you are upgrading **after** a patch has been released for the software, you can upgrade **both** the software and the patch in one command using the ``-- -p`` option.  This uses the ``-p`` option in smrtanalysis-2.2.0.133377.run by passing it via the ``--`` option in ``smrtupdater``.
 
  ```
  $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-2.2.0.133377-patch-3.run smrtanalysis-2.2.0.133377.run
