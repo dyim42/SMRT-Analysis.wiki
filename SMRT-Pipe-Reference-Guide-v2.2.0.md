@@ -68,7 +68,7 @@ SMRT Pipe is installed as part of the SMRT Analysis software installation. For d
 
 ## <a name="CommandLine"></a> Using the Command Line
 
-In a typical SMRT Analysis installation, SMRT Pipe is in your path after sourcing the ``setup.sh`` file.  This file declares the ``$SEYMOUR_HOME`` environment variable and also sources two subsequent files, ``$SEYMOUR_HOME/analysis/etc/setup.sh`` and ``$SEYMOUR_HOME/common/etc/setup.sh``.  Do **not** declare `$SEYMOUR_HOME` in `~/.bashrc` or any other environment setting file because it will cause conflicts.
+In a typical SMRT Analysis installation, SMRT Pipe is in your path after sourcing the ``setup.sh`` file.  This file declares the ``$SEYMOUR_HOME`` environment variable and also sources two subsequent files, ``$SEYMOUR_HOME/analysis/etc/setup.sh`` and ``$SEYMOUR_HOME/current/etc/setup.sh``.  Do **not** declare `$SEYMOUR_HOME` in `~/.bashrc` or any other environment setting file because it will cause conflicts.
 
 
 Invoke the ``smrtpipe.py`` script in by executing:
@@ -163,7 +163,7 @@ For convenience, you can create several utility scripts:
 
 ```
 SMRT_ROOT=/path/to/smrtanalysis/
-.  $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --params=settings.xml   xml:input.xml
+.  $SMRT_ROOT/etc/setup.sh && smrtpipe.py  --params=settings.xml   xml:input.xml
 ```
 
 
@@ -171,13 +171,13 @@ SMRT_ROOT=/path/to/smrtanalysis/
 
 ```
 SMRT_ROOT=/path/to/smrtanalysis/
-.   $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --distribute --params=settings.xml   xml:input.xml
+.   $SMRT_ROOT/current/etc/setup.sh && smrtpipe.py  --distribute --params=settings.xml   xml:input.xml
 ```
 
 **run_smrtpipe_debug.sh**
 ```
 SMRT_ROOT=/path/to/smrtanalysis/
-.   $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --debug --params=settings.xml   xml:input.xml
+.   $SMRT_ROOT/current/etc/setup.sh && smrtpipe.py  --debug --params=settings.xml   xml:input.xml
 ```
 
 
