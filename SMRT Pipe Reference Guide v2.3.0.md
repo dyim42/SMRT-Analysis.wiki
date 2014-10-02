@@ -171,12 +171,12 @@ Following are some of the options available for invoking ``smrtpipe.py``:
 ```
 -D key=value
 ```
-  * Overrides a configuration variable. Configuration variables are key-value pairs that are read from the global file ``$SMRT_ROOT/current/common/analysis/etc/smrtpipe.rc`` before starting an analysis. An example is the ``NPROC`` variable which controls the number of simultaneous processors to use during the analysis. To restrict SMRT Pipe to 4 processors, use ``-D NPROC=4``.
+  * Overrides a configuration variable. Configuration variables are key-value pairs that are read from the global file ``$SMRT_ROOT/current/analysis/etc/smrtpipe.rc`` before starting an analysis. An example is the ``NPROC`` variable which controls the number of simultaneous processors to use during the analysis. To restrict SMRT Pipe to 4 processors, use ``-D NPROC=4``.
 
 ```
 --debug
 ```
-  * Activates debugging output in the stderr and log outputs. To set this flag as a default, specify ``DEBUG=True`` in ``$SMRT_ROOT/current/common/analysis/etc/smrtpipe.rc`` file.
+  * Activates debugging output in the stderr and log outputs. To set this flag as a default, specify ``DEBUG=True`` in ``$SMRT_ROOT/current/analysis/etc/smrtpipe.rc`` file.
 
 ```
 --distribute
@@ -247,19 +247,19 @@ Several utility scripts to run common workflows can be created:
 
 ```
 SMRT_ROOT=/path/to/smrtanalysis/
-. $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --params=settings.xml   xml:input.xml
+. $SMRT_ROOT/current/etc/setup.sh && smrtpipe.py  --params=settings.xml   xml:input.xml
 ```
 
 **run_smrtpipe_distribute.sh**
 ```
 SMRT_ROOT=/path/to/smrtanalysis/
-. $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --distribute --params=settings.xml   xml:input.xml
+. $SMRT_ROOT/current/etc/setup.sh && smrtpipe.py  --distribute --params=settings.xml   xml:input.xml
 ```
 
 **run_smrtpipe_debug.sh**
 ```
 SMRT_ROOT=/path/to/smrtanalysis/
-. $SMRT_ROOT/common/etc/setup.sh && smrtpipe.py  --debug --params=settings.xml   xml:input.xml
+. $SMRT_ROOT/current/etc/setup.sh && smrtpipe.py  --debug --params=settings.xml   xml:input.xml
 ```
 
 
