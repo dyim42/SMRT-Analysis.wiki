@@ -87,7 +87,7 @@ source $SMRT_ROOT/current/etc/setup.sh
 Starting with v2.3.0, to avoid conflict with the system user environment, the above command will invoke **new behavior**, summarized below:
 
 * System and user-specific locales are ignored
-  * The default locale set to "C" (POSIX). This affects all code run under ```$SMRT_ROOT/current/etc/setup.sh```, including SMRT Portal and command-line usage.
+  * The default locale is set to "C" (POSIX). This affects all code run under ```$SMRT_ROOT/current/etc/setup.sh```, including SMRT Portal and command-line usage.
 
 * Most user environment variables will **not** be passed through.  Exceptions to this are either useful to have or needed explicitly by SMRT Analysis internals. The exceptions are:
   ```
