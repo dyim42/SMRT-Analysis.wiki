@@ -64,14 +64,14 @@ In a typical installation of SMRT Analysis, the SMRT Portal web application call
 
 ## <a name="Install"></a> Installation
 
-SMRT Pipe is installed as an integral component of the SMRT Analysis software suite.  There is currently no supported path to install only SMRT Pipe components.  Administrators who intend to install SMRT Pipe Analysis are advised to refrain from starting the smrtportald-initd (Tomcat and MySQL servers)and kodosd (autosecondary analysis) daemons after completing the installation.
+SMRT Pipe is installed as an integral component of the SMRT Analysis software suite. Currently, there is **no** supported path for installing only SMRT Pipe components.  Administrators who intend to install SMRT Pipe Analysis should **not** start the ``smrtportald-initd`` (Tomcat and MySQL servers) and ``kodosd`` (automatic secondary analysis) daemons after completing the installation.
 
 For details, see [SMRT Analysis Software Installation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/SMRT-Analysis-Software-Installation-v2.3.0).
 
 * The latest version of SMRT Pipe is available at [PacBio DevNet] (http://www.pacb.com/devnet/).
 
 **Note:**
-Throughout this documentation, the environment variable ``SMRT_ROOT`` is used to refer to the installation directory for SMRT Analysis.  Replace this path with the path appropriate to your installation when using the commands in this document.
+Throughout this documentation, the environment variable ``SMRT_ROOT`` is used to refer to the installation directory for SMRT Analysis. Replace this path with the path appropriate to your installation when using the commands in this document.
 
 
 ## <a name="CommandLine"></a> Command-line Usage
@@ -80,16 +80,16 @@ Throughout this documentation, the environment variable ``SMRT_ROOT`` is used to
 
 To better deploy SMRT Analysis in an increasingly complex variety of user environments, we are implementing new approaches to invoking an isolated and controlled SMRT Analysis environment for running SMRT Portal and SMRT Pipe commands. These changes alleviate some of the problems with resolving library version dependencies and permissions restrictions for non-privileged users. 
 
-Prior to SMRT Analysis v2.3.0, SMRT Pipe command-line users have become accustomed to issuing the following command to source the environment for accessing SMRT Analysis commands and internals.
+Prior to SMRT Analysis v2.3.0, SMRT Pipe command-line users were used to issuing the following command to source the environment for accessing SMRT Analysis commands and internals:
 ```
 source $SMRT_ROOT/current/etc/setup.sh
 ```
-To avoid conflict with the system user environment, starting with v2.3.0, the above command will invoke new behavior, summarized below.
+Starting with v2.3.0, to avoid conflict with the system user environment, the above command will invoke **new behavior**, summarized below:
 
-* System and User-Specific Locales Are Ignored
-  * Default locale set to "C" (POSIX).  This affects all code run under ```$SMRT_ROOT/current/etc/setup.sh```, including SMRT Portal and command-line usage.
+* System and user-specific locales are ignored
+  * Default locale set to "C" (POSIX). This affects all code run under ```$SMRT_ROOT/current/etc/setup.sh```, including SMRT Portal and command-line usage.
 
-* Most user environment variables will be squashed.  Exceptions to this are either useful to have or needed explicitly by SMRT Analysis internals. They are:
+* Most user environment variables will be squashed.  Exceptions to this are either useful to have or needed explicitly by SMRT Analysis internals. The exceptions are:
   ```
   HOME
   LOGNAME
@@ -101,14 +101,14 @@ To avoid conflict with the system user environment, starting with v2.3.0, the ab
   WORKSPACE
   all SMRT_*
   ```
-  To pass additional variables through to the SMRT Analysis environment, the following variables should be defined in ```$SMRT_ROOT/current/etc/setup.sh```:
+  To pass additional variables through to the SMRT Analysis environment, define the following variables in ```$SMRT_ROOT/current/etc/setup.sh```:
 
   ```
   SMRT_ENV_PASSTHROUGH_VARS="space separated list of vars to pass"
   SMRT_ENV_PASSTHROUGH_ALL="true"   # Pass all env vars
   ```
 
-* ```PATH``` is unset/set to ```/usr/bin:/bin```.  In addition, the following variables can be used to prepend or append to ```PATH```:
+* ```PATH``` is unset/set to ```/usr/bin:/bin```. In addition, the following variables can be used to prepend or append to ```PATH```:
 
   ```
   SMRT_PATH_PREPEND
