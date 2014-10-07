@@ -123,23 +123,23 @@ Starting with v2.3.0, to avoid conflict with the system user environment, the ab
 To illustrate the behavior of ```source $SMRT_ROOT/current/etc/setup.sh``` within the ```[parent]```/```[child]``` shell context, see the following example:
   ```
   [parent]$ echo $PATH
-  /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+          /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
   [parent]$ bash
-  [child] $ echo $PATH
-  /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
-  [child] $ source $SMRT_ROOT/current/etc/setup.sh
-  [child] $ echo $PATH
-  /opt/smrtanalysis/current/miscdeps/basesys/usr/bin:/opt/smrtanalysis/current/redist/mysql/bin:/opt/smrtanalysis/current/redist/mono/bin:/opt/smrtanalysis/current/analysis/bin:/opt/smrtanalysis/current/redist/scala/bin:/opt/smrtanalysis/current/redist/java/bin:/opt/smrtanalysis/current/redist/python2.7/bin:/usr/bin:/bin
-  [child] $ exit
-  exit
+  [child ]$ echo $PATH
+          /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+  [child ]$ source $SMRT_ROOT/current/etc/setup.sh
+  [child ]$ echo $PATH
+          /opt/smrtanalysis/current/miscdeps/basesys/usr/bin:/opt/smrtanalysis/current/redist/mysql/bin:/opt/smrtanalysis/current/redist/mono/bin:/opt/smrtanalysis/current/analysis/bin:/opt/smrtanalysis/current/redist/scala/bin:/opt/smrtanalysis/current/redist/java/bin:/opt/smrtanalysis/current/redist/python2.7/bin:/usr/bin:/bin
+  [child ]$ exit
+          exit
   [parent]$ echo $PATH
-  /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
+          /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games
 ```
 
 To simplify accessing the SMRT Analysis environment, users can spawn a child shell, and set up a new isolated environment with a single command, ```smrtshell```.  This essentially mimics the commands:
 ```
   [parent]$ bash
-  [child] $ source $SMRT_ROOT/current/etc/setup.sh
+  [child ]$ source $SMRT_ROOT/current/etc/setup.sh
 ```
 
 Example usage:
