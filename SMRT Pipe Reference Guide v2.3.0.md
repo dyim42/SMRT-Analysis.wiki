@@ -101,11 +101,9 @@ Starting with v2.3.0, to avoid conflict with the system user environment, the ab
   WORKSPACE
   all SMRT_*
   ```
-  To pass additional variables through to the SMRT Analysis environment, define the following variables in ```$SMRT_ROOT/current/etc/setup.sh```:
-
+  To pass additional variables through to the SMRT Analysis environment, define the variable ```SMRT_ENV_PASSTHROUGH_VARS``` prior to sourcing ```$SMRT_ROOT/current/etc/setup.sh```:
   ```
-  SMRT_ENV_PASSTHROUGH_VARS="space separated list of vars to pass"
-  SMRT_ENV_PASSTHROUGH_ALL="true"   # Pass all env vars
+  export SMRT_ENV_PASSTHROUGH_VARS="space-separated list of pass-through variables"
   ```
 
 * ```PATH``` is unset/set to ```/usr/bin:/bin```. In addition, the following variables can be used to prepend or append to ```PATH```:
