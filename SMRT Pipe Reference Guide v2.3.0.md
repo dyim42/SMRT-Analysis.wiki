@@ -41,7 +41,7 @@
  * [P_IsoSeqClassify Module] (#P_ISO_CLASS)
  * [P_IsoSeqCluster Module] (#P_ISO_CLUS)
  * [P_LongAmpliconAnalysis Module]  (#P_AMP)
- * [P_MappedConsensus Modue] (#P_MAPCON)
+ * [P_MappedConsensus Module] (#P_MAPCON)
  * [P_Mapping (BLASR) Module] (#P_Map)
  * [P_ModificationDetection Module]  (#P_MOD)
  * [P_MotifFinder (Motif Analysis) Module] (#P_Motif)
@@ -1355,7 +1355,7 @@ The module can run on bas.h5 files only, and on bas.h5 and FASTQ files. Followin
 
 This module provides the primary difference in ``RS_HGAP_Assembly.3``. ``P_PreAssemblerDagcon`` was designed as a drop-in replacement for the correction step in ``RS_HGAP_Assembly.2``, providing the same functionality much faster and more efficiently than the ``P_PreAssembler`` module.  It includes a simple, alignment-based chimera filter that reduces effects caused by missing SMRTbell™ adapters, such as spurious contigs in assemblies.
 
-Note that the quality values in the FASTQ file for the corrected reads are uniformly set to ``QV24``. This is determined by mapping corrected reads to a known reference and appears to work well on a broad set of data.  We are considering deriving QV values directly from the data for a future release.
+Note that the quality values in the FASTQ file for the corrected reads are uniformly set to ``QV24``. This is determined by mapping corrected reads to a known reference and appears to work well on a broad set of data.  We are considering deriving QV values directly from the data.
 
 As the ``RS_HGAP_Assembly.3`` implementation was completely redesigned and includes much new code, it is labeled as "Beta" for this release.  
 
