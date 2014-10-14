@@ -120,8 +120,8 @@ SMRT_GROUP=smrtanalysis
 ##Download SMRT Analysis##
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
 ```
-wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377.run
-wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377-patch-3.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis_2.3.0.140936.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis-patch_2.3.0.140936.p0.run
 ```
  
 ##Installation Summary##
