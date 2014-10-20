@@ -530,15 +530,13 @@ The script performs the following:
 * The upgrade script does **not** port over protocols that were defined in previous versions of SMRT Analysis. This is because protocol files can vary a great deal between versions due to rapid code development and change. Please **recreate** any custom protocols you may have.
 
   ```
-  $SMRT_ROOT/admin/bin/smrtupdater smrtanalysis-2.2.0.133377.run
+  $SMRT_ROOT/admin/bin/smrtupdater smrtanalysis_2.3.0.140936.run
   ```
 
 ####Applying Patches During Upgrade####
 
-If you are upgrading **after** a patch has been released for the software, you can upgrade **both** the software and the patch in one command using the ``-- -p`` option.  This uses the ``-p`` option in smrtanalysis-2.2.0.133377.run by passing it via the ``--`` option in ``smrtupdater``.
-
  ```
- $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-2.2.0.133377-patch-3.run smrtanalysis-2.2.0.133377.run
+ $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-patch_2.3.0.140936.p0.run smrtanalysis_2.3.0.140936.run
  ```
 
 ###Start the SMRT Analysis Services###
