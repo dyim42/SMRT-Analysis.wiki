@@ -536,7 +536,7 @@ The script performs the following:
 ####Applying Patches During Upgrade####
 
  ```
- $SMRT_ROOT/admin/bin/smrtupdater -- -p smrtanalysis-patch_2.3.0.140936.p0.run smrtanalysis_2.3.0.140936.run
+ $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-patch_2.3.0.140936.p0.run smrtanalysis_2.3.0.140936.run
  ```
 
 ###Start the SMRT Analysis Services###
