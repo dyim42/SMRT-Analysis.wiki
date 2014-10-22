@@ -32,14 +32,14 @@ The command-line interface to invoke CCS within a SMRT Analysis installation is:
 
 ```
 ConsensusTools CircularConsensus
-    -q <outFastq>          # default <outFastq> = <file>.fastq
-    -f <outFasta>          # default <outFasta> = <file>.fasta
-    --h5 <outH5>           # default <outH5> = <file>.ccs.h5
-    -n <numWorkers>        # Number of threads to use when processing ZMWs
-    -c <chemistryMapping>  # Chemistry mapping xml file
-    --minPredictedAccuracy # Requested accuracy threshold
-    --minFullPasses        # Requested minimum number of passes
-    <file>.bax.h5          # Input bax.h5 file
+   -q <outFastq>          # default <outFastq> = <file>.fastq
+   -f <outFasta>          # default <outFasta> = <file>.fasta
+   --h5 <outH5>           # default <outH5> = <file>.ccs.h5
+   -n <numWorkers>        # Number of threads to use when processing ZMWs
+   -c <chemistryMapping>  # Chemistry mapping xml file
+   --minPredictedAccuracy # Requested accuracy threshold
+   --minFullPasses        # Requested minimum number of passes
+   <file>.bax.h5          # Input bax.h5 file
 ```
 # <a name="AA"></a> Amplicon Analysis
 
