@@ -117,13 +117,13 @@ Different methods of calling Amplicon Analysis require input files in different 
 * A Fofn (a "File Of File Names") of the SMRT Cell data to be analyzed.
 * (Optionally) A FASTA file of barcode sequences if a barcoding strategy was used.
 
-####Outputs####
+####Output Files####
 The Amplicon Analysis module emits standard FASTA/Q files containing a sequence for each phased template sequence
 in each coarse cluster. The tool outputs two sets of FASTA/Q files:
 *  ``amplicon_analysis.fasta/q`` containing the high-quality non-chimeric sequences found 
 * ``amplicon_analysis_chimeras_noise.fasta/q`` containing and chimeric or low-quality sequences found.
 
-Amplicon Analysis outputs the csv file ``amplicon_analysis_summary.csv``, containing summary information about each read. The following fields are available in the summary csv file:
+Amplicon Analysis outputs ``amplicon_analysis_summary.csv``, containing summary information about each read. The file includes the following fields:
 
 * ``BarcodeName`` - Name of the barcode that the reads came from. (Set to “0” for non-barcode runs.)
 * ``FastaName`` - FASTA header string of the sequence.
@@ -142,7 +142,7 @@ than 95%; ‘False’ otherwise.
 * ``ParentSequenceB`` - Right parent of the chimeric sequence.
 * ``CrossoverPosition`` - Position in the chimeric sequence where the junction between the parent sequences meet.
 
-Amplicon Analysis also outputs ``amplicon_analysis.csv``, containing coverage and QV information at the per-base level. The following fields are available in the per-base csv file:
+Amplicon Analysis also outputs ``amplicon_analysis.csv``, containing coverage and QV information at the per-base level. The file includes the following fields:
 
 * ``BarcodeName`` - Name of the barcode that the reads came from. (Set to “0” for non-barcode runs.)
 * ``FastaName`` - FASTA header string of the sequence.
@@ -154,6 +154,18 @@ Amplicon Analysis also outputs ``amplicon_analysis.csv``, containing coverage an
 * ``Base`` - DNA base at this position.
 * ``QV`` - QV of called base at this position, determined by Quiver.
 * ``Coverage`` - Read coverage at this position of the sequence.
+
+In addition, Amplicon Analysis now also out6puts ``amplicon_analysis_subreads.csv`` and ``amplicon_analysis_zmws.csv``, which contain mapping probabilities for each subread or ZMW used to all of the consensus sequences generated. The files includes the following fields:
+
+* ``SubreadId/ZmwId`` - The name of a particular subread or ZMW used in the current run.
+* ``<A Consensus Sequence Name>`` - The mapping probability for this subread orZMW to this particular consensus.
+
+The sequence headers in the ``amplicon_analysis.fasta/q`` files are formated as follows:
+```
+Barcode<BarcodeName>_Cluster<CoarseCluster>_Phase<Phase>_NumReads<TotalCoverage>
+```
+where field in brackets are substituted with the corresponding field string.
+
 
 ## <a name="R_CL"></a> Running from the Command-line
 
