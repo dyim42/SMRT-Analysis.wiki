@@ -93,7 +93,7 @@ The following parameters are exposed in SMRT Portal:
 
 ####SMRT Portal Reports####
 
-Reports generated in SMRT Pportal for a CCS analysis include:
+Reports generated in SMRT Portal for a CCS analysis include:
 
 * A summary table of mean insert length, mean number of passes, and mean estimated consensus accuracy, for
 each movie.
