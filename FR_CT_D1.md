@@ -166,6 +166,24 @@ Barcode<BarcodeName>_Cluster<CoarseCluster>_Phase<Phase>_NumReads<TotalCoverage>
 ```
 where field in brackets are substituted with the corresponding field string.
 
+###Algorithm Description###
+The AmpliconAnalysis module proceeds in four main phases: coarse clustering, fine phasing, consensus, and postprocessing.
+
+Coarse clustering is used to find groups of reads coming from different amplicons. The reads from each
+coarse cluster proceed to the phasing step which recursively separates full-length haplotypes using a Quiver-derived phasing algorithm. The haplotypes are then polished using the Quiver algorithm to achieve a high-quality consensus sequence. Finally, in a post-processing step we attempt to identify and remove spurious consensus sequences and sequences representing PCR artifacts.
+
+####Coarse Clustering####
+The coarse clustering step groups reads from different amplicons into different clusters. It works by detecting
+read-read overlaps, constructing an overlap graph, then clustering the overlap graph using Markov Clustering
+(http://micans.org/mcl/) to break the graph into the final clusters. The final clustering step is necessary to remove false overlaps caused by chimeric reads that can arise from PCR errors or doubly-loaded ZMWs.
+
+At the end of coarse clustering, reads in each cluster are then sorted for downstream analysis via the PageRank
+algorithm (Page, Lawrence, et al. “The PageRank citation ranking: Bringing order to the web.” (1999)). This ensures that the most representative reads of the cluster are used first in the generation of consensus sequences.
+
+####Phasing/Consensus####
+The reads assigned to each cluster are loaded into the Quiver consensus calling framework, and an initial consensus of all reads is found. The per-read Quiver ‘mutation scores’ are tested for the presence of SNPs that segregate the reads into multiple haplotypes. If sufficient evidence of a second haplotype is found, the template sequence is ‘split’ into two copies and the initial set of SNPs is applied to the new copy. Then a ‘multi-template’ consensus is determined by iteratively refining the template sequences using per-read mapping posteriors and re-computing the mapping posterior of each read given the updated consensus sequences. For more details on the Quiver method, see our HGAP publication here:
+
+http://www.nature.com/nmeth/journal/v10/n6/full/nmeth.2474.html
 
 ## <a name="R_CL"></a> Running from the Command-line
 
