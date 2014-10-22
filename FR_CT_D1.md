@@ -5,14 +5,12 @@
   * [Example Files] (#EX)
 
 #<a name="CCS"></a> Circular Consensus Specification
-
 Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
 
 ###Inputs###
 The Circular Consensus module reads basecall data directly from ``bax.h5`` files (formerly, ``bas.h5`` files) supplied on the command-line or via SMRT Portal. Adapter annotations in the ``bax.h5`` file are used to find the subread intervals of the raw read
 
 ###Outputs###
-
 The Circular Consensus module emits standard FASTA/Q files and a ccs.h5 file (similar to a bax.h5 file) containing
 a sequence for each ZMW whose consensus sequence meets the quality filters. The filters ensure that the read
 made a minimum number of complete passes over the insert sequence (default is a minimum of one full pass), and that the expected accuracy of the consensus sequence exceeds some value (default is 90% accuracy).
@@ -50,7 +48,6 @@ The ``chemistry_mapping.xml`` file is produced by SMRT Pipe and contains informa
 chemistry used to generate the data. The tool will automatically select the appropriate Quiver parameters based on this information.
 
 ###Algorithm Description###
-
 The PacBio RS II produces sequencing data by reading a circular SMRTbell™ molecule containing the insert DNA of
 insert, flanked by hairpin adapters. During primary analysis, the raw read (“polymerase read”) is segmented by
 identifying the locations of adapter sequence. The segments between adapter hits–corresponding to the insert DNA
@@ -81,20 +78,16 @@ not result in any single subread consensus reads if the ``--minPredictedAccuracy
 average single pass accuracy of the sequencing chemistry.
 
 ###SMRT Portal Interface###
-
 Users of SMRT Portal can interface with CCS using the ``RS_ReadsOfInsert.1.xml`` protocol. Additionally, SMRT Portal provides an ``RS_ReadsOfInsert_Mapping.1.xml`` protocol, which performs a subsequent mapping step.
 
 ####SMRT Portal Parameters####
-
 The following parameters are exposed in SMRT Portal:
 * ``minFullPasses``:  Specify the minimum complete subreads required to produce an output consensus read.
 * `` minPredictedAccuracy``: Specify a minimum percentage estimated accuracy for a consensus read to be output.
 * ``minLength`` and ``maxLength``: Specify the maximum/minimum length of output CCS reads.
 
 ####SMRT Portal Reports####
-
 Reports generated in SMRT Portal for a CCS analysis include:
-
 * A summary table of mean insert length, mean number of passes, and mean estimated consensus accuracy, for
 each movie.
 * A histogram of read lengths.
@@ -105,13 +98,11 @@ each movie.
 Users of SMRT Pipe can interface with CCS using the ``P_CCS`` module.
 
 # <a name="AA"></a> Amplicon Analysis
-
 The ``AmpliconAnalysis`` module of ConsensusTools finds phased consensus sequences from a pooled set of (possibly
 poly-ploid) amplicons sequenced with PacBio’s Single-Molecule Real-Time technology. This tool, officially known as
 **Long Amplicon Analysis (LAA**), is a computational and memory intensive software tool that relies upon the Quiver framework for to generate high quality consensus sequences. As such, it is generally preferable to run LAA through the SMRT Portal graphical user interface. However, it is occasionally useful to be able to run LAA from the command line to identify optimal parameter settings or to diagnose a problem. For such cases, this document can be a useful guide.
 
 ####Run Modes####
-
 AmpliconAnalysis is intended as a general solution for the analysis of PCR products generated with Single-Molecular Real-Time (SMRT) sequencing. As such, it can be run in multiple configurations depending on the design of the experiment.
 
 * **Pooled Polyploid Amplicons**: The default mode for AmpliconAnalysis assumes that the data contains a single
@@ -121,6 +112,18 @@ the data by barcode and run the above process on each subset.
 * **Barcoded Simple Amplicons**: Another common use case is to generate consensus sequences for a large number
 of simple amplicons, such as for synthetic construct validation or high-throughput screening.
 
+####Input Files####
+Different methods of calling Amplicon Analysis require input files in different formats. To minimize confusion, this document only assumes that you have two files: 
+* A Fofn (a "File Of File Names") of the SMRT Cell data to be analyzed.
+* (Optionally) A FASTA file of barcode sequences if a barcoding strategy was used.
+
+####Outputs####
+The Amplicon Analysis module emits standard FASTA/Q files containing a sequence for each phased template sequence
+in each coarse cluster. The tool outputs two sets of FASTA/Q files:
+*  ``amplicon_analysis.fasta/q`` containing the high-quality non-chimeric sequences found 
+* ``amplicon_analysis_chimeras_noise.fasta/q`` containing and chimeric or low-quality sequences found.
+
+Amplicon Analysis emits a csv file named ``amplicon_analysis_summary.csv`` with summary information about each read. The following fields are available in the summary csv file:
 
 ## <a name="R_CL"></a> Running from the Command-line
 
