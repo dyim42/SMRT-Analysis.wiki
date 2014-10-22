@@ -6,7 +6,26 @@
 
 ## <a name="CCS"></a> Circular Consensus Specification
 
+Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
 
+###Inputs###
+The Circular Consensus module reads basecall data directly from ``bax.h5`` files (formerly, ``bas.h5`` files) supplied on the command-line or via SMRT Portal. Adapter annotations in the ``bax.h5`` file are used to find the subread intervals of the raw read
+
+###Outputs###
+
+The Circular Consensus module emits standard FASTA/Q files and a ccs.h5 file (similar to a bax.h5 file) containing
+a sequence for each ZMW whose consensus sequence meets the quality filters. The filters ensure that the read
+made a minimum number of complete passes over the insert sequence (default is a minimum of one full pass), and that the expected accuracy of the consensus sequence exceeds some value (default is 90% accuracy).
+
+If the user provides a file named ``m130524_055855_sherri_c100525322550000001823081109281363_s1_p0.1.bax.h5``
+as input to the ``P_CCS`` module, the workflow will output files named:
+
+```
+• m130524_055855_sherri_c100525322550000001823081109281363_s1_p0.1.fasta
+• m130524_055855_sherri_c100525322550000001823081109281363_s1_p0.1.fastq
+• m130524_055855_sherri_c100525322550000001823081109281363_s1_p0.1.ccs.h5
+```
+in the job output data directory.
 
 ## <a name="AA"></a> Amplicon Analysis
 
