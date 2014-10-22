@@ -4,7 +4,7 @@
   * [Arguments and Options] (#ARG_OPT)
   * [Example Files] (#EX)
 
-## <a name="CCS"></a> Circular Consensus Specification
+#<a name="CCS"></a> Circular Consensus Specification
 
 Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
 
@@ -27,14 +27,14 @@ as input to the ``P_CCS`` module, the workflow will output files named:
 ```
 in the job output data directory.
 
-## <a name="AA"></a> Amplicon Analysis
+# <a name="AA"></a> Amplicon Analysis
 
 
-### <a name="R_CL"></a> Running from the Command-line
+## <a name="R_CL"></a> Running from the Command-line
 
-### <a name="ARG_OPT"></a> Arguments and Options
+## <a name="ARG_OPT"></a> Arguments and Options
 
-### <a name="EX"></a> Example Files
+## <a name="EX"></a> Example Files
 
 
 
