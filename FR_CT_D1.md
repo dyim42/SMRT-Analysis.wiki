@@ -70,9 +70,9 @@ For more details on the Quiver method, see our HGAP publication here: http://www
 ###A note on subreads and --minFullPasses###
 The ``--minFullPasses`` flag allows control over how many (full pass) subreads are required in order for a consensus read to be output.
 
-• ``--minFullPasses=0`` allows consensus to be produced for molecules with as little as one partial subread.
-• ``--minFullPasses=1`` allows consensus to be produced for molecules with as little as one full subread.
-• ``--minFullPasses=2`` requires at least two full subreads... and so on.
+* ``--minFullPasses=0`` allows consensus to be produced for molecules with as little as one partial subread.
+* ``--minFullPasses=1`` allows consensus to be produced for molecules with as little as one full subread.
+* ``--minFullPasses=2`` requires at least two full subreads... and so on.
 
 Consensus for a single subread is the subread itself, just as the mean of a list containing one item is just the item itself.
 
@@ -83,6 +83,23 @@ average single pass accuracy of the sequencing chemistry.
 ###SMRT Portal Interface###
 
 Users of SMRT Portal can interface with CCS using the ``RS_ReadsOfInsert.1.xml`` protocol. Additionally, SMRT Portal provides an ``RS_ReadsOfInsert_Mapping.1.xml`` protocol, which performs a subsequent mapping step.
+
+####SMRT Portal Parameters####
+
+The following parameters are exposed in SMRT Portal:
+* ``minFullPasses``:  Specify the minimum complete subreads required to produce an output consensus read.
+* `` minPredictedAccuracy``: Specify a minimum percentage estimated accuracy for a consensus read to be output.
+* ``minLength`` and ``maxLength``: Specify the maximum/minimum length of output CCS reads.
+
+####SMRT Portal Reports####
+
+Reports generated in SMRT Pportal for a CCS analysis include:
+
+* A summary table of mean insert length, mean number of passes, and mean estimated consensus accuracy, for
+each movie.
+* A histogram of read lengths.
+* A histogram of estimated consensus accuracy (“read quality”).
+* A histogram of the number of passes (subreads) per CCS read.
 
 # <a name="AA"></a> Amplicon Analysis
 
