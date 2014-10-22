@@ -110,6 +110,18 @@ The ``AmpliconAnalysis`` module of ConsensusTools finds phased consensus sequenc
 poly-ploid) amplicons sequenced with PacBio’s Single-Molecule Real-Time technology. This tool, officially known as
 **Long Amplicon Analysis (LAA**), is a computational and memory intensive software tool that relies upon the Quiver framework for to generate high quality consensus sequences. As such, it is generally preferable to run LAA through the SMRT Portal graphical user interface. However, it is occasionally useful to be able to run LAA from the command line to identify optimal parameter settings or to diagnose a problem. For such cases, this document can be a useful guide.
 
+####Run Modes####
+
+AmpliconAnalysis is intended as a general solution for the analysis of PCR products generated with Single-Molecular Real-Time (SMRT) sequencing. As such, it can be run in multiple configurations depending on the design of the experiment.
+
+* **Pooled Polyploid Amplicons**: The default mode for AmpliconAnalysis assumes that the data contains a single
+complex mixture of amplicons, which may come from different genes and may have multiple alleles.
+* **Barcoded Polyploid Amplicons**: If passed a file of barcoding results, AmpliconAnalysis will instead separate
+the data by barcode and run the above process on each subset.
+* **Barcoded Simple Amplicons**: Another common use case is to generate consensus sequences for a large number
+of simple amplicons, such as for synthetic construct validation or high-throughput screening.
+
+
 ## <a name="R_CL"></a> Running from the Command-line
 
 ## <a name="ARG_OPT"></a> Arguments and Options
