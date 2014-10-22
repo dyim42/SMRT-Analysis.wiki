@@ -44,10 +44,27 @@ ConsensusTools CircularConsensus
 
 Instead of a single ``bax.h5`` file, one can also provide a file of file names (“FOFN”) of individual ``bax.h5`` files using the ``--fofn`` flag.
 
+In the example above, the ``bax.h5`` file listed will be used as input, and FASTA, FASTQ, and ccs.h5 output files will be produced.
+
 The ``chemistry_mapping.xml`` file is produced by SMRT Pipe and contains information about the sequencing
 chemistry used to generate the data. The tool will automatically select the appropriate Quiver parameters based on this information.
 
-In this example, the ``bax.h5`` file listed will be used as input, and FASTA, FASTQ, and ccs.h5 output files will be produced.  **<What example?>**
+###Algorithm Description###
+
+The PacBio RS II produces sequencing data by reading a circular SMRTbell™ molecule containing the insert DNA of
+insert, flanked by hairpin adapters. During primary analysis, the raw read (“polymerase read”) is segmented by
+identifying the locations of adapter sequence. The segments between adapter hits–corresponding to the insert DNA
+sequence–are excised as “subreads” and are used as the starting point for CCS analysis.
+
+A subread is sometimes termed a “pass”, as well, because it represents the sequence read from a single pass of the
+polymerase across the insert sequence. A subread is called a “full pass” if it is flanked on both ends by adapter
+sequence. Otherwise it is called a “partial pass.”
+
+The subreads intervals of the raw read are determined using the adapter annotations stored in the bax.h5 file. The
+subreads are loaded into the Quiver consensus calling framework, which iteratively refines the consensus sequence
+using a PacBio-specific error model, and rich per-base QVs (InsertionQV, DeletionQV, MergeQV) contained in the
+bax.h5 file. For more details on the Quiver method, see our HGAP publication here:
+http://www.nature.com/nmeth/journal/v10/n6/full/nmeth.2474.html
 
 # <a name="AA"></a> Amplicon Analysis
 
