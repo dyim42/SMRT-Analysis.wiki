@@ -142,6 +142,19 @@ than 95%; ‘False’ otherwise.
 * ``ParentSequenceB`` - Right parent of the chimeric sequence.
 * ``CrossoverPosition`` - Position in the chimeric sequence where the junction between the parent sequences meet.
 
+Amplicon Analysis also outputs ``amplicon_analysis.csv``, containing coverage and QV information at the per-base level. The following fields are available in the per-base csv file:
+
+* ``BarcodeName`` - Name of the barcode that the reads came from. (Set to “0” for non-barcode runs.)
+* ``FastaName`` - FASTA header string of the sequence.
+* ``CoarseCluster`` - Number of the coarse cluster the sequence came from.
+* ``Phase`` - Number of the phase of the sequence in the coarse cluster.
+* ``TotalCoverage`` - Total number of reads mapped to this sequence. This may be capped using the ``numPhasingRead`` argument.
+* ``SequenceLength`` - Length of the sequence.
+* ``Position`` - Position in the sequence this read refers to.
+* ``Base`` - DNA base at this position.
+* ``QV`` - QV of called base at this position, determined by Quiver.
+* ``Coverage`` - Read coverage at this position of the sequence.
+
 ## <a name="R_CL"></a> Running from the Command-line
 
 ## <a name="ARG_OPT"></a> Arguments and Options
