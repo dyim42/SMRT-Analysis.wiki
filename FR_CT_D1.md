@@ -67,6 +67,23 @@ bax.h5 file.
 
 For more details on the Quiver method, see our HGAP publication here: http://www.nature.com/nmeth/journal/v10/n6/full/nmeth.2474.html
 
+###A note on subreads and --minFullPasses###
+The ``--minFullPasses`` flag allows control over how many (full pass) subreads are required in order for a consensus read to be output.
+
+• ``--minFullPasses=0`` allows consensus to be produced for molecules with as little as one partial subread.
+• ``--minFullPasses=1`` allows consensus to be produced for molecules with as little as one full subread.
+• ``--minFullPasses=2`` requires at least two full subreads... and so on.
+
+Consensus for a single subread is the subread itself, just as the mean of a list containing one item is just the item itself.
+
+Note that ``--minFullPasses`` is just one among many filters available. Using ``--minFullPasses={0,1}`` may
+not result in any single subread consensus reads if the ``--minPredictedAccuracy`` filter is set higher than the
+average single pass accuracy of the sequencing chemistry.
+
+###SMRT Portal Interface###
+
+Users of SMRT Portal can interface with CCS using the ``RS_ReadsOfInsert.1.xml`` protocol. Additionally, SMRT Portal provides an ``RS_ReadsOfInsert_Mapping.1.xml`` protocol, which performs a subsequent mapping step.
+
 # <a name="AA"></a> Amplicon Analysis
 
 
