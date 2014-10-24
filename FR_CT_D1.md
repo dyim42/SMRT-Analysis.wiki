@@ -436,43 +436,30 @@ differ, or where the options are made available through SMRT Portal as well are 
 ###Barcoding Recommendations###
 1. ``adapterSidePad``, ``insertSidePad``, ``scoreMode``: These options must reflect the experimental design of the sample. If you do no know the correct settings for these options, please ask the person who ran your sample.
 2. ``scoreFirst``: The left-most scored barcode tends to be lower-scoring and less trustworthy, but may be used in
-conjunction with minBarcodeScore (see below). In low-multiplexed samples where coverage is high, this
-option should be left off, however it may be useful for increasing yirldin highly-multiplexed samples.
+conjunction with ``minBarcodeScore`` (see below). In low-multiplexed samples where coverage is high, this
+option should be left off, however it may be useful for increasing yield in highly-multiplexed samples.
+3. ``nProcs``: The number of processors to use. Usually set to one less than the number of available processors on the cluster node to be used.
 
-
-4. nProcs - the number of processors to use. Usually set to one less than the number of available processors on the
-cluster node to be used.
-Analysis Recommendations
-1. minLength - The most important setting for Amplicon Analysis is the filter on minimum subread length - for the
-algorithm to work efficiently, most subreads must cover most of the length of the target amplicons. In general,
-the minimum length should be between 75-95% the length of the smallest target amplicon. A cut-off that is
+###Analysis Recommendations###
+1. ``minLength``:  The most important setting for Amplicon Analysis is the filter on minimum subread length - for the algorithm to work efficiently, most subreads must cover most of the length of the target amplicons. In general, the minimum length should be between 75-95% the length of the smallest target amplicon. A cut-off that is
 too short leads to truncated products and problems with clustering, while a cut-off that is too high can lead to
 missing or reduced coverage of some alleles.
-2. ignoreEnds - The other important setting for reducing the occurance of spurious or duplicate sequence clusters,
-and thus overall output sequence quality. Errors introduced by primers during PCR, particularly due to degenerate
-bases, show up as allelic differences during Amplicon Analysis. Careful setting of this option will prevent
-this without sacrificing sensitivity. IgnoreEnds should be set to the length of the longest primer (including
-barcode) used, usually 30-50bp.
-3. minBarcodeScore - If data from a multiplexed, barcoded run of amplicons is still generating spurious amplicons
-after setting the ignoreEnds options, the cause may be cross-talk between barcodes. The minBarcodeScore
-option from the command-line can be used to reduce this cross-talk at the expense of some yield. MinBarcode-
-Score should be set to approximately the length of the full barcode sequence used (including any padding), or
-~14-18 for the recommended 16mer barcodes.
-4. minSnr - This option is the best available over-all quality filter for Amplicon Analysis. Higher values will
+2. ``ignoreEnds``: The other important setting for reducing the occurence of spurious or duplicate sequence clusters, and thus overall output sequence quality. Errors introduced by primers during PCR, particularly due to degenerate bases, show up as allelic differences during Amplicon Analysis. Careful setting of this option will prevent this without sacrificing sensitivity. ``IgnoreEnds`` should be set to the length of the longest primer (including barcode) used, usually 30-50bp.
+3. ``minBarcodeScore``:  If data from a multiplexed, barcoded run of amplicons is still generating spurious amplicons after setting the ``ignoreEnds`` options, the cause may be cross-talk between barcodes. The ``minBarcodeScore`` option from the command-line can be used to reduce this cross-talk at the expense of some yield. ``MinBarcodeScore`` should be set to approximately the length of the full barcode sequence used (including any padding), or ~14-18 for the recommended 16mer barcodes.
+4. ``minSnr``: This option is the best available over-all quality filter for Amplicon Analysis. Higher values will
 reduce the number of spurious consensus sequences and homopolymer indel errors at the expense of sample
-yield. These improvements are noticable up to an SNR cut-off of ~4.0, with diminishing returns past that up to
+yield. These improvements are noticeable up to an SNR cut-off of ~4.0, with diminishing returns past that up to
 a minimum SNR of ~6.0.
-5. minReadScore - This option is generally not useful as a filter, and should be avoided in favor of using minSnr
-whenever possible.
-6. maxPhasingReads - Unless working with samples with highly skewed mixtures of alleles, the default setting
+5. ``minReadScore``: This option is generally not useful as a filter, and should be avoided in favor of using ``minSnr`` whenever possible.
+6. ``maxPhasingReads``: Unless working with samples with highly skewed mixtures of alleles, the default setting
 should work for almost all samples.
-7. maxReads - To ensure the highest quality consensus sequences, maxReads should be set high enough to allow
+7. ``maxReads``: To ensure the highest quality consensus sequences, this should be set high enough to allow
 for all gene clusters to get the full 500 reads used for phasing. Since no mixture of PCR products is perfectly
 equal, slightly more reads must be used to ensure sufficient coverage of the rarest product. In general, we
 recommend a setting of ~700 reads per expected locus. So ~2000 reads for a mixture of 3 gene products, and
 ~3500 reads for a mixture of 5 gene products.
-8. numThreads - The number of processors to use. Usually set to one less than the number of available processors
-on the cluster node to be used.
+8. ``numThreads``: The number of processors to use. Usually set to one less than the number of available processors on the cluster node to be used.
+
 4.1. Amplicon
 
 ## <a name="EX"></a> Example Files
