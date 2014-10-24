@@ -336,8 +336,21 @@ options change with each released version of LAA. To see a full set of the avail
 ```
 ~$ ConsensusTools.sh AmpliconAnalysis --help
 ```
-Barcoding is handled by its own module, but options relevant to AmpliconAnalysis are described here for conveniences. A full list of barcode-related options can be viewed by invoking ``~$ pbbarcode --help``.
+Barcoding is handled by its own module, but options relevant to AmpliconAnalysis are described here for convenience. A full list of barcode-related options can be viewed by invoking:
+```
+~$ pbbarcode --help
+```
+###Barcoding Options###
+* ``adapterSidePad``: Number of padded bases to expect between SMRTbell adapter and barcode (Default=4)
+* ``insertSidePad``: Number of padded bases to expect between barcode and primer (Default=4)
+* ``scoreMode (symmetric, paired)``: The mode in which barcodes should be scored (Default=symmetric)
+* ``scoreFirst``: Whether to attempt to score the left-most barcode in a ZMW (Default=False)
 
+###AmpliconAnalysis Options (Multiplexing / Barcoding)###
+* ``barcodes``: File of filenames containing *.bc.h5 files of barcoding data to use
+* ``doBc``: Specify a subset of all barcode pairs to process (Default=All)
+* ``minBarcodeScore``: Minimum average barcode score to require of barcoded subreads (Default=0)
+* `` whiteList``: A list of subreads to use in TXT or FASTA format. NOTE: Incompatible with barcoding.
 
 ## <a name="EX"></a> Example Files
 
