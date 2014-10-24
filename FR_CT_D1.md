@@ -199,15 +199,64 @@ There are two ways to call Long Amplicon Analysis from the command-line. The fir
 The second method of calling LAA is **directly**, by calling ``ConsensusTools.sh``. Using this approach is generally faster and more flexible than using a SMRT Pipe protocol, at the expense of not generating many diagnostics nor being integratable into SMRT Portal.
 
 ###Run Modes###
-
 AmpliconAnalysis can be run in multiple configurations depending, as described earlier. The requirements for
 those configurations are as follows:
 
 *  **Pooled Polyploid Amplicons**: Default. Requires input data as a FOFN or *.Bas.h5 file.
 * **Barcoded Polyploid Amplicons**: Default. Requires input data as a FOFN or *.Bas.h5 and a FOFN of barcoding
 results.
-* **Barcoded Simple Amplicons**: Optional. Run either of the above methods with the –noClustering and –
-noPhasing flags.
+* **Barcoded Simple Amplicons**: Optional. Run either of the above methods with the ``–noClustering`` and ``–
+noPhasing`` flags.
+
+###Technical Note###
+Most local systems will **not** have enough processors or memory to run LAA in a timely fashion, and so will need to be submitted as a shell script to a local computer cluster with SMRT Analysis installed. For simplicity, commands are shown as they would be invoked from the terminal, even though it is assumed that they will be run as part of a shell script. (Sample shell-scripts and XML files are provided in the appendix.)
+
+##Running Amplicon Analysis from SMRT Pipe##
+
+1. First, start by declaring as variables the 3 things needed to run a job via SMRT Pipe. A) The FOFN
+of input data, B) The desired output directory, and C) the path to the local installation of SMRT Analysis:
+
+```
+~$ export INPUT=/path/to/input/data/fofn
+~$ export OUTPUT=/path/to/desired/output/directory
+~$ export SMRT=/path/to/SMRT/Analysis/install/directory
+```
+
+2. We use a tool named ``SMRTwrap`` and SMRT Pipe to run commands within the SMRT Analysis environment,
+which is located in the ``/smrtcmds/bin`` directory. Let’s create aliases for easy access:
+
+```
+~$ alias smrtwrap=’$SMRT/smrtcmds/bin/smrtwrap’
+~$ alias smrtpipe=’$SMRT/smrtcmds/bin/smrtpipe’
+```
+
+3. Next the input data needs to be converted into an XML format that can be read by SMRT Pipe. Fortunately,
+PacBio provides a convenient python tool for doing just that:
+
+```
+~$ smrtwrap fofnToSmrtpipeInput.py $INPUT > input.xml
+```
+
+5. Write or customize an existing ``params.xml`` file so that it contains the desired modules and settings for the
+current run of Amplicon Analysis. Two examples of which, one with barcoding and one without, are available
+in ``sample_barcode_params.xml`` and ``sample_nobarcode_params.xml``.
+
+**Note:** The ``P_Fetch`` and ``P_Filter`` modules are required to do the background loading of the data. ``P_Barcode`` is required **only** if your data is barcoded.
+
+6. SMRT Pipe expects the output directory to already exist, so we need to create the output directory manually:
+
+```
+~$ mkdir $OUTPUT
+```
+
+7. Call the master SMRTPipe script with the ``samples.xml`` file, ``params.xml`` file, and output directory passed as named parameters:
+
+```
+~$ smrtpipe --output=$OUTPUT --params=params.xml xml:sample.xml
+```
+
+Sample ``params.xml`` files, both with and without Barcoding, are available here.
+
 
 ## <a name="ARG_OPT"></a> Arguments and Options
 
