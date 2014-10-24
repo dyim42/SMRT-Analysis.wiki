@@ -313,14 +313,22 @@ which is located in the ``/smrtcmds/bin`` directory. Let’s create an alias for
 ```
 **3)** The PacBio barcoding utility, ``pbbarcode``, much like SMRT Pipe, also expects the output directory to already exist, so we need to create the output directory manually: ``~$ mkdir $BARCODE_OUTPUT``
 
-
-
-
-
-
-
-
-
+**4)** Next, we call the barcoding utility to label the individual wells (ZMWs) from the input data with their barcode, if possible. Note that the settings for ``adapterSidePad``, ``insertSidePad``, and ``scoreMode`` are determined by the design of the barcoded PCR primers - here we assume the design was the PacBio’s recommended design:
+```
+~$ smrtwrap pbbarcode labelZmws $BARCODES $INPUT
+--nProcs 15 --adapterSidePad 5 --insertSidePad 0
+--scoreMode paired --outDir  $BARCODE_OUTPUT
+--outFofn $BARCODE_FOFN
+```
+**5)** Finally, we invoke Amplicon Analysis through its wrapper in ConsensusTools, exactly as we would do in
+the non-barcoded case - except that we must also invoke the ``–barcode option`` and point it to the barcode FOFN
+generated above:
+```
+~$ smrtwrap ConsensusTools.sh AmpliconAnalysis --maxReads 2000
+--minLength 3000 --ignoreEnds 50 --barcode $BARCODE_FOFN
+--output $OUTPUT --numThreads 15 --fofn $INPUT
+```
+**Note**: The only required input to Amplicon Analysis is a raw data file. This can be passed in directly as positional arguments, or as a text-file of file names (a FOFN) with the ``–fofn`` option.
 
 
 ## <a name="ARG_OPT"></a> Arguments and Options
