@@ -213,8 +213,8 @@ Most local systems will **not** have enough processors or memory to run LAA in a
 
 ##Running Amplicon Analysis from SMRT Pipe##
 
-1. First, start by declaring as variables the 3 things needed to run a job via SMRT Pipe. A) The FOFN
-of input data, B) The desired output directory, and C) the path to the local installation of SMRT Analysis:
+1. First, start by declaring as variables the three things needed to run a job using SMRT Pipe:  A) The FOFN
+of input data, B) The desired output directory, and C) The path to the local installation of SMRT Analysis:
 
 ```
 ~$ export INPUT=/path/to/input/data/fofn
