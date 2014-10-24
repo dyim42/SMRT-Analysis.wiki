@@ -399,19 +399,39 @@ differ, or where the options are made available through SMRT Portal as well are 
       <td>trimEnds</td>
       <td>Trim Ends Of Sequences</td>     
     </tr>
+    <tr>
+      <td>takeN</td>
+      <td>takeN</td>
+      <td>Provide Only The Most Supported Sequences</td>     
+    </tr>
+    <tr>
+      <td>noClustering</td>
+      <td>noClustering</td>
+      <td>Coarse Cluster Subreads By Gene Family (1)</td>     
+    </tr>
+    <tr>
+      <td>noPhasing</td>
+      <td>noPhasing</td>
+      <td>Phase Alleles (1)</td>     
+    </tr>
+    <tr>
+      <td>fastxByBarcode</td>
+      <td>fastxByBarcode</td>
+      <td>Split Results From Each Barcode Into...</td>     
+    </tr>
+    <tr>
+      <td>minBarcodeScore</td>
+      <td>score (2)</td>
+      <td>Minimum Barcode Score (3)</td>     
+    </tr>
 <table>
 
-
-takeN takeN Provide Only The Most Supported Sequences
-noClustering noClustering Coarse Cluster Subreads By Gene Family (1)
-noPhasing noPhasing Phase Alleles (1)
-fastxByBarcode fastxByBarcode Split Results From Each Barcode Into...
-minBarcodeScore score (2) Minimum Barcode Score (3)
-1. These options are reversed in SMRT Portal, i.e. un-check the Phase Alleles check-box to add the associated
-–noPhasing flag to the commandline
-2. This option must be added to the P_Barcode module of the SMRTpipe protocol instead of the
-P_AmpliconAnalysis module
+1. These options are **reversed** in SMRT Portal, i.e. un-check the Phase Alleles check-box to add the associated
+``–noPhasing`` flag to the command-line.
+2. This option must be added to the ``P_Barcod``e module of the SMRT Pipe protocol instead of the
+``P_AmpliconAnalysis`` module.
 3. This option is displayed under the Barcode tab of the Long Amplicon Analysis protocol.
+
 ## <a name="EX"></a> Example Files
 
 
