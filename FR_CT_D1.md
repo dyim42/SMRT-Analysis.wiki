@@ -369,7 +369,6 @@ Barcoding is handled by its own module, but options relevant to AmpliconAnalysis
 
 Most options share the same name when called from the command-line or with SMRT Pipe. Options where the names
 differ, or where the options are made available through SMRT Portal as well are listed below:
-
 <table>
   <thead>
     <tr>
@@ -428,7 +427,7 @@ differ, or where the options are made available through SMRT Portal as well are 
 
 1. These options are **reversed** in SMRT Portal, i.e. un-check the Phase Alleles check-box to add the associated
 ``–noPhasing`` flag to the command-line.
-2. This option must be added to the ``P_Barcod``e module of the SMRT Pipe protocol instead of the
+2. This option must be added to the ``P_Barcode`` module of the SMRT Pipe protocol instead of the
 ``P_AmpliconAnalysis`` module.
 3. This option is displayed under the Barcode tab of the Long Amplicon Analysis protocol.
 
