@@ -267,8 +267,36 @@ Analysis Options (``P_AmpliconAnalysis`` module)
 * ``noClustering``
 * ``noPhasing``
 
+##Running Amplicon Analysis from ConsensusTools (**Not barcoded)**##
+
+**1)** First, start by declaring as variables the three things needed to run a job using SMRT Pipe: 1) The FOFN
+of input data, 2) The desired output directory, and 3) The path to the local installation of SMRT Analysis:
+```
+~$ export INPUT=/path/to/input/data/fofn
+~$ export OUTPUT=/path/to/desired/output/directory
+~$ export SMRT=/path/to/SMRT/Analysis/install/directory
+```
+**2)** We use a tool named ``SMRTwrap`` to run commands within the SMRT Analysis environment,
+which is located in the ``/smrtcmds/bin`` directory. Let’s create an alias for easy access:
+```
+~$ alias smrtwrap=’$SMRT/smrtcmds/bin/smrtwrap’
+```
+**3)** Next we can invoke Amplicon Analysis through it’s wrapper in ConsensusTools. NOTE: The internal name for
+Long Amplicon Analysis is simply ``AmpliconAnalysis``:
+```
+~$ smrtwrap ConsensusTools.sh AmpliconAnalysis <Options and Arguments>
+```
+**4)** A sample invocation for analyzing a mixture of the 3 HLA Class I genes, HLA-A, HLA-B, and HLA-C, might
+look as follows:
+```
+~$ smrtwrap ConsensusTools.sh AmpliconAnalysis --maxReads 2000
+--minLength 3000 --minSnr 4.0 --ignoreEnds 30 --output $OUTPUT 
+--numThreads 15 --fofn $INPUT
+```
+**Note**: The only required input to Amplicon Analysis is a raw data file. This can be passed in directly as positional arguments, or as a text-file of file names (a FOFN) with the ``–fofn`` option.
 
 ## <a name="ARG_OPT"></a> Arguments and Options
+
 
 ## <a name="EX"></a> Example Files
 
