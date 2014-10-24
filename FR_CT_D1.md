@@ -341,16 +341,31 @@ Barcoding is handled by its own module, but options relevant to AmpliconAnalysis
 ~$ pbbarcode --help
 ```
 ###Barcoding Options###
-* ``adapterSidePad``: Number of padded bases to expect between SMRTbell adapter and barcode (Default=4)
-* ``insertSidePad``: Number of padded bases to expect between barcode and primer (Default=4)
-* ``scoreMode (symmetric, paired)``: The mode in which barcodes should be scored (Default=symmetric)
-* ``scoreFirst``: Whether to attempt to score the left-most barcode in a ZMW (Default=False)
+* ``adapterSidePad``: Number of padded bases to expect between the SMRTbell™ adapter and the barcode. (Default=4)
+* ``insertSidePad``: Number of padded bases to expect between the barcode and the primer. (Default=4)
+* ``scoreMode (symmetric, paired)``: The mode in which barcodes should be scored. (Default=symmetric)
+* ``scoreFirst``: Whether to attempt to score the left-most barcode in a ZMW. (Default=False)
 
 ###AmpliconAnalysis Options (Multiplexing / Barcoding)###
-* ``barcodes``: File of filenames containing *.bc.h5 files of barcoding data to use
-* ``doBc``: Specify a subset of all barcode pairs to process (Default=All)
-* ``minBarcodeScore``: Minimum average barcode score to require of barcoded subreads (Default=0)
-* `` whiteList``: A list of subreads to use in TXT or FASTA format. NOTE: Incompatible with barcoding.
+* ``barcodes``: File of file names containing *.bc.h5 files of barcoding data to use.
+* ``doBc``: Specify a subset of all barcode pairs to process. (Default=All)
+* ``minBarcodeScore``: Minimum average barcode score to require of barcoded subreads. (Default=0)
+* `` whiteList``: A list of subreads to use in TXT or FASTA format. **Note: Incompatible with barcoding.**
+
+###AmpliconAnalysis Options (General)###
+* ``fofn``: File of file names containing *.bas.h5 files of sequencing data to use.
+* ``minLength``: Minimum length to require from all subreads used. (Default=3000)
+* ``minReadScore``: Minimum ReadScore to require from all subreads used. (Default=0.75)
+* ``minSnr``: Minimum Signal-to-Noise ratio to require from all subreads used. (Default=3.0)
+* ``maxReads``: Maximum number of subreads to use per barcoded sample. (Default=2000)
+* ``maxPhasingReads``: Maximum number of subreads to use for allelic phasing. (Default=500)
+* ``ignoreEnds``: Number of bases to ignore for phasing purposes from each end. (Default=0)
+* ``trimEnds``: Number of bases to trim from the ends of each consensus sequence. (Default=0)
+* ``numThreads``: Maximum number of processors to use during Amplicon Analysis. (Default=1)
+* ``noClustering``: Disable the coarse clustering step and skip to the fine phasing step. (Default=False)
+* ``noPhasing``: Disable the fine phasing step and skip to the consensus step. (Default=False)
+* ``takeN``: Report only the top N consensus sequences from each barcoded sample. (Default=0)
+* ``fastxByBarcode``: Separate consensus sequences into different files by barcode. (Default=False)
 
 ## <a name="EX"></a> Example Files
 
