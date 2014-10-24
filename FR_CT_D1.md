@@ -8,12 +8,10 @@
 Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
 
 ###Inputs###
-The Circular Consensus module reads basecall data directly from ``bax.h5`` files (formerly, ``bas.h5`` files) supplied on the command-line or via SMRT Portal. Adapter annotations in the ``bax.h5`` file are used to find the subread intervals of the raw read
+The Circular Consensus module reads basecall data directly from ``bax.h5`` files (formerly, ``bas.h5`` files) supplied on the command-line or using SMRT Portal. Adapter annotations in the ``bax.h5`` file are used to find the subread intervals of the raw read.
 
 ###Outputs###
-The Circular Consensus module emits standard FASTA/Q files and a ccs.h5 file (similar to a bax.h5 file) containing
-a sequence for each ZMW whose consensus sequence meets the quality filters. The filters ensure that the read
-made a minimum number of complete passes over the insert sequence (default is a minimum of one full pass), and that the expected accuracy of the consensus sequence exceeds some value (default is 90% accuracy).
+The Circular Consensus module outputs standard FASTA/Q files and a ``ccs.h5`` file (similar to a ``bax.h5`` file) containing a sequence for each ZMW whose consensus sequence meets the quality filters. The filters ensure that the read made a minimum number of complete passes over the insert sequence (Ddefault: Minimum of one full pass), and that the expected accuracy of the consensus sequence exceeds some value (Default: 90% accuracy).
 
 If the user provides a file named ``m130524_055855_sherri_c100525322550000001823081109281363_s1_p0.1.bax.h5``
 as input to the ``P_CCS`` module, the workflow will output files named:
@@ -40,9 +38,9 @@ ConsensusTools CircularConsensus
    <file>.bax.h5          # Input bax.h5 file
 ```
 
-Instead of a single ``bax.h5`` file, one can also provide a file of file names (“FOFN”) of individual ``bax.h5`` files using the ``--fofn`` flag.
+Instead of a single ``bax.h5`` file, you can also provide a file of file names (“FOFN”) of individual ``bax.h5`` files by using the ``--fofn`` flag.
 
-In the example above, the ``bax.h5`` file listed will be used as input, and FASTA, FASTQ, and ccs.h5 output files will be produced.
+In the example above, the ``bax.h5`` file listed will be used as input, and FASTA, FASTQ, and ``ccs.h5`` output files will be produced.
 
 The ``chemistry_mapping.xml`` file is produced by SMRT Pipe and contains information about the sequencing
 chemistry used to generate the data. The tool will automatically select the appropriate Quiver parameters based on this information.
@@ -62,7 +60,7 @@ subreads are loaded into the Quiver consensus calling framework, which iterative
 using a PacBio-specific error model, and rich per-base QVs (InsertionQV, DeletionQV, MergeQV) contained in the
 bax.h5 file. 
 
-For more details on the Quiver method, see our HGAP publication here: http://www.nature.com/nmeth/journal/v10/n6/full/nmeth.2474.html
+For more details on the Quiver method, see our HGAP publication: http://www.nature.com/nmeth/journal/v10/n6/full/nmeth.2474.html
 
 ###A note on subreads and --minFullPasses###
 The ``--minFullPasses`` flag allows control over how many (full pass) subreads are required in order for a consensus read to be output.
@@ -118,8 +116,7 @@ Different methods of calling Amplicon Analysis require input files in different 
 * (Optionally) A FASTA file of barcode sequences if a barcoding strategy was used.
 
 ####Output Files####
-The Amplicon Analysis module emits standard FASTA/Q files containing a sequence for each phased template sequence
-in each coarse cluster. The tool outputs two sets of FASTA/Q files:
+The Amplicon Analysis module outputs standard FASTA/Q files containing a sequence for each phased template sequence in each coarse cluster. The tool outputs two sets of FASTA/Q files:
 *  ``amplicon_analysis.fasta/q`` containing the high-quality non-chimeric sequences found 
 * ``amplicon_analysis_chimeras_noise.fasta/q`` containing and chimeric or low-quality sequences found.
 
@@ -197,6 +194,20 @@ and speed of chimera detection.” Bioinformatics 27.16(2011): 2194-2200) to det
 sequences are sorted in order of decreasing read coverage. The first two sequences are accepted as non-chimeric. The remaining sequences are evaluated in order. The test sequence is aligned to non-chimeric sequences found so far. Cross-overs between all pairs of non-chimeric sequences are checked to see if they would yield a sequence very close to the test sequence. If one is found, the test sequence is marked as chimeric. If not, the test sequence is added to the list of non-chimeric sequences.
 
 ## <a name="R_CL"></a> Running from the Command-line
+There are two ways to call Long Amplicon Analysis from the command-line. The first is to call it with SMRT Pipe, the PacBio data analysis workflow engine. This enables the process to generate a number of useful diagnostic summaries and reports, as allowing for such jobs to be integrated into and visualized with an existing installation of SMRT Portal.
+
+The second method of calling LAA is **directly**, by calling ``ConsensusTools.sh``. Using this approach is generally faster and more flexible than using a SMRT Pipe protocol, at the expense of not generating many diagnostics nor being integratable into SMRT Portal.
+
+###Run Modes###
+
+AmpliconAnalysis can be run in multiple configurations depending, as described earlier. The requirements for
+those configurations are as follows:
+
+*  **Pooled Polyploid Amplicons**: Default. Requires input data as a FOFN or *.Bas.h5 file.
+* **Barcoded Polyploid Amplicons**: Default. Requires input data as a FOFN or *.Bas.h5 and a FOFN of barcoding
+results.
+* **Barcoded Simple Amplicons**: Optional. Run either of the above methods with the –noClustering and –
+noPhasing flags.
 
 ## <a name="ARG_OPT"></a> Arguments and Options
 
