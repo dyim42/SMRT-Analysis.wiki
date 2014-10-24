@@ -367,6 +367,28 @@ Barcoding is handled by its own module, but options relevant to AmpliconAnalysis
 * ``takeN``: Report only the top N consensus sequences from each barcoded sample. (Default=0)
 * ``fastxByBarcode``: Separate consensus sequences into different files by barcode. (Default=False)
 
+Most options share the same name when called from the command-line or with SMRT Pipe. Options where the names
+differ, or where the options are made available through SMRT Portal as well are listed below:
+
+
+|**Command line**| **SMRT Pipe** | **SMRT Portal Field**|
+|minLength       |minLength      | Minimum Subread Length|
+
+
+
+maxReads maxReads Maximum Number of Subreads
+ignoreEnds ignoreEnds Ignore Primer Sequence When Clustering
+trimEnds trimEnds Trim Ends Of Sequences
+takeN takeN Provide Only The Most Supported Sequences
+noClustering noClustering Coarse Cluster Subreads By Gene Family (1)
+noPhasing noPhasing Phase Alleles (1)
+fastxByBarcode fastxByBarcode Split Results From Each Barcode Into...
+minBarcodeScore score (2) Minimum Barcode Score (3)
+1. These options are reversed in SMRT Portal, i.e. un-check the Phase Alleles check-box to add the associated
+–noPhasing flag to the commandline
+2. This option must be added to the P_Barcode module of the SMRTpipe protocol instead of the
+P_AmpliconAnalysis module
+3. This option is displayed under the Barcode tab of the Long Amplicon Analysis protocol.
 ## <a name="EX"></a> Example Files
 
 
