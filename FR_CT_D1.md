@@ -213,40 +213,33 @@ Most local systems will **not** have enough processors or memory to run LAA in a
 
 ##Running Amplicon Analysis from SMRT Pipe##
 
-1. First, start by declaring as variables the three things needed to run a job using SMRT Pipe: A) The FOFN
+A. First, start by declaring as variables the three things needed to run a job using SMRT Pipe: A) The FOFN
 of input data, B) The desired output directory, and C) The path to the local installation of SMRT Analysis:
 ```
 ~$ export INPUT=/path/to/input/data/fofn
 ~$ export OUTPUT=/path/to/desired/output/directory
 ~$ export SMRT=/path/to/SMRT/Analysis/install/directory
 ```
-1. We use a tool named ``SMRTwrap`` and SMRT Pipe to run commands within the SMRT Analysis environment,
+B. We use a tool named ``SMRTwrap`` and SMRT Pipe to run commands within the SMRT Analysis environment,
 which is located in the ``/smrtcmds/bin`` directory. Let’s create aliases for easy access:
 ```
 ~$ alias smrtwrap=’$SMRT/smrtcmds/bin/smrtwrap’
 ~$ alias smrtpipe=’$SMRT/smrtcmds/bin/smrtpipe’
 ```
-
-1. Next the input data needs to be converted into an XML format that can be read by SMRT Pipe. Fortunately,
+C. Next the input data needs to be converted into an XML format that can be read by SMRT Pipe. Fortunately,
 PacBio provides a convenient python tool for doing just that:
 ```
 ~$ smrtwrap fofnToSmrtpipeInput.py $INPUT > input.xml
 ```
-
-1. Write or customize an existing ``params.xml`` file so that it contains the desired modules and settings for the
+D. Write or customize an existing ``params.xml`` file so that it contains the desired modules and settings for the
 current run of Amplicon Analysis. Two examples of which, one with barcoding and one without, are available
 in ``sample_barcode_params.xml`` and ``sample_nobarcode_params.xml``.
 
 **Note:** The ``P_Fetch`` and ``P_Filter`` modules are required to do the background loading of the data. ``P_Barcode`` is required **only** if your data is barcoded.
 
-1. SMRT Pipe expects the output directory to already exist, so we need to create the output directory manually:
+E. SMRT Pipe expects the output directory to already exist, so we need to create the output directory manually: ``~$ mkdir $OUTPUT``
 
-```
-~$ mkdir $OUTPUT
-```
-
-1. Call the master SMRTPipe script with the ``samples.xml`` file, ``params.xml`` file, and output directory passed as named parameters:
-
+F. Call the master SMRTPipe script with the ``samples.xml`` file, ``params.xml`` file, and output directory passed as named parameters:
 ```
 ~$ smrtpipe --output=$OUTPUT --params=params.xml xml:sample.xml
 ```
