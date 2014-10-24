@@ -370,8 +370,17 @@ Barcoding is handled by its own module, but options relevant to AmpliconAnalysis
 Most options share the same name when called from the command-line or with SMRT Pipe. Options where the names
 differ, or where the options are made available through SMRT Portal as well are listed below:
 
+<table>
+  <thead>
+    <tr>
+      <th>Command Line&nbsp;</th>
+      <th>SMRT Pipe&nbsp;</th>
+      <th>SMRT Portal Field</th>   
+    </tr>
+  </thead>
+<table>
 
-|**Command line**| **SMRT Pipe** | **SMRT Portal Field**|
+
 |minLength       |minLength      | Minimum Subread Length|
 
 
