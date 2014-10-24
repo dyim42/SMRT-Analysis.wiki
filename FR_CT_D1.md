@@ -213,33 +213,33 @@ Most local systems will **not** have enough processors or memory to run LAA in a
 
 ##Running Amplicon Analysis from SMRT Pipe##
 
-**A)** First, start by declaring as variables the three things needed to run a job using SMRT Pipe: 1) The FOFN
+**1)** First, start by declaring as variables the three things needed to run a job using SMRT Pipe: 1) The FOFN
 of input data, 2) The desired output directory, and 3) The path to the local installation of SMRT Analysis:
 ```
 ~$ export INPUT=/path/to/input/data/fofn
 ~$ export OUTPUT=/path/to/desired/output/directory
 ~$ export SMRT=/path/to/SMRT/Analysis/install/directory
 ```
-**B)** We use a tool named ``SMRTwrap`` and SMRT Pipe to run commands within the SMRT Analysis environment,
+**2)** We use a tool named ``SMRTwrap`` and SMRT Pipe to run commands within the SMRT Analysis environment,
 which is located in the ``/smrtcmds/bin`` directory. Let’s create aliases for easy access:
 ```
 ~$ alias smrtwrap=’$SMRT/smrtcmds/bin/smrtwrap’
 ~$ alias smrtpipe=’$SMRT/smrtcmds/bin/smrtpipe’
 ```
-**C)** Next the input data needs to be converted into an XML format that can be read by SMRT Pipe. Fortunately,
+**3)** Next the input data needs to be converted into an XML format that can be read by SMRT Pipe. Fortunately,
 PacBio provides a convenient python tool for doing just that:
 ```
 ~$ smrtwrap fofnToSmrtpipeInput.py $INPUT > input.xml
 ```
-**D)** Write or customize an existing ``params.xml`` file so that it contains the desired modules and settings for the
+**4)** Write or customize an existing ``params.xml`` file so that it contains the desired modules and settings for the
 current run of Amplicon Analysis. Two examples of which, one with barcoding and one without, are available
 in ``sample_barcode_params.xml`` and ``sample_nobarcode_params.xml``.
 
 **Note:** The ``P_Fetch`` and ``P_Filter`` modules are required to do the background loading of the data. ``P_Barcode`` is required **only** if your data is barcoded.
 
-**E)** SMRT Pipe expects the output directory to already exist, so we need to create the output directory manually: ``~$ mkdir $OUTPUT``
+**5)** SMRT Pipe expects the output directory to already exist, so we need to create the output directory manually: ``~$ mkdir $OUTPUT``
 
-**F)** Call the master SMRTPipe script with the ``samples.xml`` file, ``params.xml`` file, and output directory passed as named parameters:
+**6)** Call the master SMRTPipe script with the ``samples.xml`` file, ``params.xml`` file, and output directory passed as named parameters:
 ```
 ~$ smrtpipe --output=$OUTPUT --params=params.xml xml:sample.xml
 ```
@@ -267,7 +267,7 @@ Analysis Options (``P_AmpliconAnalysis`` module)
 * ``noClustering``
 * ``noPhasing``
 
-##Running Amplicon Analysis from ConsensusTools (**Not barcoded)**##
+##Running Amplicon Analysis from ConsensusTools **(Not barcoded)**##
 
 **1)** First, start by declaring as variables the three things needed to run a job using SMRT Pipe: 1) The FOFN
 of input data, 2) The desired output directory, and 3) The path to the local installation of SMRT Analysis:
@@ -294,6 +294,34 @@ look as follows:
 --numThreads 15 --fofn $INPUT
 ```
 **Note**: The only required input to Amplicon Analysis is a raw data file. This can be passed in directly as positional arguments, or as a text-file of file names (a FOFN) with the ``–fofn`` option.
+
+##Running Amplicon Analysis from ConsensusTools **(Barcoded)**##
+
+**1)** In addition to the inputs required for a non-barcoded invocation of Amplicon Analysis, analysis of a barcoded sample **also** requires a FASTA file with the sequences of the barcodes used and the desired output locations for the barcode analysis:
+```
+~$ export SMRT=/path/to/SMRT/Analysis/install/directory
+~$ export INPUT=/path/to/input/data/fofn
+~$ export OUTPUT=/path/to/desired/output/directory
+~$ export BARCODES=/path/to/barcode/fasta
+~$ export BARCODE_OUTPUT=/path/to/desired/barcode/output/directory
+~$ export BARCODE_FOFN=/path/to/desired/barcode/fofn
+```
+**2)** We use a tool named ``SMRTwrap`` to run commands within the SMRT Analysis environment,
+which is located in the ``/smrtcmds/bin`` directory. Let’s create an alias for easy access:
+```
+~$ alias smrtwrap=’$SMRT/smrtcmds/bin/smrtwrap’
+```
+**3)** The PacBio barcoding utility, ``pbbarcode``, much like SMRT Pipe, also expects the output directory to already exist, so we need to create the output directory manually: ``~$ mkdir $BARCODE_OUTPUT``
+
+
+
+
+
+
+
+
+
+
 
 ## <a name="ARG_OPT"></a> Arguments and Options
 
