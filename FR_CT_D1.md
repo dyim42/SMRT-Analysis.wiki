@@ -243,8 +243,29 @@ in ``sample_barcode_params.xml`` and ``sample_nobarcode_params.xml``.
 ```
 ~$ smrtpipe --output=$OUTPUT --params=params.xml xml:sample.xml
 ```
-
 Sample ``params.xml`` files, both with and without Barcoding, are available here.
+
+###Amplicon Analysis Options in SMRT Pipe###
+Only a subset of the most relevant options are available through SMRT Pipe, listed here. Descriptions and defaults for these options can be found in the appendix.
+
+Barcoding Options (``P_Barcode`` module)
+* ``adapterSidePad``
+* ``insertSidePad``
+* ``scoreMode``
+* ``scoreFirst``
+* ``minBarcodeScore`` (as “score”)
+
+Analysis Options (``P_AmpliconAnalysis`` module)
+* ``minLength``
+* ``minReadScore``
+* ``minSnr``
+* ``maxReads``
+* ``maxPhasingReads``
+* ``ignoreEnds``
+* ``trimEnds``
+* ``takeN``
+* ``noClustering``
+* ``noPhasing``
 
 
 ## <a name="ARG_OPT"></a> Arguments and Options
