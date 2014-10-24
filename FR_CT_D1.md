@@ -379,21 +379,29 @@ differ, or where the options are made available through SMRT Portal as well are 
     </tr>
   </thead>
   <tbody>
+   <tr>
+      <td>minLength</td>
+      <td>minLength</td>
+      <td>Minimum Subread Length</td>     
+    </tr>
     <tr>
       <td>maxReads</td>
       <td>maxReads</td>
       <td>Maximum Number of Subreads</td>     
     </tr>
+    <tr>
+      <td>ignoreEnds</td>
+      <td>ignoreEnds</td>
+      <td>Ignore Primer Sequence When Clustering</td>     
+    </tr>
+    <tr>
+      <td>trimEnds</td>
+      <td>trimEnds</td>
+      <td>Trim Ends Of Sequences</td>     
+    </tr>
 <table>
 
 
-|minLength       |minLength      | Minimum Subread Length|
-
-
-
-maxReads maxReads Maximum Number of Subreads
-ignoreEnds ignoreEnds Ignore Primer Sequence When Clustering
-trimEnds trimEnds Trim Ends Of Sequences
 takeN takeN Provide Only The Most Supported Sequences
 noClustering noClustering Coarse Cluster Subreads By Gene Family (1)
 noPhasing noPhasing Phase Alleles (1)
