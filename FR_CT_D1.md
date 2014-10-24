@@ -332,8 +332,10 @@ generated above:
 
 ## <a name="ARG_OPT"></a> Arguments and Options
 There are more options available for Long Amplicon Analysis than are described in this document, and the available
-options change with each released version of LAA. To see a full set of the available command-line options, invoke the following command from within a SMRT Analysis environment: ``~$ ConsensusTools.sh AmpliconAnalysis --help``.
-
+options change with each released version of LAA. To see a full set of the available command-line options, invoke the following command from within a SMRT Analysis environment: 
+```
+~$ ConsensusTools.sh AmpliconAnalysis --help
+```
 Barcoding is handled by its own module, but options relevant to AmpliconAnalysis are described here for conveniences. A full list of barcode-related options can be viewed by invoking ``~$ pbbarcode --help``.
 
 
