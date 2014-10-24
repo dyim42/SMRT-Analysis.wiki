@@ -220,7 +220,6 @@ of input data, B) The desired output directory, and C) The path to the local ins
 ~$ export OUTPUT=/path/to/desired/output/directory
 ~$ export SMRT=/path/to/SMRT/Analysis/install/directory
 ```
-
 1. We use a tool named ``SMRTwrap`` and SMRT Pipe to run commands within the SMRT Analysis environment,
 which is located in the ``/smrtcmds/bin`` directory. Let’s create aliases for easy access:
 ```
