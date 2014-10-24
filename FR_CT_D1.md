@@ -378,6 +378,12 @@ differ, or where the options are made available through SMRT Portal as well are 
       <th>SMRT Portal Field</th>   
     </tr>
   </thead>
+  <tbody>
+    <tr>
+      <td>maxReads</td>
+      <td>maxReads</td>
+      <td>Maximum Number of Subreads</td>     
+    </tr>
 <table>
 
 
