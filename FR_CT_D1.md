@@ -369,6 +369,7 @@ Barcoding is handled by its own module, but options relevant to AmpliconAnalysis
 
 Most options share the same name when called from the command-line or with SMRT Pipe. Options where the names
 differ, or where the options are made available through SMRT Portal as well are listed below:
+
 <table>
   <thead>
     <tr>
@@ -423,6 +424,7 @@ differ, or where the options are made available through SMRT Portal as well are 
       <td>score (2)</td>
       <td>Minimum Barcode Score (3)</td>     
     </tr>
+  <tbody>
 <table>
 
 1. These options are **reversed** in SMRT Portal, i.e. un-check the Phase Alleles check-box to add the associated
