@@ -215,7 +215,6 @@ Most local systems will **not** have enough processors or memory to run LAA in a
 
 1. First, start by declaring as variables the three things needed to run a job using SMRT Pipe:  A) The FOFN
 of input data, B) The desired output directory, and C) The path to the local installation of SMRT Analysis:
-
 ```
 ~$ export INPUT=/path/to/input/data/fofn
 ~$ export OUTPUT=/path/to/desired/output/directory
@@ -224,7 +223,6 @@ of input data, B) The desired output directory, and C) The path to the local ins
 
 2. We use a tool named ``SMRTwrap`` and SMRT Pipe to run commands within the SMRT Analysis environment,
 which is located in the ``/smrtcmds/bin`` directory. Let’s create aliases for easy access:
-
 ```
 ~$ alias smrtwrap=’$SMRT/smrtcmds/bin/smrtwrap’
 ~$ alias smrtpipe=’$SMRT/smrtcmds/bin/smrtpipe’
@@ -232,7 +230,6 @@ which is located in the ``/smrtcmds/bin`` directory. Let’s create aliases for 
 
 3. Next the input data needs to be converted into an XML format that can be read by SMRT Pipe. Fortunately,
 PacBio provides a convenient python tool for doing just that:
-
 ```
 ~$ smrtwrap fofnToSmrtpipeInput.py $INPUT > input.xml
 ```
