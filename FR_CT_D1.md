@@ -467,6 +467,25 @@ recommend a setting of ~700 reads per expected locus. So ~2000 reads for a mixtu
    </module>
 </smrtpipeSettings>
 ```
+
+###Sample SMRT Analysis Shell script **(no barcoding)**
+
+**WARNING**: This script assumes you are working from a computing cluster with 16-processors and at least 4 GB of
+RAM.
+
+```
+export   SMRT=~/builds/smrtanalysis-2.2.0
+export   INPUT=non_barcoded_input.fofn
+export   OUTPUT=non_barcoded_output
+source   $SMRT/etc/setup.sh
+ConsensusTools.sh AmpliconAssembly --maxReads 2000 \
+--minLength 3000 \
+--minSnr 4.0 \
+--output $OUTPUT \
+--numThreads 15 \
+--fofn $INPUT \
+```
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
