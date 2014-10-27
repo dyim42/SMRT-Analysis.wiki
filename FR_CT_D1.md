@@ -11,8 +11,11 @@
   * [Input Files] (#AA_IN)
   * [Output Files] (#AA_OUT)
   * [Algorithm Description] (#AA_ALG)
-  * [Running from the Command-line] (#R_CL)
-    * [Running from SMRT Pipe] (#AA_RUN_PIPE)
+* [Running from the Command-line] (#R_CL)
+    * [Running Amplicon Analysis from SMRT Pipe] (#AA_RUN_PIPE)
+    * [Amplicon Analysis Options in SMRT Pipe] (#AA_PIPE_OPT)
+    * [Running Amplicon Analysis from ConsensusTools **(Not barcoded)**] (#AA_CT_No_Barcode)
+    * [Running Amplicon Analysis from ConsensusTools **(Barcoded)**] (#AA_CT_Barcode)
   * [Arguments and Options] (#ARG_OPT)
   * [Example Files] (#EX)
 
@@ -223,7 +226,7 @@ noPhasing`` flags.
 ###Technical Note###
 Most local systems will **not** have enough processors or memory to run LAA in a timely fashion, and so will need to be submitted as a shell script to a local computer cluster with SMRT Analysis installed. For simplicity, commands are shown as they would be invoked from the terminal, even though it is assumed that they will be run as part of a shell script. (Sample shell-scripts and XML files are provided in the appendix.)
 
-###<a name="AA_RUN_PIPE"></a>Running Amplicon Analysis from SMRT Pipe###
+##<a name="AA_RUN_PIPE"></a>Running Amplicon Analysis from SMRT Pipe##
 
 **1)** First, start by declaring as variables the three things needed to run a job using SMRT Pipe: 1) The FOFN
 of input data, 2) The desired output directory, and 3) The path to the local installation of SMRT Analysis:
@@ -257,7 +260,7 @@ in ``sample_barcode_params.xml`` and ``sample_nobarcode_params.xml``.
 ```
 Sample ``params.xml`` files, both with and without Barcoding, are available here.
 
-###Amplicon Analysis Options in SMRT Pipe###
+###<a name="AA_PIPE_OPT"></a>Amplicon Analysis Options in SMRT Pipe###
 Only a subset of the most relevant options are available through SMRT Pipe, listed here. Descriptions and defaults for these options can be found in the appendix.
 
 Barcoding Options (``P_Barcode`` module)
@@ -279,7 +282,7 @@ Analysis Options (``P_AmpliconAnalysis`` module)
 * ``noClustering``
 * ``noPhasing``
 
-##Running Amplicon Analysis from ConsensusTools **(Not barcoded)**##
+##<a name="AA_CT_No_Barcode"></a>Running Amplicon Analysis from ConsensusTools **(Not barcoded)**##
 
 **1)** First, start by declaring as variables the three things needed to run a job using SMRT Pipe: 1) The FOFN
 of input data, 2) The desired output directory, and 3) The path to the local installation of SMRT Analysis:
@@ -307,7 +310,7 @@ look as follows:
 ```
 **Note**: The only required input to Amplicon Analysis is a raw data file. This can be passed in directly as positional arguments, or as a text-file of file names (a FOFN) with the ``–fofn`` option.
 
-##Running Amplicon Analysis from ConsensusTools **(Barcoded)**##
+##<a name="AA_CT_Barcode"></a>##Running Amplicon Analysis from ConsensusTools **(Barcoded)**##
 
 **1)** In addition to the inputs required for a non-barcoded invocation of Amplicon Analysis, analysis of a barcoded sample **also** requires a FASTA file with the sequences of the barcodes used and the desired output locations for the barcode analysis:
 ```
