@@ -372,63 +372,6 @@ differ, or where the options are made available through SMRT Portal as well are 
 
 ![roi_explained](https://s3.amazonaws.com/files.pacb.com/FR_Github/FR_ConsensusTools_Table.png)
 
-<table>
-  <thead>
-    <tr>
-      <th>Command Line&nbsp;</th>
-      <th>SMRT Pipe&nbsp;</th>
-      <th>SMRT Portal Field</th>   
-    </tr>
-  </thead>
-  <tbody>
-   <tr>
-      <td>minLength</td>
-      <td>minLength</td>
-      <td>Minimum Subread Length</td>     
-    </tr>
-    <tr>
-      <td>maxReads</td>
-      <td>maxReads</td>
-      <td>Maximum Number of Subreads</td>     
-    </tr>
-    <tr>
-      <td>ignoreEnds</td>
-      <td>ignoreEnds</td>
-      <td>Ignore Primer Sequence When Clustering</td>     
-    </tr>
-    <tr>
-      <td>trimEnds</td>
-      <td>trimEnds</td>
-      <td>Trim Ends Of Sequences</td>     
-    </tr>
-    <tr>
-      <td>takeN</td>
-      <td>takeN</td>
-      <td>Provide Only The Most Supported Sequences</td>     
-    </tr>
-    <tr>
-      <td>noClustering</td>
-      <td>noClustering</td>
-      <td>Coarse Cluster Subreads By Gene Family **(1)**</td>     
-    </tr>
-    <tr>
-      <td>noPhasing</td>
-      <td>noPhasing</td>
-      <td>Phase Alleles **(1)**</td>     
-    </tr>
-    <tr>
-      <td>fastxByBarcode</td>
-      <td>fastxByBarcode</td>
-      <td>Split Results From Each Barcode Into Independent Output Files</td>     
-    </tr>
-    <tr>
-      <td>minBarcodeScore</td>
-      <td>score **(2)**</td>
-      <td>Minimum Barcode Score **(3)**</td>     
-    </tr>
-  <tbody>
-<table>
-
 **(1)** These options are **reversed** in SMRT Portal, i.e. un-check the Phase Alleles check-box to add the associated ``–noPhasing`` flag to the command-line.
 
 **(2)** This option must be added to the ``P_Barcode`` module of the SMRT Pipe protocol instead of the
