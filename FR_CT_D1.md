@@ -420,17 +420,16 @@ differ, or where the options are made available through SMRT Portal as well are 
     </tr>
     <tr>
       <td>minBarcodeScore</td>
-      <td>score (2)</td>
+      <td>score **(2)**</td>
       <td>Minimum Barcode Score **(3)**</td>     
     </tr>
   <tbody>
 <table>
 
-1. These options are **reversed** in SMRT Portal, i.e. un-check the Phase Alleles check-box to add the associated
-``–noPhasing`` flag to the command-line.
-2. This option must be added to the ``P_Barcode`` module of the SMRT Pipe protocol instead of the
+**(1)** These options are **reversed** in SMRT Portal, i.e. un-check the Phase Alleles check-box to add the associated ``–noPhasing`` flag to the command-line.
+**(2)** This option must be added to the ``P_Barcode`` module of the SMRT Pipe protocol instead of the
 ``P_AmpliconAnalysis`` module.
-3. This option is displayed under the Barcode tab of the Long Amplicon Analysis protocol.
+**(3)** This option is displayed under the Barcode tab of the Long Amplicon Analysis protocol.
 
 ###Barcoding Recommendations###
 1. ``adapterSidePad``, ``insertSidePad``, ``scoreMode``: These options must reflect the experimental design of the sample. If you do no know the correct settings for these options, please ask the person who ran your sample.
