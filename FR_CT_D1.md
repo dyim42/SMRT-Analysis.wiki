@@ -17,7 +17,7 @@
     * [Running Amplicon Analysis from ConsensusTools **(Not barcoded)**] (#AA_CT_No_Barcode)
     * [Running Amplicon Analysis from ConsensusTools **(Barcoded)**] (#AA_CT_Barcode)
   * [Arguments and Options] (#ARG_OPT)
-  * [Example Files] (#EX)
+* [Example Files] (#EX)
 
 #<a name="CCS"></a> Circular Consensus Specification
 Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
@@ -310,7 +310,7 @@ look as follows:
 ```
 **Note**: The only required input to Amplicon Analysis is a raw data file. This can be passed in directly as positional arguments, or as a text-file of file names (a FOFN) with the ``–fofn`` option.
 
-##<a name="AA_CT_Barcode"></a>##Running Amplicon Analysis from ConsensusTools **(Barcoded)**##
+##<a name="AA_CT_Barcode"></a>Running Amplicon Analysis from ConsensusTools **(Barcoded)**##
 
 **1)** In addition to the inputs required for a non-barcoded invocation of Amplicon Analysis, analysis of a barcoded sample **also** requires a FASTA file with the sequences of the barcodes used and the desired output locations for the barcode analysis:
 ```
