@@ -16,7 +16,9 @@
     * [Amplicon Analysis Options in SMRT Pipe] (#AA_PIPE_OPT)
     * [Running Amplicon Analysis from ConsensusTools **(Not barcoded)**] (#AA_CT_No_Barcode)
     * [Running Amplicon Analysis from ConsensusTools **(Barcoded)**] (#AA_CT_Barcode)
-  * [Arguments and Options] (#ARG_OPT)
+    * [Arguments and Options] (#ARG_OPT)
+      * [Barcoding Recommendations] (#ARG_BAR_REC)
+      * [Analysis Recommendations] (#ARG_AN_REC)
 * [Example Files] (#EX)
 
 #<a name="CCS"></a> Circular Consensus Specification
@@ -394,14 +396,16 @@ differ, or where the options are made available through SMRT Portal as well are 
 
 **(3)** This option is displayed under the Barcode tab of the Long Amplicon Analysis protocol.
 
-###Barcoding Recommendations###
+##<a name="ARG_BAR_REC"></a>Barcoding Recommendations##
+
 1. ``adapterSidePad``, ``insertSidePad``, ``scoreMode``: These options must reflect the experimental design of the sample. If you do no know the correct settings for these options, please ask the person who ran your sample.
 2. ``scoreFirst``: The left-most scored barcode tends to be lower-scoring and less trustworthy, but may be used in
 conjunction with ``minBarcodeScore`` (see below). In low-multiplexed samples where coverage is high, this
 option should be left off, however it may be useful for increasing yield in highly-multiplexed samples.
 3. ``nProcs``: The number of processors to use. Usually set to one less than the number of available processors on the cluster node to be used.
 
-###Analysis Recommendations###
+##<a name="ARG_AN_REC"></a>Analysis Recommendations##
+
 1. ``minLength``:  The most important setting for Amplicon Analysis is the filter on minimum subread length - for the algorithm to work efficiently, most subreads must cover most of the length of the target amplicons. In general, the minimum length should be between 75-95% the length of the smallest target amplicon. A cut-off that is
 too short leads to truncated products and problems with clustering, while a cut-off that is too high can lead to
 missing or reduced coverage of some alleles.
