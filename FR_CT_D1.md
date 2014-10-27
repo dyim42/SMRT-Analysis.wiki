@@ -208,7 +208,7 @@ For chimer detection, we implement the UCHIME algorithm (Edgar, Robert C., et al
 and speed of chimera detection.” Bioinformatics 27.16(2011): 2194-2200) to detect chimeric sequences. The called
 sequences are sorted in order of decreasing read coverage. The first two sequences are accepted as non-chimeric. The remaining sequences are evaluated in order. The test sequence is aligned to non-chimeric sequences found so far. Cross-overs between all pairs of non-chimeric sequences are checked to see if they would yield a sequence very close to the test sequence. If one is found, the test sequence is marked as chimeric. If not, the test sequence is added to the list of non-chimeric sequences.
 
-## <a name="R_CL"></a> Running from the Command-line
+# <a name="R_CL"></a> Running from the Command-line
 There are two ways to call Long Amplicon Analysis from the command-line. The first is to call it with SMRT Pipe, the PacBio data analysis workflow engine. This enables the process to generate a number of useful diagnostic summaries and reports, as allowing for such jobs to be integrated into and visualized with an existing installation of SMRT Portal.
 
 The second method of calling LAA is **directly**, by calling ``ConsensusTools.sh``. Using this approach is generally faster and more flexible than using a SMRT Pipe protocol, at the expense of not generating many diagnostics nor being integratable into SMRT Portal.
