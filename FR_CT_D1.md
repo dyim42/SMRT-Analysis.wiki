@@ -1,4 +1,8 @@
 * [Circular Consensus Specification] (#CCS)
+  * [Inputs] (#CCS_IN)
+  * [Outputs] (#CCS_OUT)
+  * [Command-Line Interface] (#CCS_CL)
+  * [Algorithm Description]  (#CCS_ALG)
 * [Amplicon Analysis] (#AA)
   * [Running from the Command-line] (#R_CL)
   * [Arguments and Options] (#ARG_OPT)
@@ -7,10 +11,10 @@
 #<a name="CCS"></a> Circular Consensus Specification
 Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
 
-###Inputs###
+###<a name="CCS_IN"></a>Inputs###
 The Circular Consensus module reads basecall data directly from ``bax.h5`` files (formerly, ``bas.h5`` files) supplied on the command-line or using SMRT Portal. Adapter annotations in the ``bax.h5`` file are used to find the subread intervals of the raw read.
 
-###Outputs###
+######<a name="CCS_OUT">Outputs###
 The Circular Consensus module outputs standard FASTA/Q files and a ``ccs.h5`` file (similar to a ``bax.h5`` file) containing a sequence for each ZMW whose consensus sequence meets the quality filters. The filters ensure that the read made a minimum number of complete passes over the insert sequence (Ddefault: Minimum of one full pass), and that the expected accuracy of the consensus sequence exceeds some value (Default: 90% accuracy).
 
 If the user provides a file named ``m130524_055855_sherri_c100525322550000001823081109281363_s1_p0.1.bax.h5``
@@ -23,7 +27,7 @@ as input to the ``P_CCS`` module, the workflow will output files named:
 ```
 in the job output data directory.
 
-###Command-Line Interface###
+######<a name="CCS_CL">Command-Line Interface###
 The command-line interface to invoke CCS within a SMRT Analysis installation is:
 
 ```
@@ -45,7 +49,7 @@ In the example above, the ``bax.h5`` file listed will be used as input, and FAST
 The ``chemistry_mapping.xml`` file is produced by SMRT Pipe and contains information about the sequencing
 chemistry used to generate the data. The tool will automatically select the appropriate Quiver parameters based on this information.
 
-###Algorithm Description###
+######<a name="CCS_ALG">Algorithm Description###
 The PacBio RS II produces sequencing data by reading a circular SMRTbell™ molecule containing the insert DNA of
 insert, flanked by hairpin adapters. During primary analysis, the raw read (“polymerase read”) is segmented by
 identifying the locations of adapter sequence. The segments between adapter hits–corresponding to the insert DNA
@@ -62,7 +66,7 @@ bax.h5 file.
 
 For more details on the Quiver method, see our HGAP publication: http://www.nature.com/nmeth/journal/v10/n6/full/nmeth.2474.html
 
-###A note on subreads and --minFullPasses###
+######<a name="CCS_NOTE">A note on subreads and --minFullPasses###
 The ``--minFullPasses`` flag allows control over how many (full pass) subreads are required in order for a consensus read to be output.
 
 * ``--minFullPasses=0`` allows consensus to be produced for molecules with as little as one partial subread.
@@ -75,7 +79,7 @@ Note that ``--minFullPasses`` is just one among many filters available. Using ``
 not result in any single subread consensus reads if the ``--minPredictedAccuracy`` filter is set higher than the
 average single pass accuracy of the sequencing chemistry.
 
-###SMRT Portal Interface###
+######<a name="CCS_PORTAL">SMRT Portal Interface###
 Users of SMRT Portal can interface with CCS using the ``RS_ReadsOfInsert.1.xml`` protocol. Additionally, SMRT Portal provides an ``RS_ReadsOfInsert_Mapping.1.xml`` protocol, which performs a subsequent mapping step.
 
 ####SMRT Portal Parameters####
@@ -92,7 +96,7 @@ each movie.
 * A histogram of estimated consensus accuracy (“read quality”).
 * A histogram of the number of passes (subreads) per CCS read.
 
-####SMRT Pipe Interface####
+######<a name="CCS_PIPE">SMRT Pipe Interface###
 Users of SMRT Pipe can interface with CCS using the ``P_CCS`` module.
 
 # <a name="AA"></a> Amplicon Analysis
