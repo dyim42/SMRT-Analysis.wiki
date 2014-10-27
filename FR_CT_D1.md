@@ -369,6 +369,9 @@ Barcoding is handled by its own module, but options relevant to AmpliconAnalysis
 
 Most options share the same name when called from the command-line or with SMRT Pipe. Options where the names
 differ, or where the options are made available through SMRT Portal as well are listed below:
+
+![roi_explained](https://dl.dropboxusercontent.com/u/47842021/wiki_transcriptome/RoI_explained/Slide6.png)
+
 <table>
   <thead>
     <tr>
