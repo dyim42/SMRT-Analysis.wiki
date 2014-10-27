@@ -21,6 +21,8 @@
       * [Analysis Recommendations] (#ARG_AN_REC)
 * [Example Files] (#EX)
 
+This document provides documentation for ``ConsensusTools.sh``, v2.3.0.
+
 #<a name="CCS"></a> Circular Consensus Specification
 Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
 
