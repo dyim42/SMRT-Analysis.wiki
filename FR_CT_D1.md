@@ -431,6 +431,42 @@ recommend a setting of ~700 reads per expected locus. So ~2000 reads for a mixtu
 </smrtpipeSettings>
 ```
 
+###Sample SMRT Pipe parameter file **(barcoded)**
+```
+<?xml version="1.0"?>
+<smrtpipeSettings>
+   <module name="P_Fetch"/>
+   <module name="P_Filter"/>
+   <module name="P_Barcode">
+     <param name="barcode.fasta">
+       <value>/path/to/barcode/fasta</value>
+     </param>
+     <param name="mode">
+       <value>paired</value>
+     </param>
+     <param name="adapterSidePad">
+       <value>5</value>
+     </param>
+     <param name="insertSidePad">
+       <value>0</value>
+     </param>
+   </module>
+   <module name="P_AmpliconAssembly">
+     <param name="maxReads">
+       <value>2000</value>
+     </param>
+     <param name="maxPhasingReads">
+       <value>500</value>
+     </param>
+     <param name="minLength">
+       <value>3000</value>
+     </param>
+     <param name="minSnr">
+       <value>4.0</value>
+     </param>
+   </module>
+</smrtpipeSettings>
+```
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
