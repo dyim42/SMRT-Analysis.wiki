@@ -369,7 +369,6 @@ Barcoding is handled by its own module, but options relevant to AmpliconAnalysis
 
 Most options share the same name when called from the command-line or with SMRT Pipe. Options where the names
 differ, or where the options are made available through SMRT Portal as well are listed below:
-
 <table>
   <thead>
     <tr>
@@ -407,22 +406,22 @@ differ, or where the options are made available through SMRT Portal as well are 
     <tr>
       <td>noClustering</td>
       <td>noClustering</td>
-      <td>Coarse Cluster Subreads By Gene Family (1)</td>     
+      <td>Coarse Cluster Subreads By Gene Family **(1)**</td>     
     </tr>
     <tr>
       <td>noPhasing</td>
       <td>noPhasing</td>
-      <td>Phase Alleles (1)</td>     
+      <td>Phase Alleles **(1)**</td>     
     </tr>
     <tr>
       <td>fastxByBarcode</td>
       <td>fastxByBarcode</td>
-      <td>Split Results From Each Barcode Into...</td>     
+      <td>Split Results From Each Barcode Into Independent Output Files</td>     
     </tr>
     <tr>
       <td>minBarcodeScore</td>
       <td>score (2)</td>
-      <td>Minimum Barcode Score (3)</td>     
+      <td>Minimum Barcode Score **(3)**</td>     
     </tr>
   <tbody>
 <table>
