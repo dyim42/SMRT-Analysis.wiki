@@ -406,11 +406,30 @@ recommend a setting of ~700 reads per expected locus. So ~2000 reads for a mixtu
 ~3500 reads for a mixture of 5 gene products.
 8. ``numThreads``: The number of processors to use. Usually set to one less than the number of available processors on the cluster node to be used.
 
-4.1. Amplicon
-
 ## <a name="EX"></a> Example Files
 
-
+###Sample SMRT Pipe parameter file **(no barcoding)**
+```
+<?xml version="1.0"?>
+<smrtpipeSettings>
+   <module name="P_Fetch"/>
+   <module name="P_Filter"/>
+   <module name="P_AmpliconAssembly">
+     <param name="maxReads">
+       <value>2000</value>
+     </param>
+     <param name="maxPhasingReads">
+       <value>500</value>
+     </param>
+     <param name="minLength">
+       <value>3300</value>
+     </param>
+     <param name="minSnr">
+       <value>4.0</value>
+     </param>
+   </module>
+</smrtpipeSettings>
+```
 
 ***
 
