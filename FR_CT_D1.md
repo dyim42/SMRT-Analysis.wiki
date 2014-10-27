@@ -478,12 +478,12 @@ export   SMRT=~/builds/smrtanalysis-2.2.0
 export   INPUT=non_barcoded_input.fofn
 export   OUTPUT=non_barcoded_output
 source   $SMRT/etc/setup.sh
-ConsensusTools.sh AmpliconAssembly --maxReads 2000 \
---minLength 3000 \
---minSnr 4.0 \
---output $OUTPUT \
---numThreads 15 \
---fofn $INPUT \
+ConsensusTools.sh AmpliconAssembly --maxReads 2000  \
+                                   --minLength 3000 \
+                                   --minSnr 4.0     \
+                                   --output $OUTPUT \
+                                   --numThreads 15  \
+                                   --fofn $INPUT    \
 ```
 
 ###Sample SMRTanalysis Shell script (Barcoded)
@@ -499,20 +499,20 @@ export   BARCODE_OUTPUT=barcoded_input_barcoding
 export   BARCODE_FOFN=barcoded_input_barcoding.fofn
 source   $SMRT/etc/setup.sh
 mkdir    $BARCODE_OUTPUT
-pbbarcode labelZmws $BARCODES \
-                    $INPUT \
-                    --nProcs 15 \
-                    --adapterSidePad 5 \
-                    --insertSidePad 0 \
-                    --scoreMode paired \
-                    --outDir $BARCODE_OUTPUT \
+pbbarcode labelZmws $BARCODES                               \
+                    $INPUT                                  \
+                    --nProcs 15                             \
+                    --adapterSidePad 5                      \
+                    --insertSidePad 0                       \
+                    --scoreMode paired                      \
+                    --outDir $BARCODE_OUTPUT                \
                     --outFofn $BARCODE_FOFN
-ConsensusTools.sh AmpliconAssembly --maxReads 2000 \
-                                   --minLength 3000 \
+ConsensusTools.sh AmpliconAssembly --maxReads 2000          \
+                                   --minLength 3000         \
                                    --barcodes $BARCODE_FOFN \
-                                   --output $OUTPUT \
-                                   --numThreads 15 \
-                                   --fofn $INPUT \
+                                   --output $OUTPUT         \
+                                   --numThreads 15          \
+                                   --fofn $INPUT            \
 ```
 ***
 
