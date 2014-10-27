@@ -408,7 +408,7 @@ recommend a setting of ~700 reads per expected locus. So ~2000 reads for a mixtu
 
 ## <a name="EX"></a> Example Files
 
-###Sample SMRT Pipe parameter file **(no barcoding)**
+###Sample SMRT Pipe parameter file (No barcoding)
 ```
 <?xml version="1.0"?>
 <smrtpipeSettings>
@@ -431,7 +431,7 @@ recommend a setting of ~700 reads per expected locus. So ~2000 reads for a mixtu
 </smrtpipeSettings>
 ```
 
-###Sample SMRT Pipe parameter file **(barcoded)**
+###Sample SMRT Pipe parameter file (Barcoded)
 ```
 <?xml version="1.0"?>
 <smrtpipeSettings>
@@ -468,7 +468,7 @@ recommend a setting of ~700 reads per expected locus. So ~2000 reads for a mixtu
 </smrtpipeSettings>
 ```
 
-###Sample SMRT Analysis Shell script **(no barcoding)**
+###Sample SMRT Analysis Shell script (No barcoding)
 
 **WARNING**: This script assumes you are working from a computing cluster with 16-processors and at least 4 GB of
 RAM.
@@ -486,6 +486,34 @@ ConsensusTools.sh AmpliconAssembly --maxReads 2000 \
 --fofn $INPUT \
 ```
 
+###Sample SMRTanalysis Shell script (Barcoded)
+
+**WARNING**: This script assumes you are working from a computing cluster with 16-processors and at least 4 GB of
+RAM.
+```
+export   SMRT=~/builds/smrtanalysis-2.2.0
+export   INPUT=barcoded_input.fofn
+export   OUTPUT=barcoded_output
+export   BARCODES=barcodes.fasta
+export   BARCODE_OUTPUT=barcoded_input_barcoding
+export   BARCODE_FOFN=barcoded_input_barcoding.fofn
+source   $SMRT/etc/setup.sh
+mkdir    $BARCODE_OUTPUT
+pbbarcode labelZmws $BARCODES \
+                    $INPUT \
+                    --nProcs 15 \
+                    --adapterSidePad 5 \
+                    --insertSidePad 0 \
+                    --scoreMode paired \
+                    --outDir $BARCODE_OUTPUT \
+                    --outFofn $BARCODE_FOFN
+ConsensusTools.sh AmpliconAssembly --maxReads 2000 \
+                                   --minLength 3000 \
+                                   --barcodes $BARCODE_FOFN \
+                                   --output $OUTPUT \
+                                   --numThreads 15 \
+                                   --fofn $INPUT \
+```
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
