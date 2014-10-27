@@ -10,17 +10,19 @@
   * [Run Modes] (#AA_RUN)
   * [Input Files] (#AA_IN)
   * [Output Files] (#AA_OUT)
+  * [Algorithm Description] (#AA_ALG)
   * [Running from the Command-line] (#R_CL)
+    * [Running from SMRT Pipe] (#AA_RUN_PIPE)
   * [Arguments and Options] (#ARG_OPT)
   * [Example Files] (#EX)
 
 #<a name="CCS"></a> Circular Consensus Specification
 Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
 
-###<a name="CCS_IN"></a>Inputs###
+###<a name="CCS_IN"></a>Input Files###
 The Circular Consensus module reads basecall data directly from ``bax.h5`` files (formerly, ``bas.h5`` files) supplied on the command-line or using SMRT Portal. Adapter annotations in the ``bax.h5`` file are used to find the subread intervals of the raw read.
 
-###<a name="CCS_OUT"></a>Outputs###
+###<a name="CCS_OUT"></a>Output Files###
 The Circular Consensus module outputs standard FASTA/Q files and a ``ccs.h5`` file (similar to a ``bax.h5`` file) containing a sequence for each ZMW whose consensus sequence meets the quality filters. The filters ensure that the read made a minimum number of complete passes over the insert sequence (Ddefault: Minimum of one full pass), and that the expected accuracy of the consensus sequence exceeds some value (Default: 90% accuracy).
 
 If the user provides a file named ``m130524_055855_sherri_c100525322550000001823081109281363_s1_p0.1.bax.h5``
@@ -221,7 +223,7 @@ noPhasing`` flags.
 ###Technical Note###
 Most local systems will **not** have enough processors or memory to run LAA in a timely fashion, and so will need to be submitted as a shell script to a local computer cluster with SMRT Analysis installed. For simplicity, commands are shown as they would be invoked from the terminal, even though it is assumed that they will be run as part of a shell script. (Sample shell-scripts and XML files are provided in the appendix.)
 
-##Running Amplicon Analysis from SMRT Pipe##
+###<a name="AA_RUN_PIPE"></a>Running Amplicon Analysis from SMRT Pipe###
 
 **1)** First, start by declaring as variables the three things needed to run a job using SMRT Pipe: 1) The FOFN
 of input data, 2) The desired output directory, and 3) The path to the local installation of SMRT Analysis:
