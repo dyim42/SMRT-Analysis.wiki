@@ -7,6 +7,10 @@
   * [SMRT Portal Interface] (#CCS_PORTAL)
   * [SMRT Pipe Interface] (#CCS_PIPE)
 * [Amplicon Analysis] (#AA)
+  * [Run Modes] (#AA_RUN)
+  * [Inputs] (#AA_IN)
+  * [Outputs] (#AA_OUT)
+
   * [Running from the Command-line] (#R_CL)
   * [Arguments and Options] (#ARG_OPT)
   * [Example Files] (#EX)
@@ -17,7 +21,7 @@ Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates 
 ###<a name="CCS_IN"></a>Inputs###
 The Circular Consensus module reads basecall data directly from ``bax.h5`` files (formerly, ``bas.h5`` files) supplied on the command-line or using SMRT Portal. Adapter annotations in the ``bax.h5`` file are used to find the subread intervals of the raw read.
 
-###<a name="CCS_OUT">Outputs###
+###<a name="CCS_OUT"></a>Outputs###
 The Circular Consensus module outputs standard FASTA/Q files and a ``ccs.h5`` file (similar to a ``bax.h5`` file) containing a sequence for each ZMW whose consensus sequence meets the quality filters. The filters ensure that the read made a minimum number of complete passes over the insert sequence (Ddefault: Minimum of one full pass), and that the expected accuracy of the consensus sequence exceeds some value (Default: 90% accuracy).
 
 If the user provides a file named ``m130524_055855_sherri_c100525322550000001823081109281363_s1_p0.1.bax.h5``
@@ -30,7 +34,7 @@ as input to the ``P_CCS`` module, the workflow will output files named:
 ```
 in the job output data directory.
 
-###<a name="CCS_CL">Command-Line Interface###
+###<a name="CCS_CL"></a>Command-Line Interface###
 The command-line interface to invoke CCS within a SMRT Analysis installation is:
 
 ```
@@ -52,7 +56,7 @@ In the example above, the ``bax.h5`` file listed will be used as input, and FAST
 The ``chemistry_mapping.xml`` file is produced by SMRT Pipe and contains information about the sequencing
 chemistry used to generate the data. The tool will automatically select the appropriate Quiver parameters based on this information.
 
-###<a name="CCS_ALG">Algorithm Description###
+###<a name="CCS_ALG"></a>Algorithm Description###
 The PacBio RS II produces sequencing data by reading a circular SMRTbell™ molecule containing the insert DNA of
 insert, flanked by hairpin adapters. During primary analysis, the raw read (“polymerase read”) is segmented by
 identifying the locations of adapter sequence. The segments between adapter hits–corresponding to the insert DNA
@@ -69,7 +73,7 @@ bax.h5 file.
 
 For more details on the Quiver method, see our HGAP publication: http://www.nature.com/nmeth/journal/v10/n6/full/nmeth.2474.html
 
-###<a name="CCS_NOTE">A note on subreads and --minFullPasses###
+###<a name="CCS_NOTE"></a>A note on subreads and --minFullPasses###
 The ``--minFullPasses`` flag allows control over how many (full pass) subreads are required in order for a consensus read to be output.
 
 * ``--minFullPasses=0`` allows consensus to be produced for molecules with as little as one partial subread.
@@ -82,7 +86,7 @@ Note that ``--minFullPasses`` is just one among many filters available. Using ``
 not result in any single subread consensus reads if the ``--minPredictedAccuracy`` filter is set higher than the
 average single pass accuracy of the sequencing chemistry.
 
-###<a name="CCS_PORTAL">SMRT Portal Interface###
+###<a name="CCS_PORTAL"></a>SMRT Portal Interface###
 Users of SMRT Portal can interface with CCS using the ``RS_ReadsOfInsert.1.xml`` protocol. Additionally, SMRT Portal provides an ``RS_ReadsOfInsert_Mapping.1.xml`` protocol, which performs a subsequent mapping step.
 
 ####SMRT Portal Parameters####
@@ -99,7 +103,7 @@ each movie.
 * A histogram of estimated consensus accuracy (“read quality”).
 * A histogram of the number of passes (subreads) per CCS read.
 
-###<a name="CCS_PIPE">SMRT Pipe Interface###
+###<a name="CCS_PIPE"></a>SMRT Pipe Interface###
 Users of SMRT Pipe can interface with CCS using the ``P_CCS`` module.
 
 # <a name="AA"></a> Amplicon Analysis
@@ -107,7 +111,7 @@ The ``AmpliconAnalysis`` module of ConsensusTools finds phased consensus sequenc
 poly-ploid) amplicons sequenced with PacBio’s Single-Molecule Real-Time technology. This tool, officially known as
 **Long Amplicon Analysis (LAA**), is a computational and memory intensive software tool that relies upon the Quiver framework for to generate high quality consensus sequences. As such, it is generally preferable to run LAA through the SMRT Portal graphical user interface. However, it is occasionally useful to be able to run LAA from the command line to identify optimal parameter settings or to diagnose a problem. For such cases, this document can be a useful guide.
 
-####Run Modes####
+###<a name="AA_RUN"></a>Run Modes###
 AmpliconAnalysis is intended as a general solution for the analysis of PCR products generated with Single-Molecular Real-Time (SMRT) sequencing. As such, it can be run in multiple configurations depending on the design of the experiment.
 
 * **Pooled Polyploid Amplicons**: The default mode for AmpliconAnalysis assumes that the data contains a single
@@ -117,12 +121,12 @@ the data by barcode and run the above process on each subset.
 * **Barcoded Simple Amplicons**: Another common use case is to generate consensus sequences for a large number
 of simple amplicons, such as for synthetic construct validation or high-throughput screening.
 
-####Input Files####
+###<a name="AA_IN"></a>Input Files###
 Different methods of calling Amplicon Analysis require input files in different formats. To minimize confusion, this document only assumes that you have two files: 
 * A Fofn (a "File Of File Names") of the SMRT Cell data to be analyzed.
 * (Optionally) A FASTA file of barcode sequences if a barcoding strategy was used.
 
-####Output Files####
+###<a name="AA_OUT"></a>Output Files###
 The Amplicon Analysis module outputs standard FASTA/Q files containing a sequence for each phased template sequence in each coarse cluster. The tool outputs two sets of FASTA/Q files:
 *  ``amplicon_analysis.fasta/q`` containing the high-quality non-chimeric sequences found 
 * ``amplicon_analysis_chimeras_noise.fasta/q`` containing and chimeric or low-quality sequences found.
@@ -170,7 +174,7 @@ Barcode<BarcodeName>_Cluster<CoarseCluster>_Phase<Phase>_NumReads<TotalCoverage>
 ```
 where field in brackets are substituted with the corresponding field string.
 
-###Algorithm Description###
+###<a name="AA_ALG"></a>Algorithm Description###
 The AmpliconAnalysis module proceeds in four main phases: coarse clustering, fine phasing, consensus, and postprocessing.
 
 Coarse clustering is used to find groups of reads coming from different amplicons. The reads from each
