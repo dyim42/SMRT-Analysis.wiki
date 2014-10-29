@@ -115,7 +115,7 @@ Starting with v2.3.0, to avoid conflict with the system user environment, the ab
   ```
   So our ```PATH``` will basically be constructed as:
   ```
-  $SMRT_PATH_PREPREPEND:$OUR_INTERNAL_PATHS:$SMRT_PATH_PREPEND:/usr/bin:/bin:$SMRT_PATH_APPEND
+  $SMRT_PATH_PREPREPEND:$OUR_INTERNAL_PATHS:$PATH:$SMRT_PATH_APPEND
   ```
 
 **We recommend starting a new subshell/child shell when invoking the smrtpipe environment to avoid changing the parent shell.**
