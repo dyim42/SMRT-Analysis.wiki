@@ -67,22 +67,19 @@ chemistry used to generate the data. The tool will automatically select the appr
 ###<a name="CCS_ALG"></a>Algorithm Description###
 The PacBio RS II produces sequencing data by reading a circular SMRTbell™ molecule containing the insert DNA of
 insert, flanked by hairpin adapters. During primary analysis, the raw read (“polymerase read”) is segmented by
-identifying the locations of adapter sequence. The segments between adapter hits–corresponding to the insert DNA
-sequence–are excised as “subreads” and are used as the starting point for CCS analysis.
+identifying the locations of adapter sequences. The segments between adapter hits, corresponding to the insert DNA
+sequence, are excised as “subreads” and are used as the starting point for CCS analysis.
 
-A subread is sometimes termed a “pass”, as well, because it represents the sequence read from a single pass of the
-polymerase across the insert sequence. A subread is called a “full pass” if it is flanked on both ends by adapter
-sequence. Otherwise it is called a “partial pass.”
+A subread is sometimes termed a **pass**, as well, because it represents the sequence read from a single pass of the polymerase across the insert sequence. 
 
-The subreads intervals of the raw read are determined using the adapter annotations stored in the bax.h5 file. The
-subreads are loaded into the Quiver consensus calling framework, which iteratively refines the consensus sequence
-using a PacBio-specific error model, and rich per-base QVs (InsertionQV, DeletionQV, MergeQV) contained in the
-bax.h5 file. 
+A subread is called a **full pass** if it is flanked on both ends by adapter sequence. Otherwise it is called a **partial pass.**
+
+The subreads intervals of the raw read are determined using the adapter annotations stored in the ``bax.h5'' file. The subreads are loaded into the Quiver consensus calling framework, which iteratively refines the consensus sequence using a PacBio-specific error model, and rich per-base QVs (InsertionQV, DeletionQV, MergeQV) contained in the ``bax.h5`` file. 
 
 For more details on the Quiver method, see our HGAP publication: http://www.nature.com/nmeth/journal/v10/n6/full/nmeth.2474.html
 
 ###<a name="CCS_NOTE"></a>A note on subreads and --minFullPasses###
-The ``--minFullPasses`` flag allows control over how many (full pass) subreads are required in order for a consensus read to be output.
+The ``--minFullPasses`` flag allows control over how many (full pass) subreads are required for a consensus read to be output.
 
 * ``--minFullPasses=0`` allows consensus to be produced for molecules with as little as one partial subread.
 * ``--minFullPasses=1`` allows consensus to be produced for molecules with as little as one full subread.
@@ -90,7 +87,7 @@ The ``--minFullPasses`` flag allows control over how many (full pass) subreads a
 
 Consensus for a single subread is the subread itself, just as the mean of a list containing one item is just the item itself.
 
-Note that ``--minFullPasses`` is just one among many filters available. Using ``--minFullPasses={0,1}`` may
+**Note:** ``--minFullPasses`` is just one among many filters available. Using ``--minFullPasses={0,1}`` may
 not result in any single subread consensus reads if the ``--minPredictedAccuracy`` filter is set higher than the
 average single pass accuracy of the sequencing chemistry.
 
@@ -99,9 +96,9 @@ Users of SMRT Portal can interface with CCS using the ``RS_ReadsOfInsert.1.xml``
 
 ####SMRT Portal Parameters####
 The following parameters are exposed in SMRT Portal:
-* ``minFullPasses``:  Specify the minimum complete subreads required to produce an output consensus read.
-* `` minPredictedAccuracy``: Specify a minimum percentage estimated accuracy for a consensus read to be output.
-* ``minLength`` and ``maxLength``: Specify the maximum/minimum length of output CCS reads.
+* ``minFullPasses``:  Specifies the minimum complete subreads required to produce an output consensus read.
+* `` minPredictedAccuracy``: Specifies a minimum percentage estimated accuracy for a consensus read to be output.
+* ``minLength`` and ``maxLength``: Specifies the maximum/minimum length of output CCS reads.
 
 ####SMRT Portal Reports####
 Reports generated in SMRT Portal for a CCS analysis include:
