@@ -74,7 +74,7 @@ A subread is sometimes termed a **pass**, as well, because it represents the seq
 
 A subread is called a **full pass** if it is flanked on both ends by adapter sequence. Otherwise it is called a **partial pass.**
 
-The subreads intervals of the raw read are determined using the adapter annotations stored in the ``bax.h5'' file. The subreads are loaded into the Quiver consensus calling framework, which iteratively refines the consensus sequence using a PacBio-specific error model, and rich per-base QVs (InsertionQV, DeletionQV, MergeQV) contained in the ``bax.h5`` file. 
+The subreads intervals of the raw read are determined using the adapter annotations stored in the ``bax.h5`` file. The subreads are loaded into the Quiver consensus calling framework, which iteratively refines the consensus sequence using a PacBio-specific error model, and rich per-base QVs (InsertionQV, DeletionQV, MergeQV) contained in the ``bax.h5`` file. 
 
 For more details on the Quiver method, see our HGAP publication: http://www.nature.com/nmeth/journal/v10/n6/full/nmeth.2474.html
 
