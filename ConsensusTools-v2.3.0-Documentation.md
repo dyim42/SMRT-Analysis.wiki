@@ -112,31 +112,29 @@ each movie.
 Users of SMRT Pipe can interface with CCS using the ``P_CCS`` module.
 
 # <a name="AA"></a> Amplicon Analysis
-The ``AmpliconAnalysis`` module of ConsensusTools finds phased consensus sequences from a pooled set of (possibly
-poly-ploid) amplicons sequenced with PacBio’s Single-Molecule Real-Time technology. This tool, officially known as
-**Long Amplicon Analysis (LAA**), is a computational and memory-intensive software tool that relies on the Quiver framework to generate high quality consensus sequences. As such, it is generally preferable to run LAA through the SMRT Portal interface. However, it is occasionally useful to be able to run LAA from the command line to identify optimal parameter settings, or to diagnose a problem. For such cases, this document can be a useful guide.
+The ``AmpliconAnalysis`` module of ``ConsensusTools`` finds phased consensus sequences from a pooled set of (possibly poly-ploid) amplicons sequenced with PacBio’s Single-Molecule Real-Time technology. This software tool, officially known as **Long Amplicon Analysis (LAA**), is a computational and memory-intensive tool that relies on the Quiver framework to generate high quality consensus sequences. As such, it is generally preferable to run LAA through the SMRT Portal interface. However, it is occasionally useful to be able to run LAA from the command line to identify optimal parameter settings, or to diagnose a problem. For such cases, this document can be a useful guide.
 
 ###<a name="AA_RUN"></a>Run Modes###
 AmpliconAnalysis is intended as a general solution for the analysis of PCR products generated with Single-Molecular Real-Time (SMRT) sequencing. As such, it can be run in multiple configurations depending on the design of the experiment.
 
 * **Pooled Polyploid Amplicons**: The default mode for AmpliconAnalysis assumes that the data contains a single
 complex mixture of amplicons, which may come from different genes and may have multiple alleles.
-* **Barcoded Polyploid Amplicons**: If passed a file of barcoding results, AmpliconAnalysis will instead separate
+* **Barcoded Polyploid Amplicons**: If passed a file of barcoding results, ``AmpliconAnalysis`` will separate
 the data by barcode and run the above process on each subset.
 * **Barcoded Simple Amplicons**: Another common use case is to generate consensus sequences for a large number
 of simple amplicons, such as for synthetic construct validation or high-throughput screening.
 
 ###<a name="AA_IN"></a>Input Files###
-Different methods of calling Amplicon Analysis require input files in different formats. To minimize confusion, this document only assumes that you have two files: 
+Different methods of calling ``AmpliconAnalysis`` require input files in different formats. To minimize confusion, this document only assumes that you have two files: 
 * A Fofn (a "File Of File Names") of the SMRT Cell data to be analyzed.
 * (Optionally) A FASTA file of barcode sequences if a barcoding strategy was used.
 
 ###<a name="AA_OUT"></a>Output Files###
-The Amplicon Analysis module outputs standard FASTA/Q files containing a sequence for each phased template sequence in each coarse cluster. The tool outputs two sets of FASTA/Q files:
-*  ``amplicon_analysis.fasta/q`` containing the high-quality non-chimeric sequences found 
-* ``amplicon_analysis_chimeras_noise.fasta/q`` containing and chimeric or low-quality sequences found.
+The ``AmpliconAnalysis`` module outputs standard FASTA/Q files containing a sequence for each phased template sequence in each coarse cluster. The tool outputs two sets of FASTA/Q files:
+* ``amplicon_analysis.fasta/q`` containing the high-quality non-chimeric sequences found. 
+* ``amplicon_analysis_chimeras_noise.fasta/q`` containing chimeric or low-quality sequences found.
 
-Amplicon Analysis outputs ``amplicon_analysis_summary.csv``, containing summary information about each read. The file includes the following fields:
+``AmpliconAnalysis`` outputs ``amplicon_analysis_summary.csv``, containing summary information about each read. The file includes the following fields:
 
 * ``BarcodeName`` - Name of the barcode that the reads came from. (Set to “0” for non-barcode runs.)
 * ``FastaName`` - FASTA header string of the sequence.
@@ -144,18 +142,18 @@ Amplicon Analysis outputs ``amplicon_analysis_summary.csv``, containing summary 
 * ``Phase`` - Number of the phase of the sequence in the coarse cluster.
 * ``TotalCoverage`` - Total number of reads mapped to this sequence. This may be capped using the ``numPhasingRead`` argument.
 * ``SequenceLength`` - Length of the sequence.
-* ``ConsensusConverged`` - ‘True’ if a final consensus was reached within the alloted iterations, ‘False’ otherwise.
+* ``ConsensusConverged`` - ``True`` if a final consensus was reached within the allotted iterations, ``False`` otherwise.
 * ``DuplicateOf`` - If there is another sequence with the exact same sequence, the name of that sequence.
-* ``PredictedAccuracy`` - Predicted accuracy of the consensus sequence, derived from Quiver QVs.
-* ``NoiseSequence`` - ‘True’ if sequence has a low-quality consensus, corresponding to a predicted accuracy less
-than 95%; ‘False’ otherwise.
-* ``IsChimera`` - ‘True’ if the sequence is tagged as a chimeric by chimera finder, ‘False’ otherwise.
+* ``PredictedAccuracy`` - Predicted accuracy of the consensus sequence, derived from Quiver quality values.
+* ``NoiseSequence`` - ``True`` if sequence has a low-quality consensus, corresponding to a predicted accuracy less
+than 95%; ``False`` otherwise.
+* ``IsChimera`` - ``True`` if the sequence is tagged as a chimeric by chimera finder, ``False`` otherwise.
 * ``ChimeraScore`` - UCHIME chimera score for chimeric sequences.
 * ``ParentSequenceA`` - Left parent of the chimeric sequence.
 * ``ParentSequenceB`` - Right parent of the chimeric sequence.
 * ``CrossoverPosition`` - Position in the chimeric sequence where the junction between the parent sequences meet.
 
-Amplicon Analysis also outputs ``amplicon_analysis.csv``, containing coverage and QV information at the per-base level. The file includes the following fields:
+``AmpliconAnalysis`` also outputs ``amplicon_analysis.csv``, containing coverage and quality value information at the per-base level. The file includes the following fields:
 
 * ``BarcodeName`` - Name of the barcode that the reads came from. (Set to “0” for non-barcode runs.)
 * ``FastaName`` - FASTA header string of the sequence.
@@ -165,13 +163,13 @@ Amplicon Analysis also outputs ``amplicon_analysis.csv``, containing coverage an
 * ``SequenceLength`` - Length of the sequence.
 * ``Position`` - Position in the sequence this read refers to.
 * ``Base`` - DNA base at this position.
-* ``QV`` - QV of called base at this position, determined by Quiver.
+* ``QV`` - Quality value of the called base at this position, determined by Quiver.
 * ``Coverage`` - Read coverage at this position of the sequence.
 
-In addition, Amplicon Analysis now also out6puts ``amplicon_analysis_subreads.csv`` and ``amplicon_analysis_zmws.csv``, which contain mapping probabilities for each subread or ZMW used to all of the consensus sequences generated. The files includes the following fields:
+In addition, ``AmpliconAnalysis`` now also outputs ``amplicon_analysis_subreads.csv`` and ``amplicon_analysis_zmws.csv``, which contain mapping probabilities for each subread or ZMW used for all of the consensus sequences generated. The files includes the following fields:
 
 * ``SubreadId/ZmwId`` - The name of a particular subread or ZMW used in the current run.
-* ``<A Consensus Sequence Name>`` - The mapping probability for this subread orZMW to this particular consensus.
+* ``<A Consensus Sequence Name>`` - The mapping probability for this subread or ZMW to this particular consensus.
 
 The sequence headers in the ``amplicon_analysis.fasta/q`` files are formated as follows:
 ```
@@ -180,10 +178,9 @@ Barcode<BarcodeName>_Cluster<CoarseCluster>_Phase<Phase>_NumReads<TotalCoverage>
 where field in brackets are substituted with the corresponding field string.
 
 ###<a name="AA_ALG"></a>Algorithm Description###
-The AmpliconAnalysis module proceeds in four main phases: coarse clustering, fine phasing, consensus, and postprocessing.
+The ``AmpliconAnalysis`` module proceeds in four main phases: coarse clustering, fine phasing, consensus, and postprocessing.
 
-Coarse clustering is used to find groups of reads coming from different amplicons. The reads from each
-coarse cluster proceed to the phasing step which recursively separates full-length haplotypes using a Quiver-derived phasing algorithm. The haplotypes are then polished using the Quiver algorithm to achieve a high-quality consensus sequence. Finally, in a post-processing step we attempt to identify and remove spurious consensus sequences and sequences representing PCR artifacts.
+Coarse clustering finds groups of reads coming from different amplicons. The reads from each coarse cluster proceed to the phasing step which recursively separates full-length haplotypes using a Quiver-derived phasing algorithm. The haplotypes are then polished using the Quiver algorithm to achieve a high-quality consensus sequence. Finally, a post-processing step attempts to identify and remove spurious consensus sequences and sequences representing PCR artifacts.
 
 ####Coarse Clustering####
 The coarse clustering step groups reads from different amplicons into different clusters. It works by detecting
