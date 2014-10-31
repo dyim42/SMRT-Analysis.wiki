@@ -114,7 +114,7 @@ Users of SMRT Pipe can interface with CCS using the ``P_CCS`` module.
 # <a name="AA"></a> Amplicon Analysis
 The ``AmpliconAnalysis`` module of ConsensusTools finds phased consensus sequences from a pooled set of (possibly
 poly-ploid) amplicons sequenced with PacBio’s Single-Molecule Real-Time technology. This tool, officially known as
-**Long Amplicon Analysis (LAA**), is a computational and memory intensive software tool that relies upon the Quiver framework for to generate high quality consensus sequences. As such, it is generally preferable to run LAA through the SMRT Portal graphical user interface. However, it is occasionally useful to be able to run LAA from the command line to identify optimal parameter settings or to diagnose a problem. For such cases, this document can be a useful guide.
+**Long Amplicon Analysis (LAA**), is a computational and memory-intensive software tool that relies on the Quiver framework to generate high quality consensus sequences. As such, it is generally preferable to run LAA through the SMRT Portal interface. However, it is occasionally useful to be able to run LAA from the command line to identify optimal parameter settings, or to diagnose a problem. For such cases, this document can be a useful guide.
 
 ###<a name="AA_RUN"></a>Run Modes###
 AmpliconAnalysis is intended as a general solution for the analysis of PCR products generated with Single-Molecular Real-Time (SMRT) sequencing. As such, it can be run in multiple configurations depending on the design of the experiment.
