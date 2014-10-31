@@ -33,7 +33,7 @@ The Circular Consensus module reads basecall data directly from ``bax.h5`` files
 The Circular Consensus module outputs standard FASTA/Q files and a ``ccs.h5`` file (similar to a ``bax.h5`` file) containing a sequence for each ZMW whose consensus sequence meets the quality filters. The filters ensure that the read made a minimum number of complete passes over the insert sequence (Default: Minimum of one full pass), and that the expected accuracy of the consensus sequence exceeds some value (Default: 90% accuracy).
 
 If the user provides a file named ``m130524_055855_sherri_c100525322550000001823081109281363_s1_p0.1.bax.h5``
-as input to the ``P_CCS`` module, the workflow will output files named:
+as input to the ``P_CCS`` module, the workflow outputs files named:
 
 ```
 • m130524_055855_sherri_c100525322550000001823081109281363_s1_p0.1.fasta
