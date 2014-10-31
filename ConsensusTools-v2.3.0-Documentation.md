@@ -223,7 +223,7 @@ Most local systems will **not** have enough processors or memory to run LAA in a
 
 ##<a name="AA_RUN_PIPE"></a>Running Amplicon Analysis from SMRT Pipe##
 
-**1)** First, start by declaring as variables the three things needed to run a job using SMRT Pipe: 1) The FOFN
+**1)** First, start by declaring as variables the three items needed to run a job using SMRT Pipe: 1) The FOFN
 of input data, 2) The desired output directory, and 3) The path to the local installation of SMRT Analysis:
 ```
 ~$ export INPUT=/path/to/input/data/fofn
@@ -231,32 +231,31 @@ of input data, 2) The desired output directory, and 3) The path to the local ins
 ~$ export SMRT=/path/to/SMRT/Analysis/install/directory
 ```
 **2)** We use a tool named ``SMRTwrap`` and SMRT Pipe to run commands within the SMRT Analysis environment,
-which is located in the ``/smrtcmds/bin`` directory. Let’s create aliases for easy access:
+which is located in the ``/smrtcmds/bin`` directory. Create aliases for easy access:
 ```
 ~$ alias smrtwrap=’$SMRT/smrtcmds/bin/smrtwrap’
 ~$ alias smrtpipe=’$SMRT/smrtcmds/bin/smrtpipe’
 ```
-**3)** Next the input data needs to be converted into an XML format that can be read by SMRT Pipe. Fortunately,
-PacBio provides a convenient python tool for doing just that:
+**3)** Next the input data must be converted into an XML format that can be read by SMRT Pipe. Fortunately,
+Pacific Biosciences provides a convenient python tool for doing just that:
 ```
 ~$ smrtwrap fofnToSmrtpipeInput.py $INPUT > input.xml
 ```
-**4)** Write or customize an existing ``params.xml`` file so that it contains the desired modules and settings for the
-current run of Amplicon Analysis. Two examples of which, one with barcoding and one without, are available
+**4)** Write or customize an existing ``params.xml`` file so that it contains the desired modules and settings for the current run of ``AmpliconAnalysis``. Two examples, one with barcoding and one without, are available
 in ``sample_barcode_params.xml`` and ``sample_nobarcode_params.xml``.
 
-**Note:** The ``P_Fetch`` and ``P_Filter`` modules are required to do the background loading of the data. ``P_Barcode`` is required **only** if your data is barcoded.
+**Note:** The ``P_Fetch`` and ``P_Filter`` modules are **required** to do the background loading of the data. ``P_Barcode`` is required **only** if your data is barcoded.
 
-**5)** SMRT Pipe expects the output directory to already exist, so we need to create the output directory manually: ``~$ mkdir $OUTPUT``
+**5)** SMRT Pipe expects the output directory to already exist, so create the output directory manually: ``~$ mkdir $OUTPUT``
 
-**6)** Call the master SMRTPipe script with the ``samples.xml`` file, ``params.xml`` file, and output directory passed as named parameters:
+**6)** Call the master SMRT Pipe script with the ``samples.xml`` file, ``params.xml`` file, and output directory passed as named parameters:
 ```
 ~$ smrtpipe --output=$OUTPUT --params=params.xml xml:sample.xml
 ```
-Sample ``params.xml`` files, both with and without Barcoding, are available here.
+Sample ``params.xml`` files, both with and without Barcoding, are provided [here] (#EX).)
 
 ###<a name="AA_PIPE_OPT"></a>Amplicon Analysis Options in SMRT Pipe###
-Only a subset of the most relevant options are available through SMRT Pipe, listed here. Descriptions and defaults for these options can be found in the appendix.
+Only a subset of the most relevant options available through SMRT Pipe are listed here. Descriptions and defaults for these options can be found in the appendix.
 
 Barcoding Options (``P_Barcode`` module)
 * ``adapterSidePad``
@@ -279,7 +278,7 @@ Analysis Options (``P_AmpliconAnalysis`` module)
 
 ##<a name="AA_CT_No_Barcode"></a>Running Amplicon Analysis from ConsensusTools **(Not barcoded)**##
 
-**1)** First, start by declaring as variables the three things needed to run a job using SMRT Pipe: 1) The FOFN
+**1)** First, start by declaring as variables the three items needed to run a job using SMRT Pipe: 1) The FOFN
 of input data, 2) The desired output directory, and 3) The path to the local installation of SMRT Analysis:
 ```
 ~$ export INPUT=/path/to/input/data/fofn
@@ -287,12 +286,11 @@ of input data, 2) The desired output directory, and 3) The path to the local ins
 ~$ export SMRT=/path/to/SMRT/Analysis/install/directory
 ```
 **2)** We use a tool named ``SMRTwrap`` to run commands within the SMRT Analysis environment,
-which is located in the ``/smrtcmds/bin`` directory. Let’s create an alias for easy access:
+which is located in the ``/smrtcmds/bin`` directory. Create an alias for easy access:
 ```
 ~$ alias smrtwrap=’$SMRT/smrtcmds/bin/smrtwrap’
 ```
-**3)** Next we can invoke Amplicon Analysis through it’s wrapper in ConsensusTools. NOTE: The internal name for
-Long Amplicon Analysis is simply ``AmpliconAnalysis``:
+**3)** Next we can invoke Amplicon Analysis through it’s wrapper in ``ConsensusTools``. NOTE: The internal name for Long Amplicon Analysis is simply ``AmpliconAnalysis``:
 ```
 ~$ smrtwrap ConsensusTools.sh AmpliconAnalysis <Options and Arguments>
 ```
@@ -303,11 +301,11 @@ look as follows:
 --minLength 3000 --minSnr 4.0 --ignoreEnds 30 --output $OUTPUT 
 --numThreads 15 --fofn $INPUT
 ```
-**Note**: The only required input to Amplicon Analysis is a raw data file. This can be passed in directly as positional arguments, or as a text-file of file names (a FOFN) with the ``–fofn`` option.
+**Note**: The only required input to ``AmpliconAnalysis`` is a raw data file. This can be passed in directly as positional arguments, or as a text file of file names (a "FOFN") using the ``–fofn`` option.
 
 ##<a name="AA_CT_Barcode"></a>Running Amplicon Analysis from ConsensusTools **(Barcoded)**##
 
-**1)** In addition to the inputs required for a non-barcoded invocation of Amplicon Analysis, analysis of a barcoded sample **also** requires a FASTA file with the sequences of the barcodes used and the desired output locations for the barcode analysis:
+**1)** In addition to the inputs required for a non-barcoded invocation of ``AmpliconAnalysis``, analysis of a barcoded sample **also** requires a FASTA file with the sequences of the barcodes used and the desired output locations for the barcode analysis:
 ```
 ~$ export SMRT=/path/to/SMRT/Analysis/install/directory
 ~$ export INPUT=/path/to/input/data/fofn
@@ -317,11 +315,11 @@ look as follows:
 ~$ export BARCODE_FOFN=/path/to/desired/barcode/fofn
 ```
 **2)** We use a tool named ``SMRTwrap`` to run commands within the SMRT Analysis environment,
-which is located in the ``/smrtcmds/bin`` directory. Let’s create an alias for easy access:
+which is located in the ``/smrtcmds/bin`` directory. Create an alias for easy access:
 ```
 ~$ alias smrtwrap=’$SMRT/smrtcmds/bin/smrtwrap’
 ```
-**3)** The PacBio barcoding utility, ``pbbarcode``, much like SMRT Pipe, also expects the output directory to already exist, so we need to create the output directory manually: ``~$ mkdir $BARCODE_OUTPUT``
+**3)** The PacBio barcoding utility, ``pbbarcode``, much like SMRT Pipe, also expects the output directory to already exist, so you must create the output directory manually: ``~$ mkdir $BARCODE_OUTPUT``
 
 **4)** Next, we call the barcoding utility to label the individual wells (ZMWs) from the input data with their barcode, if possible. Note that the settings for ``adapterSidePad``, ``insertSidePad``, and ``scoreMode`` are determined by the design of the barcoded PCR primers - here we assume the design was the PacBio’s recommended design:
 ```
@@ -330,7 +328,7 @@ which is located in the ``/smrtcmds/bin`` directory. Let’s create an alias for
 --scoreMode paired --outDir  $BARCODE_OUTPUT
 --outFofn $BARCODE_FOFN
 ```
-**5)** Finally, we invoke Amplicon Analysis through its wrapper in ConsensusTools, exactly as we would do in
+**5)** Finally, we invoke Amplicon Analysis through its wrapper in ``ConsensusTools``, exactly as we would do in
 the non-barcoded case - except that we must also invoke the ``–barcode option`` and point it to the barcode FOFN
 generated above:
 ```
@@ -338,7 +336,7 @@ generated above:
 --minLength 3000 --ignoreEnds 50 --barcode $BARCODE_FOFN
 --output $OUTPUT --numThreads 15 --fofn $INPUT
 ```
-**Note**: The only required input to Amplicon Analysis is a raw data file. This can be passed in directly as positional arguments, or as a text-file of file names (a FOFN) with the ``–fofn`` option.
+**Note**: The only required input to ``AmpliconAnalysis`` is a raw data file. This can be passed in directly as positional arguments, or as a text file of file names (a "FOFN") using the ``–fofn`` option.
 
 ## <a name="ARG_OPT"></a> Arguments and Options
 There are more options available for Long Amplicon Analysis than are described in this document, and the available
@@ -346,7 +344,7 @@ options change with each released version of LAA. To see a full set of the avail
 ```
 ~$ ConsensusTools.sh AmpliconAnalysis --help
 ```
-Barcoding is handled by its own module, but options relevant to AmpliconAnalysis are described here for convenience. A full list of barcode-related options can be viewed by invoking:
+Barcoding is handled by its own module, but options relevant to ``AmpliconAnalysis`` are described here for convenience. A full list of barcode-related options can be viewed by invoking:
 ```
 ~$ pbbarcode --help
 ```
