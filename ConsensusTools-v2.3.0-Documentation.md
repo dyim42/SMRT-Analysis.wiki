@@ -61,7 +61,7 @@ Instead of a single ``bax.h5`` file, you can also provide a file of file names (
 
 In the example above, the ``bax.h5`` file listed will be used as input, and FASTA, FASTQ, and ``ccs.h5`` output files will be produced.
 
-The ``chemistry_mapping.xml`` file is produced by SMRT Pipe and contains information about the sequencing
+The ``chemistry_mapping.xml`` file produced by SMRT Pipe contains information about the sequencing
 chemistry used to generate the data. The tool will automatically select the appropriate Quiver parameters based on this information.
 
 ###<a name="CCS_ALG"></a>Algorithm Description###
