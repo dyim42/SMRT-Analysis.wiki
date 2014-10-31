@@ -340,73 +340,73 @@ generated above:
 
 ## <a name="ARG_OPT"></a> Arguments and Options
 There are more options available for Long Amplicon Analysis than are described in this document, and the available
-options change with each released version of LAA. To see a full set of the available command-line options, invoke the following command from within a SMRT Analysis environment: 
+options change with each released version of LAA. To see a **full** set of the available command-line options, invoke the following command from within a SMRT Analysis environment: 
 ```
 ~$ ConsensusTools.sh AmpliconAnalysis --help
 ```
-Barcoding is handled by its own module, but options relevant to ``AmpliconAnalysis`` are described here for convenience. A full list of barcode-related options can be viewed by invoking:
+Barcoding is handled by its own module, but options relevant to ``AmpliconAnalysis`` are described here for convenience. View a full list of barcode-related options by invoking:
 ```
 ~$ pbbarcode --help
 ```
 ###Barcoding Options###
-* ``adapterSidePad``: Number of padded bases to expect between the SMRTbell™ adapter and the barcode. (Default=4)
-* ``insertSidePad``: Number of padded bases to expect between the barcode and the primer. (Default=4)
-* ``scoreMode (symmetric, paired)``: The mode in which barcodes should be scored. (Default=symmetric)
-* ``scoreFirst``: Whether to attempt to score the left-most barcode in a ZMW. (Default=False)
+* ``adapterSidePad``: Number of padded bases to expect between the SMRTbell™ adapter and the barcode. (Default=``4``)
+* ``insertSidePad``: Number of padded bases to expect between the barcode and the primer. (Default=``4``)
+* ``scoreMode (symmetric, paired)``: The mode in which barcodes should be scored. (Default=``symmetric``)
+* ``scoreFirst``: Whether to attempt to score the left-most barcode in a ZMW. (Default=``False``)
 
-###AmpliconAnalysis Options (Multiplexing / Barcoding)###
+###AmpliconAnalysis Options (Multiplexing/Barcoding)###
 * ``barcodes``: File of file names containing *.bc.h5 files of barcoding data to use.
-* ``doBc``: Specify a subset of all barcode pairs to process. (Default=All)
-* ``minBarcodeScore``: Minimum average barcode score to require of barcoded subreads. (Default=0)
-* `` whiteList``: A list of subreads to use in TXT or FASTA format. **Note: Incompatible with barcoding.**
+* ``doBc``: Specify a subset of all barcode pairs to process. (Default=``All``)
+* ``minBarcodeScore``: Minimum average barcode score to require of barcoded subreads. (Default=``0``)
+* ``whiteList``: A list of subreads to use in TXT or FASTA format. **Note: This option is incompatible with barcoding.**
 
 ###AmpliconAnalysis Options (General)###
 * ``fofn``: File of file names containing *.bas.h5 files of sequencing data to use.
-* ``minLength``: Minimum length to require from all subreads used. (Default=3000)
-* ``minReadScore``: Minimum ReadScore to require from all subreads used. (Default=0.75)
-* ``minSnr``: Minimum Signal-to-Noise ratio to require from all subreads used. (Default=3.0)
-* ``maxReads``: Maximum number of subreads to use per barcoded sample. (Default=2000)
-* ``maxPhasingReads``: Maximum number of subreads to use for allelic phasing. (Default=500)
-* ``ignoreEnds``: Number of bases to ignore for phasing purposes from each end. (Default=0)
-* ``trimEnds``: Number of bases to trim from the ends of each consensus sequence. (Default=0)
-* ``numThreads``: Maximum number of processors to use during Amplicon Analysis. (Default=1)
-* ``noClustering``: Disable the coarse clustering step and skip to the fine phasing step. (Default=False)
-* ``noPhasing``: Disable the fine phasing step and skip to the consensus step. (Default=False)
-* ``takeN``: Report only the top N consensus sequences from each barcoded sample. (Default=0)
-* ``fastxByBarcode``: Separate consensus sequences into different files by barcode. (Default=False)
+* ``minLength``: Minimum length to require from all subreads used. (Default=``3000``)
+* ``minReadScore``: Minimum ReadScore to require from all subreads used. (Default=``0.75``)
+* ``minSnr``: Minimum signal-to-noise ratio to require from all subreads used. (Default=``3.0``)
+* ``maxReads``: Maximum number of subreads to use per barcoded sample. (Default=``2000``)
+* ``maxPhasingReads``: Maximum number of subreads to use for allelic phasing. (Default=``500``)
+* ``ignoreEnds``: Number of bases to ignore for phasing purposes from each end. (Default=``0``)
+* ``trimEnds``: Number of bases to trim from the ends of each consensus sequence. (Default=``0``)
+* ``numThreads``: Maximum number of processors to use during Amplicon Analysis. (Default=``1``)
+* ``noClustering``: Disable the coarse clustering step and skip to the fine phasing step. (Default=``False``)
+* ``noPhasing``: Disable the fine phasing step and skip to the consensus step. (Default=``False``)
+* ``takeN``: Report only the top N consensus sequences from each barcoded sample. (Default=``0``)
+* ``fastxByBarcode``: Separate consensus sequences into different files by barcode. (Default=``False``)
 
 Most options share the same name when called from the command-line or with SMRT Pipe. Options where the names
-differ, or where the options are made available through SMRT Portal as well are listed below:
+differ, or where the options are made available through SMRT Portal as well, are listed below:
 
 ![roi_explained](https://s3.amazonaws.com/files.pacb.com/FR_Github/FR_ConsensusTools_Table.png)
 
-**(1)** These options are **reversed** in SMRT Portal, i.e. un-check the Phase Alleles check-box to add the associated ``–noPhasing`` flag to the command-line.
+**(1)** These options are **reversed** in SMRT Portal, i.e. uncheck the Phase Alleles check-box to add the associated ``–noPhasing`` flag to the command-line.
 
 **(2)** This option must be added to the ``P_Barcode`` module of the SMRT Pipe protocol instead of the
 ``P_AmpliconAnalysis`` module.
 
-**(3)** This option is displayed under the Barcode tab of the Long Amplicon Analysis protocol.
+**(3)** This option is displayed under the **Barcode** tab of the Long Amplicon Analysis protocol.
 
 ##<a name="ARG_BAR_REC"></a>Barcoding Recommendations##
 
 1. ``adapterSidePad``, ``insertSidePad``, ``scoreMode``: These options must reflect the experimental design of the sample. If you do no know the correct settings for these options, please ask the person who ran your sample.
 2. ``scoreFirst``: The left-most scored barcode tends to be lower-scoring and less trustworthy, but may be used in
 conjunction with ``minBarcodeScore`` (see below). In low-multiplexed samples where coverage is high, this
-option should be left off, however it may be useful for increasing yield in highly-multiplexed samples.
+option should be left off; however it may be useful for increasing yield in highly-multiplexed samples.
 3. ``nProcs``: The number of processors to use. Usually set to one less than the number of available processors on the cluster node to be used.
 
 ##<a name="ARG_AN_REC"></a>Analysis Recommendations##
 
-1. ``minLength``:  The most important setting for Amplicon Analysis is the filter on minimum subread length - for the algorithm to work efficiently, most subreads must cover most of the length of the target amplicons. In general, the minimum length should be between 75-95% the length of the smallest target amplicon. A cut-off that is
-too short leads to truncated products and problems with clustering, while a cut-off that is too high can lead to
+1. ``minLength``:  The most important setting for ``AmpliconAnalysis`` is the minimum subread length filter. For the algorithm to work efficiently, most subreads must cover most of the length of the target amplicons. In general, the minimum length should be between 75-95% the length of the smallest target amplicon. A cutoff that is
+too short leads to truncated products and problems with clustering, while a cutoff that is too high can lead to
 missing or reduced coverage of some alleles.
-2. ``ignoreEnds``: The other important setting for reducing the occurence of spurious or duplicate sequence clusters, and thus overall output sequence quality. Errors introduced by primers during PCR, particularly due to degenerate bases, show up as allelic differences during Amplicon Analysis. Careful setting of this option will prevent this without sacrificing sensitivity. ``IgnoreEnds`` should be set to the length of the longest primer (including barcode) used, usually 30-50bp.
-3. ``minBarcodeScore``:  If data from a multiplexed, barcoded run of amplicons is still generating spurious amplicons after setting the ``ignoreEnds`` options, the cause may be cross-talk between barcodes. The ``minBarcodeScore`` option from the command-line can be used to reduce this cross-talk at the expense of some yield. ``MinBarcodeScore`` should be set to approximately the length of the full barcode sequence used (including any padding), or ~14-18 for the recommended 16mer barcodes.
+2. ``ignoreEnds``: This is the other key setting for reducing the occurence of spurious or duplicate sequence clusters, and thus overall output sequence quality. Errors introduced by primers during PCR, particularly due to degenerate bases, show up as allelic differences during Amplicon Analysis. Careful setting of this option will prevent this without sacrificing sensitivity. ``IgnoreEnds`` should be set to the length of the longest primer (including barcode) used, usually 30-50 bp.
+3. ``minBarcodeScore``:  If data from a multiplexed, barcoded run of amplicons is still generating spurious amplicons after setting the ``ignoreEnds`` options, the cause may be crosstalk between barcodes. The ``minBarcodeScore`` option from the command-line can reduce this cross-talk at the expense of some yield. ``MinBarcodeScore`` should be set to approximately the length of the full barcode sequence used (including any padding), or ~14-18 for the recommended 16mer barcodes.
 4. ``minSnr``: This option is the best available over-all quality filter for Amplicon Analysis. Higher values will
 reduce the number of spurious consensus sequences and homopolymer indel errors at the expense of sample
 yield. These improvements are noticeable up to an SNR cut-off of ~4.0, with diminishing returns past that up to
 a minimum SNR of ~6.0.
-5. ``minReadScore``: This option is generally not useful as a filter, and should be avoided in favor of using ``minSnr`` whenever possible.
+5. ``minReadScore``: This option is generally **not** useful as a filter, and should be avoided in favor of using ``minSnr`` whenever possible.
 6. ``maxPhasingReads``: Unless working with samples with highly skewed mixtures of alleles, the default setting
 should work for almost all samples.
 7. ``maxReads``: To ensure the highest quality consensus sequences, this should be set high enough to allow
