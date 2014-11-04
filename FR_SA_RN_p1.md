@@ -189,6 +189,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 * The bundled MySQL server's root account is now protected. (25172)
 * Fixed an issue where similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
+* Renamed an option to "Parallel Tasks" for clarity in the ``RS_IsoSeq`` protocol's ``Isoseq_cluster`` panel. (25839)
 
 
 ***
