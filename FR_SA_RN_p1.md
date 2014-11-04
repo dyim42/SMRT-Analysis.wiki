@@ -152,7 +152,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
-###SMRT Analysis###
+###SMRT Analysis###       ***DELETE***
 
 * The bundled MySQL server's root account is unprotected. (25172)
 
@@ -177,7 +177,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###SMRT Pipe - Long-Amplicon Analysis###
 
 * Too many reads are required to generate a reasonable consensus for more than 3 PCR products. (25717)
-* Similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
+* Similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)  **DELETE**
 * In a mixed population of 3 to 5 kb products, the software occasionally truncates a few hundred bases from the 5 kb products. (25688)
 * For some specific cases (a large indel, a single base difference, or misalignment), some alleles are missing. (25439, 25078, 25347)
 
@@ -186,6 +186,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * The Motif Finder software does **not** work well with high-GC genome base modifications. (24315)
 
 ## <a name="p1"></a> Fixed Issues in v2.3.0.p1
+
+* The bundled MySQL server's root account is now protected. (25172)
+* Fixed an issue where similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
