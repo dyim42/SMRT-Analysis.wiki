@@ -142,7 +142,7 @@ sudo chown $SMRT_USER:$SMRT_GROUP $SMRT_ROOT
 Run the installation:
 ```
 su -l $SMRT_USER
-bash smrtanalysis-2.3.0.xxxxx.run --rootdir $SMRT_ROOT
+bash smrtanalysis_2.3.0.140936.run --rootdir $SMRT_ROOT
 ```
 
 Start the SMRT Analysis daemons:
@@ -163,7 +163,7 @@ Stop the SMRT Analysis daemons and run the upgrader:
 ```
 su -l $SMRT_USER
 $SMRT_ROOT/admin/bin/smrtportald-initd stop 
-$SMRT_ROOT/admin/bin/smrtupdater smrtanalysis-2.3.0.xxxxx.run
+$SMRT_ROOT/admin/bin/smrtupdater smrtanalysis_2.3.0.140936.run
 ```
 
 Start the SMRT Analysis daemons:
@@ -334,7 +334,7 @@ The installation script attempts to discover inputs when possible, and performs 
   sudo chown $SMRT_USER:$SMRT_GROUP $SMRT_ROOT
 
   su -l $SMRT_USER
-  bash smrtanalysis-2.3.0.xxxxx.run --rootdir $SMRT_ROOT
+  bash smrtanalysis_2.3.0.140936.run --rootdir $SMRT_ROOT
 
   $SMRT_ROOT/admin/bin/smrtportald-initd start
   $SMRT_ROOT/admin/bin/kodosd start
@@ -343,7 +343,7 @@ The installation script attempts to discover inputs when possible, and performs 
   If you cancelled out of the install prompt and want to rerun the script **without** extracting again, you can rerun using the `--no-extract` option:
 
   ```
-  bash smrtanalysis-2.3.0.xxxxx.run --rootdir $SMRT_ROOT --no-extract
+  bash smrtanalysis_2.3.0.140936.run --rootdir $SMRT_ROOT --no-extract
   ```
 
 
@@ -351,7 +351,7 @@ The installation script attempts to discover inputs when possible, and performs 
 If installing **after** a patch was released for the software, you can install **both** the software and the patch in one command using the ``-p`` option:
 
   ```
-  bash smrtanalysis-2.3.0.xxxxx.run -p smrtanalysis-2.3.0.xxxxx-patch-y.run --rootdir $SMRT_ROOT
+  bash smrtanalysis_2.3.0.140936.run -p smrtanalysis-patch_2.3.0.140936.p0.run --rootdir $SMRT_ROOT
   ```
 
 
