@@ -142,7 +142,7 @@ sudo chown $SMRT_USER:$SMRT_GROUP $SMRT_ROOT
 Run the installation:
 ```
 su -l $SMRT_USER
-bash smrtanalysis_2.3.0.140936.run --rootdir $SMRT_ROOT
+bash smrtanalysis_2.3.0.140936.run -p smrtanalysis-patch_2.3.0.140936.p0.run --rootdir $SMRT_ROOT
 ```
 
 Start the SMRT Analysis daemons:
@@ -293,14 +293,11 @@ Pacific Biosciences has explicitly validated **Sun Grid Engine (SGE)**, and prov
 
 ##Installation Details##
 
-###Downloading SMRT Analysis#
+##Download SMRT Analysis##
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
 ```
-wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377.run
-```
-Download the latest patch available for your version:
-```
-wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.2.0/smrtanalysis-2.2.0.133377-patch-3.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis_2.3.0.140936.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis-patch_2.3.0.140936.p0.run
 ```
 
 ###Create the SMRT Analysis User###
