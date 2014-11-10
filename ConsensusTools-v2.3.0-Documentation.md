@@ -24,7 +24,7 @@
 This document provides documentation for ``ConsensusTools.sh``, v2.3.0.
 
 #<a name="CCS"></a> Circular Consensus Specification
-Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
+Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™ template). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
 
 ###<a name="CCS_IN"></a>Input Files###
 The Circular Consensus module reads basecall data directly from ``bax.h5`` files (formerly, ``bas.h5`` files) supplied on the command-line or using SMRT Portal. Adapter annotations in the ``bax.h5`` file are used to find the subread intervals of the raw read.
@@ -115,7 +115,7 @@ Users of SMRT Pipe can interface with CCS using the ``P_CCS`` module.
 The ``AmpliconAnalysis`` module of ``ConsensusTools`` finds phased consensus sequences from a pooled set of (possibly poly-ploid) amplicons sequenced with PacBio’s Single-Molecule Real-Time technology. This software tool, officially known as **Long Amplicon Analysis (LAA**), is a computational and memory-intensive tool that relies on the Quiver framework to generate high quality consensus sequences. As such, it is generally preferable to run LAA through the SMRT Portal interface. However, it is occasionally useful to be able to run LAA from the command line to identify optimal parameter settings, or to diagnose a problem. For such cases, this document can be a useful guide.
 
 ###<a name="AA_RUN"></a>Run Modes###
-AmpliconAnalysis is intended as a general solution for the analysis of PCR products generated with Single-Molecular Real-Time (SMRT) sequencing. As such, it can be run in multiple configurations depending on the design of the experiment.
+AmpliconAnalysis is intended as a general solution for the analysis of PCR products generated with Single-Molecular Real-Time (SMRT) Sequencing. As such, it can be run in multiple configurations depending on the design of the experiment.
 
 * **Pooled Polyploid Amplicons**: The default mode for AmpliconAnalysis assumes that the data contains a complex mixture of amplicons, which may come from different genes and may have multiple alleles.
 * **Barcoded Polyploid Amplicons**: If passed a file of barcoding results, ``AmpliconAnalysis`` will separate
@@ -125,7 +125,7 @@ of simple amplicons, such as for synthetic construct validation or high-throughp
 
 ###<a name="AA_IN"></a>Input Files###
 Different methods of calling ``AmpliconAnalysis`` require input files in different formats. To minimize confusion, this document only assumes that you have two files: 
-* A Fofn (a "File Of File Names") of the SMRT Cell data to be analyzed.
+* A FOFN (a "File Of File Names") of the SMRT Cell data to be analyzed.
 * (Optionally) A FASTA file of barcode sequences if a barcoding strategy was used.
 
 ###<a name="AA_OUT"></a>Output Files###
@@ -495,7 +495,7 @@ ConsensusTools.sh AmpliconAssembly --maxReads 2000  \
                                    --fofn $INPUT    \
 ```
 
-###Sample SMRTanalysis Shell script (Barcoded)
+###Sample SMRT Analysis Shell script (Barcoded)
 
 **WARNING**: This script assumes you are working from a computing cluster with 16-processors and at least 4 GB of
 RAM.
