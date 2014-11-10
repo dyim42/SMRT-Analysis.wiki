@@ -182,7 +182,6 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="p1"></a> Fixed Issues in v2.3.0.p1
 
-* The bundled MySQL server's root account is now protected. (25172)
 * Renamed an option to "Parallel Tasks" for clarity in the ``RS_IsoSeq`` protocol's ``Isoseq_cluster`` panel. (25839)
 * Made many improvements to the BAM resequencing workflow. (25931)
 * Fixed an issue where similar settings with sufficient coverage produced inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
