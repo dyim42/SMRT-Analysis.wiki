@@ -24,7 +24,7 @@
 This document provides documentation for ``ConsensusTools.sh``, v2.3.0.
 
 #<a name="CCS"></a> Circular Consensus Specification
-Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell™ template). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
+Circular consensus sequencing (CCS, also known as "Reads of Insert") calculates consensus sequences from multiple “passes” around a circularized single DNA molecule (SMRTbell template). CCS uses the Quiver framework to achieve optimal consensus results given the number of passes available.
 
 ###<a name="CCS_IN"></a>Input Files###
 The Circular Consensus module reads basecall data directly from ``bax.h5`` files (formerly, ``bas.h5`` files) supplied on the command-line or using SMRT Portal. Adapter annotations in the ``bax.h5`` file are used to find the subread intervals of the raw read.
