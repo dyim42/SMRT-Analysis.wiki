@@ -117,8 +117,7 @@ The ``AmpliconAnalysis`` module of ``ConsensusTools`` finds phased consensus seq
 ###<a name="AA_RUN"></a>Run Modes###
 AmpliconAnalysis is intended as a general solution for the analysis of PCR products generated with Single-Molecular Real-Time (SMRT) sequencing. As such, it can be run in multiple configurations depending on the design of the experiment.
 
-* **Pooled Polyploid Amplicons**: The default mode for AmpliconAnalysis assumes that the data contains a single
-complex mixture of amplicons, which may come from different genes and may have multiple alleles.
+* **Pooled Polyploid Amplicons**: The default mode for AmpliconAnalysis assumes that the data contains a complex mixture of amplicons, which may come from different genes and may have multiple alleles.
 * **Barcoded Polyploid Amplicons**: If passed a file of barcoding results, ``AmpliconAnalysis`` will separate
 the data by barcode and run the above process on each subset.
 * **Barcoded Simple Amplicons**: Another common use case is to generate consensus sequences for a large number
