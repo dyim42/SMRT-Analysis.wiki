@@ -152,10 +152,6 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
-###SMRT Analysis###       ***DELETE***
-
-* The bundled MySQL server's root account is unprotected. (25172)
-
 ###SMRT Portal###
 
 * Clicking the **Save** button more than once changes some job parameters. (25812)
@@ -177,7 +173,6 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###SMRT Pipe - Long-Amplicon Analysis###
 
 * Too many reads are required to generate a reasonable consensus for more than 3 PCR products. (25717)
-* Similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)  **DELETE**
 * In a mixed population of 3 to 5 kb products, the software occasionally truncates a few hundred bases from the 5 kb products. (25688)
 * For some specific cases (a large indel, a single base difference, or misalignment), some alleles are missing. (25439, 25078, 25347)
 
@@ -190,12 +185,12 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * The bundled MySQL server's root account is now protected. (25172)
 * Renamed an option to "Parallel Tasks" for clarity in the ``RS_IsoSeq`` protocol's ``Isoseq_cluster`` panel. (25839)
 * Made many improvements to the BAM resequencing workflow. (25931)
-* Fixed an issue where similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
-* Deleted the ``aligned_reads.sam`` file; a large file that is similar to ``aligned_reads.bam`` (22881)
-* Modified the suffix array memory to improve runtime/memory use. (25932)
-* Fixed an issue where qsub was not found when called from Celera Assembler. (25903)
+* Fixed an issue where similar settings with sufficient coverage produced inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
+* Deleted the ``aligned_reads.sam`` file; a large file that is similar to ``aligned_reads.bam``. (22881)
+* Modified the suffix array memory to improve runtime and memory use. (25932)
+* Fixed an issue where ``qsub`` was not found when called from Celera Assembler. (25903)
 * Fixed an issue that caused a ``pbtranscript.py`` exception during IsoSeq jobs. (25888)
-* Fixed an iuuse that caused installation to fail due to DNS/hostname problems. (25891)
+* Fixed an issue that caused installation to fail due to DNS/hostname problems. (25891)
 
 ***
 
