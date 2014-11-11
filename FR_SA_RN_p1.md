@@ -186,15 +186,20 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where Celera Assembler failed because ``qsub`` was not found when called from Celera Assembler.  (25903)
 * Fixed an issue that caused installation failure due to DNS/hostname problems. (25891)
 
+###BLASR###
+* Made enhancement to the read mapping algorithm addressing a case where reads from sub-optimal data were mapping to extended genome coordinates. This fix affects the Resequencing and Base Modification analysis protocols (25860)
 
-* Renamed an option to "Parallel Tasks" for clarity in the ``RS_IsoSeq`` protocol's ``Isoseq_cluster`` panel. (25839)
-* Made many improvements to the BAM resequencing workflow. (25931)
+###RS_IsoSeq Protocol###
+* Isoseq_cluster analysis parameters: Renamed compute paralelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
+* Fixed an issue that caused a ``pbtranscript.py`` exception during IsoSeq jobs. (25888) 
+
+###Long Amplicon Analysis###
 * Fixed an issue where similar settings with sufficient coverage produced inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
-* Deleted the ``aligned_reads.sam`` file; a large file that is similar to ``aligned_reads.bam``. (22881)
-* Modified the suffix array memory to improve runtime and memory use. (25932)
+* Enhanced runtime and memory use by modifying suffix array memory utilization. (25932)
 
-* Fixed an issue that caused a ``pbtranscript.py`` exception during IsoSeq jobs. (25888)
-
+###BAM Resequencing###
+* BAM resequencing workflow beta is now fully functional and validated against the existing resequencing workflow.  (25931)
+* A large redundant output file (``aligned_reads.sam``, similar to ``aligned_reads.bam``) is no longer produced. (22881)
 
 ***
 
