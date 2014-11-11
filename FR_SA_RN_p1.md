@@ -182,14 +182,19 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="p1"></a> Fixed Issues in v2.3.0.p1
 
+###Installation###
+* Fixed an issue where Celera Assembler failed because ``qsub`` was not found when called from Celera Assembler.  (25903)
+* Fixed an issue that caused installation failure due to DNS/hostname problems. (25891)
+
+
 * Renamed an option to "Parallel Tasks" for clarity in the ``RS_IsoSeq`` protocol's ``Isoseq_cluster`` panel. (25839)
 * Made many improvements to the BAM resequencing workflow. (25931)
 * Fixed an issue where similar settings with sufficient coverage produced inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
 * Deleted the ``aligned_reads.sam`` file; a large file that is similar to ``aligned_reads.bam``. (22881)
 * Modified the suffix array memory to improve runtime and memory use. (25932)
-* Fixed an issue where ``qsub`` was not found when called from Celera Assembler. (25903)
+
 * Fixed an issue that caused a ``pbtranscript.py`` exception during IsoSeq jobs. (25888)
-* Fixed an issue that caused installation to fail due to DNS/hostname problems. (25891)
+
 
 ***
 
