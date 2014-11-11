@@ -186,16 +186,16 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where Celera Assembler failed because ``qsub`` was not found when called from Celera Assembler.  (25903)
 * Fixed an issue that caused installation failure due to DNS/hostname problems. (25891)
 
-###BLASR###
+###SMRT Pipe - Mapping (BLASR)###
 * Made enhancement to the read mapping algorithm addressing a case where reads from sub-optimal data were mapping to extended genome coordinates. This fix affects the Resequencing and Base Modification analysis protocols. (25860)
+
+###SMRT Pipe - Long-Amplicon Analysis###
+* Fixed an issue where similar settings with sufficient coverage produced inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
+* Enhanced runtime and memory use by modifying the way memory is used by the suffix array. (25932)
 
 ###RS_IsoSeq Protocol###
 * Isoseq_cluster analysis parameters: Renamed compute parallelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
 * Fixed an issue that caused a ``pbtranscript.py`` exception during RS_IsoSeq jobs. (25888) 
-
-###Long Amplicon Analysis###
-* Fixed an issue where similar settings with sufficient coverage produced inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
-* Enhanced runtime and memory use by modifying the way memory is used by the suffix array. (25932)
 
 ###BAM Resequencing###
 * BAM resequencing workflow beta is now fully functional and validated against the existing resequencing workflow.  (25931)
