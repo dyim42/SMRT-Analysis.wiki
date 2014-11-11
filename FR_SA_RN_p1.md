@@ -187,10 +187,10 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue that caused installation failure due to DNS/hostname problems. (25891)
 
 ###BLASR###
-* Made enhancement to the read mapping algorithm addressing a case where reads from sub-optimal data were mapping to extended genome coordinates. This fix affects the Resequencing and Base Modification analysis protocols (25860)
+* Made enhancement to the read mapping algorithm addressing a case where reads from sub-optimal data were mapping to extended genome coordinates. This fix affects the Resequencing and Base Modification analysis protocols. (25860)
 
 ###RS_IsoSeq Protocol###
-* Isoseq_cluster analysis parameters: Renamed compute paralelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
+* Isoseq_cluster analysis parameters: Renamed compute parallelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
 * Fixed an issue that caused a ``pbtranscript.py`` exception during IsoSeq jobs. (25888) 
 
 ###Long Amplicon Analysis###
