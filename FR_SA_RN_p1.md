@@ -193,8 +193,8 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where similar settings with sufficient coverage produced inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
 * Enhanced runtime and memory use by modifying the way memory is used by the suffix array. (25932)
 
-###RS_IsoSeq Protocol###
-* Isoseq_cluster analysis parameters: Renamed compute parallelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
+###Iso-Seq™ cDNA Analysis###
+* ``Isoseq_cluster`` analysis parameters: Renamed compute parallelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
 * Fixed an issue that caused a ``pbtranscript.py`` exception during RS_IsoSeq jobs. (25888) 
 
 ###BAM Resequencing###
