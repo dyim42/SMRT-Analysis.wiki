@@ -5,6 +5,7 @@
 * [[SMRT Pipe Reference Guide v2.3.0]] 
 * [SMRT Portal Help v2.3.0] (http://files.pacb.com/software/smrtanalysis/2.3.0/doc/smrtportal/help/Webhelp/SMRT_Portal_csh.htm)
 * [SMRT View Help v2.3.0] (http://files.pacb.com/software/smrtanalysis/2.3.0/doc/smrtview/help/Webhelp/SMRT_View_csh.htm)
+* [ConsensusTools v2.3.0 Documentation](https://github.com/PacificBiosciences/SMRT-Analysis/wiki/ConsensusTools-v2.3.0-Documentation)
 
 
 ## Release Documentation - Release v2.2.0
