@@ -197,9 +197,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * ``Isoseq_cluster`` analysis parameters: Renamed compute parallelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
 * Fixed an issue that caused a ``pbtranscript.py`` exception during ``RS_IsoSeq`` jobs. (25888) 
 
-###BAM Resequencing###
-* BAM resequencing workflow beta is now fully functional and validated against the existing resequencing workflow.  (25931)
-* A large redundant output file (``aligned_reads.sam``, similar to ``aligned_reads.bam``) is no longer produced. (22881)
+###Resequencing Protocols###
+* The BAM resequencing workflow beta is now fully functional and validated against the existing resequencing workflow.  (25931)
+* A large redundant output file (``aligned_reads.sam``, similar to ``aligned_reads.bam``) is no longer produced. This affects the ``BAM_Resequencing_Beta``, ``RS_Resequencing`` and ``RS_Resequencing_Barcode`` protocols. (22881)
 
 ***
 
