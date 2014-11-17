@@ -195,7 +195,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###Iso-Seq™ cDNA Analysis###
 * ``Isoseq_cluster`` analysis parameters: Renamed compute parallelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
-* Fixed an issue that caused a ``pbtranscript.py`` exception during RS_IsoSeq jobs. (25888) 
+* Fixed an issue that caused a ``pbtranscript.py`` exception during ``RS_IsoSeq`` jobs. (25888) 
 
 ###BAM Resequencing###
 * BAM resequencing workflow beta is now fully functional and validated against the existing resequencing workflow.  (25931)
