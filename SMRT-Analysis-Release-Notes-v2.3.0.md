@@ -183,7 +183,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ## <a name="p1"></a> Fixed Issues in v2.3.0.p1
 
 ###Resequencing Protocols###
-* Release of the ``BAM_Resequencing_Beta`` protocol. This protocol is significantly faster than ``RS_Resequencing`` and will speed up Quiver.
+* Released the ``BAM_Resequencing_Beta`` protocol. This protocol is significantly faster than ``RS_Resequencing`` and will speed up Quiver.
 * A large redundant output file (``aligned_reads.sam``, similar to ``aligned_reads.bam``) is no longer produced. This affects the ``BAM_Resequencing_Beta``, ``RS_Resequencing`` and ``RS_Resequencing_Barcode`` protocols. (22881)
 
 ###Installation###
