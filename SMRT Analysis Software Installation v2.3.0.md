@@ -293,7 +293,7 @@ Pacific Biosciences has explicitly validated **Sun Grid Engine (SGE)**, and prov
 
 ##Installation Details##
 
-##Download SMRT Analysis##
+##Downloading SMRT Analysis##
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
 ```
 wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis_2.3.0.140936.run
