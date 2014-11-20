@@ -4,6 +4,7 @@
 * [Changes to Protocols in v2.3.0] (#Changes_Protocols)
 * [Fixed Issues in v2.3.0] (#Fixed)
 * [Known Issues in v2.3.0] (#Known)
+* [Fixed Issues in v2.3.0.p1] (#p1)
 
 ## <a name="Intro"></a> Introduction
 
@@ -151,10 +152,6 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="Known"></a> Known Issues in v2.3.0
 
-###SMRT Analysis###
-
-* The bundled MySQL server's root account is unprotected. (25172)
-
 ###SMRT Portal###
 
 * Clicking the **Save** button more than once changes some job parameters. (25812)
@@ -176,7 +173,6 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###SMRT Pipe - Long-Amplicon Analysis###
 
 * Too many reads are required to generate a reasonable consensus for more than 3 PCR products. (25717)
-* Similar settings with sufficient coverage produce inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
 * In a mixed population of 3 to 5 kb products, the software occasionally truncates a few hundred bases from the 5 kb products. (25688)
 * For some specific cases (a large indel, a single base difference, or misalignment), some alleles are missing. (25439, 25078, 25347)
 
@@ -184,7 +180,28 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 * The Motif Finder software does **not** work well with high-GC genome base modifications. (24315)
 
+## <a name="p1"></a> Fixed Issues in v2.3.0.p1
+
+###Installation###
+* Fixed an issue where Celera Assembler failed because ``qsub`` was not found when called from Celera Assembler.  (25903)
+* Fixed an issue that caused installation failure due to DNS/hostname problems. (25891)
+
+###SMRT Pipe - Mapping (BLASR)###
+* Made enhancement to the read mapping algorithm addressing a case where reads from sub-optimal data were mapping to extended genome coordinates. This fix affects the Resequencing and Base Modification analysis protocols. (25860)
+
+###SMRT Pipe - Long-Amplicon Analysis###
+* Fixed an issue where similar settings with sufficient coverage produced inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
+* Enhanced runtime and memory use by modifying the way memory is used by the suffix array. (25932)
+
+###Iso-Seq™ cDNA Analysis###
+* ``Isoseq_cluster`` analysis parameters: Renamed compute parallelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
+* Fixed an issue that caused a ``pbtranscript.py`` exception during ``RS_IsoSeq`` jobs. (25888) 
+
+###Resequencing Protocols###
+* The BAM resequencing workflow beta is now fully functional and validated against the existing resequencing workflow.  (25931)
+* A large redundant output file (``aligned_reads.sam``, similar to ``aligned_reads.bam``) is no longer produced. This affects the ``BAM_Resequencing_Beta``, ``RS_Resequencing`` and ``RS_Resequencing_Barcode`` protocols. (22881)
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
-**P/N 100-382-300**
+**P/N 100-382-300-01**
