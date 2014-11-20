@@ -182,6 +182,10 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="p1"></a> Fixed Issues in v2.3.0.p1
 
+###Resequencing Protocols###
+* Release of the ``BAM_Resequencing_Beta`` protocol. This protocol is significantly faster than ``RS_Resequencing`` and will speed up Quiver.
+* A large redundant output file (``aligned_reads.sam``, similar to ``aligned_reads.bam``) is no longer produced. This affects the ``BAM_Resequencing_Beta``, ``RS_Resequencing`` and ``RS_Resequencing_Barcode`` protocols. (22881)
+
 ###Installation###
 * Fixed an issue where Celera Assembler failed because ``qsub`` was not found when called from Celera Assembler.  (25903)
 * Fixed an issue that caused installation failure due to DNS/hostname problems. (25891)
@@ -196,10 +200,6 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###Iso-Seq™ cDNA Analysis###
 * ``Isoseq_cluster`` analysis parameters: Renamed compute parallelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
 * Fixed an issue that caused a ``pbtranscript.py`` exception during ``RS_IsoSeq`` jobs. (25888) 
-
-###Resequencing Protocols###
-* The BAM resequencing workflow beta is now fully functional and validated against the existing resequencing workflow.  (25931)
-* A large redundant output file (``aligned_reads.sam``, similar to ``aligned_reads.bam``) is no longer produced. This affects the ``BAM_Resequencing_Beta``, ``RS_Resequencing`` and ``RS_Resequencing_Barcode`` protocols. (22881)
 
 ***
 
