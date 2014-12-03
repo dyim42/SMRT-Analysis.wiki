@@ -63,9 +63,9 @@ sudo ps –ef | grep kodos
 ```
 should return output showing two `kodosd` services, similar to:
 ```
-smrtanalysis      23681     1  0 12:52 ?        00:00:00 jsvc.exec -Xms256m -Xmx256m -user fas -pidfile /tmp/kodosd.pid -home /net/usmp-data3-10g/ifs/data/vol53/fas/secondary/opt/smrtanalysis/current/redist/java
+smrtanalysis      23681     1  0 12:52 ?        00:00:00 jsvc.exec -Xms256m -Xmx256m -user smrtanalysis -pidfile /tmp/kodosd.pid -home /opt/smrtanalysis/current/redist/java
 ...
-smrtanalysis      23682 23681  0 12:52 ?        00:00:07 jsvc.exec -Xms256m -Xmx256m -user fas -pidfile /tmp/kodosd.pid -home /net/usmp-data3-10g/ifs/data/vol53/fas/secondary/opt/smrtanalysis/current/redist/java
+smrtanalysis      23682 23681  0 12:52 ?        00:00:07 jsvc.exec -Xms256m -Xmx256m -user smrtanaysis -pidfile /tmp/kodosd.pid -home /opt/smrtanalysis/current/redist/java
 ...
 root     29597 15158  0 13:37 pts/23   00:00:00 grep kodosd
 ```
