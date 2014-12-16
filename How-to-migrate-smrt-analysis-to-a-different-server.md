@@ -28,7 +28,11 @@ the jobs_dropbox directory.
 For example: you can do something like this:
 ```
 ln -s /opt/oldsmrtanalysis/current/common/jobs/016/016437 /opt/newsmrtanalysis/current/common/jobs_dropbox/016437
+```
+
 but NOT this:
+
+```
 ln -s /opt/oldsmrtanalysis/current/common/jobs/016 /opt/newsmrtanalysis/current/common/jobs_dropbox/016
 ```
 
