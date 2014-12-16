@@ -7,8 +7,8 @@ Make a list of all the old job IDs, references, and users that you wish to keep
 Use the SMRT Analysis install procedure for the version you are installing.
 ### Step 3: Import SMRT Cells
 Go to SMRT Portal --> Design Job --> Import and Manage --> Import SMRT Cells
-Enter the path to the directory that contains all the SMRT Cells
-click save --> select the new path --> click scan
+
+Enter the path to the directory that contains all the SMRT Cells click save --> select the new path --> click scan
 
 Note that if you are moving the SMRT Cells to a new location, you should
 do that before the import, but if you need to move them after this step,
@@ -17,6 +17,7 @@ the cells).
 
 ### Step 4: Import SMRT Portal Jobs
 Go to SMRT Portal --> Design Job --> Import and Manage --> Import SMRT Pipe Jobs
+
 Copy or link the old job directories to the `$SMRT_ROOT/userdata/jobs_dropbox` directory
 (you must define SMRT_ROOT to point to the root directory of your new installation
 or replace it with the actual path)
@@ -25,15 +26,19 @@ select the jobs --> click scan
 Note that the individual job directories must be copied or linked directly into
 the jobs_dropbox directory.
 For example: you can do something like this:
+```
 ln -s /opt/oldsmrtanalysis/current/common/jobs/016/016437 /opt/newsmrtanalysis/current/common/jobs_dropbox/016437
 but NOT this:
 ln -s /opt/oldsmrtanalysis/current/common/jobs/016 /opt/newsmrtanalysis/current/common/jobs_dropbox/016
+```
 
-### Step 5: Recreate References
+### Step 5: Re-create References
 Create the references you need on your new server in the same way that you did with your old one:
+
 SMRT Portal --> Design Job --> Import and Manage --> Manage Reference Sequences
+
 ### Step 6: Recreate Users
-Create the users you need on your new server in the saem way that you did with your old one.
+Create the users you need on your new server in the same way that you did with your old one.
 
 
 Note the following:
