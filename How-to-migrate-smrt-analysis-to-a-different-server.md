@@ -4,7 +4,8 @@ Migrating SMRT Analysis to another server is a manual process - there is no auto
 ### Step 1: Note old job IDs
 Make a list of all the old job IDs, references, and users that you wish to keep.
 ### Step 2: Install the latest SMRT Analysis on the new server
-Use the SMRT Analysis installation procedure for the version you are installing.
+Use the SMRT Analysis installation procedure for the version you are installing. See [Official Documentation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Official-documentation) for details.
+
 ### Step 3: Import SMRT Cells
 In SMRT Portal, go to **Design Job > Import and Manage > Import SMRT Cells**.
 
