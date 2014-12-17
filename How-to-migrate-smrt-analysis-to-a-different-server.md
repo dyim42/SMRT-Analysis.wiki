@@ -30,9 +30,7 @@ ln -s /opt/oldsmrtanalysis/current/common/jobs/016 /opt/newsmrtanalysis/current/
 ```
 
 ### Step 5: Recreate References
-Create the references you need on the new server the same way as with the previous server:
-
-In SMRT Portal, go to **Design Job > Import and Manage > Manage Reference Sequences**.
+Create the references you need on the new server the same way as with the previous server: In SMRT Portal, go to **Design Job > Import and Manage > Manage Reference Sequences**.
 
 ### Step 6: Recreate Users
 Create the users you need on the new server the same way as with the previous server.
