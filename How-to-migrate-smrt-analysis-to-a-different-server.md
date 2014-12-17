@@ -35,16 +35,16 @@ Create the references you need on the new server the same way as with the previo
 ### Step 6: Recreate Users
 Create the users you need on the new server the same way as with the previous server.
 
-###Note:**
+###Note:
 * Many of the steps below can be automated using the web services API which is documented for each release. See [Official Documentation] (https://github.com/PacificBiosciences/SMRT-Analysis/wiki/Official-documentation) for details.
 
-* If you install the new SMRT Analysis on the same server as the old version, you will have to do the following:
-  * Shutdown the old SMRT Analysis installation before installing the new.
-  * If you intend to use both versions **simultaneously** you will also need to:
+* If you install the new SMRT Analysis on the **same** server as the old version, you will have to do the following:
+  * Shutdown the old SMRT Analysis installation before installing the new version.
+  * If you intend to use both versions **simultaneously** you also need to:
     * Choose different ports for the new servers
     * Choose different paths for the userdata
 
 * There is **no** distinction between importing unarchived and archived jobs from the old server.
   * Archiving is nothing more than relocating to a different location specified in your ``config.xml`` file.
   * To have jobs archived in the new installation, import the jobs and then archive them.
-* The jobids will change when imported to the new server.
+* The job ids will change when imported to the new server.
