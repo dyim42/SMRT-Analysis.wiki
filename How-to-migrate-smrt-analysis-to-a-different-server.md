@@ -16,8 +16,7 @@ Note that if you are moving the SMRT Cells to a new location, you should do that
 ### Step 4: Import SMRT Portal Jobs
 In SMRT Portal, go to **Design Job > Import and Manage > Import SMRT Pipe Jobs**.
 
-Copy or link the old job directories to the `$SMRT_ROOT/userdata/jobs_dropbox` directory
-(you must define ``SMRT_ROOT`` to point to the root directory of your new installation or replace it with the actual path). Then, select the jobs and click **Scan**.
+Copy or link the old job directories to the `$SMRT_ROOT/userdata/jobs_dropbox` directory - you must define ``SMRT_ROOT`` to point to the root directory of your new installation or replace it with the actual path. Then, select the jobs and click **Scan**.
 
 Note that the individual job directories must be copied or linked directly into the ``jobs_dropbox`` directory. For example: you can do something like this:
 ```
