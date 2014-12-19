@@ -9,7 +9,7 @@ For production-level processing of multiple SMRT Cells and analyses per day, a m
 
 **Example Applications:**
  * All SMRT Analysis protocols for genomes up to 100 Mb including:
-    - ``RS_HGAP_Assembly.2`, ``RS_HGAP_Assembly.3`` - _De novo_ Assembly with PacBio data only
+    - ``RS_HGAP_Assembly.2``, ``RS_HGAP_Assembly.3`` - _De novo_ Assembly with PacBio data only
     - ``RS_AHA_Scaffolding`` - Hybrid Scaffolding and gap filling of an existing assembly using PacBio long reads
  * Multiple SMRT Analysis jobs running concurrently
  * Experimental large genome assemblies >200Mb
@@ -19,7 +19,7 @@ It is possible, but **not advisable**, to install SMRT analysis on a single high
 
 **Example Applications:**
   * All SMRT Analysis protocols for genomes up to 100 Mb including:
-    - ``RS_HGAP_Assembly.2`, ``RS_HGAP_Assembly.3`` - _De novo_ Assembly with PacBio data only
+    - ``RS_HGAP_Assembly.2``, ``RS_HGAP_Assembly.3`` - _De novo_ Assembly with PacBio data only
     - ``RS_AHA_Scaffolding`` - Hybrid Scaffolding and gap filling of an existing assembly using PacBio long reads
   * Only a few SMRT Analysis jobs running concurrently
 
@@ -28,5 +28,5 @@ If you do not have any computing resources available, consider running SMRT Anal
 
 **Example Applications:**
   * Certain SMRT Analysis protocols for genomes up to 10 Mb including:
-        - ``RS_HGAP_Assembly.2`, ``RS_HGAP_Assembly.3`` - _De novo_ Assembly with PacBio data only. (E. coli)
+    - ``RS_HGAP_Assembly.2``, ``RS_HGAP_Assembly.3`` - _De novo_ Assembly with PacBio data only. (E. coli)
   * Only one SMRT Analysis job running at a time
