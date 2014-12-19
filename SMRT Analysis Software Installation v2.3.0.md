@@ -204,22 +204,19 @@ $SMRT_ROOT/admin/bin/smrtportald-initd start
 ###Hardware Guidelines###
 
 ####Submit Host####
-* Minimum 8 cores, with 2 GB RAM per core.
+* Minimum 16 cores, with 4 GB RAM per core.
 * Minimum 250 GB of disk space.
 
 ####Execution Hosts####
-* Minimum of 3 nodes. We **recommend** 5 nodes for high utilization focused on _de novo_ assemblies.
-* Minimum of 8 cores per node, with 2 GB RAM per core. We **recommend** 16 cores per node with 4 GB RAM per core for _de novo_ assembly and Long Amplicon Analysis.
+* 5 nodes.
+* 16 cores per node with 4 GB RAM per core.
 * Minimum of 250 GB of disk space per node.
 * To perform _de novo_ assembly of large genomes using Celera® Assembler, **one** of the nodes will need to have considerably more memory. See the Celera® Assembler home page for recommendations: http://wgs-assembler.sourceforge.net/.
 
 For more information, see [What computing infrastructure is compatible with SMRT Analysis?](What-computing-infrastructure-is-compatible-with-SMRT-Analysis%3F)
 
-**Notes:** 
-* It is possible, but **not** advisable, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs **one** SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
-
-* The ``RS_ReadsOfInsert`` protocol can be **compute-intensive**. If you plan to run it on every SMRT Cell, we recommend adding 3 additional 8-core compute nodes with at least 4 GB of RAM per core.
-
+**Note:** 
+* It is possible, but **not advisable**, to install SMRT Analysis on a single-node machine (see the distributed computing section). You will likely be able to submit jobs **one** SMRT Cell at a time, but the time to completion may be long as the software may not have sufficient resources to complete the job.  
 
 ###Software Prerequisites###
 
@@ -602,4 +599,4 @@ Users wishing to run SMRT Analysis in the cloud can use an Amazon Machine Image 
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
-**P/N 100-376-500-01**
+**P/N 100-376-500-02**
