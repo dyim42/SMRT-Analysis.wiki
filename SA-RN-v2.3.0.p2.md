@@ -213,6 +213,8 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Fixed an issue with the **Isoseq_cluster/Predict Consensus Isoforms using ICE algorithm** checkbox setting where, if unchecked, clustering didn't run. (25963)
 
+###SMRT Portal/SMRT View###
+* Updated the security certificate used to sign the code. (26052)
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
