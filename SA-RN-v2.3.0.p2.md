@@ -211,6 +211,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###Iso-Seq™ cDNA Analysis###
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
+* Fixed an issue with the **Isoseq_cluster/Predict Consensus Isoforms using ICE algorithm** checkbox setting where, if unchecked, clustering didn't run. (25963)
 
 ***
 
