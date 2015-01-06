@@ -130,7 +130,6 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Pipe - Iso-Seq™ cDNA Analysis ###
 * Iterative clustering was using too much memory in multiprocessing mode. (25580)
-* The ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Added human-readable annotations to unpolished and polished isoform IDs. (25513)
 * Added a command-line-only ``--detect_chimera_nfl`` option to detect chimeric reads among non-full-length reads in ``pbtranscript classify``. (25210)
 * Added  ``ice_fa2fq.py`` (available from the command-line) to convert an ICE FASTA file containing CCS reads to a FASTQ file. This allows use of input/output FASTQ format with ``pbtranscript.py classify``. (25125)
@@ -211,7 +210,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue that caused ``ConsenusTools`` to run very slowly. (25725)
 
 ###Iso-Seq™ cDNA Analysis###
-* Fixed an issue which assumed that the use of SGE distribution (that is, that ``qstat`` can be called) when checking whether Quiver jobs are all finished or not. This now works correctly with LSF. (25577)
+* Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 
 ***
 
