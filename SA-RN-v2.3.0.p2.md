@@ -204,18 +204,14 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="p2"></a> Fixed Issues in v2.3.0.p2
 
-* Fixed an issue where Quiver truncated reference names in variants.gff. (26010)
+* Fixed an issue where Quiver truncated reference names in ``variants.gff``. (26010)
 
-* Fixed an issue involving mktemp errors in P_BAMMapping/loadBAMChemistry (25996)
+* Fixed an issue involving ``mktemp`` errors in P_BAMMapping/loadBAMChemistry (25996)
 
+* Fixed an issue that caused ``ConsenusTools`` to run very slowly. (25725)
 
-###Resequencing Protocols###
-* Released the ``BAM_Resequencing_Beta`` protocol. This protocol is significantly faster than ``RS_Resequencing`` and will speed up Quiver.
-* A large redundant output file (``aligned_reads.sam``, similar to ``aligned_reads.bam``) is no longer produced. This affects the ``BAM_Resequencing_Beta``, ``RS_Resequencing`` and ``RS_Resequencing_Barcode`` protocols. (22881)
-
-###Installation###
-* Fixed an issue where Celera Assembler failed because ``qsub`` was not found when called from Celera Assembler.  (25903)
-* Fixed an issue that caused installation failure due to DNS/hostname problems. (25891)
+###Iso-Seq™ cDNA Analysis###
+* Fixed an issue which assumed that the use of SGE distribution (that is, that ``qstat`` can be called) when checking whether Quiver jobs are all finished or not. This now works correctly with LSF. (25577)
 
 ***
 
