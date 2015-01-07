@@ -136,7 +136,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * The polishing step failed, but all jobs actually finished. (25077)
 * ``pls2fasta`` failed with input file paths containing white space. (25204)
 
-###SMRT Pipe - Assembly##
+###SMRT Pipe - Assembly###
 * ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` jobs failed when the "Use only unambiguously mapped reads" was unchecked. (25070) 
 * Copying HGAP protocols from an older job added an extra character to the protocol name. (25024)
 
@@ -203,11 +203,10 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="p2"></a> Fixed Issues in v2.3.0.p2
 
+###SMRT Pipe###
 * Fixed an issue where Quiver truncated reference names in ``variants.gff``. (26010)
-
 * Fixed an issue involving ``mktemp`` errors in P_BAMMapping/loadBAMChemistry (25996)
-
-* Fixed an issue that caused ``ConsenusTools`` to run very slowly. (25725)
+* Fixed an issue that caused ``ConsensusTools`` to run very slowly. (25725)
 
 ###Iso-Seq™ cDNA Analysis###
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
@@ -215,6 +214,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code. (26052)
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
