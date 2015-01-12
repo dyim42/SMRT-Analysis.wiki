@@ -215,7 +215,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code. (26052)
-* Fixed an issue with the SMRT POrtal **Predict Consensus Isoforms using The ICE algorithm** checkbox setting where, if unchecked, clustering didn't run. (25963)
+* Fixed an issue with the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox setting where, if unchecked, clustering didn't run. (25963)
 
 ***
 
