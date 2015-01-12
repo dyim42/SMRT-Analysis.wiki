@@ -207,7 +207,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where Quiver truncated reference names in the ``variants.gff`` file. (26010)
 * Fixed an issue involving ``mktemp`` errors in P_BAMMapping/loadBAMChemistry (25996)
 * Fixed an issue that caused ``ConsensusTools`` to run very slowly. (25725)
-* Fixed an issue where ``cmph5tools.py select`` copied a only a subset of the movie table instead of the entire table. (25913)
+* Fixed an issue where ``cmph5tools.py select`` copied only a subset of the movie table instead of the entire table. (25913)
 
 ###Iso-Seq™ cDNA Analysis###
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
