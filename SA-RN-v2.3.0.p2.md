@@ -205,17 +205,17 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Pipe###
 * Fixed an issue where Quiver truncated reference names in the ``variants.gff`` file. (26010)
-* Fixed an issue involving ``mktemp`` errors in P_BAMMapping/loadBAMChemistry (25996)
+* Fixed an issue where temporary directories were not being correctly created. (25996)
 * Fixed an issue that caused ``ConsensusTools`` to run very slowly. (25725)
 * Fixed an issue where ``cmph5tools.py select`` copied only a subset of the movie table instead of the entire table. (25913)
 
 ###Iso-Seq™ cDNA Analysis###
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
-* Fixed an issue with the **Isoseq_cluster/Predict Consensus Isoforms using ICE algorithm** checkbox setting where, if unchecked, clustering didn't run. (25963)
 * Fixed an issue where the ``P_IsoSeqCluster.py`` script did not work correctly in single-node, non-distributed environments. (25943) 
 
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code. (26052)
+* Fixed an issue with the SMRT POrtal **Predict Consensus Isoforms using The ICE algorithm** checkbox setting where, if unchecked, clustering didn't run. (25963)
 
 ***
 
