@@ -203,6 +203,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="p2"></a> Fixed Issues in v2.3.0.p2
 
+###Resequencing Protocols###
+*  Made a number of improvements to the BAM resequencing workflow. (25931)
+
 ###SMRT Pipe###
 * Fixed an issue where Quiver truncated reference names in the ``variants.gff`` file. (26010)
 * Fixed an issue where temporary directories were not being correctly created. (25996)
@@ -217,9 +220,6 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Fixed an issue where the ``P_IsoSeqCluster.py`` script did not work correctly in single-node, non-distributed environments. (25943) 
 * Fixed an issue where the global ``NPROC``value was not correctly applied, causing some jobs to fail. (26055)
-
-###Resequencing Protocols###
-*  Made a number of improvements to the BAM resequencing workflow. (25931)
 
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code. (26052)
