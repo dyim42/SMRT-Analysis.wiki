@@ -209,10 +209,13 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue that caused ``ConsensusTools`` to run very slowly. (25725)
 * Fixed an issue where ``cmph5tools.py select`` copied only a subset of the movie table instead of the entire table. (25913)
 
+###SMRT Pipe - Reads of Inserts###
+*  Added a command-line option to bypass palindrome filtering; now separately report why reads failed CCS filtering instead of a lumped count of all failed reads. (26009)
+
 ###Iso-Seq™ cDNA Analysis###
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Fixed an issue where the ``P_IsoSeqCluster.py`` script did not work correctly in single-node, non-distributed environments. (25943) 
-* Fixed an issue where the global ``NPROC``value was not correctly applied, causing some jobs to fail.  (26055)
+* Fixed an issue where the global ``NPROC``value was not correctly applied, causing some jobs to fail. (26055)
 
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code. (26052)
