@@ -218,6 +218,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where the ``P_IsoSeqCluster.py`` script did not work correctly in single-node, non-distributed environments. (25943) 
 * Fixed an issue where the global ``NPROC``value was not correctly applied, causing some jobs to fail. (26055)
 
+###Resequencing Protocols###
+*  Made a number of improvements to the BAM resequencing workflow. (25931)
+
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code. (26052)
 * Fixed an issue where **unchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox caused clustering not to run. (25963)
