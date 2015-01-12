@@ -208,6 +208,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where temporary directories were not being correctly created. (25996)
 * Fixed an issue that caused ``ConsensusTools`` to run very slowly. (25725)
 * Fixed an issue where ``cmph5tools.py select`` copied only a subset of the movie table instead of the entire table. (25913)
+* Fixed an issue where local per-user python packages were being used. (26067)
 
 ###SMRT Pipe - Reads of Inserts###
 *  Added a command-line option to bypass palindrome filtering; now separately report why reads failed CCS filtering instead of a lumped count of all failed reads. (26009)
