@@ -204,7 +204,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ## <a name="p2"></a> Fixed Issues in v2.3.0.p2
 
 ###Resequencing Protocols###
-* Made a number of improvements to the BAM resequencing workflow. (25931)
+* Made improvements to the BAM resequencing workflow. (25931)
 * Made improvements to ``mapping_stats`` to increase performance for BAM files. (25970)
 
 ###SMRT Pipe###
@@ -218,10 +218,10 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where ``P_AmpliconAssembly`` did not report results when only one amplicon is found. (24990)
 
 ###SMRT Pipe - Reads of Inserts###
-*  Added a command-line option to bypass palindrome filtering; now separately report why reads failed CCS filtering instead of a lumped count of all failed reads. (26009)
+*  Added a command-line option to bypass palindrome filtering; now separately reports **why** reads failed CCS filtering instead of a single count of all failed reads. (26009)
 
 ###Iso-Seq™ cDNA Analysis###
-* Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
+* Fixed an issue where the ``IcePostQuiver.py`` script expected SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Fixed an issue where the ``P_IsoSeqCluster.py`` script did not work correctly in single-node, non-distributed environments. (25943) 
 * Fixed an issue where the global ``NPROC``value was not correctly applied, causing some jobs to fail. (26055)
 * Fixed several issues that caused out-of-memory conditions in different parts of the workflow. (26047)
