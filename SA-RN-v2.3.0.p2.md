@@ -227,7 +227,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed several issues that caused out-of-memory conditions in different parts of the workflow. (26047)
 
 ###SMRT Portal/SMRT View###
-* Updated the security certificate used to sign the code. (26052)
+* Updated the security certificate used to sign the code for both applications. (26052)
 * Fixed an issue where **unchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox caused clustering not to run. (25963)
 
 ***
