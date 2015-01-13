@@ -223,6 +223,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where the ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Fixed an issue where the ``P_IsoSeqCluster.py`` script did not work correctly in single-node, non-distributed environments. (25943) 
 * Fixed an issue where the global ``NPROC``value was not correctly applied, causing some jobs to fail. (26055)
+* Fixed several issues that caused out-of-memory conditions in different parts of the workflow. (26047)
 
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code. (26052)
