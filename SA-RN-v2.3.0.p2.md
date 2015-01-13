@@ -218,7 +218,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where ``P_AmpliconAssembly`` did not report results when only one amplicon is found. (24990)
 
 ###SMRT Pipe - Reads of Inserts###
-*  Added a command-line option to bypass palindrome filtering; now separately reports **why** reads failed CCS filtering instead of a single count of all failed reads. (26009)
+*  Added a command-line option to bypass palindrome filtering; now reports **why** reads failed CCS filtering instead of a single count of all failed reads. (26009)
 
 ###Iso-Seq™ cDNA Analysis###
 * Fixed an issue where the ``IcePostQuiver.py`` script expected SGE Job Management System output when running under the LSF Job Management System. (25577)
