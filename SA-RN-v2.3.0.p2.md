@@ -204,7 +204,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ## <a name="p2"></a> Fixed Issues in v2.3.0.p2
 
 ###Resequencing Protocols###
-* Made improvements to the BAM workflow. (25931, 25970)
+* Made a number of improvements to the BAM workflow. (25931, 25970)
 
 ###SMRT Pipe###
 * Fixed an issue where Quiver truncated reference names in the ``variants.gff`` file. (26010)
@@ -214,7 +214,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Fixed an issue where local per-user python packages were being used. (26067)
 
 ###SMRT Pipe - Long-Amplicon Analysis###
-* Fixed an issue where ``P_AmpliconAssembly`` did not report results when only one amplicon is found. (24990)
+* Fixed an issue where the ``P_AmpliconAssembly`` module did not report results when only one amplicon is found. (24990)
 
 ###SMRT Pipe - Reads of Inserts###
 *  Added a command-line option to bypass palindrome filtering; now reports **why** reads failed CCS filtering instead of a single count of all failed reads. (26009)
