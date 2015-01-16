@@ -29,7 +29,7 @@ $ curl -H "Accept: text/tsv" -d 'options={"rows":0,"columnNames":["inputId","sam
     Use smrtportal login credentials e.g. user = `administrator`.
 
 
-##Delete a SMRT Cell Input for a specific Job###
+## Delete a SMRT Cell Input for a Specific Job ###
 
 In this example, the job number is **82641**:
 ```
