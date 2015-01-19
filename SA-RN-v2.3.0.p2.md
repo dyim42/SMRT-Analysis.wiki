@@ -204,7 +204,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ## <a name="p2"></a> Fixed Issues in v2.3.0.p2
 
 ###Iso-Seq™ cDNA Analysis###
-* Reduced the memory consumption. (26047) ** Note:** To avoid out-of-memory conditions, we introduced a hard limit of **12 SMRT Cell** included in single analysis job.
+* Reduced the memory consumption. (26047) **Note:** To avoid out-of-memory conditions, we introduced a hard limit of **12 SMRT Cell** included in single analysis job.
 * The ``P_IsoSeqCluster.py`` script now works correctly in single-node, non-distributed environments. (25943) 
 * The global ``NPROC`` value is now correctly applied, and used throughout analysis. (26055)
 * The ``IcePostQuiver.py`` script no longer expects SGE Job Management System output when running under the LSF Job Management System. (25577)
