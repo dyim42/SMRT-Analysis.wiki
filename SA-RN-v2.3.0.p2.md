@@ -204,7 +204,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ## <a name="p2"></a> Fixed Issues in v2.3.0.p2
 
 ###Iso-Seq™ cDNA Analysis###
-* Reduced the memory consumption. (26047). Note: To avoid out-of-memory conditions, we introduced a hard limit of 12 SMRT Cells included in single analysis job.
+* Reduced the memory consumption. (26047) ** Note:** To avoid out-of-memory conditions, we introduced a hard limit of **12 SMRT Cell** included in single analysis job.
 * The ``P_IsoSeqCluster.py`` script now works correctly in single-node, non-distributed environments. (25943) 
 * The global ``NPROC`` value is now correctly applied, and used throughout analysis. (26055)
 * The ``IcePostQuiver.py`` script no longer expects SGE Job Management System output when running under the LSF Job Management System. (25577)
@@ -213,12 +213,12 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Made a number of improvements to the BAM workflow. (25931, 25970)
 
 ###SMRT Pipe###
-* Fixed an issue where Quiver truncated reference names in the ``variants.gff`` file. (26010)
-* Fixed an issue where ``PacBio.Consensus`` loaded the wrong sequencing chemistry. (25976)
-* Fixed an issue where temporary directories were not being correctly created. (25996)
-* Fixed an issue that caused ``ConsensusTools`` to run very slowly. (25725)
-* Fixed an issue where ``cmph5tools.py select`` copied only a subset of the movie table instead of the entire table. (25913)
-* Fixed an issue where local per-user python packages were being used. (26067)
+* Quiver no longer truncates reference names in the ``variants.gff`` file. (26010)
+* ``PacBio.Consensus`` now loads the correct sequencing chemistry. (25976)
+* Temporary directories are now correctly created. (25996)
+* The speed of ``ConsensusTools`` is improved. (25725)
+* ``cmph5tools.py select`` now copies the entire movie table. (25913)
+* Local user versions of python packages are no longer used. Instead, the python distributed with SMRT Analysis is used. (26067)
 
 ###SMRT Pipe - Long-Amplicon Analysis###
 * Fixed an issue where the ``P_AmpliconAssembly`` module did not report results when only one amplicon is found. (24990)
