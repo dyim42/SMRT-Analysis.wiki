@@ -221,14 +221,14 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Local user versions of python packages are no longer used. Instead, the python distributed with SMRT Analysis is used. (26067)
 
 ###SMRT Pipe - Long-Amplicon Analysis###
-* Fixed an issue where the ``P_AmpliconAssembly`` module did not report results when only one amplicon is found. (24990)
+* The ``P_AmpliconAssembly`` module now reports results when only one amplicon is found. (24990)
 
 ###SMRT Pipe - Reads of Inserts###
-*  Added a command-line option to bypass palindrome filtering; now reports **why** reads failed CCS filtering instead of a single count of all failed reads. (26009)
+*  Added a command-line option to bypass palindrome filtering; SMRT Pipe now reports **why** reads failed CCS filtering instead of a single count of all failed reads. (26009)
 
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code for both applications. (26052)
-* Fixed an issue where **unchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox caused clustering not to run. (25963)
+* **Uunchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox now runs the clustering algorithm, as expected. (25963)
 
 ***
 
