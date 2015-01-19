@@ -208,6 +208,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Pipe###
 * Fixed an issue where Quiver truncated reference names in the ``variants.gff`` file. (26010)
+* Fixed an issue where ``PacBio.Consensus`` loaded the wrong sequencing chemistry. (25976)
 * Fixed an issue where temporary directories were not being correctly created. (25996)
 * Fixed an issue that caused ``ConsensusTools`` to run very slowly. (25725)
 * Fixed an issue where ``cmph5tools.py select`` copied only a subset of the movie table instead of the entire table. (25913)
