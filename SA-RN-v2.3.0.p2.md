@@ -203,6 +203,12 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="p2"></a> Fixed Issues in v2.3.0.p2
 
+###Iso-Seq™ cDNA Analysis###
+* Reduced the memory consumption. (26047). Note: To avoid out-of-memory conditions, we introduced a hard limit of 12 SMRT Cells included in single analysis job.
+* The ``P_IsoSeqCluster.py`` script now works correctly in single-node, non-distributed environments. (25943) 
+* The global ``NPROC`` value is now correctly applied, and used throughout analysis. (26055)
+* The ``IcePostQuiver.py`` script no longer expects SGE Job Management System output when running under the LSF Job Management System. (25577)
+
 ###Resequencing Protocols###
 * Made a number of improvements to the BAM workflow. (25931, 25970)
 
@@ -219,12 +225,6 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Pipe - Reads of Inserts###
 *  Added a command-line option to bypass palindrome filtering; now reports **why** reads failed CCS filtering instead of a single count of all failed reads. (26009)
-
-###Iso-Seq™ cDNA Analysis###
-* Fixed an issue where the ``IcePostQuiver.py`` script expected SGE Job Management System output when running under the LSF Job Management System. (25577)
-* Fixed an issue where the ``P_IsoSeqCluster.py`` script did not work correctly in single-node, non-distributed environments. (25943) 
-* Fixed an issue where the global ``NPROC``value was not correctly applied, causing some jobs to fail. (26055)
-* Reduced memory consumption and introduced hard limits to the number of SMRT Cells to avoid out-of-memory conditions. (26047)
 
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code for both applications. (26052)
