@@ -219,7 +219,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Temporary directories are now correctly created. (25996)
 * The speed of ``ConsensusTools`` is improved. (25725)
 * ``cmph5tools.py select`` now copies the entire movie table. (25913)
-* Local user versions of python packages are no longer used. Instead, the python distributed with SMRT Analysis is used. (26067)
+* We **no longer** use local user versions of python packages. Instead, we always use the python version distributed with SMRT Analysis. (26067)
 
 ###SMRT Pipe - Long-Amplicon Analysis###
 * The ``P_AmpliconAssembly`` module now reports results when only one amplicon is found. (24990)
@@ -229,7 +229,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code for both SMRT Portal and SMRT View. (26052)
-* **Uunchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox now runs the clustering algorithm, as expected. (25963)
+* **Unchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox now runs the clustering algorithm, as expected. (25963)
 
 ***
 
