@@ -209,8 +209,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * The global ``NPROC`` value is now correctly applied, and used throughout analysis. (26055)
 * The ``IcePostQuiver.py`` script no longer expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 
-###Resequencing Protocols###
-* Made a number of improvements to the BAM workflow. (25931, 25970)
+###BAM Resequencing Protocol###
+* Made improvements to optimize analysis speed. (25970)
+* The correct documentation is now included with the build. (25931)
 
 ###SMRT Pipe###
 * Quiver no longer truncates reference names in the ``variants.gff`` file. (26010)
@@ -227,7 +228,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 *  Added a command-line option to bypass palindrome filtering; SMRT Pipe now reports **why** reads failed CCS filtering instead of a single count of all failed reads. (26009)
 
 ###SMRT Portal/SMRT View###
-* Updated the security certificate used to sign the code for both applications. (26052)
+* Updated the security certificate used to sign the code for both SMRT Portal and SMRT View. (26052)
 * **Uunchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox now runs the clustering algorithm, as expected. (25963)
 
 ***
