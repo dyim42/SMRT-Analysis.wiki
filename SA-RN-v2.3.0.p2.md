@@ -204,9 +204,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ## <a name="p2"></a> Fixed Issues in v2.3.0.p2
 
 ###Iso-Seq™ cDNA Analysis###
-* Reduced the memory consumption. (26047) **Note:** To avoid out-of-memory conditions, we introduced a hard limit of **12 SMRT Cell** included in single analysis job.
+* Reduced memory consumption. (26047)  **Note:** To avoid out-of-memory conditions, we now limit the number of SMRT Cell that can be included in single analysis job to **12**.
 * The ``P_IsoSeqCluster.py`` script now works correctly in single-node, non-distributed environments. (25943) 
-* The global ``NPROC`` value is now correctly applied, and used throughout analysis. (26055)
+* The global ``NPROC`` value is now correctly applied, and used throughout secondary analysis. (26055)
 * The ``IcePostQuiver.py`` script no longer expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 
 ###BAM Resequencing Protocol###
@@ -219,10 +219,10 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Temporary directories are now correctly created. (25996)
 * The speed of ``ConsensusTools`` is improved. (25725)
 * ``cmph5tools.py select`` now copies the entire movie table. (25913)
-* We **no longer** use local user versions of python packages. Instead, we always use the python version distributed with SMRT Analysis. (26067)
+* We **no longer** use local user versions of python packages. Instead, we **always** use the python version distributed with SMRT Analysis. (26067)
 
 ###SMRT Pipe - Long-Amplicon Analysis###
-* The ``P_AmpliconAssembly`` module now reports results when only one amplicon is found. (24990)
+* The ``P_AmpliconAssembly`` module now also reports results when only **one** amplicon is found. (24990)
 
 ###SMRT Pipe - Reads of Inserts###
 *  Added a command-line option to bypass palindrome filtering; SMRT Pipe now reports **why** reads failed CCS filtering instead of a single count of all failed reads. (26009)
