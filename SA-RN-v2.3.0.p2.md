@@ -21,7 +21,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **Quiver** is trained for the new P6 Polymerase with C4 Sequencing Chemistry.
 
-* **Long-Amplicon Analysis**:
+* **Long Amplicon Analysis**:
      * HLA class II support
      * Support for amplicons with greater range of lengths (3-9 kb) and mixed amplicon sizes
      * Barcoding - new options: 
@@ -111,7 +111,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###SMRT Pipe - Barcoding##
 *  The default barcoding mode is ``symmetric``. (25309)
 
-###SMRT Pipe - Long-Amplicon Analysis###
+###SMRT Pipe - Long Amplicon Analysis###
 * Rare alleles were not being consistently detected. (24412)
 * Added a maximum subread length filter to help with filtering out concatemer sequences. (24698)
 * Added barcode score filtering. (25345)
@@ -170,7 +170,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 * The pre-filter reads should be High Quality only. (22980)
 
-###SMRT Pipe - Long-Amplicon Analysis###
+###SMRT Pipe - Long Amplicon Analysis###
 
 * Too many reads are required to generate a reasonable consensus for more than 3 PCR products. (25717)
 * In a mixed population of 3 to 5 kb products, the software occasionally truncates a few hundred bases from the 5 kb products. (25688)
@@ -193,7 +193,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###SMRT Pipe - Mapping (BLASR)###
 * Made enhancement to the read mapping algorithm addressing a case where reads from sub-optimal data were mapping to extended genome coordinates. This fix affects the Resequencing and Base Modification analysis protocols. (25860)
 
-###SMRT Pipe - Long-Amplicon Analysis###
+###SMRT Pipe - Long Amplicon Analysis###
 * Fixed an issue where similar settings with sufficient coverage produced inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
 * Enhanced runtime and memory use by modifying the way memory is used by the suffix array. (25932)
 
@@ -224,7 +224,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * ``cmph5tools.py select`` now copies the entire movie table. (25913)
 * We **no longer** use local user versions of python packages. Instead, we **always** use the python version distributed with SMRT Analysis. (26067)
 
-###SMRT Pipe - Long-Amplicon Analysis###
+###SMRT Pipe - Long Amplicon Analysis###
 * The ``P_AmpliconAssembly`` module now also reports results when only **one** amplicon is found. (24990)
 
 ###SMRT Pipe - Reads of Inserts###
