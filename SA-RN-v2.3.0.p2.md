@@ -206,7 +206,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###Iso-Seq™ cDNA Analysis###
 * Reduced memory consumption. (26047)  
 
-**Note:** To avoid out-of-memory conditions, we now limit the number of SMRT Cell that can be included in single analysis job to **12**.
+**Note:** To avoid out-of-memory conditions, we now limit the number of SMRT Cells that can be included in single analysis job to **12**.
 
 * The ``P_IsoSeqCluster.py`` script now works correctly in single-node, non-distributed environments. (25943) 
 * The global ``NPROC`` value is now correctly applied, and used throughout secondary analysis. (26055)
