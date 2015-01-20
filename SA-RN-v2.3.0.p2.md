@@ -213,7 +213,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * The ``IcePostQuiver.py`` script no longer expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 
 ###BAM Resequencing Protocol###
-* Made improvements to optimize analysis speed. (25970)
+* Further optimizations of analysis speed. (25970)
 * The correct documentation is now included with the build. (25931)
 
 ###SMRT Pipe###
