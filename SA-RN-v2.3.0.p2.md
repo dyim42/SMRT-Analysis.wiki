@@ -204,7 +204,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ## <a name="p2"></a> Fixed Issues in v2.3.0.p2
 
 ###Iso-Seq™ cDNA Analysis###
-* Reduced memory consumption. In addition, default quality values used now throughout Iso-Seq™ analysis are the Phred-like **FastQ** values instead of **PacBio quality values** used in previous versions. (26047)  
+* Reduced memory consumption. In addition, the default quality values used throughout Iso-Seq™ analysis are now the Phred-like **FastQ** values instead of **PacBio quality values** used in previous versions. (26047)  
 
 **Note:** To avoid out-of-memory conditions, we now limit the number of SMRT Cells that can be included in single analysis job to **12**.
 
