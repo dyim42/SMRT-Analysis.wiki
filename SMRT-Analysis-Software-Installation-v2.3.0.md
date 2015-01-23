@@ -360,7 +360,7 @@ $SMRT_ROOT/current/analysis/etc/cluster/<JMS>/kill.tmpl
 ```
 
 #####Specifying the SGE Job Management System#####
-The install script will automatically discover the `queue name` and `parallel environment` name based on the SGE installed on your system.  If you want to configure or add options to the qsub command, you must edit the .tmp files manually.  For example, the default ``interactive.tmpl`` looks like the following:
+The install script will automatically discover the `queue name` and `parallel environment` name based on the SGE installed on your system.  If you want to configure or add options to the ``qsub`` command, you must edit the .tmp files manually.  For example, the default ``interactive.tmpl`` looks like the following:
 
 ```
 qsub -pe smp ${NPROC} -S /bin/bash -V -q secondary -N ${JOB_ID} -o ${STDOUT_FILE} -e ${STDERR_FILE} ${EXTRAS} ${CMD}
