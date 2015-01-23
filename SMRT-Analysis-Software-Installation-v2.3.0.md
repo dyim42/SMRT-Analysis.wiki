@@ -311,11 +311,11 @@ If the parent directory `$SMRT_ROOT` is **not** writable by the SMRT Analysis us
 ###Run the Installer###
 The installation script attempts to discover inputs when possible, and performs the following configurations: 
 
-1. Confirms valid non-root user that will own SMRT Pipe jobs and daemon processes.
+1. Confirms the valid non-root user that will own SMRT Pipe jobs and daemon processes.
 2. Performs hardware, OS, and software prerequisite checks.
 3. Identifies valid host names and IP addresses recognized by DNS.
-4. Specifies Tomcat web server **main** port and **shutdown** port numbers.
-5. Creates and verifies symbolic links to ``TMP`` and ``USERDATA`` directories.
+4. Specifies the Tomcat web server **main** port and **shutdown** port numbers.
+5. Creates and verifies symbolic links to the ``TMP`` and ``USERDATA`` directories.
 6. Specifies MySQL server settings and initializes the SMRT Portal database.
 7. Distributed/non-distributed SMRT Pipe jobs.
 8. Specifies Job Management System and related parameters for queues and parallel environments.
