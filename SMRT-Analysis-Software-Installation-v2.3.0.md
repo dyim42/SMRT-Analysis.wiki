@@ -98,7 +98,7 @@ When running on a cluster, **all** machines in the queue need to be able to see:
 
 ##Installation Instruction Conventions##
 
-In the instruction commands below, several environment variables are used and must be defined OR you must run the installation with the proper values substituted for these variables. These variables merely clarify where you have options during the installation process; they are **not** required during or after the install.
+In the commands below, several environment variables are used and must be defined, **or** you must run the installation with the proper values substituted for these variables. These variables merely clarify where you have options during the installation process; they are **not** required during or after the install.
 
 * ``SMRT_ROOT``: Full path to the directory in which SMRT Analysis is or will be installed.
 * ``SMRT_USER``: The user name of the user running the installation and SMRT Analysis daemons and tools; or the user name of the user in previous installs. This should be the same value as ``$(id -nu)``.
