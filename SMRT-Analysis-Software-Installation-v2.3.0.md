@@ -518,7 +518,7 @@ The script performs the following:
 1. Checks for running services, and stops them if necessary.
 1. Performs hardware, OS, and software prerequisite checks.
 1. Transfers the computing configurations from the previous installation.
-1. Performs Reference Repository upgrade check.
+1. Performs a Reference Repository upgrade check.
 1. Confirms and validates symbolic links to ``TMP`` and ``USERDATA`` directories.
 1. Upgrades the MySQL Database.
  
