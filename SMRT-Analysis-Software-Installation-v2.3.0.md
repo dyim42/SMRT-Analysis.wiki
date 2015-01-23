@@ -440,7 +440,7 @@ Register the administrative user and set up the SMRT Portal GUI:
 
 1. Use a web browser to launch SMRT Portal: `http://hostname:port/smrtportal`
 1. Click **Register** at the top right.
-1. Create a user named ``administrator`` (all lowercase). This user is special, as it is the only user that does **not** require activation on creation.
+1. Create a user named ``administrator`` (all lowercase). This user is special - it is the only user that does **not** require activation on creation.
 1. Enter the user name ``administrator``.
 1. Enter an email address. All administrative emails, such as new user registrations, are sent to this address.
 1. Enter, then confirm the password.
