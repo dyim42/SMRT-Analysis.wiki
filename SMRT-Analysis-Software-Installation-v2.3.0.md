@@ -550,7 +550,7 @@ $SMRT_ROOT/admin/bin/kodosd start
 ###Remote Storage Issues###
 In several installations, there were problems with the mysql portion of the installation due to the inability of the mysql scripts to change ownership (and possibly to change permissions) of files in ``$SMRT_ROOT/userdata/runtime/tmp``. In each case, ``userdata`` was linked to remote NFS storage where the problem could be demonstrated with simple tests like creating a temporary file and running ``chown`` on it. 
 
-The best method to resolve this problem is to fix the storage issue, but you can use the following workaround instead:
+The **best** way to resolve this problem is to fix the storage issue, but you can use the following workaround instead:
 
 ```
 SMRT_ROOT=<customer_specific>
