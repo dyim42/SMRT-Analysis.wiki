@@ -216,6 +216,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Further optimizations of analysis speed. (25970)
 * The correct documentation is now included with the build. (25931)
 
+###Base Modification Detection###
+* Fixed a rare failure in low complexity regions. (26065)
+
 ###SMRT Pipe###
 * Quiver no longer truncates reference names in the ``variants.gff`` file. (26010)
 * ``PacBio.Consensus`` now loads the correct sequencing chemistry. (25976)
