@@ -122,7 +122,7 @@ SMRT_GROUP=smrtanalysis
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
 ```
 wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis_2.3.0.140936.run
-wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis-patch_2.3.0.140936.p1.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis-patch_2.3.0.140936.p2.run 
 ```
  
 ##Installation Summary##
@@ -143,7 +143,7 @@ sudo chown $SMRT_USER:$SMRT_GROUP $SMRT_ROOT
 Run the installation:
 ```
 su -l $SMRT_USER
-bash smrtanalysis_2.3.0.140936.run -p smrtanalysis-patch_2.3.0.140936.p1.run --rootdir $SMRT_ROOT
+bash smrtanalysis_2.3.0.140936.run -p smrtanalysis-patch_2.3.0.140936.p2.run --rootdir $SMRT_ROOT
 ```
 
 Start the SMRT Analysis daemons:
@@ -295,7 +295,7 @@ Pacific Biosciences has explicitly validated **Sun Grid Engine (SGE)**, and prov
 Download SMRT Analysis from PacBio DevNet (http://www.pacbiodevnet.com):
 ```
 wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis_2.3.0.140936.run
-wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis-patch_2.3.0.140936.p1.run
+wget https://s3.amazonaws.com/files.pacb.com/software/smrtanalysis/2.3.0/smrtanalysis-patch_2.3.0.140936.p2.run 
 ```
 
 ###Create the SMRT Analysis User###
@@ -346,7 +346,7 @@ The installation script attempts to discover inputs when possible, and performs 
 If installing **after** a patch was released for the software, you can install **both** the software and the patch in one command using the ``-p`` option:
 
   ```
-  bash smrtanalysis_2.3.0.140936.run -p smrtanalysis-patch_2.3.0.140936.p1.run --rootdir $SMRT_ROOT
+  bash smrtanalysis_2.3.0.140936.run -p smrtanalysis-patch_2.3.0.140936.p2.run --rootdir $SMRT_ROOT
   ```
 
 
@@ -531,7 +531,7 @@ The upgrade script does **not** port over protocols that were defined in previou
 ####Applying Patches During Upgrade####
 
  ```
- $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-patch_2.3.0.140936.p1.run smrtanalysis_2.3.0.140936.run
+ $SMRT_ROOT/admin/bin/smrtupdater -p smrtanalysis-patch_2.3.0.140936.p2.run smrtanalysis_2.3.0.140936.run
  ```
 
 ###Start the SMRT Analysis Services###
