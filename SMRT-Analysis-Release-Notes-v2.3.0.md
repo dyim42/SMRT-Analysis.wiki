@@ -5,6 +5,7 @@
 * [Fixed Issues in v2.3.0] (#Fixed)
 * [Known Issues in v2.3.0] (#Known)
 * [Fixed Issues in v2.3.0.p1] (#p1)
+* [Fixed Issues in v2.3.0.p2] (#p2)
 
 ## <a name="Intro"></a> Introduction
 
@@ -20,7 +21,7 @@ For installation instructions, see [SMRT Analysis Software Installation](https:/
 
 * **Quiver** is trained for the new P6 Polymerase with C4 Sequencing Chemistry.
 
-* **Long-Amplicon Analysis**:
+* **Long Amplicon Analysis**:
      * HLA class II support
      * Support for amplicons with greater range of lengths (3-9 kb) and mixed amplicon sizes
      * Barcoding - new options: 
@@ -110,7 +111,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###SMRT Pipe - Barcoding##
 *  The default barcoding mode is ``symmetric``. (25309)
 
-###SMRT Pipe - Long-Amplicon Analysis###
+###SMRT Pipe - Long Amplicon Analysis###
 * Rare alleles were not being consistently detected. (24412)
 * Added a maximum subread length filter to help with filtering out concatemer sequences. (24698)
 * Added barcode score filtering. (25345)
@@ -129,14 +130,13 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Pipe - Iso-Seq™ cDNA Analysis ###
 * Iterative clustering was using too much memory in multiprocessing mode. (25580)
-* The ``IcePostQuiver.py`` script expects SGE Job Management System output when running under the LSF Job Management System. (25577)
 * Added human-readable annotations to unpolished and polished isoform IDs. (25513)
 * Added a command-line-only ``--detect_chimera_nfl`` option to detect chimeric reads among non-full-length reads in ``pbtranscript classify``. (25210)
 * Added  ``ice_fa2fq.py`` (available from the command-line) to convert an ICE FASTA file containing CCS reads to a FASTQ file. This allows use of input/output FASTQ format with ``pbtranscript.py classify``. (25125)
 * The polishing step failed, but all jobs actually finished. (25077)
 * ``pls2fasta`` failed with input file paths containing white space. (25204)
 
-###SMRT Pipe - Assembly##
+###SMRT Pipe - Assembly###
 * ``RS_HGAP_Assembly.2`` and ``RS_HGAP_Assemby.3`` jobs failed when the "Use only unambiguously mapped reads" was unchecked. (25070) 
 * Copying HGAP protocols from an older job added an extra character to the protocol name. (25024)
 
@@ -170,7 +170,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 * The pre-filter reads should be High Quality only. (22980)
 
-###SMRT Pipe - Long-Amplicon Analysis###
+###SMRT Pipe - Long Amplicon Analysis###
 
 * Too many reads are required to generate a reasonable consensus for more than 3 PCR products. (25717)
 * In a mixed population of 3 to 5 kb products, the software occasionally truncates a few hundred bases from the 5 kb products. (25688)
@@ -193,7 +193,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###SMRT Pipe - Mapping (BLASR)###
 * Made enhancement to the read mapping algorithm addressing a case where reads from sub-optimal data were mapping to extended genome coordinates. This fix affects the Resequencing and Base Modification analysis protocols. (25860)
 
-###SMRT Pipe - Long-Amplicon Analysis###
+###SMRT Pipe - Long Amplicon Analysis###
 * Fixed an issue where similar settings with sufficient coverage produced inconsistent results for dinucleotide regions, depending on minor differences in selection of input reads. (25683)
 * Enhanced runtime and memory use by modifying the way memory is used by the suffix array. (25932)
 
@@ -201,7 +201,43 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * ``Isoseq_cluster`` analysis parameters: Renamed compute parallelization parameter from “Chunks” to "Parallel Tasks" for clarity. (25839)
 * Fixed an issue that caused a ``pbtranscript.py`` exception during ``RS_IsoSeq`` jobs. (25888) 
 
+## <a name="p2"></a> Fixed Issues in v2.3.0.p2
+
+###Iso-Seq™ cDNA Analysis###
+* Reduced memory consumption. In addition, the default quality values used throughout Iso-Seq™ analysis are now the Phred-like **FastQ** values instead of **PacBio quality values** used in previous versions. (26047)  
+
+**Note:** To avoid out-of-memory conditions, we now limit the number of SMRT Cells that can be included in single analysis job to **12**.
+
+* The ``P_IsoSeqCluster.py`` script now works correctly in single-node, non-distributed environments. (25943) 
+* The global ``NPROC`` value is now correctly applied, and used throughout secondary analysis. (26055)
+* The ``IcePostQuiver.py`` script no longer expects SGE Job Management System output when running under the LSF Job Management System. (25577)
+
+###BAM Resequencing###
+* Further optimizations of analysis speed. (25970)
+* The correct documentation is now included with the build. (25931)
+
+###Base Modification Detection###
+* Fixed a rare failure in low complexity regions. (26065)
+
+###SMRT Pipe###
+* Quiver no longer truncates reference names in the ``variants.gff`` file. (26010)
+* ``PacBio.Consensus`` now loads the correct sequencing chemistry. (25976)
+* Temporary directories are now correctly created. (25996)
+* The speed of ``ConsensusTools`` is improved. (25725)
+* ``cmph5tools.py select`` now copies the entire movie table. (25913)
+* We **no longer** use local user versions of python packages. Instead, we **always** use the python version distributed with SMRT Analysis. (26067)
+
+###SMRT Pipe - Long Amplicon Analysis###
+* The ``P_AmpliconAssembly`` module now also reports results when only **one** amplicon is found. (24990)
+
+###SMRT Pipe - Reads of Inserts###
+*  Added a command-line option to bypass palindrome filtering; SMRT Pipe now reports **why** reads failed CCS filtering instead of a single count of all failed reads. (26009)
+
+###SMRT Portal/SMRT View###
+* Updated the security certificate used to sign the code for both SMRT Portal and SMRT View. (26052)
+* **Unchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox now runs the clustering algorithm, as expected. (25963)
+
 ***
 
-For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
-**P/N 100-382-300-01**
+For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2015, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
+**P/N 100-382-300-02**
