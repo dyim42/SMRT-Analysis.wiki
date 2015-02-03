@@ -89,7 +89,7 @@ When running on a cluster, **all** machines in the queue need to be able to see:
 * A 64-bit Linux machine with a ``libc`` version greater than 2.5.
 * Installing as the **same** non-root user (``SMRT_USER``) that will be used to run the system.
 * If upgrading, the **same** user with the same root directory (``SMRT_ROOT``) as used previously.
-* The ``SMRT_USER`` has full permissions in the file system in the ``SMRT_ROOT`` directory and in all linked directories for ``tmpdir`` and ``userdata``. (Common problems include NFS setup problems, ACLs, and so on.)
+* The ``SMRT_USER`` has full permissions in the file system in the ``SMRT_ROOT`` directory and in all linked directories for ``tmpdir`` and ``userdata`` and can lock files in these file systems. (Common problems include NFS setup problems, ACLs, and so on.)
 * When running in distributed mode, all other nodes have the **same path** for ``SMRT_ROOT`` and for all linked directories.
 * During the installation, no other daemons are running on the same ports chosen for the Tomcat and MySQL servers.
 
