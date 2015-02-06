@@ -16,7 +16,7 @@ $SMRT_ROOT/admin/bin/smrtportald-initd stop
 $SMRT_ROOT/admin/bin/kodosd stop
 ```
 
-#####Backup existing v2.3 installation directory (this can be removed once the new installation has be verified):#####
+#####Backup existing v2.3 installation directory.  (this can be removed once the new installation has be verified):#####
 
 ```
 sudo mv $SMRT_ROOT/install/smrtanalysis_2.3.0.140936 $MSRT_ROOT/install/smrtanalysis_2.3.0.140936.bak
@@ -38,7 +38,7 @@ $SMRT_ROOT/admin/bin/kodosd start
 #####Uncompress DB dumpfile.  Note that the timestamp for your most recent DB dumpfile will be different:#####
 
 ```
-gunzip $SMRT_ROOT/userdata/database/mysql.archive-20150206_052701/backup/2.3.0.140936/smrtportal-2.3.0.140936.backup.20150130_004701.sql
+gunzip $SMRT_ROOT/userdata/database/mysql.archive-20150206_052701/backup/2.3.0.140936/smrtportal-2.3.0.140936.backup.20150130_004701.sql.gz
 ```
 
 #####Reimport latest DB backup, retaining users, groups, and job history:#####
