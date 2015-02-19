@@ -1545,6 +1545,120 @@ There are many more options for reference management. Consult the MAN page entry
 To learn more about what is being stored in the reference entries, look at the directory containing a reference entry. You will find a metadata description (``reference.info.xml``) of the reference and its associated files. For example, various static indices for BLASR and SMRT View are stored in the sequence directory along with the FASTA sequence.
 
 
+## Understanding the SMRT Pipe Workflow ##
+
+The best way to understand how the various scripts and commands interact within a SMRTPipe protocol is to run an analysis in SMRT Portal, then look inside the `workflow` directory for your completed job.
+
+Here is an example from HGAP.3:
+
+```
+workflow/
+├── P_AssembleUnitig
+│   ├── genFrgFile.sh
+│   ├── getUnitigs.sh
+│   ├── runCaToUnitig.sh
+│   ├── unitigConsensus_001of005.sh
+│   ├── unitigConsensus_002of005.sh
+│   ├── unitigConsensus_003of005.sh
+│   ├── unitigConsensus_004of005.sh
+│   ├── unitigConsensus_005of005.sh
+│   ├── unitigConsensus.unitigs.Scatter.sh
+│   ├── unitigConsensus.utgConsensus.Gather.sh
+│   └── writeRunCASpec.sh
+├── P_AssemblyPolishing
+│   ├── callConsensus.sh
+│   ├── enrichAlnSummary.sh
+│   ├── polishedJsonReport.sh
+│   ├── topCorrectionsJsonReport.sh
+│   ├── variantsJsonReport.sh
+│   └── zipPolishedFasta.sh
+├── P_Fetch
+│   ├── adapterRpt.sh
+│   ├── overviewRpt.sh
+│   └── toFofn.sh
+├── P_Filter
+│   ├── filter_001of003.sh
+│   ├── filter_002of003.sh
+│   ├── filter_003of003.sh
+│   ├── filter.rgnFofn.Gather.sh
+│   ├── filter.summary.Gather.sh
+│   ├── subreads_001of003.sh
+│   ├── subreads_002of003.sh
+│   ├── subreads_003of003.sh
+│   ├── subreads.subreadFastq.Gather.sh
+│   ├── subreads.subreads.Gather.sh
+│   └── subreadSummary.sh
+├── P_FilterReports
+│   ├── loadingRpt.sh
+│   ├── statsRpt.sh
+│   └── subreadRpt.sh
+├── P_Mapping
+│   ├── align_001of003.sh
+│   ├── align_002of003.sh
+│   ├── align_003of003.sh
+│   ├── align.cmpH5.Gather.sh
+│   ├── align.plsFofn.Scatter.sh
+│   ├── covGFF.sh
+│   ├── gff2Bed.sh
+│   ├── repack.sh
+│   ├── samBam.sh
+│   ├── sort.sh
+│   └── unmapped.sh
+├── P_MappingReports
+│   ├── coverageJsonReport.sh
+│   └── statsJsonReport.sh
+├── P_PreAssemblerDagcon
+│   ├── filterLongReadsByLength.sh
+│   ├── hgapAlignForCorrection_001of006.sh
+│   ├── hgapAlignForCorrection_002of006.sh
+│   ├── hgapAlignForCorrection_003of006.sh
+│   ├── hgapAlignForCorrection_004of006.sh
+│   ├── hgapAlignForCorrection_005of006.sh
+│   ├── hgapAlignForCorrection_006of006.sh
+│   ├── hgapAlignForCorrection.blasrM4Fofn.Gather.sh
+│   ├── hgapAlignForCorrection.blasrM4.Gather.sh
+│   ├── hgapAlignForCorrection.target.Scatter.sh
+│   ├── hgapCorrection_001of006.sh
+│   ├── hgapCorrection_002of006.sh
+│   ├── hgapCorrection_003of006.sh
+│   ├── hgapCorrection_004of006.sh
+│   ├── hgapCorrection_005of006.sh
+│   ├── hgapCorrection_006of006.sh
+│   ├── hgapCorrection.fasta.Gather.sh
+│   ├── hgapCorrection.fastq.Gather.sh
+│   ├── hgapFilterM4_001of006.sh
+│   ├── hgapFilterM4_002of006.sh
+│   ├── hgapFilterM4_003of006.sh
+│   ├── hgapFilterM4_004of006.sh
+│   ├── hgapFilterM4_005of006.sh
+│   ├── hgapFilterM4_006of006.sh
+│   ├── hgapFilterM4.blasrM4Filtered.Gather.sh
+│   └── preAssemblerJsonReport.sh
+├── P_ReferenceUploader
+│   └── runUploaderUnitig.sh
+├── Workflow.details.dot
+├── Workflow.details.html
+├── Workflow.details.svg
+├── Workflow.profile.html
+├── Workflow.rdf
+├── Workflow.summary.dot
+├── Workflow.summary.html
+└── Workflow.summary.svg
+
+9 directories, 82 files
+```
+
+The workflow task subdirectories, prefixed with `P_`, contain all the shell scripts created for the analysis.  Inside those scripts are the input(s), output(s) and the actual commands to tools, like `blasr`, `GenomicConsensus`, `runCA`, etc.
+
+At the top level, the `Workflow.*` files have a SVG graphical output of the workflow DAG, diagramming how each script and outputs interact as part of the overall workflow.
+
+`Workflow*.html` files can be opened in a web browser, and each node in the DAG can be clicked to reveal the script, or log file for that task.  The job directory may need to be copied to a location on the file system that can be opened from the browser to view in this fashion.
+
+To view the execution order of the tasks, run this command on either `smrtpipe.log` or `master.log`:
+
+`grep 'smrtpipe.status refreshTargets' ./master.log`
+
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2014, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
