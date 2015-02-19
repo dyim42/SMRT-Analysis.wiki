@@ -51,6 +51,7 @@
 * [Building the SMRT Pipe tools manually, without SMRT Portal, SMRT View, or Kodos] (#Build_SPTools)
 * [SMRT Pipe File Structure] (#Files)
 * [The Reference Repository] (#RefRep)
+* [Understanding the SMRT Pipe Workflow] (#understanding-the-smrt-pipe-workflow)
 
 ## <a name="Intro"></a> Introduction
 
