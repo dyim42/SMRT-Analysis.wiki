@@ -19,7 +19,7 @@ $SMRT_ROOT/admin/bin/kodosd stop
 #####Backup existing v2.3 installation directory.:#####
 
 ```
-sudo mv $SMRT_ROOT/install/smrtanalysis_2.3.0.140936 $MSRT_ROOT/install/smrtanalysis_2.3.0.140936.bak
+sudo mv $SMRT_ROOT/install/smrtanalysis_2.3.0.140936 $SMRT_ROOT/install/smrtanalysis_2.3.0.140936.bak
 ```
 _This directory can be removed once the new installation has been verified and failure analysis has been completed._
 
