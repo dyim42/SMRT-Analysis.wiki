@@ -1548,7 +1548,7 @@ To learn more about what is being stored in the reference entries, look at the d
 
 ## Understanding the SMRT Pipe Workflow ##
 
-The best way to understand how the various scripts and commands interact within a SMRTPipe protocol is to run an analysis in SMRT Portal, then look inside the `workflow` directory for your completed job.
+One way to understand how the various scripts and commands interact within a SMRT Pipe protocol is to run an analysis in SMRT Portal, then look inside the `workflow` directory for your completed job.
 
 Here is an example from HGAP.3:
 
