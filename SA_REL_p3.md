@@ -248,6 +248,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Pipe###
 * Fixed an issue where CCS recalls the adapters unnecessarily. This change enables asymmetric adapters to be used with CCS. (25611)
+* allow at least tenth-of-percent precision on "ROI" predicted accuracy filter
 
 ###SMRT Pipe - Long Amplicon Analysis###
 * Now ignores ends when performing duplicateOf checks. (26326)
@@ -260,7 +261,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Changed the default trim setting on ``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended 16bp barcode set. (26153)
 
 ###SMRT Portal###
-* The ``RS_ReadsOfInserts`` Protocol Settings dialog's ``Minimum Full Passes`` option now allows you to specify more than 10. (26109)
+* Made several changes to the ``RS_ReadsOfInserts`` Protocol Settings dialog options:
+  *  ``Minimum Full Passes`` option now allows you to specify more than 10. (26109)
+  *  ``Minimum Predicted Accuracy`` option now allows you to specify accuracy to the 10th of percent, such as ``99.5``. (26109)
 
 ***
 
