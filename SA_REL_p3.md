@@ -263,7 +263,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###SMRT Portal###
 * Made several changes to the ``RS_ReadsOfInserts`` Protocol Settings dialog options:
   *  ``Minimum Full Passes`` option now allows you to specify more than 10. (26109)
-  *  ``Minimum Predicted Accuracy`` option now allows you to specify accuracy to the 10th of percent, such as ``99.5``. (26109)
+  *  ``Minimum Predicted Accuracy`` option now allows you to specify accuracy to the 10th of percent, such as ``99.5``. (26190)
 
 ***
 
