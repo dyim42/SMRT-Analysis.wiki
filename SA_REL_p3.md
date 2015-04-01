@@ -243,6 +243,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###Installation/Upgrade###
 * Added new Tech Support scripts to provide data collection and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
 
+###Iso-Seq™ cDNA Analysis###
+* Updated the included version of GMAP to fix an issue that caused Iso-Seq™ Analysis failure. (26168)
+
 ###SMRT Pipe - Long Amplicon Analysis###
 * Now ignores ends when performing duplicateOf checks. (26326)
 * Fixed an issue where variable length 4-mer repeats were being generated when chemistry and/or parameters were changed. (26324)
