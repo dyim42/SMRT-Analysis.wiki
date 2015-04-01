@@ -244,7 +244,10 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Added new Tech Support scripts to provide data collection and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
 
 ###Iso-Seq™ cDNA Analysis###
-* Updated the included version of GMAP to fix an issue that caused Iso-Seq™ Analysis failure. (26168)
+* Updated the included version of ``GMAP`` to fix an issue that caused Iso-Seq™ Analysis failure. (26168)
+
+###SMRT Pipe###
+* Fixed an issue where CCS recalls the adapters unnecessarily. This change enables asymmetric adapters to be used with CCS. (25611)
 
 ###SMRT Pipe - Long Amplicon Analysis###
 * Now ignores ends when performing duplicateOf checks. (26326)
@@ -255,6 +258,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Pipe - Barcoding###
 * Changed the default trim setting on ``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended 16bp barcode set. (26153)
+
+###SMRT Portal###
+* The ``RS_ReadsOfInserts`` Protocol Settings dialog's ``Minimum Full Passes`` option now allows you to specify more than 10. (26109)
 
 ***
 
