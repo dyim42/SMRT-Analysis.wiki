@@ -244,7 +244,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Added new Technical Support scripts to provide data collection and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
 
 ###Iso-Seq™ cDNA Analysis###
-* Updated the included version of ``GMAP`` to fix an issue that caused Iso-Seq™ analysis to fail. (26168)
+* Updated ``GMAP`` to 2014-12-21 to fix an issue that caused Iso-Seq™ analysis to fail. (26168)
 
 ###SMRT Pipe###
 * Fixed an issue where CCS recalled the adapters unnecessarily. This enables asymmetric adapters to be used with CCS. (25611)
