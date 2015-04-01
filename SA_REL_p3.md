@@ -247,14 +247,14 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Upgraded GMAP to 2014-12-21 to fix an issue that caused Iso-Seq™ analysis to fail. (26168)
 
 ###SMRT Pipe###
-* Fixed an issue where CCS recalled the adapters unnecessarily. This enables asymmetric adapters to be used with CCS. (25611)
+* CCS no longer recalls adapters unnecessarily. This enables asymmetric adapters to be used with CCS. (25611)
 
 ###SMRT Pipe - Long Amplicon Analysis###
 * Now ignores ends when performing checks for duplicates. (26326)
-* Fixed an issue where variable-length 4-mer repeats were being generated when chemistry and/or parameters were changed. (26324)
+* Variable-length 4-mer repeats are no longer generated when chemistry and/or parameters are changed. (26324)
 
 ###SMRT Pipe - Minor Variants###
-* Fixed an issue where references that included lowercase bases did not work. (26238)
+* References that include lowercase bases work correctly. (26238)
 
 ###SMRT Pipe - Barcoding###
 * Changed the default trim setting on ``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended 16 base pair barcode set. (26153)
