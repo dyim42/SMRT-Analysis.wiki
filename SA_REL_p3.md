@@ -241,29 +241,28 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ## <a name="p3"></a> Fixed Issues in v2.3.0.p3
 
 ###Installation/Upgrade###
-* Added new Tech Support scripts to provide data collection and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
+* Added new Technical Support scripts to provide data collection and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
 
 ###Iso-Seq™ cDNA Analysis###
-* Updated the included version of ``GMAP`` to fix an issue that caused Iso-Seq™ Analysis failure. (26168)
+* Updated the included version of ``GMAP`` to fix an issue that caused Iso-Seq™ analysis to fail. (26168)
 
 ###SMRT Pipe###
-* Fixed an issue where CCS recalls the adapters unnecessarily. This change enables asymmetric adapters to be used with CCS. (25611)
-* allow at least tenth-of-percent precision on "ROI" predicted accuracy filter
+* Fixed an issue where CCS recalled the adapters unnecessarily. This enables asymmetric adapters to be used with CCS. (25611)
 
 ###SMRT Pipe - Long Amplicon Analysis###
-* Now ignores ends when performing duplicateOf checks. (26326)
-* Fixed an issue where variable length 4-mer repeats were being generated when chemistry and/or parameters were changed. (26324)
+* Now ignores ends when performing checks for duplicates. (26326)
+* Fixed an issue where variable-length 4-mer repeats were being generated when chemistry and/or parameters were changed. (26324)
 
 ###SMRT Pipe - Minor Variants###
 * Fixed an issue where references that included lowercase bases did not work. (26238)
 
 ###SMRT Pipe - Barcoding###
-* Changed the default trim setting on ``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended 16bp barcode set. (26153)
+* Changed the default trim setting on ``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended 16 base pair barcode set. (26153)
 
 ###SMRT Portal###
-* Made several changes to the ``RS_ReadsOfInserts`` Protocol Settings dialog options:
-  *  ``Minimum Full Passes`` option now allows you to specify more than 10. (26109)
-  *  ``Minimum Predicted Accuracy`` option now allows you to specify accuracy to the 10th of percent, such as ``99.5``. (26190)
+* Made changes to the ``RS_ReadsOfInserts`` Protocol Settings dialog options:
+  *  ``Minimum Full Passes`` now allows you to specify more than 10. (26109)
+  *  ``Minimum Predicted Accuracy`` now allows you to specify accuracy to the 10th of percent, such as ``99.5``. (26190)
 
 ***
 
