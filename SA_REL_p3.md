@@ -240,6 +240,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="p3"></a> Fixed Issues in v2.3.0.p3
 
+###Installation/Upgrade###
+* Added new Tech Support scripts to provide data collection and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
+
 ###SMRT Pipe - Long Amplicon Analysis###
 * Now ignores ends when performing duplicateOf checks. (26326)
 * Fixed an issue where variable length 4-mer repeats were being generated when chemistry and/or parameters were changed. (26324)
