@@ -242,6 +242,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Pipe - Long Amplicon Analysis###
 * Now ignores ends when performing duplicateOf checks. (26326)
+* Fixed an issue where variable length 4-mer repeats were being generated when chemistry and/or parameters were changed. (26324)
 
 ***
 
