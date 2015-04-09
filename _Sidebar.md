@@ -1,6 +1,6 @@
 **Main Links**
 ---
-* [Main Page](Home)
+* [Home](Home)
 * [Downloads](http://www.pacbiodevnet.com)
 * [Documentation](Official-Documentation)
 
