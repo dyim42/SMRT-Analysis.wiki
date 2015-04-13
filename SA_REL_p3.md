@@ -263,7 +263,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Made changes to the ``RS_ReadsOfInserts`` Protocol Settings dialog options:
   *  ``Minimum Full Passes`` now allows you to specify more than 10. (26109)
   *  ``Minimum Predicted Accuracy`` now allows you to specify accuracy to the 10th of percent, such as ``99.5``. (26190)
-
+* Increased the default minimum barcode score to 22. This provides support for the latest 16 bp barcodes. (26343)
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2015, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
