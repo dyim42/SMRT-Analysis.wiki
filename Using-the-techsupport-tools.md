@@ -16,5 +16,6 @@ The most common command that you will be asked to run gathers configuration and 
 
 ```
 SMRT_ROOT=<your smrtanalysis installation root dir>
+$SMRT_ROOT/admin/bin/techsupport --action get_techsupport_update
 $SMRT_ROOT/admin/bin/techsupport --action show_tech_support
 ```
