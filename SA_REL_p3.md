@@ -262,13 +262,10 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Lowercase references are now supported. (26238)
 
 ###SMRT Pipe - Barcoding###
-* Changed the default trim setting on ``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended 16 base pair barcode set. (26153)
-
-###SMRT Portal###
-* Made changes to the ``RS_ReadsOfInserts`` Protocol Settings dialog options:
-  *  ``Minimum Full Passes`` now allows you to specify more than 10. (26109)
-  *  ``Minimum Predicted Accuracy`` now allows you to specify accuracy to the 10th of percent, such as ``99.5``. (26190)
-* Increased the default minimum barcode score to ``22`` to reflect the recommended 16 base pair barcode set. (26343)
+* Set the default minimum barcode score to ``22`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set*. (26343)
+* Changed the default trim setting for``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set*. (26153)
+* The Default file containing the barcode sequences now contains the sequences for the Pacific Biosciences 96 barcodes kit. (26373) 
+  **Note**: The default value is selected to support 16 base pairs barcodes such as that for Pacific Biosciences. If you use different-length barcodes, change the minimum barcode score value accordingly. 
 
 ***
 
