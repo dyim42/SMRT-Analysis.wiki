@@ -241,15 +241,15 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ## <a name="p3"></a> Fixed Issues in v2.3.0.p3
 
 ###Installation/Upgrade###
-* Added new Technical Support scripts to provide data collection and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
+* Added new Technical Support scripts to provide troubleshooting ability in case of analysis failure. The scripts enable the collection of data about analysis set-up, data collection, and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
 
 ###Iso-Seq™ cDNA Analysis###
-* Upgraded GMAP to 2014-12-21 to fix an issue that caused Iso-Seq™ analysis to fail. (26168)
+* Upgraded GMAP to version 2014-12-21 to fix an issue that caused Iso-Seq™ analysis to fail. (26168)
 
 ###SMRT Pipe###
 * CCS no longer recalls adapters unnecessarily, enabling the use of asymmetric adapters with CCS. (25611)
 * CCS filtering was improved. **<??>** (26261)
-* P6 part numbers are now correctly recognized. (26353) 
+* P6 part numbers for binding and sequencing kits are now correctly recognized. (26353) 
 
 ###SMRT Pipe - Long Amplicon Analysis###
 * Now ignores ends when performing checks for duplicates. (26326)
