@@ -241,7 +241,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="p3_enh"></a> Enhancements in v2.3.0.p3
 ###Circular Consensus Sequence Analysis###
-* <List here>
+* List here the algorithm changes
 
 ## <a name="p3"></a> Fixed Issues in v2.3.0.p3
 
