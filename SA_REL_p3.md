@@ -241,7 +241,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ## <a name="p3_enh"></a> Enhancements in v2.3.0.p3
 ###Circular Consensus Sequence Analysis###
-<List here>
+* <List here>
 
 ## <a name="p3"></a> Fixed Issues in v2.3.0.p3
 
@@ -256,9 +256,6 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Changed the default trim setting for``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set*. (26153)
 * The Default file containing the barcode sequences now contains the sequences for the Pacific Biosciences 96 barcodes kit. (26373)  **Note**: The default value is selected to support 16 base pairs barcodes such as that for Pacific Biosciences. If you use different-length barcodes, change the minimum barcode score value accordingly. 
 
-###Installation/Upgrade###
-* Added new Technical Support scripts to provide troubleshooting ability in case of analysis failure. The scripts enable the collection of data about analysis set-up, data collection, and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
-
 ###Iso-Seq™ cDNA Analysis###
 * Upgraded GMAP to version 2014-12-21 to fix an issue that caused Iso-Seq™ analysis to fail. (26168)
 
@@ -270,6 +267,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###SMRT Pipe - Minor Variants###
 * Lowercase references are now supported. (26238)
+
+###Installation/Upgrade###
+* Added new Technical Support scripts to provide troubleshooting ability in case of analysis failure. The scripts enable the collection of data about analysis set-up, data collection, and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
 
 ***
 
