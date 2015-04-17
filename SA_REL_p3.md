@@ -6,6 +6,7 @@
 * [Known Issues in v2.3.0] (#Known)
 * [Fixed Issues in v2.3.0.p1] (#p1)
 * [Fixed Issues in v2.3.0.p2] (#p2)
+* [Enhancements in v2.3.0.p3] (#p3_enh)
 * [Fixed Issues in v2.3.0.p3] (#p3)
 
 ## <a name="Intro"></a> Introduction
@@ -237,6 +238,10 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ###SMRT Portal/SMRT View###
 * Updated the security certificate used to sign the code for both SMRT Portal and SMRT View. (26052)
 * **Unchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox now runs the clustering algorithm, as expected. (25963)
+
+## <a name="p3_enh"></a> Enhancements in v2.3.0.p3
+###Circular Consensus Sequence Analysis###
+<List here>
 
 ## <a name="p3"></a> Fixed Issues in v2.3.0.p3
 
