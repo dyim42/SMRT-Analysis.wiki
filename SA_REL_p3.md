@@ -281,29 +281,29 @@ CCS analysis now generates a table at the end of each run with information of al
 ```
 Result Report for the 163482 Zmws processed                	
 Zmw Result                                          #-Zmws 	%-Zmws
-Successful - Quiver consensus found                 8554   	5.23%
+Successful - Quiver consensus found                 8554   	 5.23%
 Successful - But only 1 region, no true consensus   0      	 0.00%
 Failed - Exception thrown                           0      	 0.00%
 Failed - ZMW was not productive                     127058 	77.72%
 Failed - Outside of SNR ranges                      355    	 0.22%
 Failed - No insert regions found                    3      	 0.00%
-Failed - Not enough full passes                     22243  	 13.61%
+Failed - Not enough full passes                     22243       13.61%
 Failed - Insert length too small                    0      	 0.00%
-Failed - Post POA requirements not met              1952   	1.19%
-Failed - CCS Read below predicted accuracy          3073   	1.88%
-Failed - CCS Read was palindrome                    36     	0.02%
+Failed - Post POA requirements not met              1952   	 1.19%
+Failed - CCS Read below predicted accuracy          3073   	 1.88%
+Failed - CCS Read was palindrome                    36     	 0.02%
 Failed - CCS Read below SNR threshold               0      	 0.00%
 Failed - CCS Read too short or long                 208    	 0.13%
 
 ```
 Note that not all ZMWs produce CCS reads. A ZMW’s data will **not** be reported as a CCS read if any of the following filtering criteria apply:  
-* An initial template of sufficient quality could not be generated from the subreads (when data is  noisy and no consensus appeared)
-* The read was below predicted accuracy thresholds or user specified criteria
-* The read appeared to come from 2 enyzmes polymerizing from 2 templates in the same ZMW
-* No insert regions were found
-* The template in between inserts was too short (<5 bp)
+* An initial template of sufficient quality could not be generated from the subreads. (This is when data is noisy and no consensus appeared.)
+* The read was below predicted accuracy thresholds or user-specified criteria.
+* The read appeared to come from 2 enyzmes polymerizing from 2 templates in the same ZMW.
+* No insert regions were found.
+* The template in between inserts was too short (<5 bp).
 * The read appeared palindromic (designed to filter out reads with missed adapter calls)
-* A rare event caused a programatic exception to be thrown while the read was being processed (will also generate an error message)
+* A rare event caused a programatic exception to be thrown while the read was being processed. (This will also generate an error message.)
 
 
 ***
