@@ -245,7 +245,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
    * The **Minimum Predicted Accuracy** option now accepts Q30 data.
       * To use this in SMRT Portal: In the Reads of Inserts protocol, set the **Minimum Predicted Accuracy** filtering parameter value to ``99.9`` .
       * To use this on the command line: ``% ConsensusTools.sh CircularConsensus .... --minPredictedAccuracy=99.9`` 
-* When used through the command line, CCS now outputs an aggregated report at the end of each run indicating the total yield of CCS reads and the percentage of ZMWs that were filtered out by various criteria.
+* When used through the command line, CCS now outputs an [aggregated report] (#CCS_RPT) at the end of each run indicating the total yield of CCS reads and the percentage of ZMWs that were filtered out by various criteria.
 
 ## <a name="p3"></a> Fixed Issues in v2.3.0.p3
 
@@ -274,6 +274,37 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 
 ###Installation/Upgrade###
 * Added new Technical Support scripts to provide troubleshooting ability in case of analysis failure. The scripts enable the collection of data about analysis set-up, data collection, and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
+
+###<a name="CCS_RPT"></a> Aggregated CCS Report###
+CCS analysis now generates a table at the end of each run with information of all filters applied for excluding ZMWs from the aggregate report.
+
+```
+Result Report for the 163482 Zmws processed                	
+Zmw Result                                          #-Zmws 	%-Zmws
+Successful - Quiver consensus found                 8554   	5.23%
+Successful - But only 1 region, no true consensus   0      	 0.00%
+Failed - Exception thrown                           0      	 0.00%
+Failed - ZMW was not productive                     127058 	77.72%
+Failed - Outside of SNR ranges                      355    	 0.22%
+Failed - No insert regions found                    3      	 0.00%
+Failed - Not enough full passes                     22243  	 13.61%
+Failed - Insert length too small                    0      	 0.00%
+Failed - Post POA requirements not met              1952   	1.19%
+Failed - CCS Read below predicted accuracy          3073   	1.88%
+Failed - CCS Read was palindrome                    36     	0.02%
+Failed - CCS Read below SNR threshold               0      	 0.00%
+Failed - CCS Read too short or long                 208    	 0.13%
+
+```
+Note that not all ZMWs produce CCS reads. A ZMW’s data will **not** be reported as a CCS read if any of the following filtering criteria apply:  
+* An initial template of sufficient quality could not be generated from the subreads (when data is  noisy and no consensus appeared)
+* The read was below predicted accuracy thresholds or user specified criteria
+* The read appeared to come from 2 enyzmes polymerizing from 2 templates in the same ZMW
+* No insert regions were found
+* The template in between inserts was too short (<5 bp)
+* The read appeared palindromic (designed to filter out reads with missed adapter calls)
+* A rare event caused a programatic exception to be thrown while the read was being processed (will also generate an error message)
+
 
 ***
 
