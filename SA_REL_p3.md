@@ -276,7 +276,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Added new Technical Support scripts to provide troubleshooting ability in case of analysis failure. The scripts enable the collection of data about analysis set-up, data collection, and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
 
 ###<a name="CCS_RPT"></a> Aggregated CCS Report###
-CCS analysis now generates a table at the end of each run with information of all filters applied for excluding ZMWs from the aggregate report.
+CCS analysis now generates a table at the end of each run listing the total yield of CCS reads, as well as the number/percentage of ZMWs that were filtered out by various criteria.
 
 ```
 Result Report for the 163482 Zmws processed                	
