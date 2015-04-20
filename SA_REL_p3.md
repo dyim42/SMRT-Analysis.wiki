@@ -296,14 +296,14 @@ Failed - CCS Read below SNR threshold               0      	 0.00%
 Failed - CCS Read too short or long                 208    	 0.13%
 
 ```
-Note that not all ZMWs produce CCS reads. A ZMW’s data will **not** be reported as a CCS read if any of the following filtering criteria apply:  
+**Note: Not all ZMWs produce CCS reads**. A ZMW’s data will **not** be reported as a CCS read if any of the following filtering criteria apply:  
 * An initial template of sufficient quality could not be generated from the subreads. (This is when data is noisy and no consensus appeared.)
 * The read was below predicted accuracy thresholds or user-specified criteria.
 * The read appeared to come from 2 enyzmes polymerizing from 2 templates in the same ZMW.
 * No insert regions were found.
 * The template in between inserts was too short (<5 bp).
-* The read appeared palindromic (designed to filter out reads with missed adapter calls)
-* A rare event caused a programatic exception to be thrown while the read was being processed. (This will also generate an error message.)
+* The read appeared palindromic - that is,designed to filter out reads with missed adapter calls.
+* A rare event caused a program exception while the read was being processed. (This will also generate an error message.)
 
 
 ***
