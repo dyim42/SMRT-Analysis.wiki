@@ -257,8 +257,8 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
   *  The ``RS_ReadsOfInserts`` Protocol Settings dialog's ``Minimum Full Passes`` option now allows you to specify more than 10 full passes. (26109)
 
 ####SMRT Pipe - Barcoding####
-* Set the default minimum barcode score to ``22`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set*. (26343)
-* Changed the default trim setting for``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set*. (26153)
+* Set the default minimum barcode score to ``22`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set. (26343)
+* Changed the default trim setting for``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set. (26153)
 * The Default file containing the barcode sequences now contains the sequences for the Pacific Biosciences 96 barcodes kit. (26373)  
 
   **Note**: The default value is selected to support 16 base pairs barcodes such as that for Pacific Biosciences. If you use different-length barcodes, change the minimum barcode score value accordingly. 
@@ -305,7 +305,7 @@ Failed - CCS Read too short or long                 208    	 0.13%
 * The read appeared to come from 2 enyzmes polymerizing from 2 templates in the same ZMW.
 * No insert regions were found.
 * The template in between inserts was too short (<5 bp).
-* The read appeared palindromic - that is,designed to filter out reads with missed adapter calls.
+* The read appeared palindromic - that is, designed to filter out reads with missed adapter calls.
 * A rare event caused a program exception while the read was being processed. (This will also generate an error message.)
 
 
