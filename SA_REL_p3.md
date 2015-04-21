@@ -245,7 +245,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 ####Circular Consensus Sequence Analysis####
 * Enabled the use of higher accuracy data as an input to the CCS analysis: 
    * The **Minimum Predicted Accuracy** option now accepts Q30 data.
-      * To use this option in SMRT Portal: In the **Reads of Inserts** protocol setting dialog, set the **Minimum Predicted Accuracy** filtering parameter value to ``99.9`` .
+      * To use this option in SMRT Portal: In the ``RS_ReadsOfInsert`` Protocol Settings dialog, set the **Minimum Predicted Accuracy** filtering parameter value to ``99.9`` .
       * To use this option using the command line: ``% ConsensusTools.sh CircularConsensus .... --minPredictedAccuracy=99.9`` 
 * When run through the command line, CCS analysis now outputs an [aggregated report] (#CCS_RPT) at the end of each run indicating the total yield of CCS reads and the percentage of ZMWs that were filtered out by various criteria.
 
