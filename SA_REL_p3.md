@@ -6,8 +6,9 @@
 * [Known Issues in v2.3.0] (#Known)
 * [Fixed Issues in v2.3.0.p1] (#p1)
 * [Fixed Issues in v2.3.0.p2] (#p2)
-* [Enhancements in v2.3.0.p3] (#p3_enh)
-* [Fixed Issues in v2.3.0.p3] (#p3)
+* [SMRT Analysis v2.3.0.p3] (#p3)
+  * [Enhancements in v2.3.0.p3] (#p3_enh)
+  * [Fixed Issues in v2.3.0.p3] (#p3_F)
 
 ## <a name="Intro"></a> Introduction
 
@@ -239,40 +240,41 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Updated the security certificate used to sign the code for both SMRT Portal and SMRT View. (26052)
 * **Unchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox now runs the clustering algorithm, as expected. (25963)
 
-## <a name="p3_enh"></a> Enhancements in v2.3.0.p3
-###Circular Consensus Sequence Analysis###
+##<a name="p3"></a>SMRT Analysis v2.3.0.p3##
+### <a name="p3_enh"></a> Enhancements in v2.3.0.p3
+####Circular Consensus Sequence Analysis####
 * Enabled the use of higher accuracy data as an input to the CCS analysis: 
    * The **Minimum Predicted Accuracy** option now accepts Q30 data.
       * To use this in SMRT Portal: In the Reads of Inserts protocol, set the **Minimum Predicted Accuracy** filtering parameter value to ``99.9`` .
       * To use this on the command line: ``% ConsensusTools.sh CircularConsensus .... --minPredictedAccuracy=99.9`` 
 * When used through the command line, CCS now outputs an [aggregated report] (#CCS_RPT) at the end of each run indicating the total yield of CCS reads and the percentage of ZMWs that were filtered out by various criteria.
 
-## <a name="p3"></a> Fixed Issues in v2.3.0.p3
+### <a name="p3_F"></a> Fixed Issues in v2.3.0.p3
 
-###SMRT Pipe - Reads Of Insert (CCS) Analysis###
+####SMRT Pipe - Reads Of Insert (CCS) Analysis####
 * Enable use of asymmetric adapters -  CCS no longer recalls adapters unnecessarily. (25611)
 * Made changes to the ``RS_ReadsOfInserts`` Protocol Settings dialog options:
   *  ``Minimum Full Passes`` now allows you to specify more than 10 full passes. (26109)
   *  ``Minimum Predicted Accuracy`` now allows you to specify accuracy to the tenth of a percent, such as ``99.9`` percent. (26190)
 
-###SMRT Pipe - Barcoding###
+####SMRT Pipe - Barcoding####
 * Set the default minimum barcode score to ``22`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set*. (26343)
 * Changed the default trim setting for``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set*. (26153)
 * The Default file containing the barcode sequences now contains the sequences for the Pacific Biosciences 96 barcodes kit. (26373)  **Note**: The default value is selected to support 16 base pairs barcodes such as that for Pacific Biosciences. If you use different-length barcodes, change the minimum barcode score value accordingly. 
 
-###Iso-Seq™ cDNA Analysis###
+####Iso-Seq™ cDNA Analysis####
 * Upgraded GMAP to version 2014-12-21 to fix an issue that caused Iso-Seq™ analysis to fail. (26168)
 
-###SMRT Pipe###
+####SMRT Pipe####
 * P6 part numbers for binding and sequencing kits are now correctly recognized. (26353) 
 
-###SMRT Pipe - Long Amplicon Analysis###
+###SMRT Pipe - Long Amplicon Analysis####
 * Now ignores ends when performing checks for duplicate clusters. (26326)
 
-###SMRT Pipe - Minor Variants###
+####SMRT Pipe - Minor Variants####
 * Lowercase references are now supported. (26238)
 
-###Installation/Upgrade###
+####Installation/Upgrade####
 * Added new Technical Support scripts to provide troubleshooting ability in case of analysis failure. The scripts enable the collection of data about analysis set-up, data collection, and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
 
 ###<a name="CCS_RPT"></a> Aggregated CCS Report###
