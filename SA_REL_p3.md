@@ -7,8 +7,6 @@
 * [Fixed Issues in v2.3.0.p1] (#p1)
 * [Fixed Issues in v2.3.0.p2] (#p2)
 * [SMRT Analysis v2.3.0.p3] (#p3)
-  * [Enhancements in v2.3.0.p3] (#p3_enh)
-  * [Fixed Issues in v2.3.0.p3] (#p3_F)
 
 ## <a name="Intro"></a> Introduction
 
@@ -241,7 +239,8 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * **Unchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox now runs the clustering algorithm, as expected. (25963)
 
 ##<a name="p3"></a>SMRT Analysis v2.3.0.p3##
-### <a name="p3_enh"></a> Enhancements in v2.3.0.p3
+###Enhancements in v2.3.0.p3
+
 ####Circular Consensus Sequence Analysis####
 * Enabled the use of higher accuracy data as an input to the CCS analysis: 
    * The **Minimum Predicted Accuracy** option now accepts Q30 data.
@@ -249,7 +248,7 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
       * To use this option using the command line: ``% ConsensusTools.sh CircularConsensus .... --minPredictedAccuracy=99.9`` 
 * When run through the command line, CCS analysis now outputs an [aggregated report] (#CCS_RPT) at the end of each run indicating the total yield of CCS reads and the percentage of ZMWs that were filtered out by various criteria.
 
-### <a name="p3_F"></a> Fixed Issues in v2.3.0.p3
+###Fixed Issues in v2.3.0.p3
 
 ####SMRT Pipe - Reads Of Insert (CCS) Analysis####
 * Enable use of asymmetric adapters -  CCS no longer recalls adapters unnecessarily. (25611)
@@ -257,9 +256,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
   *  The ``RS_ReadsOfInserts`` Protocol Settings dialog's ``Minimum Full Passes`` option now allows you to specify more than 10 full passes. (26109)
 
 ####SMRT Pipe - Barcoding####
-* Set the default minimum barcode score to ``22`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set. (26343)
-* Changed the default trim setting for``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended value for the 16 base pair Pacific Biosciences barcode set. (26153)
-* The Default file containing the barcode sequences now contains the sequences for the Pacific Biosciences 96 barcodes kit. (26373)  
+* Set the default minimum barcode score to ``22`` to reflect the recommended value for the SMRTbell™ Barcoded Adapters and Barcoded Universal Primers. (26343)
+* Changed the default trim setting for``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended value for the SMRTbell™ Barcoded Adapters and Barcoded Universal Primers. (26153)
+* The Default file containing the barcode sequences now contains the sequences for the SMRTbell™ Barcoded Adapters and Barcoded Universal Primers. (26373)  
 
   **Note**: The default value is selected to support 16 base pairs barcodes such as that for Pacific Biosciences. If you use different-length barcodes, change the minimum barcode score value accordingly. 
 
