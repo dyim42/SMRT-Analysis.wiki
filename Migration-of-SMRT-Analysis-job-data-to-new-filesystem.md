@@ -2,7 +2,7 @@ Oftentimes `$SMRT_ROOT/userdata` directory outgrows it's current location.  Sysa
 
 One way to move files to a new location is to copy the job or input directory to the new location, remove the old directory, and create a symlink identical to the previous path.  That way, files will not need to be re-imported and job history is preserved.
 
-For example, to move the 016 jobs:
+For example, to move the `016` job directory:
 ```
 SMRT_ROOT=/opt/smrtanalysis
 cp -au $SMRT_ROOT/userdata/jobs/016 /newfilesystem/pacbio/userdata/jobs/
