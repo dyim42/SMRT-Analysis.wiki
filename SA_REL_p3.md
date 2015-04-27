@@ -262,9 +262,9 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * The Default file containing the barcode sequences now contains the sequences for the SMRTbell™ Barcoded Adapters and Barcoded Universal Primers. (26373)  
 
   **Notes**: 
-1.  The default value is selected to support 16 base pairs barcodes such as that for Pacific Biosciences. If you use different-length barcodes, change the minimum barcode score value accordingly. 
+* The default value is selected to support 16 base pairs barcodes such as that for Pacific Biosciences. If you use different-length barcodes, change the minimum barcode score value accordingly. 
 
-2. To view the mapping between a specific well and a barcoded sample on a 96-well plate, click [here] (https://s3.amazonaws.com/files.pacb.com/Barcode_General/docs/Barcode_Plate_Mapping_UB.pdf).
+* To view the mapping between a specific well and a barcoded sample on a 96-well plate, click [here] (https://s3.amazonaws.com/files.pacb.com/Barcode_General/docs/Barcode_Plate_Mapping_UB.pdf).
 
 ####Iso-Seq™ cDNA Analysis####
 * Upgraded GMAP to version 2014-12-21 to fix an issue that caused Iso-Seq™ analysis to fail. (26168)
