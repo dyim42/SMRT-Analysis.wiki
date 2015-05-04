@@ -6,6 +6,7 @@
 * [Known Issues in v2.3.0] (#Known)
 * [Fixed Issues in v2.3.0.p1] (#p1)
 * [Fixed Issues in v2.3.0.p2] (#p2)
+* [SMRT Analysis v2.3.0.p3] (#p3)
 
 ## <a name="Intro"></a> Introduction
 
@@ -237,7 +238,81 @@ For additional information, see [SMRT Pipe Reference Guide](https://github.com/P
 * Updated the security certificate used to sign the code for both SMRT Portal and SMRT View. (26052)
 * **Unchecking** the SMRT Portal **Predict Consensus Isoforms using The ICE algorithm** checkbox now runs the clustering algorithm, as expected. (25963)
 
+##<a name="p3"></a> SMRT Analysis v2.3.0.p3 ##
+
+###Enhancements in v2.3.0.p3
+
+####Circular Consensus Sequence Analysis####
+* Enabled the use of higher accuracy data as an input to the CCS analysis: 
+   * The **Minimum Predicted Accuracy** option now accepts Q30 data.
+      * To use this option in SMRT Portal: In the ``RS_ReadsOfInsert`` Protocol Settings dialog, set the **Minimum Predicted Accuracy** filtering parameter value to ``99.9`` .
+      * To use this option using the command line: ``% ConsensusTools.sh CircularConsensus .... --minPredictedAccuracy=99.9`` 
+* When run through the command line, CCS analysis now outputs an [aggregated report] (#CCS_RPT) at the end of each run indicating the total yield of CCS reads and the percentage of ZMWs that were filtered out by various criteria.
+
+###Fixed Issues in v2.3.0.p3
+
+####SMRT Pipe - Reads Of Insert (CCS) Analysis####
+* Enable use of asymmetric adapters -  CCS no longer recalls adapters unnecessarily. (25611)
+* Made changes to the ``RS_ReadsOfInserts`` Protocol Settings dialog options:
+  *  The ``RS_ReadsOfInserts`` Protocol Settings dialog's ``Minimum Full Passes`` option now allows you to specify more than 10 full passes. (26109)
+
+####SMRT Pipe - Barcoding####
+* Set the default minimum barcode score to ``22`` to reflect the recommended value for the SMRTbell™ Barcoded Adapters and Barcoded Universal Primers. (26343)
+* Changed the default trim setting for``pbbarcode emitFastqs`` from ``20`` to ``16`` to reflect the recommended value for the SMRTbell™ Barcoded Adapters and Barcoded Universal Primers. (26153)
+* The Default file containing the barcode sequences now contains the sequences for the SMRTbell™ Barcoded Adapters and Barcoded Universal Primers. (26373)  
+
+  **Notes**: 
+* The default value is selected to support 16 base pairs barcodes such as that for Pacific Biosciences. If you use different-length barcodes, change the minimum barcode score value accordingly. 
+
+* To view the mapping between a specific well and a barcoded sample on a 96-well plate, click [here] (https://s3.amazonaws.com/files.pacb.com/Barcode_General/docs/Barcode_Plate_Mapping_UB.pdf).
+
+####Iso-Seq™ cDNA Analysis####
+* Upgraded GMAP to version 2014-12-21 to fix an issue that caused Iso-Seq™ analysis to fail. (26168)
+
+####SMRT Pipe####
+* P6 part numbers for binding and sequencing kits are now correctly recognized. (26353) 
+
+###SMRT Pipe - Long Amplicon Analysis####
+* Analysis now ignores ends when performing checks for duplicate clusters. (26326)
+
+####SMRT Pipe - Minor Variants####
+* Lowercase references are now supported. (26238)
+
+####Installation/Upgrade####
+* Added new Technical Support scripts to provide troubleshooting ability in case of analysis failure. The scripts enable the collection of data about analysis set-up, data collection, and user environment analysis. The scripts are located in ``SMRT_ROOT/current/support``. (25544)
+
+###<a name="CCS_RPT"></a> Aggregated CCS Report###
+CCS analysis now generates a table at the end of each run listing the total yield of CCS reads, as well as the number/percentage of ZMWs that were filtered out by various criteria.
+
+```
+Result Report for the 163482 Zmws processed                	
+Zmw Result                                          #-Zmws 	%-Zmws
+Successful - Quiver consensus found                 8554   	 5.23%
+Successful - But only 1 region, no true consensus   0      	 0.00%
+Failed - Exception thrown                           0      	 0.00%
+Failed - ZMW was not productive                     127058 	77.72%
+Failed - Outside of SNR ranges                      355    	 0.22%
+Failed - No insert regions found                    3      	 0.00%
+Failed - Not enough full passes                     22243       13.61%
+Failed - Insert length too small                    0      	 0.00%
+Failed - Post POA requirements not met              1952   	 1.19%
+Failed - CCS Read below predicted accuracy          3073   	 1.88%
+Failed - CCS Read was palindrome                    36     	 0.02%
+Failed - CCS Read below SNR threshold               0      	 0.00%
+Failed - CCS Read too short or long                 208    	 0.13%
+
+```
+**Note: Not all ZMWs produce CCS reads**. A ZMW’s data will **not** be reported as a CCS read if any of the following filtering criteria apply:  
+* An initial template of sufficient quality could not be generated from the subreads. (This is when data is noisy and no consensus appeared.)
+* The read was below predicted accuracy thresholds or user-specified criteria.
+* The read appeared to come from 2 enyzmes polymerizing from 2 templates in the same ZMW.
+* No insert regions were found.
+* The template in between inserts was too short (<5 bp).
+* The read appeared palindromic - that is, designed to filter out reads with missed adapter calls.
+* A rare event caused a program exception while the read was being processed. (This will also generate an error message.)
+
+
 ***
 
 For Research Use Only. Not for use in diagnostic procedures. © Copyright 2010 - 2015, Pacific Biosciences of California, Inc. All rights reserved. Information in this document is subject to change without notice. Pacific Biosciences assumes no responsibility for any errors or omissions in this document. Certain notices, terms, conditions and/or use restrictions may pertain to your use of Pacific Biosciences products and/or third party products. Please refer to the applicable Pacific Biosciences Terms and Conditions of Sale and to the applicable license terms at http://www.pacificbiosciences.com/licenses.html.
-**P/N 100-382-300-02**
+**P/N 100-382-300-04**
